@@ -53,6 +53,11 @@
 // Per-core wallpaper background behind the cover. Set to true to enable.
 static const bool COVER_WALLPAPER_ENABLED = false;
 
+// CRT only: fraction of the screen HEIGHT the full-screen cover is allowed to use,
+// in percent. Kept below 100 so the top/bottom of the cover don't fall into the
+// CRT's overscan (cut off by the tube). ~90 keeps a safe margin top and bottom.
+static const int COVER_CRT_H_PCT = 90;
+
 // --- Cross-thread state ------------------------------------------------------
 static std::atomic<int> cover_active_page{0};  // FB page the FPGA currently shows (0=none)
 static std::atomic<int> cover_pending_flip{0}; // page the main thread should flip to (0=none)
@@ -224,33 +229,31 @@ static void get_card_coords(int &dest_x, int &dest_y, int &dest_w, int &dest_h, 
 {
 	if (fb_width > 1280) // 1080p (FHD) — HDMI
 	{
-		dest_w = 320;
-		dest_h = 420;
-		dest_x = fb_width - dest_w - 60;
-		dest_y = 290;
+		dest_w = 416;                        // 320 +30%
+		dest_h = 546;                        // 420 +30%
+		dest_x = fb_width - dest_w - 60;     // still flush to the right margin
+		dest_y = 227;                        // re-centered so it grows symmetrically (was 290)
 	}
 	else if (fb_height >= 400) // 720p and similar — HDMI
 	{
-		dest_w = 220;
-		dest_h = 280;
-		dest_x = fb_width - dest_w - 30;
-		dest_y = 160;
+		dest_w = 286;                        // 220 +30%
+		dest_h = 364;                        // 280 +30%
+		dest_x = fb_width - dest_w - 30;     // still flush to the right margin
+		dest_y = 118;                        // re-centered so it grows symmetrically (was 160)
 	}
-	else // CRT / low-res (240p, 288p, etc.)
+	else // CRT / low-res (240p, 288p, etc.): render the cover FULL-SCREEN.
 	{
-		// The MiSTer OSD is opaque and sits on the LEFT/center of a small screen, so
-		// the only free space is the strip on the RIGHT. Size the cover by the
-		// available WIDTH there (not the height) and pin it flush to the right edge.
-		// The image itself is aspect-corrected when drawn, so it won't look stretched.
-		const int margin = 4;
-		const int cover_w_pct = 33;                 // <<< width of the cover (% of screen)
-		                                            //     lower it if it still touches the menu
-		dest_w = (fb_width * cover_w_pct) / 100;
-		if (dest_w > fb_width - margin) dest_w = fb_width - margin;
-		dest_h = fb_height - 8 - 24;                // most of the height, room for the name
-		if (dest_h < 32) dest_h = 32;
-		dest_x = fb_width - dest_w - margin;        // flush to the right edge
-		dest_y = 8;
+		// On a CRT the usable resolution is tiny and hard-capped by the scanline
+		// count, so a small card just has too few pixels to ever look good. Instead
+		// we use the WHOLE screen as the canvas — exactly like the menu wallpaper —
+		// and let the OSD file list float on top. The cover is fitted to (most of)
+		// the height — the most definition the CRT can physically show; the aspect-
+		// fit in cover_draw_internal keeps a portrait cover centered with black side
+		// bars, so nothing is stretched.
+		dest_w = fb_width;
+		dest_h = (fb_height * COVER_CRT_H_PCT) / 100; // <100% keeps it out of overscan
+		dest_x = 0;
+		dest_y = (fb_height - dest_h) / 2;            // centered vertically (equal top/bottom margin)
 	}
 
 	// Make card bounds tightly wrap the dest bounds since the external dark card background is removed.
@@ -378,23 +381,42 @@ void cover_flip()
 	// 1. Lock the FPGA display onto an initial page once.
 	if (cover_active_page.load(std::memory_order_acquire) == 0)
 	{
+		if (g_bg1 && g_bg2)
+		{
+			// Blank BOTH off-screen pages to opaque black BEFORE enabling the
+			// framebuffer. Page 1 is what we are about to show, page 2 is where the
+			// worker will render the next cover into. Clearing both kills two
+			// artifacts on (re)entry:
+			//   - the *stale* cover from a previous OSD visit still sitting baked in
+			//     a page (the "last game lingers for ~1s" bug), and
+			//   - the white/garbage flash from uninitialized DDR or a half-painted
+			//     page being shown for a frame during the scaler switch.
+			imlib_context_set_blend(0);
+			imlib_context_set_color(0, 0, 0, 255);
+			imlib_context_set_image(g_bg1);
+			imlib_image_fill_rectangle(0, 0, fb_width, fb_height);
+			imlib_context_set_image(g_bg2);
+			imlib_image_fill_rectangle(0, 0, fb_width, fb_height);
+
+			// Both pages now hold the correct flat-black background. With no
+			// wallpaper that IS the final background, so leave them marked baked and
+			// let the worker take the fast path (repaint only the card dirty-rect) —
+			// this makes the new cover appear quickly instead of after a full 8MB
+			// re-bake. With a wallpaper we must force a full re-bake so it composites.
+			bool baked = !COVER_WALLPAPER_ENABLED;
+			g_page_baked[1] = baked;
+			g_page_baked[2] = baked;
+		}
+
+		// Wait for vblank and ONLY THEN flip the scaler onto our (already-black)
+		// page. Doing the heavy 16MB blank above first and aligning the actual
+		// enable to vblank keeps the geometry switch from showing a white frame.
 		int fd = open("/dev/fb0", O_RDWR | O_CLOEXEC);
 		if (fd >= 0)
 		{
 			int zero = 0;
 			ioctl(fd, FBIO_WAITFORVSYNC, &zero);
 			close(fd);
-		}
-		if (g_bg1)
-		{
-			imlib_context_set_image(g_bg1);
-			imlib_context_set_blend(0);
-			// Opaque black placeholder for the instant before the first rendered
-			// frame flips in. This overwrites page 1, so mark it unbaked: the worker
-			// will lay the full background back down the next time it targets page 1.
-			imlib_context_set_color(0, 0, 0, 255);
-			imlib_image_fill_rectangle(0, 0, fb_width, fb_height);
-			g_page_baked[1] = false;
 		}
 		video_fb_enable(1, 1);
 		cover_active_page.store(1, std::memory_order_release);
@@ -425,7 +447,19 @@ void cover_hide()
 	{
 		cover_active_page.store(0, std::memory_order_release);
 		// Only meaningful for cores (is_menu() handles its own wallpaper framebuffer).
-		if (!is_menu()) video_fb_enable(0);
+		if (!is_menu())
+		{
+			// Switch back to core video on a vblank boundary so the scaler doesn't
+			// flash a white frame as it changes geometry.
+			int fd = open("/dev/fb0", O_RDWR | O_CLOEXEC);
+			if (fd >= 0)
+			{
+				int zero = 0;
+				ioctl(fd, FBIO_WAITFORVSYNC, &zero);
+				close(fd);
+			}
+			video_fb_enable(0);
+		}
 	}
 
 	// Forget the last selection so reopening the OSD on the same game re-draws it.
@@ -437,6 +471,85 @@ void cover_reset()
 	cover_pending_flip.store(0, std::memory_order_release);
 	cover_active_page.store(0, std::memory_order_release);
 	cover_forget();
+}
+
+// --- High-quality downscale for box art on low-res displays ------------------
+// imlib's smooth scaler is bilinear: shrinking a detailed cover to ~100px (a CRT
+// card) it samples only a 2x2 block per output pixel, so it both BLURS edges and
+// leaves jaggies/shimmer ("borrada/serrilhada") on a low-res screen. We instead
+// do an AREA-AVERAGE (box filter): every destination pixel is the mean of ALL
+// the source pixels it covers. That is the crispest *clean* downscale possible —
+// no bilinear smear, no nearest-neighbour aliasing — which is exactly what reads
+// well on a CRT. Computed in plain C so it does not depend on imlib's (opaque,
+// prebuilt) resampler behaviour. Returns a NEW dst_w x dst_h image the caller
+// must free, or 0 when this is not a pure shrink (caller falls back to imlib).
+static Imlib_Image cover_box_downscale(Imlib_Image src, int sw, int sh, int dst_w, int dst_h)
+{
+	if (sw < 1 || sh < 1 || dst_w < 1 || dst_h < 1) return 0;
+	// Box averaging only applies when shrinking in BOTH axes. For upscale / 1:1
+	// (e.g. a small cover on a big HDMI card) bail and let imlib smooth-scale.
+	if (dst_w >= sw || dst_h >= sh) return 0;
+
+	imlib_context_set_image(src);
+	DATA32 *sp = imlib_image_get_data_for_reading_only();
+	if (!sp) return 0;
+
+	Imlib_Image out = imlib_create_image(dst_w, dst_h);
+	if (!out)
+	{
+		imlib_image_put_back_data(sp); // context still 'src'
+		return 0;
+	}
+
+	imlib_context_set_image(out);
+	imlib_image_set_has_alpha(1);
+	DATA32 *dp = imlib_image_get_data();
+	if (!dp)
+	{
+		imlib_free_image();            // frees 'out' (current context)
+		imlib_context_set_image(src);
+		imlib_image_put_back_data(sp);
+		return 0;
+	}
+
+	for (int dy = 0; dy < dst_h; dy++)
+	{
+		int sy0 = (int)(((long long)dy * sh) / dst_h);
+		int sy1 = (int)(((long long)(dy + 1) * sh) / dst_h);
+		if (sy1 <= sy0) sy1 = sy0 + 1;
+		if (sy1 > sh) sy1 = sh;
+
+		for (int dx = 0; dx < dst_w; dx++)
+		{
+			int sx0 = (int)(((long long)dx * sw) / dst_w);
+			int sx1 = (int)(((long long)(dx + 1) * sw) / dst_w);
+			if (sx1 <= sx0) sx1 = sx0 + 1;
+			if (sx1 > sw) sx1 = sw;
+
+			unsigned int aa = 0, rr = 0, gg = 0, bb = 0, cnt = 0;
+			for (int y = sy0; y < sy1; y++)
+			{
+				const DATA32 *row = sp + (size_t)y * sw;
+				for (int x = sx0; x < sx1; x++)
+				{
+					DATA32 p = row[x];
+					aa += (p >> 24) & 0xff;
+					rr += (p >> 16) & 0xff;
+					gg += (p >> 8)  & 0xff;
+					bb +=  p        & 0xff;
+					cnt++;
+				}
+			}
+			if (!cnt) cnt = 1;
+			dp[(size_t)dy * dst_w + dx] =
+				((aa / cnt) << 24) | ((rr / cnt) << 16) | ((gg / cnt) << 8) | (bb / cnt);
+		}
+	}
+
+	imlib_image_put_back_data(dp);     // context 'out' — commit averaged pixels
+	imlib_context_set_image(src);
+	imlib_image_put_back_data(sp);     // release source
+	return out;
 }
 
 // Render a cover frame to the off-screen page (runs on the worker thread).
@@ -551,7 +664,7 @@ static void cover_draw_internal(const char *cover_path, const char *game_name)
 		int img_h = (src_h * img_w) / eff_src_w;
 		if (img_h > dest_h) { img_h = dest_h; img_w = (eff_src_w * img_h) / src_h; }
 
-		int img_x = dest_x + (dest_w - img_w) / 2;
+		int img_x = dest_x + (dest_w - img_w) / 2;   // centered
 		int img_y = dest_y + (dest_h - img_h) / 2;
 		content_bottom = img_y + img_h;             // name goes right under the image
 
@@ -560,10 +673,28 @@ static void cover_draw_internal(const char *cover_path, const char *game_name)
 		imlib_context_set_color(0, 0, 0, 255);
 		imlib_image_fill_rectangle(dest_x, dest_y, dest_w, dest_h);
 
-		// Smooth (bilinear) scaling — without this imlib downscales without filtering,
-		// which on low-res CRT makes the heavily-shrunk cover look aliased/noisy.
-		imlib_context_set_anti_alias(1);
-		imlib_blend_image_onto_image(cover, 1, 0, 0, src_w, src_h, img_x, img_y, img_w, img_h);
+		// Area-average (box) downscale to the exact display size, then a 1:1 blit.
+		// This is what kills the "borrada/serrilhada" look on the CRT: averaging all
+		// covered source pixels gives a crisp, clean reduction instead of imlib's
+		// blurry/aliased bilinear. For the non-shrink case (small source on a big
+		// HDMI card) cover_box_downscale returns 0 and we smooth-scale as before.
+		Imlib_Image scaled = cover_box_downscale(cover, src_w, src_h, img_w, img_h);
+
+		imlib_context_set_image(target_img);
+		imlib_context_set_blend(1);
+		if (scaled)
+		{
+			imlib_context_set_anti_alias(0); // already at exact size — no resampling on blit
+			imlib_blend_image_onto_image(scaled, 1, 0, 0, img_w, img_h, img_x, img_y, img_w, img_h);
+			imlib_context_set_image(scaled);
+			imlib_free_image();
+		}
+		else
+		{
+			// Upscale / 1:1: imlib's smooth scaler is fine here.
+			imlib_context_set_anti_alias(1);
+			imlib_blend_image_onto_image(cover, 1, 0, 0, src_w, src_h, img_x, img_y, img_w, img_h);
+		}
 
 		imlib_context_set_image(cover);
 		imlib_free_image();
@@ -587,7 +718,11 @@ static void cover_draw_internal(const char *cover_path, const char *game_name)
 		draw_string(no_cover_x, no_cover_y, "NO COVER ART", 1);
 	}
 
-	if (!is_system && game_name && game_name[0])
+	// Draw the game name under the cover — but ONLY on HDMI (the card layout). On the
+	// CRT we render full-screen, where a separate name is both redundant (the OSD list
+	// already highlights the filename, and the box art carries the title) and would
+	// land awkwardly at the bottom edge over the artwork.
+	if (fb_height >= 400 && !is_system && game_name && game_name[0])
 	{
 		imlib_context_set_image(target_img);
 		imlib_context_set_color(240, 240, 240, 255);

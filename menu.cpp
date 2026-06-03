@@ -5341,6 +5341,12 @@ void HandleUI(void)
 
 		if (c == KEY_BACKSPACE && (fs_Options & (SCANO_UMOUNT | SCANO_CLEAR)) && !strlen(filter))
 		{
+			// >>> COVER HOOK: unmount/clear keeps us in the same core context, so the
+			// cover framebuffer would otherwise stay on top. Drop it before showing
+			// the status message so it appears over the core's video.
+			cover_hide();
+			// <<< COVER HOOK
+
 			for (int i = 0; i < OsdGetSize(); i++) OsdWrite(i, "", 0, 0);
 			if (fs_Options & SCANO_CLEAR)
 			{
@@ -5368,6 +5374,11 @@ void HandleUI(void)
 
 		if (menu)
 		{
+			// >>> COVER HOOK: leaving the file list via "back" — drop the cover overlay
+			// so the core's video shows again instead of a stale cover framebuffer.
+			cover_hide();
+			// <<< COVER HOOK
+
 			if (flist_nDirEntries() && flist_SelectedItem()->de.d_type != DT_DIR)
 			{
 				SelectedDir[0] = 0;
@@ -5382,6 +5393,11 @@ void HandleUI(void)
 			if (!strcasecmp(fs_pFileExt, "RBF")) selPath[0] = 0;
 			menustate = fs_MenuCancel;
 			helptext_idx = 0;
+
+			// IMPORTANT: stop here. Falling through reaches ScrollLongName() ->
+			// cover_flip() below, whose first-activation path would immediately
+			// re-enable the framebuffer we just hid (cover lingers ~1s otherwise).
+			break;
 		}
 
 		if (recent && recent_init((fs_Options & SCANO_CORES) ? -1 : (fs_Options & SCANO_UMOUNT) ? ioctl_index + 500 : ioctl_index))
@@ -5524,6 +5540,13 @@ void HandleUI(void)
 							if (p) *p = 0;
 						}
 						strcat(selPath, name);
+
+						// >>> COVER HOOK: a file was chosen — the game is about to
+						// launch, so drop the cover overlay now (both CRT and HDMI),
+						// otherwise the framebuffer stays on top of the running game.
+						cover_hide();
+						// <<< COVER HOOK
+
 						menustate = fs_MenuSelect;
 						helptext_idx = 0;
 					}

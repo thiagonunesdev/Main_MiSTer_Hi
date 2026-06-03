@@ -2522,6 +2522,13 @@ static void joy_digital(int jnum, uint32_t mask, uint32_t code, char press, int 
 				ev.code = KEY_GRAVE;
 				break;
 
+			case JOY_X:
+				// Free button on most pads — used by the cover overlay as a "peek"
+				// toggle (hide the OSD to see the full-screen cover). KEY_F5 is
+				// otherwise unused in the OSD, so it's a no-op outside the file list.
+				ev.code = KEY_F5;
+				break;
+
 			default:
 				ev.code = (bnum == BTN_OSD) ? KEY_MENU : 0;
 			}
