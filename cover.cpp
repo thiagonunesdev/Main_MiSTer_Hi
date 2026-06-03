@@ -1,0 +1,740 @@
+// =============================================================================
+// Box-art cover overlay implementation (custom feature, NOT upstream MiSTer).
+//
+// Self-contained: the whole feature lives here. Upstream files only carry tiny
+// "COVER HOOK" call sites (see cover.h). This file is picked up automatically by
+// the Makefile ($(wildcard *.cpp)), so adding it needs no Makefile change.
+//
+// How it works:
+//  - The menu calls cover_on_select() with the highlighted entry. We resolve a
+//    /media/fat/covers/<core>/<rom>.(png|jpg) path and hand it to a background
+//    worker thread (disk load + imlib render are slow; never block the UI).
+//  - The worker composes a full-screen frame (opaque black + the cover card)
+//    into the OFF-SCREEN framebuffer page, then asks for a page flip.
+//  - cover_flip() runs on the main thread, waits for vblank, and switches the
+//    FPGA to the freshly rendered page (tear-free, no scaler-geometry glitch).
+//  - The HPS framebuffer REPLACES core video (no alpha blending over the core),
+//    so the background is always opaque black while a cover is shown.
+// =============================================================================
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <stdarg.h>
+#include <ctype.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <sys/ioctl.h>
+#include <linux/fb.h>
+
+#include <atomic>
+#include <thread>
+#include <mutex>
+#include <string>
+#include <chrono>
+#include <condition_variable>
+
+#include "lib/imlib2/Imlib2.h"
+#include "cover.h"
+#include "video.h"     // video_fb_enable, video_get_fb_*
+#include "user_io.h"   // is_menu(), CoreName2
+#include "file_io.h"   // FileExists()
+
+// --- Bridge to the framebuffer internals owned by video.cpp -----------------
+// Lets the rendering code below read the live framebuffer base/size without
+// duplicating video.cpp's private state.
+#define fb_base   (video_get_fb_base())
+#define fb_width  (video_get_fb_width())
+#define fb_height (video_get_fb_height())
+#define FB_SIZE   (video_get_fb_size())
+
+// --- Feature toggles ---------------------------------------------------------
+// Per-core wallpaper background behind the cover. Set to true to enable.
+static const bool COVER_WALLPAPER_ENABLED = false;
+
+// --- Cross-thread state ------------------------------------------------------
+static std::atomic<int> cover_active_page{0};  // FB page the FPGA currently shows (0=none)
+static std::atomic<int> cover_pending_flip{0}; // page the main thread should flip to (0=none)
+
+// --- Selection dedup state (file scope so it can be invalidated on hide/reset) ---
+// Without invalidation, reopening the OSD with the cursor still on the same game
+// would match last_checked_item / last_loaded_cover and skip re-queuing — so the
+// cover would not reappear until the user moved the cursor away and back.
+static char last_checked_item[256] = "";
+static char last_resolved_cover[1024] = "";
+static char last_clean_name[256] = "";
+static char last_loaded_cover[1024] = "";
+static bool cover_need_render = false; // force a draw on the next selection (paints the wallpaper)
+
+static void cover_forget()
+{
+	last_checked_item[0] = 0;
+	last_resolved_cover[0] = 0;
+	last_clean_name[0] = 0;
+	last_loaded_cover[0] = 0;
+	// Force the next cover_on_select to render even if the item has no cover, so the
+	// wallpaper background shows immediately on opening the OSD (not only once the
+	// cursor lands on a game that has box art).
+	cover_need_render = true;
+}
+
+static void cover_log(const char *fmt, ...)
+{
+	FILE *f = fopen("/tmp/cover.log", "a");
+	if (f)
+	{
+		va_list args;
+		va_start(args, fmt);
+		vfprintf(f, fmt, args);
+		va_end(args);
+		fclose(f);
+	}
+}
+
+// --- Compact 8x8 bitmap font (ASCII 32..127) for the game name --------------
+static const unsigned char boot_font[96][8] =
+{
+	{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },  // SPACE
+	{ 0x18, 0x18, 0x18, 0x18, 0x18, 0x00, 0x18, 0x00 },  // !
+	{ 0x6C, 0x6C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },  // "
+	{ 0x6C, 0x6C, 0xFE, 0x6C, 0xFE, 0x6C, 0x6C, 0x00 },  // #
+	{ 0x18, 0x3E, 0x60, 0x3C, 0x06, 0x7C, 0x18, 0x00 },  // $
+	{ 0x00, 0x66, 0xAC, 0xD8, 0x36, 0x6A, 0xCC, 0x00 },  // %
+	{ 0x38, 0x6C, 0x68, 0x76, 0xDC, 0xCE, 0x7B, 0x00 },  // &
+	{ 0x18, 0x18, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00 },  // '
+	{ 0x0C, 0x18, 0x30, 0x30, 0x30, 0x18, 0x0C, 0x00 },  // (
+	{ 0x30, 0x18, 0x0C, 0x0C, 0x0C, 0x18, 0x30, 0x00 },  // )
+	{ 0x00, 0x66, 0x3C, 0xFF, 0x3C, 0x66, 0x00, 0x00 },  // *
+	{ 0x00, 0x18, 0x18, 0x7E, 0x18, 0x18, 0x00, 0x00 },  // +
+	{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x18, 0x18, 0x30 },  // ,
+	{ 0x00, 0x00, 0x00, 0x7E, 0x00, 0x00, 0x00, 0x00 },  // -
+	{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x18, 0x18, 0x00 },  // .
+	{ 0x03, 0x06, 0x0C, 0x18, 0x30, 0x60, 0xC0, 0x00 },  // /
+	{ 0x3C, 0x66, 0x6E, 0x7E, 0x76, 0x66, 0x3C, 0x00 },  // 0
+	{ 0x18, 0x38, 0x78, 0x18, 0x18, 0x18, 0x18, 0x00 },  // 1
+	{ 0x3C, 0x66, 0x06, 0x0C, 0x18, 0x30, 0x7E, 0x00 },  // 2
+	{ 0x3C, 0x66, 0x06, 0x1C, 0x06, 0x66, 0x3C, 0x00 },  // 3
+	{ 0x1C, 0x3C, 0x6C, 0xCC, 0xFE, 0x0C, 0x0C, 0x00 },  // 4
+	{ 0x7E, 0x60, 0x7C, 0x06, 0x06, 0x66, 0x3C, 0x00 },  // 5
+	{ 0x1C, 0x30, 0x60, 0x7C, 0x66, 0x66, 0x3C, 0x00 },  // 6
+	{ 0x7E, 0x06, 0x06, 0x0C, 0x18, 0x18, 0x18, 0x00 },  // 7
+	{ 0x3C, 0x66, 0x66, 0x3C, 0x66, 0x66, 0x3C, 0x00 },  // 8
+	{ 0x3C, 0x66, 0x66, 0x3E, 0x06, 0x0C, 0x38, 0x00 },  // 9
+	{ 0x00, 0x18, 0x18, 0x00, 0x00, 0x18, 0x18, 0x00 },  // :
+	{ 0x00, 0x18, 0x18, 0x00, 0x00, 0x18, 0x18, 0x30 },  // ;
+	{ 0x00, 0x06, 0x18, 0x60, 0x18, 0x06, 0x00, 0x00 },  // <
+	{ 0x00, 0x00, 0x7E, 0x00, 0x7E, 0x00, 0x00, 0x00 },  // =
+	{ 0x00, 0x60, 0x18, 0x06, 0x18, 0x60, 0x00, 0x00 },  // >
+	{ 0x3C, 0x66, 0x06, 0x0C, 0x18, 0x00, 0x18, 0x00 },  // ?
+	{ 0x7C, 0xC6, 0xDE, 0xD6, 0xDE, 0xC0, 0x78, 0x00 },  // @
+	{ 0x3C, 0x66, 0x66, 0x7E, 0x66, 0x66, 0x66, 0x00 },  // A
+	{ 0x7C, 0x66, 0x66, 0x7C, 0x66, 0x66, 0x7C, 0x00 },  // B
+	{ 0x1E, 0x30, 0x60, 0x60, 0x60, 0x30, 0x1E, 0x00 },  // C
+	{ 0x78, 0x6C, 0x66, 0x66, 0x66, 0x6C, 0x78, 0x00 },  // D
+	{ 0x7E, 0x60, 0x60, 0x78, 0x60, 0x60, 0x7E, 0x00 },  // E
+	{ 0x7E, 0x60, 0x60, 0x78, 0x60, 0x60, 0x60, 0x00 },  // F
+	{ 0x3C, 0x66, 0x60, 0x6E, 0x66, 0x66, 0x3E, 0x00 },  // G
+	{ 0x66, 0x66, 0x66, 0x7E, 0x66, 0x66, 0x66, 0x00 },  // H
+	{ 0x3C, 0x18, 0x18, 0x18, 0x18, 0x18, 0x3C, 0x00 },  // I
+	{ 0x06, 0x06, 0x06, 0x06, 0x06, 0x66, 0x3C, 0x00 },  // J
+	{ 0xC6, 0xCC, 0xD8, 0xF0, 0xD8, 0xCC, 0xC6, 0x00 },  // K
+	{ 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x7E, 0x00 },  // L
+	{ 0xC6, 0xEE, 0xFE, 0xD6, 0xC6, 0xC6, 0xC6, 0x00 },  // M
+	{ 0xC6, 0xE6, 0xF6, 0xDE, 0xCE, 0xC6, 0xC6, 0x00 },  // N
+	{ 0x3C, 0x66, 0x66, 0x66, 0x66, 0x66, 0x3C, 0x00 },  // O
+	{ 0x7C, 0x66, 0x66, 0x7C, 0x60, 0x60, 0x60, 0x00 },  // P
+	{ 0x78, 0xCC, 0xCC, 0xCC, 0xCC, 0xDC, 0x7E, 0x00 },  // Q
+	{ 0x7C, 0x66, 0x66, 0x7C, 0x6C, 0x66, 0x66, 0x00 },  // R
+	{ 0x3C, 0x66, 0x70, 0x3C, 0x0E, 0x66, 0x3C, 0x00 },  // S
+	{ 0x7E, 0x18, 0x18, 0x18, 0x18, 0x18, 0x18, 0x00 },  // T
+	{ 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x3C, 0x00 },  // U
+	{ 0x66, 0x66, 0x66, 0x66, 0x3C, 0x3C, 0x18, 0x00 },  // V
+	{ 0xC6, 0xC6, 0xC6, 0xD6, 0xFE, 0xEE, 0xC6, 0x00 },  // W
+	{ 0xC3, 0x66, 0x3C, 0x18, 0x3C, 0x66, 0xC3, 0x00 },  // X
+	{ 0xC3, 0x66, 0x3C, 0x18, 0x18, 0x18, 0x18, 0x00 },  // Y
+	{ 0xFE, 0x0C, 0x18, 0x30, 0x60, 0xC0, 0xFE, 0x00 },  // Z
+	{ 0x3C, 0x30, 0x30, 0x30, 0x30, 0x30, 0x3C, 0x00 },  // [
+	{ 0xC0, 0x60, 0x30, 0x18, 0x0C, 0x06, 0x03, 0x00 },  // backslash
+	{ 0x3C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x3C, 0x00 },  // ]
+	{ 0x10, 0x38, 0x6C, 0xC6, 0x00, 0x00, 0x00, 0x00 },  // ^
+	{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFE },  // _
+	{ 0x18, 0x18, 0x0C, 0x00, 0x00, 0x00, 0x00, 0x00 },  // `
+	{ 0x00, 0x00, 0x3C, 0x06, 0x3E, 0x66, 0x3E, 0x00 },  // a
+	{ 0x60, 0x60, 0x7C, 0x66, 0x66, 0x66, 0x7C, 0x00 },  // b
+	{ 0x00, 0x00, 0x3C, 0x60, 0x60, 0x60, 0x3C, 0x00 },  // c
+	{ 0x06, 0x06, 0x3E, 0x66, 0x66, 0x66, 0x3E, 0x00 },  // d
+	{ 0x00, 0x00, 0x3C, 0x66, 0x7E, 0x60, 0x3C, 0x00 },  // e
+	{ 0x1C, 0x30, 0x7C, 0x30, 0x30, 0x30, 0x30, 0x00 },  // f
+	{ 0x00, 0x00, 0x3E, 0x66, 0x66, 0x3E, 0x06, 0x3C },  // g
+	{ 0x60, 0x60, 0x7C, 0x66, 0x66, 0x66, 0x66, 0x00 },  // h
+	{ 0x18, 0x00, 0x18, 0x18, 0x18, 0x18, 0x0C, 0x00 },  // i
+	{ 0x0C, 0x00, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x78 },  // j
+	{ 0x60, 0x60, 0x66, 0x6C, 0x78, 0x6C, 0x66, 0x00 },  // k
+	{ 0x18, 0x18, 0x18, 0x18, 0x18, 0x18, 0x0C, 0x00 },  // l
+	{ 0x00, 0x00, 0xEC, 0xFE, 0xD6, 0xC6, 0xC6, 0x00 },  // m
+	{ 0x00, 0x00, 0x7C, 0x66, 0x66, 0x66, 0x66, 0x00 },  // n
+	{ 0x00, 0x00, 0x3C, 0x66, 0x66, 0x66, 0x3C, 0x00 },  // o
+	{ 0x00, 0x00, 0x7C, 0x66, 0x66, 0x7C, 0x60, 0x60 },  // p
+	{ 0x00, 0x00, 0x3E, 0x66, 0x66, 0x3E, 0x06, 0x06 },  // q
+	{ 0x00, 0x00, 0x7C, 0x66, 0x60, 0x60, 0x60, 0x00 },  // r
+	{ 0x00, 0x00, 0x3C, 0x60, 0x3C, 0x06, 0x7C, 0x00 },  // s
+	{ 0x30, 0x30, 0x7C, 0x30, 0x30, 0x30, 0x1C, 0x00 },  // t
+	{ 0x00, 0x00, 0x66, 0x66, 0x66, 0x66, 0x3E, 0x00 },  // u
+	{ 0x00, 0x00, 0x66, 0x66, 0x66, 0x3C, 0x18, 0x00 },  // v
+	{ 0x00, 0x00, 0xC6, 0xC6, 0xD6, 0xFE, 0x6C, 0x00 },  // w
+	{ 0x00, 0x00, 0xC6, 0x6C, 0x38, 0x6C, 0xC6, 0x00 },  // x
+	{ 0x00, 0x00, 0x66, 0x66, 0x66, 0x3C, 0x18, 0x30 },  // y
+	{ 0x00, 0x00, 0x7E, 0x0C, 0x18, 0x30, 0x7E, 0x00 },  // z
+	{ 0x0E, 0x18, 0x18, 0x70, 0x18, 0x18, 0x0E, 0x00 },  // {
+	{ 0x18, 0x18, 0x18, 0x18, 0x18, 0x18, 0x18, 0x00 },  // |
+	{ 0x70, 0x18, 0x18, 0x0E, 0x18, 0x18, 0x70, 0x00 },  // }
+	{ 0x72, 0x9C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },  // ~
+	{ 0xFE, 0xFE, 0xFE, 0xFE, 0xFE, 0xFE, 0xFE, 0x00 }   // DEL
+};
+
+// Draw a string with the bitmap font into the current imlib image, at scale 'scale'.
+// Color must be set by the caller via imlib_context_set_color before calling.
+static void draw_string(int start_x, int start_y, const char *str, int scale)
+{
+	if (!str) return;
+	int x = start_x;
+	while (*str)
+	{
+		unsigned char c = (unsigned char)*str;
+		if (c >= 32 && c < 128)
+		{
+			const unsigned char *glyph = boot_font[c - 32];
+			for (int row = 0; row < 8; row++)
+			{
+				unsigned char bits = glyph[row];
+				for (int col = 0; col < 8; col++)
+				{
+					if (bits & (0x80 >> col))
+						imlib_image_fill_rectangle(x + col * scale, start_y + row * scale, scale, scale);
+				}
+			}
+		}
+		x += 8 * scale;
+		str++;
+	}
+}
+
+static void get_card_coords(int &dest_x, int &dest_y, int &dest_w, int &dest_h, int &card_x, int &card_y, int &card_w, int &card_h)
+{
+	if (fb_width > 1280) // 1080p (FHD) — HDMI
+	{
+		dest_w = 320;
+		dest_h = 420;
+		dest_x = fb_width - dest_w - 60;
+		dest_y = 290;
+	}
+	else if (fb_height >= 400) // 720p and similar — HDMI
+	{
+		dest_w = 220;
+		dest_h = 280;
+		dest_x = fb_width - dest_w - 30;
+		dest_y = 160;
+	}
+	else // CRT / low-res (240p, 288p, etc.)
+	{
+		// The MiSTer OSD is opaque and sits on the LEFT/center of a small screen, so
+		// the only free space is the strip on the RIGHT. Size the cover by the
+		// available WIDTH there (not the height) and pin it flush to the right edge.
+		// The image itself is aspect-corrected when drawn, so it won't look stretched.
+		const int margin = 4;
+		const int cover_w_pct = 33;                 // <<< width of the cover (% of screen)
+		                                            //     lower it if it still touches the menu
+		dest_w = (fb_width * cover_w_pct) / 100;
+		if (dest_w > fb_width - margin) dest_w = fb_width - margin;
+		dest_h = fb_height - 8 - 24;                // most of the height, room for the name
+		if (dest_h < 32) dest_h = 32;
+		dest_x = fb_width - dest_w - margin;        // flush to the right edge
+		dest_y = 8;
+	}
+
+	// Make card bounds tightly wrap the dest bounds since the external dark card background is removed.
+	card_x = dest_x - 4;
+	card_y = dest_y - 4;
+	card_w = dest_w + 8;
+	card_h = dest_h + 8;
+}
+
+static bool is_bios_or_system(const char *name)
+{
+	if (!name || !name[0]) return false;
+	std::string n = name;
+	for (auto &c : n) c = tolower(c);
+	if (n.find("bios") != std::string::npos) return true;
+	if (n.find("boot") != std::string::npos) return true;
+	if (n.find("scph") != std::string::npos) return true;
+	if (n.find("kickstart") != std::string::npos) return true;
+	if (n.find("firmware") != std::string::npos) return true;
+	return false;
+}
+
+// --- Framebuffer pages (wrap the two HPS framebuffer pages in DDR) ----------
+static Imlib_Image g_bg1 = 0, g_bg2 = 0;
+
+// --- Per-core wallpaper cache (background behind the cover card) -------------
+// Looks for /media/fat/covers/Wallpapers/<core>.png|jpg, decodes it AND pre-scales
+// it to the exact framebuffer size ONCE. Each cover render then does a 1:1 copy
+// (no per-frame scaling), so scrolling the game list stays fast. Reloaded only
+// when the core or the framebuffer resolution changes.
+static Imlib_Image g_wp_scaled = 0;        // wallpaper already scaled to fb_width x fb_height
+static char        g_wp_core[256] = "";    // core the cached wallpaper belongs to
+static int         g_wp_w = 0, g_wp_h = 0; // fb size it was scaled for
+
+static Imlib_Image cover_get_wallpaper()
+{
+	if (!COVER_WALLPAPER_ENABLED) return 0; // wallpaper disabled → cover uses black background
+
+	const char *core = CoreName2;
+	if (!core || !core[0]) core = "Menu";
+
+	if (strcmp(core, g_wp_core) != 0 || g_wp_w != fb_width || g_wp_h != fb_height)
+	{
+		strncpy(g_wp_core, core, sizeof(g_wp_core) - 1);
+		g_wp_core[sizeof(g_wp_core) - 1] = 0;
+		g_wp_w = fb_width;
+		g_wp_h = fb_height;
+
+		if (g_wp_scaled)
+		{
+			imlib_context_set_image(g_wp_scaled);
+			imlib_free_image();
+			g_wp_scaled = 0;
+		}
+
+		char wp_png[1024], wp_jpg[1024];
+		snprintf(wp_png, sizeof(wp_png), "/media/fat/covers/Wallpapers/%s.png", core);
+		snprintf(wp_jpg, sizeof(wp_jpg), "/media/fat/covers/Wallpapers/%s.jpg", core);
+
+		Imlib_Load_Error err = IMLIB_LOAD_ERROR_NONE;
+		Imlib_Image raw = 0;
+		if (FileExists(wp_png)) raw = imlib_load_image_with_error_return(wp_png, &err);
+		else if (FileExists(wp_jpg)) raw = imlib_load_image_with_error_return(wp_jpg, &err);
+
+		if (raw && fb_width > 0 && fb_height > 0)
+		{
+			imlib_context_set_image(raw);
+			int rw = imlib_image_get_width();
+			int rh = imlib_image_get_height();
+
+			g_wp_scaled = imlib_create_image(fb_width, fb_height); // normal RAM (cached)
+			if (g_wp_scaled)
+			{
+				imlib_context_set_image(g_wp_scaled);
+				imlib_context_set_blend(0);
+				imlib_context_set_anti_alias(1); // smooth scaling of the wallpaper
+				imlib_blend_image_onto_image(raw, 0, 0, 0, rw, rh, 0, 0, fb_width, fb_height);
+			}
+			imlib_context_set_image(raw);
+			imlib_free_image();
+		}
+	}
+	return g_wp_scaled;
+}
+
+// --- Per-page "background baked" tracking -----------------------------------
+// Each framebuffer page gets the full-screen background written ONCE per core/res
+// (expensive 8MB write). After that, every cursor move only repaints the small
+// card "dirty rect", which is what keeps scrolling fast.
+static char g_baked_core[256] = "";
+static int  g_baked_w = 0, g_baked_h = 0;
+static bool g_page_baked[3] = { false, false, false }; // indices 1 and 2
+
+static void cover_ensure_pages()
+{
+	if (fb_base && fb_width > 0 && fb_height > 0)
+	{
+		if (!g_bg1)
+		{
+			g_bg1 = imlib_create_image_using_data(fb_width, fb_height, (uint32_t*)(fb_base + (FB_SIZE * 1)));
+		}
+		if (!g_bg2)
+		{
+			g_bg2 = imlib_create_image_using_data(fb_width, fb_height, (uint32_t*)(fb_base + (FB_SIZE * 2)));
+		}
+	}
+}
+
+// Background thread asks for a flip; main thread (cover_flip) performs it.
+static void cover_request_flip(int target_page)
+{
+	cover_pending_flip.store(target_page, std::memory_order_release);
+}
+
+void cover_flip()
+{
+	// Only operate inside a core's OSD (cover mode). In the main MENU core the
+	// file browser also calls this every frame via ScrollLongName — without this
+	// guard the first-activation block below would blank page 1 and force
+	// video_fb_enable(1,1), destroying the menu wallpaper.
+	if (is_menu()) return;
+
+	cover_ensure_pages();
+
+	// 1. Lock the FPGA display onto an initial page once.
+	if (cover_active_page.load(std::memory_order_acquire) == 0)
+	{
+		int fd = open("/dev/fb0", O_RDWR | O_CLOEXEC);
+		if (fd >= 0)
+		{
+			int zero = 0;
+			ioctl(fd, FBIO_WAITFORVSYNC, &zero);
+			close(fd);
+		}
+		if (g_bg1)
+		{
+			imlib_context_set_image(g_bg1);
+			imlib_context_set_blend(0);
+			// Opaque black placeholder for the instant before the first rendered
+			// frame flips in. This overwrites page 1, so mark it unbaked: the worker
+			// will lay the full background back down the next time it targets page 1.
+			imlib_context_set_color(0, 0, 0, 255);
+			imlib_image_fill_rectangle(0, 0, fb_width, fb_height);
+			g_page_baked[1] = false;
+		}
+		video_fb_enable(1, 1);
+		cover_active_page.store(1, std::memory_order_release);
+	}
+
+	// 2. Main-thread flip strictly synchronized with VSYNC to prevent tearing.
+	int pending = cover_pending_flip.exchange(0, std::memory_order_acq_rel);
+	if (pending != 0)
+	{
+		int fd = open("/dev/fb0", O_RDWR | O_CLOEXEC);
+		if (fd >= 0)
+		{
+			int zero = 0;
+			ioctl(fd, FBIO_WAITFORVSYNC, &zero);
+			close(fd);
+		}
+		video_fb_enable(1, pending);
+		cover_active_page.store(pending, std::memory_order_release);
+	}
+}
+
+void cover_hide()
+{
+	// Drop any queued flip so it can't re-enable the framebuffer after we disable it.
+	cover_pending_flip.store(0, std::memory_order_release);
+
+	if (cover_active_page.load(std::memory_order_acquire) != 0)
+	{
+		cover_active_page.store(0, std::memory_order_release);
+		// Only meaningful for cores (is_menu() handles its own wallpaper framebuffer).
+		if (!is_menu()) video_fb_enable(0);
+	}
+
+	// Forget the last selection so reopening the OSD on the same game re-draws it.
+	cover_forget();
+}
+
+void cover_reset()
+{
+	cover_pending_flip.store(0, std::memory_order_release);
+	cover_active_page.store(0, std::memory_order_release);
+	cover_forget();
+}
+
+// Render a cover frame to the off-screen page (runs on the worker thread).
+static void cover_draw_internal(const char *cover_path, const char *game_name)
+{
+	// Bail out if we're back in the main MENU core. This runs on the background
+	// worker thread, which may pick up a request queued just before leaving a
+	// core's OSD. imlib2 uses a non-thread-safe global context; rendering here
+	// while the main thread draws the menu wallpaper corrupts both.
+	if (is_menu()) return;
+
+	cover_log("[COVER DEBUG] cover_draw_internal: START path='%s', name='%s'\n",
+		cover_path ? cover_path : "NULL", game_name ? game_name : "NULL");
+
+	Imlib_Image cover = NULL;
+	if (cover_path && cover_path[0])
+	{
+		Imlib_Load_Error error = IMLIB_LOAD_ERROR_NONE;
+		cover = imlib_load_image_with_error_return(cover_path, &error);
+	}
+
+	cover_ensure_pages();
+	if (!g_bg1 || !g_bg2)
+	{
+		if (cover) { imlib_context_set_image(cover); imlib_free_image(); }
+		return;
+	}
+
+	int active = cover_active_page.load(std::memory_order_acquire);
+	// Render to the off-screen page. active==0 (first entry) maps to page 2 so it
+	// never collides with the first-activation step in cover_flip, which blanks
+	// and locks page 1; otherwise the first cover could be erased by that blank.
+	int target_page = (active == 2) ? 1 : 2;
+	Imlib_Image target_img = (target_page == 1) ? g_bg1 : g_bg2;
+
+	// Card geometry, and the per-frame "dirty rect" we must repaint (card + name).
+	int dest_x, dest_y, dest_w, dest_h, card_x, card_y, card_w, card_h;
+	get_card_coords(dest_x, dest_y, dest_w, dest_h, card_x, card_y, card_w, card_h);
+
+	int name_scale = (fb_width > 1280) ? 2 : 1;
+	int dirty_x = card_x;
+	int dirty_y = card_y;
+	int dirty_w = card_w;
+	int dirty_h = (dest_y + dest_h + 10 + 8 * name_scale + 6) - card_y;
+	if (dirty_x < 0) dirty_x = 0;
+	if (dirty_y < 0) dirty_y = 0;
+	if (dirty_x + dirty_w > fb_width)  dirty_w = fb_width  - dirty_x;
+	if (dirty_y + dirty_h > fb_height) dirty_h = fb_height - dirty_y;
+
+	// Wallpaper (scaled+cached). Invalidate the per-page bake when core/res changes.
+	Imlib_Image wp = cover_get_wallpaper();
+	{
+		const char *bcore = CoreName2;
+		if (!bcore || !bcore[0]) bcore = "Menu";
+		if (strcmp(bcore, g_baked_core) != 0 || g_baked_w != fb_width || g_baked_h != fb_height)
+		{
+			strncpy(g_baked_core, bcore, sizeof(g_baked_core) - 1);
+			g_baked_core[sizeof(g_baked_core) - 1] = 0;
+			g_baked_w = fb_width;
+			g_baked_h = fb_height;
+			g_page_baked[1] = g_page_baked[2] = false;
+		}
+	}
+
+	// Background. First time this page is used for this core, lay down the whole
+	// screen once. Afterwards, only repaint the card dirty-rect (fast) — this is
+	// what makes scrolling responsive.
+	imlib_context_set_image(target_img);
+	imlib_image_set_has_alpha(1);
+	imlib_context_set_blend(0);
+	if (!g_page_baked[target_page])
+	{
+		if (wp) imlib_blend_image_onto_image(wp, 0, 0, 0, fb_width, fb_height, 0, 0, fb_width, fb_height);
+		else { imlib_context_set_color(0, 0, 0, 255); imlib_image_fill_rectangle(0, 0, fb_width, fb_height); }
+		g_page_baked[target_page] = true;
+	}
+	else
+	{
+		if (wp) imlib_blend_image_onto_image(wp, 0, dirty_x, dirty_y, dirty_w, dirty_h, dirty_x, dirty_y, dirty_w, dirty_h);
+		else { imlib_context_set_color(0, 0, 0, 255); imlib_image_fill_rectangle(dirty_x, dirty_y, dirty_w, dirty_h); }
+	}
+	imlib_context_set_blend(1);
+
+	bool show_placeholder = false;
+	bool is_system = is_bios_or_system(game_name);
+
+	if (!is_system && game_name && game_name[0] && (!cover_path || !cover_path[0]))
+	{
+		show_placeholder = true;
+	}
+
+	// Bottom edge of the actual drawn content (cover image / placeholder box). The
+	// game name is placed right below THIS, not below the (possibly tall) card box —
+	// otherwise on CRT the name drops to the bottom of the screen.
+	int content_bottom = dest_y + dest_h;
+
+	if (cover)
+	{
+		imlib_context_set_image(cover);
+		int src_w = imlib_image_get_width();
+		int src_h = imlib_image_get_height();
+
+		// On low-res CRT the framebuffer pixels are non-square (240p shown as 4:3 =
+		// tall pixels). Pre-stretch the effective source width so the cover DISPLAYS
+		// at its natural aspect instead of looking vertically stretched. On HDMI
+		// (fb_height >= 400) pixels are square, so eff_src_w == src_w (no change).
+		int eff_src_w = src_w;
+		if (fb_height < 400) eff_src_w = (src_w * 3 * fb_width) / (4 * fb_height);
+		if (eff_src_w < 1) eff_src_w = 1;
+
+		int img_w = dest_w;
+		int img_h = (src_h * img_w) / eff_src_w;
+		if (img_h > dest_h) { img_h = dest_h; img_w = (eff_src_w * img_h) / src_h; }
+
+		int img_x = dest_x + (dest_w - img_w) / 2;
+		int img_y = dest_y + (dest_h - img_h) / 2;
+		content_bottom = img_y + img_h;             // name goes right under the image
+
+		// Backing behind the cover image (black instead of grey).
+		imlib_context_set_image(target_img);
+		imlib_context_set_color(0, 0, 0, 255);
+		imlib_image_fill_rectangle(dest_x, dest_y, dest_w, dest_h);
+
+		// Smooth (bilinear) scaling — without this imlib downscales without filtering,
+		// which on low-res CRT makes the heavily-shrunk cover look aliased/noisy.
+		imlib_context_set_anti_alias(1);
+		imlib_blend_image_onto_image(cover, 1, 0, 0, src_w, src_h, img_x, img_y, img_w, img_h);
+
+		imlib_context_set_image(cover);
+		imlib_free_image();
+
+		imlib_context_set_image(target_img);
+		imlib_context_set_color(0, 0, 0, 220);
+		imlib_image_draw_rectangle(dest_x - 1, dest_y - 1, dest_w + 2, dest_h + 2);
+	}
+	else if (show_placeholder)
+	{
+		imlib_context_set_image(target_img);
+		imlib_context_set_color(0, 0, 0, 255);
+		imlib_image_fill_rectangle(dest_x, dest_y, dest_w, dest_h);
+
+		imlib_context_set_color(0, 0, 0, 220);
+		imlib_image_draw_rectangle(dest_x - 1, dest_y - 1, dest_w + 2, dest_h + 2);
+
+		int no_cover_x = dest_x + (dest_w - 12 * 8) / 2;
+		int no_cover_y = dest_y + (dest_h - 8) / 2;
+		imlib_context_set_color(150, 150, 150, 255);
+		draw_string(no_cover_x, no_cover_y, "NO COVER ART", 1);
+	}
+
+	if (!is_system && game_name && game_name[0])
+	{
+		imlib_context_set_image(target_img);
+		imlib_context_set_color(240, 240, 240, 255);
+
+		int scale = (fb_width > 1280) ? 2 : 1;
+		int max_chars = card_w / (8 * scale);
+		std::string display_name = game_name;
+		if ((int)display_name.length() > max_chars)
+		{
+			display_name = display_name.substr(0, max_chars - 3) + "...";
+		}
+
+		int text_w = display_name.length() * 8 * scale;
+		int text_x = card_x + (card_w - text_w) / 2;
+		int text_y = content_bottom + 8;            // just below the cover image
+		// keep it on-screen
+		if (text_y + 8 * scale > fb_height) text_y = fb_height - 8 * scale - 1;
+
+		draw_string(text_x, text_y, display_name.c_str(), scale);
+	}
+
+	cover_request_flip(target_page);
+}
+
+// --- Background worker (slow disk load + render off the UI thread) ----------
+static std::mutex g_queue_mutex;
+static std::condition_variable g_queue_cv;
+static std::string g_pending_cover_path = "";
+static std::string g_pending_game_name = "";
+static bool g_pending_changed = false;
+static bool g_worker_initialized = false;
+static std::thread g_worker_thread;
+
+static void cover_worker_loop()
+{
+	while (true)
+	{
+		std::string path_to_load = "";
+		std::string name_to_draw = "";
+
+		{
+			std::unique_lock<std::mutex> lock(g_queue_mutex);
+			// 1. Wait until a pending draw event arrives
+			g_queue_cv.wait(lock, [] { return g_pending_changed; });
+
+			// 2. Debounce: reset a 150ms timer every time the user scrolls
+			while (true)
+			{
+				g_pending_changed = false;
+				if (g_queue_cv.wait_for(lock, std::chrono::milliseconds(150), [] { return g_pending_changed; }))
+				{
+					// Scroll changed again within 150ms, keep waiting
+					continue;
+				}
+				else
+				{
+					// Scrolling paused for 150ms, proceed with loading
+					break;
+				}
+			}
+
+			path_to_load = g_pending_cover_path;
+			name_to_draw = g_pending_game_name;
+			g_pending_changed = false;
+		}
+
+		cover_draw_internal(path_to_load.c_str(), name_to_draw.c_str());
+	}
+}
+
+static void cover_queue(const char *cover_path, const char *game_name)
+{
+	if (is_menu()) return;
+
+	std::string path = cover_path ? cover_path : "";
+	std::string name = game_name ? game_name : "";
+
+	{
+		std::lock_guard<std::mutex> lock(g_queue_mutex);
+		g_pending_cover_path = path;
+		g_pending_game_name = name;
+		g_pending_changed = true;
+	}
+	g_queue_cv.notify_one();
+
+	if (!g_worker_initialized)
+	{
+		g_worker_initialized = true;
+		g_worker_thread = std::thread(cover_worker_loop);
+		g_worker_thread.detach();
+	}
+}
+
+// --- Public entry point used by the menu file browser -----------------------
+void cover_on_select(const char *filename, int is_dir)
+{
+	char target_cover[1024] = "";
+
+	if (filename && filename[0])
+	{
+		if (strcmp(filename, last_checked_item) == 0)
+		{
+			strcpy(target_cover, last_resolved_cover);
+		}
+		else
+		{
+			strncpy(last_checked_item, filename, sizeof(last_checked_item) - 1);
+			last_checked_item[sizeof(last_checked_item) - 1] = 0;
+			last_resolved_cover[0] = 0;
+			last_clean_name[0] = 0;
+
+			if (!is_dir)
+			{
+				char rom_name[256];
+				strncpy(rom_name, filename, sizeof(rom_name));
+				rom_name[sizeof(rom_name) - 1] = 0;
+
+				char *dot = strrchr(rom_name, '.');
+				if (dot) *dot = 0;
+				strcpy(last_clean_name, rom_name);
+
+				const char *core_folder = CoreName2;
+				if (!core_folder || !core_folder[0]) core_folder = "Menu";
+
+				char png_path[1024];
+				char jpg_path[1024];
+				snprintf(png_path, sizeof(png_path), "/media/fat/covers/%s/%s.png", core_folder, rom_name);
+				snprintf(jpg_path, sizeof(jpg_path), "/media/fat/covers/%s/%s.jpg", core_folder, rom_name);
+
+				if (FileExists(png_path)) strcpy(last_resolved_cover, png_path);
+				else if (FileExists(jpg_path)) strcpy(last_resolved_cover, jpg_path);
+			}
+			strcpy(target_cover, last_resolved_cover);
+		}
+	}
+	else
+	{
+		last_checked_item[0] = 0;
+		last_resolved_cover[0] = 0;
+		last_clean_name[0] = 0;
+	}
+
+	if (cover_need_render || strcmp(last_loaded_cover, target_cover) != 0)
+	{
+		cover_need_render = false;
+		cover_log("[COVER DEBUG] Cover selection changed from \"%s\" to \"%s\".\n", last_loaded_cover, target_cover);
+		strcpy(last_loaded_cover, target_cover);
+		cover_queue(target_cover[0] ? target_cover : NULL, last_clean_name[0] ? last_clean_name : NULL);
+	}
+}

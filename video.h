@@ -67,6 +67,12 @@ void video_fb_enable(int enable, int n = 0);
 int video_fb_state();
 void video_menu_bg(int n, int idle = 0);
 int video_bg_has_picture();
+
+// Framebuffer accessors used by the cover module (cover.cpp).
+volatile uint32_t* video_get_fb_base();
+int video_get_fb_width();
+int video_get_fb_height();
+int video_get_fb_size();   // page size in pixels (FB_SIZE)
 int video_chvt(int num);
 void video_cmd(char *cmd);
 void video_mode_cmd(char *cmd);

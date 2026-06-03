@@ -58,6 +58,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "cheats.h"
 #include "game_docs.h"
 #include "video.h"
+#include "cover.h"
 #include "audio.h"
 #include "joymapping.h"
 #include "recent.h"
@@ -7706,6 +7707,10 @@ void open_joystick_setup()
 
 void ScrollLongName(void)
 {
+	// >>> COVER HOOK: perform any pending cover page-flip on the main thread.
+	cover_flip();
+	// <<< COVER HOOK
+
 	// this function is called periodically when file selection window is displayed
 	// it checks if predefined period of time has elapsed and scrolls the name if necessary
 
@@ -7866,6 +7871,13 @@ void PrintDirectory(int expand)
 
 		k++;
 	}
+
+	// >>> COVER HOOK: feed the highlighted entry to the cover overlay module.
+	{
+		direntext_t *item = (flist_nDirEntries() > 0) ? flist_SelectedItem() : NULL;
+		cover_on_select(item ? item->de.d_name : NULL, item ? (item->de.d_type == DT_DIR) : 1);
+	}
+	// <<< COVER HOOK
 }
 
 static void set_text(const char *message, unsigned char code)

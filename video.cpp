@@ -20,6 +20,7 @@
 #include "mat4x4.h"
 #include "menu.h"
 #include "video.h"
+#include "cover.h"
 #include "input.h"
 #include "shmem.h"
 #include "smbus.h"
@@ -3281,6 +3282,12 @@ static void fb_write_module_params()
 	});
 }
 
+// Framebuffer accessors for the cover module (cover.cpp) — exported via video.h.
+volatile uint32_t* video_get_fb_base() { return fb_base; }
+int video_get_fb_width()  { return fb_width; }
+int video_get_fb_height() { return fb_height; }
+int video_get_fb_size()   { return FB_SIZE; }
+
 void video_fb_enable(int enable, int n)
 {
 	PROFILE_FUNCTION();
@@ -3695,6 +3702,13 @@ void video_menu_bg(int n, int idle)
 {
 	static Imlib_Image bg1 = 0, bg2 = 0;
 	static Imlib_Image curtain = 0;
+
+	// >>> COVER HOOK: don't draw the wallpaper over a core's cover; reset cover
+	// page state on core/mode change (n<0) and whenever we're in the main menu.
+	if (n < 0) cover_reset();
+	if (!is_menu()) return;
+	cover_reset();
+	// <<< COVER HOOK
 
 	static int cached_idle = 0;
 	bg_has_picture = 0;
@@ -4300,4 +4314,3 @@ int video_get_rotated()
 {
   return current_video_info.rotated;
 }
-
