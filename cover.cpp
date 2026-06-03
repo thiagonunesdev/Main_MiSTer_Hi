@@ -40,6 +40,7 @@
 #include "video.h"     // video_fb_enable, video_get_fb_*
 #include "user_io.h"   // is_menu(), CoreName2
 #include "file_io.h"   // FileExists()
+#include "scaler.h"
 
 // --- Bridge to the framebuffer internals owned by video.cpp -----------------
 // Lets the rendering code below read the live framebuffer base/size without
@@ -61,6 +62,10 @@ static const int COVER_CRT_H_PCT = 90;
 // --- Cross-thread state ------------------------------------------------------
 static std::atomic<int> cover_active_page{0};  // FB page the FPGA currently shows (0=none)
 static std::atomic<int> cover_pending_flip{0}; // page the main thread should flip to (0=none)
+
+static Imlib_Image g_wp_snapshot = 0;
+static std::mutex  g_render_mutex;
+
 
 // --- Selection dedup state (file scope so it can be invalidated on hide/reset) ---
 // Without invalidation, reopening the OSD with the cursor still on the same game
@@ -288,8 +293,75 @@ static Imlib_Image g_wp_scaled = 0;        // wallpaper already scaled to fb_wid
 static char        g_wp_core[256] = "";    // core the cached wallpaper belongs to
 static int         g_wp_w = 0, g_wp_h = 0; // fb size it was scaled for
 
+static Imlib_Image capture_game_screen_as_wallpaper()
+{
+	mister_scaler *ms = mister_scaler_init();
+	if (!ms)
+	{
+		cover_log("[COVER DEBUG] capture_game_screen_as_wallpaper: mister_scaler_init failed\n");
+		return 0;
+	}
+
+	int w = ms->width;
+	int h = ms->height;
+	if (w <= 0 || h <= 0 || fb_width <= 0 || fb_height <= 0)
+	{
+		mister_scaler_free(ms);
+		return 0;
+	}
+
+	size_t needed = (size_t)w * h * 4;
+	unsigned char *buf = (unsigned char *)malloc(needed);
+	if (!buf)
+	{
+		mister_scaler_free(ms);
+		return 0;
+	}
+
+	cover_log("[COVER DEBUG] capture_game_screen_as_wallpaper: capturing %dx%d to fb %dx%d\n", w, h, fb_width, fb_height);
+	mister_scaler_read(ms, buf, ARGB32);
+	mister_scaler_free(ms);
+
+	Imlib_Image raw = imlib_create_image_using_data(w, h, (uint32_t *)buf);
+	if (!raw)
+	{
+		free(buf);
+		return 0;
+	}
+
+	imlib_context_set_image(raw);
+	Imlib_Image scaled = imlib_create_cropped_scaled_image(0, 0, w, h, fb_width, fb_height);
+
+	// Free raw image. Since it was created using using_data, we must free 'buf' manually after.
+	imlib_free_image();
+	free(buf);
+
+	if (scaled)
+	{
+		// Darken the background (60% opaque black tint)
+		imlib_context_set_image(scaled);
+		imlib_context_set_blend(1);
+		imlib_context_set_color(0, 0, 0, 160);
+		imlib_image_fill_rectangle(0, 0, fb_width, fb_height);
+	}
+
+	return scaled;
+}
+
+static void cover_free_snapshot()
+{
+	if (g_wp_snapshot)
+	{
+		imlib_context_set_image(g_wp_snapshot);
+		imlib_free_image();
+		g_wp_snapshot = 0;
+	}
+}
+
 static Imlib_Image cover_get_wallpaper()
 {
+	if (g_wp_snapshot) return g_wp_snapshot;
+
 	if (!COVER_WALLPAPER_ENABLED) return 0; // wallpaper disabled → cover uses black background
 
 	const char *core = CoreName2;
@@ -392,18 +464,28 @@ void cover_flip()
 			//   - the white/garbage flash from uninitialized DDR or a half-painted
 			//     page being shown for a frame during the scaler switch.
 			imlib_context_set_blend(0);
-			imlib_context_set_color(0, 0, 0, 255);
-			imlib_context_set_image(g_bg1);
-			imlib_image_fill_rectangle(0, 0, fb_width, fb_height);
-			imlib_context_set_image(g_bg2);
-			imlib_image_fill_rectangle(0, 0, fb_width, fb_height);
+			if (g_wp_snapshot)
+			{
+				imlib_context_set_image(g_bg1);
+				imlib_blend_image_onto_image(g_wp_snapshot, 0, 0, 0, fb_width, fb_height, 0, 0, fb_width, fb_height);
+				imlib_context_set_image(g_bg2);
+				imlib_blend_image_onto_image(g_wp_snapshot, 0, 0, 0, fb_width, fb_height, 0, 0, fb_width, fb_height);
+			}
+			else
+			{
+				imlib_context_set_color(0, 0, 0, 255);
+				imlib_context_set_image(g_bg1);
+				imlib_image_fill_rectangle(0, 0, fb_width, fb_height);
+				imlib_context_set_image(g_bg2);
+				imlib_image_fill_rectangle(0, 0, fb_width, fb_height);
+			}
 
-			// Both pages now hold the correct flat-black background. With no
+			// Both pages now hold the correct background. With no
 			// wallpaper that IS the final background, so leave them marked baked and
 			// let the worker take the fast path (repaint only the card dirty-rect) —
 			// this makes the new cover appear quickly instead of after a full 8MB
 			// re-bake. With a wallpaper we must force a full re-bake so it composites.
-			bool baked = !COVER_WALLPAPER_ENABLED;
+			bool baked = !COVER_WALLPAPER_ENABLED || (g_wp_snapshot != 0);
 			g_page_baked[1] = baked;
 			g_page_baked[2] = baked;
 		}
@@ -462,6 +544,11 @@ void cover_hide()
 		}
 	}
 
+	{
+		std::lock_guard<std::mutex> lock(g_render_mutex);
+		cover_free_snapshot();
+	}
+
 	// Forget the last selection so reopening the OSD on the same game re-draws it.
 	cover_forget();
 }
@@ -470,6 +557,10 @@ void cover_reset()
 {
 	cover_pending_flip.store(0, std::memory_order_release);
 	cover_active_page.store(0, std::memory_order_release);
+	{
+		std::lock_guard<std::mutex> lock(g_render_mutex);
+		cover_free_snapshot();
+	}
 	cover_forget();
 }
 
@@ -789,7 +880,10 @@ static void cover_worker_loop()
 			g_pending_changed = false;
 		}
 
-		cover_draw_internal(path_to_load.c_str(), name_to_draw.c_str());
+		{
+			std::lock_guard<std::mutex> lock(g_render_mutex);
+			cover_draw_internal(path_to_load.c_str(), name_to_draw.c_str());
+		}
 	}
 }
 
@@ -819,6 +913,11 @@ static void cover_queue(const char *cover_path, const char *game_name)
 // --- Public entry point used by the menu file browser -----------------------
 void cover_on_select(const char *filename, int is_dir)
 {
+	if (cover_active_page.load(std::memory_order_acquire) == 0 && !g_wp_snapshot)
+	{
+		g_wp_snapshot = capture_game_screen_as_wallpaper();
+	}
+
 	char target_cover[1024] = "";
 
 	if (filename && filename[0])
