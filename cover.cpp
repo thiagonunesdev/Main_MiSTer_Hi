@@ -69,6 +69,12 @@ static std::atomic<int> cover_pending_flip{0}; // page the main thread should fl
 static Imlib_Image g_wp_snapshot = 0;
 static std::mutex  g_render_mutex;
 
+// True while the MAIN MENU is highlighting an arcade (.mra). It lets the normal core
+// overlay machinery (worker composes off-screen → cover_flip just FLIPS = fluid) run
+// inside the menu; the is_menu() guards check it. When it goes false (moved off an
+// arcade) cover_hide() repaints the menu wallpaper. Set on the input thread only.
+static bool g_ext_arcade = false;
+
 
 // --- Selection dedup state (file scope so it can be invalidated on hide/reset) ---
 // Without invalidation, reopening the OSD with the cursor still on the same game
@@ -449,7 +455,7 @@ void cover_flip()
 	// file browser also calls this every frame via ScrollLongName — without this
 	// guard the first-activation block below would blank page 1 and force
 	// video_fb_enable(1,1), destroying the menu wallpaper.
-	if (is_menu()) return;
+	if (is_menu() && !g_ext_arcade) return; // runs in the menu only for an active arcade cover
 
 	cover_ensure_pages();
 
@@ -528,6 +534,12 @@ void cover_hide()
 	// Drop any queued flip so it can't re-enable the framebuffer after we disable it.
 	cover_pending_flip.store(0, std::memory_order_release);
 
+	// Stop the worker from composing any more arcade covers. Set BEFORE we take
+	// g_render_mutex below, so that lock waits out any in-flight worker render and any
+	// later wake-up early-returns — then video_menu_bg's imlib can't race the worker.
+	const bool was_ext = g_ext_arcade;
+	g_ext_arcade = false;
+
 	if (cover_active_page.load(std::memory_order_acquire) != 0)
 	{
 		cover_active_page.store(0, std::memory_order_release);
@@ -548,9 +560,15 @@ void cover_hide()
 	}
 
 	{
-		std::lock_guard<std::mutex> lock(g_render_mutex);
+		std::lock_guard<std::mutex> lock(g_render_mutex); // also waits out any in-flight render
 		cover_free_snapshot();
 	}
+
+	// External menu: the overlay was presenting a cover page over the menu's pages.
+	// Redraw the wallpaper and re-present it (video_menu_bg ends with the menu fb
+	// override), so the cover is replaced by the wallpaper cleanly. Safe now: the
+	// worker can no longer be doing imlib (g_ext_arcade is false).
+	if (was_ext && is_menu()) video_menu_bg(user_io_status_get("[3:1]"));
 
 	// Forget the last selection so reopening the OSD on the same game re-draws it.
 	cover_forget();
@@ -653,7 +671,7 @@ static void cover_draw_internal(const char *cover_path, const char *game_name)
 	// worker thread, which may pick up a request queued just before leaving a
 	// core's OSD. imlib2 uses a non-thread-safe global context; rendering here
 	// while the main thread draws the menu wallpaper corrupts both.
-	if (is_menu()) return;
+	if (is_menu() && !g_ext_arcade) return; // runs in the menu only for an active arcade cover
 
 	cover_log("[COVER DEBUG] cover_draw_internal: START path='%s', name='%s'\n",
 		cover_path ? cover_path : "NULL", game_name ? game_name : "NULL");
@@ -902,7 +920,7 @@ static void cover_worker_loop()
 // Hand the highlighted entry to the worker. Cheap: no disk I/O on the input thread.
 static void cover_queue(const char *folder, const char *rom)
 {
-	if (is_menu()) return;
+	if (is_menu() && !g_ext_arcade) return; // runs in the menu only for an active arcade cover
 
 	std::string f = folder ? folder : "";
 	std::string r = rom ? rom : "";
@@ -977,12 +995,29 @@ static std::string cover_resolve(const std::string &folder, const std::string &r
 // hand the folder + clean name to the worker. NO disk I/O here → OSD/cursor stay fluid.
 void cover_on_select(const char *filename, int is_dir)
 {
-	if (cover_active_page.load(std::memory_order_acquire) == 0 && !g_wp_snapshot)
+	const char *fn = (filename && filename[0]) ? filename : "";
+	const bool  menu = is_menu();
+
+	bool is_mra = false;
+	if (fn[0] && !is_dir) { const char *e = strrchr(fn, '.'); is_mra = (e && !strcasecmp(e, ".mra")); }
+
+	if (menu)
+	{
+		// External (main) menu: only arcades (.mra) get a cover, drawn by the SAME
+		// machinery the cores use. Anything else → leave the menu wallpaper alone.
+		if (!is_mra)
+		{
+			if (g_ext_arcade) cover_hide(); // clears g_ext_arcade and restores the wallpaper
+			return;
+		}
+		g_ext_arcade = true;
+		// No game-screen snapshot in the menu (it would flash white). Plain black
+		// background — on the CRT the full-screen card fills the whole screen anyway.
+	}
+	else if (cover_active_page.load(std::memory_order_acquire) == 0 && !g_wp_snapshot)
 	{
 		g_wp_snapshot = capture_game_screen_as_wallpaper();
 	}
-
-	const char *fn = (filename && filename[0]) ? filename : "";
 
 	// Dedup on the raw entry name only (cheap). cover_need_render forces a re-queue
 	// after a hide/reset even if the cursor is still on the same entry.
@@ -1001,9 +1036,7 @@ void cover_on_select(const char *filename, int is_dir)
 
 		const char *cf = CoreName2;
 		if (!cf || !cf[0]) cf = "Menu";
-		// Arcade .mra entries take their box art from the shared Mame folder.
-		const char *ext = strrchr(fn, '.');
-		if (ext && !strcasecmp(ext, ".mra")) cf = "Mame";
+		if (is_mra) cf = "Mame"; // arcade box art lives in the shared Mame folder
 		strncpy(folder, cf, sizeof(folder) - 1);
 		folder[sizeof(folder) - 1] = 0;
 	}
