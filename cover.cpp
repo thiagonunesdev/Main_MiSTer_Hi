@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>   // strcasecmp
 #include <stdint.h>
 #include <stdarg.h>
 #include <ctype.h>
@@ -27,6 +28,7 @@
 #include <fcntl.h>
 #include <sys/ioctl.h>
 #include <linux/fb.h>
+#include <dirent.h>    // opendir/readdir for the cover-folder listing cache
 
 #include <atomic>
 #include <thread>
@@ -34,6 +36,7 @@
 #include <string>
 #include <chrono>
 #include <condition_variable>
+#include <set>
 
 #include "lib/imlib2/Imlib2.h"
 #include "cover.h"
@@ -838,21 +841,26 @@ static void cover_draw_internal(const char *cover_path, const char *game_name)
 	cover_request_flip(target_page);
 }
 
-// --- Background worker (slow disk load + render off the UI thread) ----------
+// --- Background worker (ALL the slow work runs here, never on the input thread) ---
+// The main thread only hands over the cover FOLDER + clean ROM name. The worker
+// resolves the file (folder listing + existence check), loads, scales and renders.
+// That keeps the OSD names/cursor perfectly fluid no matter how big the folder is.
 static std::mutex g_queue_mutex;
 static std::condition_variable g_queue_cv;
-static std::string g_pending_cover_path = "";
-static std::string g_pending_game_name = "";
+static std::string g_pending_folder = "";
+static std::string g_pending_rom = "";
 static bool g_pending_changed = false;
 static bool g_worker_initialized = false;
 static std::thread g_worker_thread;
+
+static std::string cover_resolve(const std::string &folder, const std::string &rom); // defined below
 
 static void cover_worker_loop()
 {
 	while (true)
 	{
-		std::string path_to_load = "";
-		std::string name_to_draw = "";
+		std::string folder_to_load = "";
+		std::string rom_to_load = "";
 
 		{
 			std::unique_lock<std::mutex> lock(g_queue_mutex);
@@ -875,29 +883,34 @@ static void cover_worker_loop()
 				}
 			}
 
-			path_to_load = g_pending_cover_path;
-			name_to_draw = g_pending_game_name;
+			folder_to_load = g_pending_folder;
+			rom_to_load = g_pending_rom;
 			g_pending_changed = false;
 		}
 
+		// Resolve the actual cover file HERE (off the input thread) and render.
+		std::string path = cover_resolve(folder_to_load, rom_to_load);
+
 		{
 			std::lock_guard<std::mutex> lock(g_render_mutex);
-			cover_draw_internal(path_to_load.c_str(), name_to_draw.c_str());
+			cover_draw_internal(path.empty() ? "" : path.c_str(),
+				rom_to_load.empty() ? NULL : rom_to_load.c_str());
 		}
 	}
 }
 
-static void cover_queue(const char *cover_path, const char *game_name)
+// Hand the highlighted entry to the worker. Cheap: no disk I/O on the input thread.
+static void cover_queue(const char *folder, const char *rom)
 {
 	if (is_menu()) return;
 
-	std::string path = cover_path ? cover_path : "";
-	std::string name = game_name ? game_name : "";
+	std::string f = folder ? folder : "";
+	std::string r = rom ? rom : "";
 
 	{
 		std::lock_guard<std::mutex> lock(g_queue_mutex);
-		g_pending_cover_path = path;
-		g_pending_game_name = name;
+		g_pending_folder = f;
+		g_pending_rom = r;
 		g_pending_changed = true;
 	}
 	g_queue_cv.notify_one();
@@ -910,7 +923,58 @@ static void cover_queue(const char *cover_path, const char *game_name)
 	}
 }
 
+// Does <fname> exist in /media/fat/covers/<folder>/ ? Backed by an in-memory listing
+// of the folder (read once via readdir), so each check is an O(1) set lookup instead
+// of a per-selection stat() on the SD card. A stat() in a huge folder (e.g. a full
+// /covers/Mame/ pack) is a linear directory scan on exFAT/FAT — slow, and run on the
+// input thread, which is exactly what made arcade covers lag/appear late.
+static std::string           g_covdir_path  = "\x01"; // sentinel != any real path
+static std::set<std::string> g_covdir_files;
+
+static bool cover_file_in_dir(const char *folder, const char *fname)
+{
+	char dir[1024];
+	snprintf(dir, sizeof(dir), "/media/fat/covers/%s", folder);
+
+	if (g_covdir_path != dir)
+	{
+		g_covdir_path = dir;
+		g_covdir_files.clear();
+		DIR *d = opendir(dir);
+		if (d)
+		{
+			struct dirent *e;
+			while ((e = readdir(d)))
+			{
+				std::string n = e->d_name;
+				for (auto &c : n) c = (char)tolower((unsigned char)c);
+				g_covdir_files.insert(n);
+			}
+			closedir(d);
+		}
+	}
+
+	std::string key = fname;
+	for (auto &c : key) c = (char)tolower((unsigned char)c);
+	return g_covdir_files.find(key) != g_covdir_files.end();
+}
+
+// Resolve the cover file for (folder, rom) — runs on the WORKER, so the folder
+// listing / existence check never blocks the input thread. "" = no cover found.
+static std::string cover_resolve(const std::string &folder, const std::string &rom)
+{
+	if (folder.empty() || rom.empty()) return "";
+
+	std::string png = rom + ".png";
+	std::string jpg = rom + ".jpg";
+	if (cover_file_in_dir(folder.c_str(), png.c_str())) return "/media/fat/covers/" + folder + "/" + png;
+	if (cover_file_in_dir(folder.c_str(), jpg.c_str())) return "/media/fat/covers/" + folder + "/" + jpg;
+	return "";
+}
+
 // --- Public entry point used by the menu file browser -----------------------
+// Runs on the INPUT thread, so it does the bare minimum: dedup on the entry name and
+// hand the folder + clean name to the worker. NO disk I/O here → OSD/cursor stay fluid.
 void cover_on_select(const char *filename, int is_dir)
 {
 	if (cover_active_page.load(std::memory_order_acquire) == 0 && !g_wp_snapshot)
@@ -918,57 +982,31 @@ void cover_on_select(const char *filename, int is_dir)
 		g_wp_snapshot = capture_game_screen_as_wallpaper();
 	}
 
-	char target_cover[1024] = "";
+	const char *fn = (filename && filename[0]) ? filename : "";
 
-	if (filename && filename[0])
+	// Dedup on the raw entry name only (cheap). cover_need_render forces a re-queue
+	// after a hide/reset even if the cursor is still on the same entry.
+	if (!cover_need_render && strcmp(fn, last_checked_item) == 0) return;
+	cover_need_render = false;
+	strncpy(last_checked_item, fn, sizeof(last_checked_item) - 1);
+	last_checked_item[sizeof(last_checked_item) - 1] = 0;
+
+	char folder[256] = "", rom[256] = "";
+	if (fn[0] && !is_dir)
 	{
-		if (strcmp(filename, last_checked_item) == 0)
-		{
-			strcpy(target_cover, last_resolved_cover);
-		}
-		else
-		{
-			strncpy(last_checked_item, filename, sizeof(last_checked_item) - 1);
-			last_checked_item[sizeof(last_checked_item) - 1] = 0;
-			last_resolved_cover[0] = 0;
-			last_clean_name[0] = 0;
+		strncpy(rom, fn, sizeof(rom) - 1);
+		rom[sizeof(rom) - 1] = 0;
+		char *dot = strrchr(rom, '.');
+		if (dot) *dot = 0;
 
-			if (!is_dir)
-			{
-				char rom_name[256];
-				strncpy(rom_name, filename, sizeof(rom_name));
-				rom_name[sizeof(rom_name) - 1] = 0;
-
-				char *dot = strrchr(rom_name, '.');
-				if (dot) *dot = 0;
-				strcpy(last_clean_name, rom_name);
-
-				const char *core_folder = CoreName2;
-				if (!core_folder || !core_folder[0]) core_folder = "Menu";
-
-				char png_path[1024];
-				char jpg_path[1024];
-				snprintf(png_path, sizeof(png_path), "/media/fat/covers/%s/%s.png", core_folder, rom_name);
-				snprintf(jpg_path, sizeof(jpg_path), "/media/fat/covers/%s/%s.jpg", core_folder, rom_name);
-
-				if (FileExists(png_path)) strcpy(last_resolved_cover, png_path);
-				else if (FileExists(jpg_path)) strcpy(last_resolved_cover, jpg_path);
-			}
-			strcpy(target_cover, last_resolved_cover);
-		}
-	}
-	else
-	{
-		last_checked_item[0] = 0;
-		last_resolved_cover[0] = 0;
-		last_clean_name[0] = 0;
+		const char *cf = CoreName2;
+		if (!cf || !cf[0]) cf = "Menu";
+		// Arcade .mra entries take their box art from the shared Mame folder.
+		const char *ext = strrchr(fn, '.');
+		if (ext && !strcasecmp(ext, ".mra")) cf = "Mame";
+		strncpy(folder, cf, sizeof(folder) - 1);
+		folder[sizeof(folder) - 1] = 0;
 	}
 
-	if (cover_need_render || strcmp(last_loaded_cover, target_cover) != 0)
-	{
-		cover_need_render = false;
-		cover_log("[COVER DEBUG] Cover selection changed from \"%s\" to \"%s\".\n", last_loaded_cover, target_cover);
-		strcpy(last_loaded_cover, target_cover);
-		cover_queue(target_cover[0] ? target_cover : NULL, last_clean_name[0] ? last_clean_name : NULL);
-	}
+	cover_queue(folder, rom);
 }
