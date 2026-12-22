@@ -2522,6 +2522,10 @@ static void joy_digital(int jnum, uint32_t mask, uint32_t code, char press, int 
 				ev.code = KEY_GRAVE;
 				break;
 
+			case JOY_L2: // FRONTEND HOOK: Start, search
+				ev.code = KEY_F6;
+				break;
+
 			case JOY_X:
 				// Free button on most pads — used by the cover overlay as a "peek"
 				// toggle (hide the OSD to see the full-screen cover). KEY_F5 is
@@ -3647,7 +3651,7 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 
 						if (ev->code == input[dev].mmap[SYS_BTN_Y])
 						{
-							joy_digital(0, JOY_BTN3, 0, ev->value, 0);
+							joy_digital(0, user_io_osd_is_visible() ? JOY_X : JOY_BTN3, 0, ev->value, 0); // FRONTEND HOOK: favorite
 							return;
 						}
 

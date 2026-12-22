@@ -1,0 +1,57 @@
+// Frontend for the MiSTer menus on the HPS framebuffer.
+//
+// It takes over the main menu and, during a game, the game browser. All other menus of a
+// running game stay on the stock OSD, the only layer the FPGA can show over a live picture.
+// menu.cpp keeps doing the actual work. Upstream files
+// only carry small calls marked "FRONTEND HOOK":
+//   osd.cpp    write/clear/enable/disable/update
+//   menu.cpp   PrintDirectory(), MENU_FILE_SELECT2, SelectFile(), changeDir()
+//   video.cpp  video_menu_bg(), video_fb_enable(), video_preview()
+#ifndef FRONTEND_H
+#define FRONTEND_H
+
+// Nonzero when the frontend draws the menus. Zero means the stock OSD is in use:
+// core without framebuffer support, rotated OSD, or /media/fat/frontend/disabled exists.
+int  fe_active();
+
+void fe_osd_line(int n, const char *s);
+void fe_osd_clear();
+int  fe_osd_enable(int mode); // nonzero: handled
+int  fe_osd_hold();     // nonzero: keep what the stock OSD shows until our screen replaces it
+void fe_osd_disable();
+void fe_osd_text(const unsigned char *text); // what the OSD shows, 256 bytes per line
+void fe_poll();         // from OsdUpdate(), main thread
+
+void fe_dirlist(int options, const char *ext, int row); // SCANO_ flags, extensions, menu row that opened the browser
+
+// The game browser follows the folder: inside the folder of another system it lists the games of
+// that system, and choosing one starts its core with it.
+void fe_browse_start(char *path, const char *ext, int *options); // from SelectFile(); no extensions: not a list of games
+void fe_browse(char *path, char *ext, unsigned int *options); // the folder has changed
+int  fe_single(unsigned int flags);  // nonzero: open this folder or zip at once if it holds a single game
+int  fe_launch(const char *path);    // nonzero: another core is being loaded
+
+void fe_played(const char *path);     // a file was loaded into a core: from recent_update(), or by an .mgl file
+
+// Keys of the file browser, for what the stock menu does not have: entries around the folders of
+// the main menu, consoles, search, favorites. Zero: not handled.
+// 1 open Recent, 2 Scripts, 3 Settings, 4 nothing left to do, 5 go to the last folder, 6 to the
+// first, 7 open fe_folder(), 8 show the list again, 9 leave the folder, 10 start the core itself:
+// leave the games of a console, then choose the entry under the cursor
+const char *fe_folder();
+int  fe_home(unsigned int key, bool up, bool down, bool select);
+
+// From ScanDirectory(): the line this list has below "..", or null
+#define FE_NO_GAME ":no game"
+const char *fe_extra_line(const char *path);
+
+// Left and right held in a list of games jump from letter to letter. hold: how often this press
+// has repeated, 1 the first time. 0 not handled, 1 the cursor has moved, 2 nothing to do
+int  fe_letter(unsigned int key, int hold);
+
+int  fe_menu_bg(int n, int idle);         // nonzero: handled, skip the stock wallpaper
+void fe_switch(unsigned flags);           // sends the framebuffer flags in the gap between two frames
+int  fe_fb_565(int page);                 // the overlay page is RGB565
+int  fe_fb_request(int enable, int page); // nonzero: handled, leave the framebuffer alone
+
+#endif

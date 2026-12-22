@@ -44,6 +44,8 @@ void  video_set_scaler_flt(int type, int n);
 char* video_get_scaler_coeff(int type, int only_name = 1);
 void  video_set_scaler_coeff(int type, const char *name);
 
+void  video_get_output(int *w, int *h);                    // FRONTEND HOOK
+void  video_preview(int kind, int type, const char *name); // FRONTEND HOOK
 int   video_get_gamma_en();
 void  video_set_gamma_en(int n);
 char* video_get_gamma_curve(int only_name = 1);

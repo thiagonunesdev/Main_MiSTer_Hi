@@ -614,6 +614,10 @@ char *getappname()
 	sprintf(path, "/proc/%d/exe", getpid());
 	readlink(path, dest, PATH_MAX);
 
+	// FRONTEND HOOK: the file was replaced by an update while running. Without this the next core
+	// change cannot start the program again and reboots the system.
+	for (size_t n; (n = strlen(dest)) > 10 && !strcmp(dest + n - 10, " (deleted)");) dest[n - 10] = 0;
+
 	return dest;
 }
 

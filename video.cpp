@@ -20,6 +20,7 @@
 #include "mat4x4.h"
 #include "menu.h"
 #include "video.h"
+#include "frontend/frontend.h" // FRONTEND HOOK
 #include "cover.h"
 #include "input.h"
 #include "shmem.h"
@@ -979,6 +980,31 @@ void video_set_shadow_mask(const char *name)
 {
 	video_apply_shadow_mask(name);
 	video_save_shadow_mask_cfg();
+}
+
+// FRONTEND HOOK: show the effect of a file without selecting or saving it.
+// kind: 0 = scaler filter of the given type, 1 = gamma, 2 = shadow mask. No name: back to the selected one.
+void video_preview(int kind, int type, const char *name)
+{
+	static char keep[1024];
+	char *file = (kind == 0) ? scaler_flt[type].filename : (kind == 1) ? gamma_cfg + 1 : shadow_mask_cfg + 1;
+	if (name && strlen(name) > 1000) return;
+
+	strcpy(keep, file);
+	if (name) strcpy(file, name);
+	if (kind == 0)
+	{
+		read_video_filter(type, &scaler_flt_data[type]);
+		setScaler();
+	}
+	else if (kind == 1)
+	{
+		setGamma();
+		if (!name && !keep[0]) spi_uio_cmd8(UIO_SET_GAMMA, 0); // no curve was in use
+	}
+	else setShadowMask();
+	user_io_send_buttons(1);
+	strcpy(file, keep);
 }
 
 static void loadShadowMaskCfg()
@@ -3287,9 +3313,12 @@ volatile uint32_t* video_get_fb_base() { return fb_base; }
 int video_get_fb_width()  { return fb_width; }
 int video_get_fb_height() { return fb_height; }
 int video_get_fb_size()   { return FB_SIZE; }
+void video_get_output(int *w, int *h) { *w = v_cur.item[1]; *h = v_cur.item[5]; } // FRONTEND HOOK
 
 void video_fb_enable(int enable, int n)
 {
+	if (fe_fb_request(enable, n)) return; // FRONTEND HOOK
+
 	PROFILE_FUNCTION();
 
 	if (fb_base)
@@ -3316,7 +3345,9 @@ void video_fb_enable(int enable, int n)
 				}
 
 				//printf("Switch to Linux frame buffer\n");
-				spi_w((uint16_t)(FB_EN | FB_FMT_RxB | FB_FMT_8888)); // format, enable flag
+				// FRONTEND HOOK: everything but the enable flag first, that one follows between two frames
+				int fe565 = fe_fb_565(n), fe_wait = fe565 && !fb_enabled;
+				spi_w((uint16_t)((fe_wait ? 0 : FB_EN) | FB_FMT_RxB | (fe565 ? FB_FMT_565 : FB_FMT_8888))); // format, enable flag
 				spi_w((uint16_t)fb_addr); // base address low word
 				spi_w(fb_addr >> 16);     // base address high word
 				spi_w(fb_width);          // frame width
@@ -3325,7 +3356,12 @@ void video_fb_enable(int enable, int n)
 				spi_w(xoff + v_cur.item[1] - 1); // scaled right
 				spi_w(yoff);                 // scaled top
 				spi_w(yoff + v_cur.item[5] - 1); // scaled bottom
-				spi_w(fb_width * 4);      // stride
+				spi_w(fb_width * (fe565 ? 2 : 4)); // stride
+				if (fe_wait)
+				{
+					DisableIO();
+					fe_switch(FB_EN | FB_FMT_RxB | FB_FMT_565);
+				}
 
 				//printf("Linux frame buffer: %dx%d, stride = %d bytes\n", fb_width, fb_height, fb_width * 4);
 				if (!fb_num)
@@ -3341,7 +3377,12 @@ void video_fb_enable(int enable, int n)
 			else
 			{
 				printf("Switch to core frame buffer\n");
-				spi_w(0); // enable flag
+				if (fb_enabled && fe_fb_565(fb_num)) // FRONTEND HOOK
+				{
+					DisableIO();
+					fe_switch(0);
+				}
+				else spi_w(0); // enable flag
 				input_switch(1);
 			}
 
@@ -3700,6 +3741,8 @@ extern uint8_t  _binary_logo_png_start[], _binary_logo_png_end[];
 
 void video_menu_bg(int n, int idle)
 {
+	if (fe_menu_bg(n, idle)) return; // FRONTEND HOOK
+
 	static Imlib_Image bg1 = 0, bg2 = 0;
 	static Imlib_Image curtain = 0;
 

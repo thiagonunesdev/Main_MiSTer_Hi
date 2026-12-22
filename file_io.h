@@ -50,6 +50,7 @@ int flist_nDirEntries();
 int flist_iFirstEntry();
 void flist_iFirstEntryInc();
 int flist_iSelectedEntry();
+void flist_select(int n); // FRONTEND HOOK
 direntext_t* flist_DirItem(int n);
 direntext_t* flist_SelectedItem();
 char* flist_Path();

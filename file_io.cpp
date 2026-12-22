@@ -32,6 +32,7 @@
 #include "miniz.h"
 #include "scheduler.h"
 #include "video.h"
+#include "frontend/frontend.h" // FRONTEND HOOK
 #include "support.h"
 
 #define MIN(a,b) (((a)<(b)) ? (a) : (b))
@@ -1792,6 +1793,15 @@ int ScanDirectory(char* path, int mode, const char *extension, int options, cons
 		if (!flist_nDirEntries()) return 0;
 
 		std::sort(DirItem.begin(), DirItem.end(), DirentComp());
+		if (const char *line = filter ? nullptr : fe_extra_line(path)) // FRONTEND HOOK
+		{
+			direntext_t dext;
+			memset(&dext, 0, sizeof(dext));
+			dext.de.d_type = DT_REG;
+			strcpy(dext.de.d_name, FE_NO_GAME);
+			strcpy(dext.altname, line);
+			DirItem.insert(DirItem.begin() + (strcmp(DirItem[0].de.d_name, "..") ? 0 : 1), dext);
+		}
 		if (file_name[0])
 		{
 			int pos = -1;
@@ -2011,6 +2021,12 @@ int flist_iFirstEntry()
 void flist_iFirstEntryInc()
 {
 	if (iFirstEntry < flist_last_first_entry()) iFirstEntry++;
+}
+
+void flist_select(int n) // FRONTEND HOOK
+{
+	iSelectedEntry = n;
+	flist_center_selected();
 }
 
 int flist_iSelectedEntry()

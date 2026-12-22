@@ -48,6 +48,7 @@ as rotated copies of the first 128 entries.  -- AMR
 #include "profiling.h"
 
 #include "support.h"
+#include "frontend/frontend.h" // FRONTEND HOOK
 
 #define OSDLINELEN       256       // single line length in bytes
 #define OSD_CMD_WRITE    0x20      // OSD write video data command
@@ -247,6 +248,7 @@ static void draw_title(const unsigned char *p)
 void OsdWriteOffset(unsigned char n, const char *s, unsigned char invert, unsigned char stipple, char offset, char leftchar, char usebg, int maxinv, int mininv)
 {
 	//printf("OsdWriteOffset(%d)\n", n);
+	fe_osd_line(n, s); // FRONTEND HOOK
 	unsigned short i;
 	unsigned char b;
 	const unsigned char *p;
@@ -493,6 +495,7 @@ void OSD_PrintInfo(const char *message, int *width, int *height, int frame)
 // clear OSD frame buffer
 void OsdClear(void)
 {
+	fe_osd_clear(); // FRONTEND HOOK
 	osdset = -1;
 	memset(osdbuf, 0, 16 * 256);
 }
@@ -502,11 +505,13 @@ void OsdEnable(unsigned char mode)
 {
 	user_io_osd_key_enable(mode & DISABLE_KEYBOARD);
 	mode &= (DISABLE_KEYBOARD | OSD_MSG);
+	if (fe_osd_enable(mode)) return; // FRONTEND HOOK
 	spi_osd_cmd(OSD_CMD_ENABLE | mode);
 }
 
 void InfoEnable(int x, int y, int width, int height)
 {
+	fe_osd_disable(); // FRONTEND HOOK
 	user_io_osd_key_enable(0);
 	spi_osd_cmd_cont(OSD_CMD_ENABLE | OSD_INFO);
 	spi_w(x);
@@ -530,6 +535,7 @@ void OsdRotation(uint8_t rotate)
 // disable displaying of OSD
 void OsdDisable()
 {
+	fe_osd_disable(); // FRONTEND HOOK
 	user_io_osd_key_enable(0);
 	spi_osd_cmd(OSD_CMD_DISABLE);
 }
@@ -539,10 +545,12 @@ void OsdMenuCtl(int en)
 	if (en)
 	{
 		spi_osd_cmd(OSD_CMD_WRITE | 8);
+		if (fe_osd_enable(0)) return; // FRONTEND HOOK
 		spi_osd_cmd(OSD_CMD_ENABLE);
 	}
 	else
 	{
+		fe_osd_disable(); // FRONTEND HOOK
 		spi_osd_cmd(OSD_CMD_DISABLE);
 	}
 }
@@ -663,6 +671,7 @@ char* OsdCoreNameGet()
 void OsdUpdate()
 {
 	PROFILE_FUNCTION();
+	if (fe_osd_hold()) { fe_poll(); return; } // FRONTEND HOOK
 	int n = is_menu() ? 19 : osd_size;
 	for (int i = 0; i < n; i++)
 	{
@@ -680,4 +689,6 @@ void OsdUpdate()
 	}
 
 	osdset = 0;
+	fe_osd_text(osdbuf); // FRONTEND HOOK
+	fe_poll(); // FRONTEND HOOK
 }

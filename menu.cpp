@@ -49,6 +49,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "osd.h"
 #include "hardware.h"
 #include "menu.h"
+#include "frontend/frontend.h" // FRONTEND HOOK
+#include "scaler.h" // FRONTEND HOOK
 #include "user_io.h"
 #include "debug.h"
 #include "fpga_io.h"
@@ -400,6 +402,7 @@ static int changeDir(char *dir)
 		strcat(selPath, dir);
 	}
 
+	fe_browse(selPath, fs_pFileExt, &fs_Options); // FRONTEND HOOK: list what the system of this folder can load
 	ScanDirectory(selPath, SCANF_INIT, fs_pFileExt, fs_Options);
 	if(curdir[0])
 	{
@@ -463,6 +466,7 @@ void SelectFile(const char* path, const char* pFileExt, int Options, unsigned ch
 		}
 	}
 
+	fe_browse_start(selPath, home_dir ? pFileExt : "", &Options); // FRONTEND HOOK
 	ScanDirectory(selPath, SCANF_INIT, pFileExt, Options);
 	AdjustDirectory(selPath);
 
@@ -552,6 +556,7 @@ void menu_key_set(unsigned int c)
 
 // get key status
 static int hold_cnt = 0;
+static bool fe_press = false; // FRONTEND HOOK: choose the entry of the next menu, whatever button is held
 static uint32_t menu_key_get(void)
 {
 	static uint32_t prev_key = 0;
@@ -1134,6 +1139,7 @@ void HandleUI(void)
 	static int flash_state = 0;
 	static uint32_t dip_submenu;
 	static uint32_t manual_submenu;
+	static uint32_t shot_submenu; // FRONTEND HOOK
 	static int need_reset = 0;
 	static int flat = 0;
 	static int menusub_parent = 0;
@@ -1223,6 +1229,7 @@ void HandleUI(void)
 	plus = false;
 	minus = false;
 	recent = false;
+	if (fe_press) { fe_press = false; select = true; } // FRONTEND HOOK
 
 	if (c && cfg.bootcore[0] != '\0') cfg.bootcore[0] = '\0';
 
@@ -1262,6 +1269,7 @@ void HandleUI(void)
 				timeout = 0;
 				if (menu_visible <= 0)
 				{
+					if (c == KEY_F12) ignore_osd_release = true; // FRONTEND HOOK: this press only wakes the menu
 					c = 0;
 					menu_visible = 1;
 					video_menu_bg(user_io_status_get("[3:1]"));
@@ -1877,6 +1885,7 @@ void HandleUI(void)
 
 			dip_submenu = -1;
 			manual_submenu = -1;
+			shot_submenu = -1;
 
 			int last_space = 0;
 
@@ -2158,6 +2167,17 @@ void HandleUI(void)
 
 			if (!entry) break;
 
+			// FRONTEND HOOK: screenshot, after everything of the core so that its entries keep their numbers
+			if (!page && !is_menu() && selentry < 62)
+			{
+				for (; entry < OsdGetSize() - 2; entry++) MenuWrite(entry, "", 0, 0);
+				shot_submenu = selentry;
+				MenuWrite(entry, " Screenshot", menusub == selentry, 0);
+				menumask = (menumask << 1) | 1;
+				entry++;
+				selentry++;
+			}
+
 			for (; entry < OsdGetSize() - 1; entry++) MenuWrite(entry, "", 0, 0);
 
 			// exit row
@@ -2273,6 +2293,11 @@ void HandleUI(void)
 					snprintf(selPath, sizeof(selPath), "%s", game_docs_get_manual());
 					menustate = MENU_DOC_FILE_SELECTED;
 				}
+			}
+			else if (shot_submenu == menusub && select) // FRONTEND HOOK
+			{
+				request_screenshot(NULL, 1); // the size of the TV picture, like Win+PrtScr
+				menustate = MENU_NONE1;
 			}
 			else if (dip_submenu == menusub && select)
 			{
@@ -2606,6 +2631,7 @@ void HandleUI(void)
 			memcpy(Selected_F[ioctl_index & 15], selPath, sizeof(Selected_F[ioctl_index & 15]));
 
 			if (mgl->done && selPath[0]) recent_update(SelectedDir, Selected_F[ioctl_index & 15], SelectedLabel, ioctl_index);
+			else if (!mgl->done && selPath[0]) fe_played(selPath); // FRONTEND HOOK: opened from the main menu or a favorite
 
 			if (store_name)
 			{
@@ -2736,6 +2762,7 @@ void HandleUI(void)
 			printf("Image selected: %s\n", selPath);
 			memcpy(Selected_S[(int)ioctl_index], selPath, sizeof(Selected_S[(int)ioctl_index]));
 			if (mgl->done) recent_update(SelectedDir, Selected_S[(int)ioctl_index], SelectedLabel, ioctl_index + 500);
+			else if (!mgl->done && selPath[0]) fe_played(selPath); // FRONTEND HOOK: opened from the main menu or a favorite
 
 			char idx = user_io_ext_idx(selPath, fs_pFileExt) << 6 | ioctl_index;
 			if (addon[0] == 'f' && addon[1] != '1') process_addon(addon, idx);
@@ -2851,6 +2878,12 @@ void HandleUI(void)
 
 				MenuWrite(n++);
 				MenuWrite(n++, " Video processing          \x16", menusub==6);
+
+				if (!is_menu()) // FRONTEND HOOK: also here, for the cores with a menu of their own
+				{
+					menumask |= 0x80;
+					MenuWrite(n++, " Screenshot", menusub == 7);
+				}
 
 				if (audio_filter_en() >= 0)
 				{
@@ -2980,6 +3013,11 @@ void HandleUI(void)
 					menustate = MENU_VIDEOPROC1;
 					menusub = 0;
 				}
+				break;
+
+			case 7: // FRONTEND HOOK
+				request_screenshot(NULL, 1);
+				menustate = MENU_NONE1;
 				break;
 
 			case 9:
@@ -5339,6 +5377,55 @@ void HandleUI(void)
 	case MENU_FILE_SELECT2:
 		menumask = 0;
 
+		if (int item = fe_home(c, up, down, select)) // FRONTEND HOOK: entries below the folders of the main menu
+		{
+			if (item == 1 && recent_init(-1)) menustate = MENU_RECENT1;
+			else if (item == 2)
+			{
+				menusub = 3; // Scripts in System Settings
+				menustate = MENU_SYSTEM2;
+				fe_press = true;
+			}
+			else if (item == 3)
+			{
+				menusub = 0;
+				menustate = MENU_SYSTEM1;
+			}
+			else if (item == 7 || item == 9) // open a folder, or leave it
+			{
+				if (item == 7)
+				{
+					snprintf(selPath, sizeof(selPath), "%s", fe_folder());
+					fe_browse(selPath, fs_pFileExt, &fs_Options);
+					ScanDirectory(selPath, SCANF_INIT, fs_pFileExt, fs_Options);
+				}
+				else changeDir(NULL);
+				menustate = MENU_FILE_SELECT1;
+			}
+			else if (item == 8) menustate = MENU_FILE_SELECT1;
+			else if (item == 10) // start the core under the cursor of its folder
+			{
+				if (!strncasecmp(selPath, "games/", 6)) changeDir(NULL);
+				fe_press = true;
+			}
+			else if (item >= 5)
+			{
+				ScanDirectory(selPath, item == 5 ? SCANF_END : SCANF_INIT, fs_pFileExt, fs_Options);
+				menustate = MENU_FILE_SELECT1;
+			}
+			break;
+		}
+
+		if (int moved = fe_letter(c, hold_cnt)) // FRONTEND HOOK: jump to the next letter
+		{
+			if (moved == 1)
+			{
+				filter_typing_timer = 0;
+				menustate = MENU_FILE_SELECT1;
+			}
+			break;
+		}
+
 		if (c == KEY_BACKSPACE && (fs_Options & (SCANO_UMOUNT | SCANO_CLEAR)) && !strlen(filter))
 		{
 			// >>> COVER HOOK: unmount/clear keeps us in the same core context, so the
@@ -5502,7 +5589,8 @@ void HandleUI(void)
 				char type = flist_SelectedItem()->de.d_type;
 				memcpy(name, flist_SelectedItem()->de.d_name, sizeof(name));
 
-				if ((fs_Options & SCANO_UMOUNT) && (is_megacd() || is_pce() || is_cdi() || is_neogeo() || (is_psx() && !(fs_Options & SCANO_SAVES)) || is_saturn() || is_3do()) && type == DT_DIR && strcmp(flist_SelectedItem()->de.d_name, ".."))
+				// FRONTEND HOOK: fe_single(), also for a zip or a disc folder of another system
+				if ((fe_single(flist_SelectedItem()->flags) || (fs_Options & SCANO_UMOUNT)) && (fe_single(flist_SelectedItem()->flags) || is_megacd() || is_pce() || is_cdi() || is_neogeo() || (is_psx() && !(fs_Options & SCANO_SAVES)) || is_saturn() || is_3do()) && type == DT_DIR && strcmp(flist_SelectedItem()->de.d_name, ".."))
 				{
 					int len = strlen(selPath);
 					strcat(selPath, "/");
@@ -5540,6 +5628,11 @@ void HandleUI(void)
 							if (p) *p = 0;
 						}
 						strcat(selPath, name);
+						if (fe_launch(selPath)) // FRONTEND HOOK: game of another system
+						{
+							menustate = MENU_NONE1;
+							break;
+						}
 
 						// >>> COVER HOOK: a file was chosen — the game is about to
 						// launch, so drop the cover overlay now (both CRT and HDMI),
@@ -7901,6 +7994,7 @@ void PrintDirectory(int expand)
 		cover_on_select(item ? item->de.d_name : NULL, item ? (item->de.d_type == DT_DIR) : 1);
 	}
 	// <<< COVER HOOK
+	fe_dirlist(fs_Options, fs_pFileExt, menusub); // FRONTEND HOOK
 }
 
 static void set_text(const char *message, unsigned char code)

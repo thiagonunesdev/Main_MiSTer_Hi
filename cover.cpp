@@ -44,6 +44,7 @@
 #include "user_io.h"   // is_menu(), CoreName2
 #include "file_io.h"   // FileExists()
 #include "scaler.h"
+#include "frontend/frontend.h" // fe_active()
 
 // --- Bridge to the framebuffer internals owned by video.cpp -----------------
 // Lets the rendering code below read the live framebuffer base/size without
@@ -451,6 +452,8 @@ static void cover_request_flip(int target_page)
 
 void cover_flip()
 {
+	if (fe_active()) return; // the frontend shows the artwork itself
+
 	// Only operate inside a core's OSD (cover mode). In the main MENU core the
 	// file browser also calls this every frame via ScrollLongName — without this
 	// guard the first-activation block below would blank page 1 and force
@@ -889,7 +892,7 @@ static void cover_worker_loop()
 			while (true)
 			{
 				g_pending_changed = false;
-				if (g_queue_cv.wait_for(lock, std::chrono::milliseconds(150), [] { return g_pending_changed; }))
+				if (g_queue_cv.wait_until(lock, std::chrono::system_clock::now() + std::chrono::milliseconds(150), [] { return g_pending_changed; }))
 				{
 					// Scroll changed again within 150ms, keep waiting
 					continue;
@@ -995,6 +998,8 @@ static std::string cover_resolve(const std::string &folder, const std::string &r
 // hand the folder + clean name to the worker. NO disk I/O here → OSD/cursor stay fluid.
 void cover_on_select(const char *filename, int is_dir)
 {
+	if (fe_active()) return; // the frontend shows the artwork itself
+
 	const char *fn = (filename && filename[0]) ? filename : "";
 	const bool  menu = is_menu();
 
