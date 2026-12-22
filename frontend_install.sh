@@ -11,7 +11,9 @@ INI=$FAT/MiSTer.ini
 fail() { echo; echo "ERROR: $1"; echo "Nothing was changed."; rm -rf "$NEW"; exit 1; }
 
 CERT=()
-[ -e /etc/ssl/certs/cacert.pem ] && CERT=(--cacert /etc/ssl/certs/cacert.pem)
+for PEM in "$FAT/Scripts/.config/downloader/cacert.pem" /etc/ssl/certs/cacert.pem; do # the Downloader keeps a newer one
+	[ -s "$PEM" ] && { CERT=(--cacert "$PEM"); break; }
+done
 get() { curl -fsSL "${CERT[@]}" --retry 3 --connect-timeout 20 -o "$2" "$URL/$1"; }
 
 [ -d "$FAT" ] || { echo "ERROR: $FAT not found. Run this on the MiSTer."; exit 1; }
@@ -22,7 +24,7 @@ FREE=$(df -Pk "$FAT" | awk 'END { print $4 }')
 
 # Everything is downloaded and checked before the first change
 rm -rf "$NEW"; mkdir -p "$NEW" || fail "cannot write to the card"
-get files/frontend/files.txt "$NEW/files.txt" || fail "download failed, check the network"
+get files/frontend/files.txt "$NEW/files.txt" || fail "download failed. Check the network and the date of the MiSTer, or run update_all once"
 grep -q "  frontend/MiSTer_Frontend$" "$NEW/files.txt" || fail "the list of files is damaged"
 ALL=$(grep -c . "$NEW/files.txt"); N=0; TODO=()
 while read -r MD5 FILE; do

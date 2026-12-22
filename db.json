@@ -1,12 +1,12 @@
 {
  "v": 1,
  "db_id": "thiagonunesdev/Main_MiSTer_Hi",
- "timestamp": 1797974528,
+ "timestamp": 1797974647,
  "base_files_url": "https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/files/",
  "files": {
   "Scripts/frontend_install.sh": {
-   "hash": "55e04ef64670bf3d053a5e080dc17bc5",
-   "size": 3562
+   "hash": "fd33f297ef1c7ca159d52dd15b8f3f7f",
+   "size": 3714
   },
   "Scripts/frontend_uninstall.sh": {
    "hash": "399ed1d10ad8ad69e864f707e6bde2f9",
@@ -18,7 +18,7 @@
    "reboot": true
   },
   "frontend/files.txt": {
-   "hash": "37d5ff0fc2b9fb37bcda5854f0595652",
+   "hash": "9aa3fbc78fa7743f5c7f65780022d5ca",
    "size": 2985
   },
   "frontend/info/LICENSE.txt": {

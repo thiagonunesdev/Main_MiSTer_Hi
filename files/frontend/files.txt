@@ -1,4 +1,4 @@
-55e04ef64670bf3d053a5e080dc17bc5  Scripts/frontend_install.sh
+fd33f297ef1c7ca159d52dd15b8f3f7f  Scripts/frontend_install.sh
 399ed1d10ad8ad69e864f707e6bde2f9  Scripts/frontend_uninstall.sh
 f87fdd3e53c91bd04def9b4ef79f653f  frontend/MiSTer_Frontend
 322dee51541f1a12edd5ad8cb249e27b  frontend/info/LICENSE.txt
