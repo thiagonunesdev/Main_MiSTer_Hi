@@ -48,7 +48,7 @@ Em **Scripts**, escolha **mister_hi_uninstall**. O menu oficial volta, e seus fa
 
 - Feito para TV por HDMI. Monitores CRT ainda não têm suporte.
 - Só o `MiSTer.ini` é configurado. Quem usa outros arquivos `MiSTer_*.ini` precisa repetir neles a linha `main=`.
-- As informações dos jogos cobrem SNES, Mega Drive, NES e arcade. Nos outros consoles aparece só o que está no nome do arquivo.
+- As informações dos jogos cobrem arcade, SNES, Mega Drive, NES, N64, PlayStation, Master System, Game Gear, PC Engine, Game Boy, Game Boy Advance, Atari, Neo Geo (só ano e produtora) e outros. Saturn, Mega-CD, 3DO e a maioria dos jogos em CD do PC Engine ainda não têm.
 
 Achou um problema? Abra uma [issue](https://github.com/thiagonunesdev/Main_MiSTer_Hi/issues) com o modelo do controle, o core e o que você fez.
 
@@ -98,7 +98,7 @@ In **Scripts**, choose **mister_hi_uninstall**. The official menu comes back; fa
 
 - Made for TVs over HDMI. CRTs are not supported yet.
 - Only `MiSTer.ini` is set up. If you use other `MiSTer_*.ini` files, add the same `main=` line to them.
-- Game information covers SNES, Mega Drive, NES and arcade. Other consoles show what is in the file name.
+- Game information covers arcade, SNES, Mega Drive, NES, N64, PlayStation, Master System, Game Gear, PC Engine, Game Boy, Game Boy Advance, Atari, Neo Geo (year and maker only) and others. Saturn, Mega-CD, 3DO and most PC Engine CD games have none yet.
 
 Found a problem? Open an [issue](https://github.com/thiagonunesdev/Main_MiSTer_Hi/issues) with your controller, the core and what you did.
 
