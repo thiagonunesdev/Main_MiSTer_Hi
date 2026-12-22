@@ -49,7 +49,7 @@ static const ini_var_t ini_vars[] =
 	{ "VIDEO_MODE_NTSC", (void*)(cfg.video_conf_ntsc), STRING, 0, sizeof(cfg.video_conf_ntsc) - 1 },
 	{ "VIDEO_INFO", (void*)(&(cfg.video_info)), UINT8, 0, 10 },
 	{ "VSYNC_ADJUST", (void*)(&(cfg.vsync_adjust)), UINT8, 0, 2 },
-	{ "HDMI_AUDIO_96K", (void*)(&(cfg.hdmi_audio_96k)), UINT8, 0, 1 },
+	{ "HDMI_AUDIO_96K", (void*)(&(cfg.hdmi_audio_96k)), UINT8, 0, HDMI_AUDIO_AUTO },
 	{ "DVI_MODE", (void*)(&(cfg.dvi_mode)), UINT8, 0, 1 },
 	{ "HDMI_LIMITED", (void*)(&(cfg.hdmi_limited)), UINT8, 0, 2 },
 	{ "HDMI_CEC", (void*)(&(cfg.hdmi_cec)), UINT8, 0, 1 },
@@ -69,11 +69,12 @@ static const ini_var_t ini_vars[] =
 	{ "BOOTCORE_TIMEOUT", (void*)(&(cfg.bootcore_timeout)), INT16, 2, 30 },
 	{ "FONT", (void*)(&(cfg.font)), STRING, 0, sizeof(cfg.font) - 1 },
 	{ "FB_SIZE", (void*)(&(cfg.fb_size)), UINT8, 0, 4 },
-	{ "FB_TERMINAL", (void*)(&(cfg.fb_terminal)), UINT8, 0, 1 },
+	{ "FB_TERMINAL", (void*)(&(cfg.fb_terminal)), UINT8, 0, 2 },
 	{ "OSD_TIMEOUT", (void*)(&(cfg.osd_timeout)), INT16, 0, 3600 },
 	{ "DIRECT_VIDEO", (void*)(&(cfg.direct_video)), UINT8, 0, 2 },
-	{ "OSD_ROTATE", (void*)(&(cfg.osd_rotate)), UINT8, 0, 2 },
+	{ "OSD_ROTATE", (void*)(&(cfg.osd_rotate)), UINT8, 0, 3 },
 	{ "DEADZONE", (void*)(&(cfg.controller_deadzone)), STRINGARR, sizeof(cfg.controller_deadzone) / sizeof(*cfg.controller_deadzone), sizeof(*cfg.controller_deadzone) },
+	{ "DPAD_THRESHOLD", (void*)(&(cfg.dpad_threshold)), UINT8, 5, 95 },
 	{ "GAMEPAD_DEFAULTS", (void*)(&(cfg.gamepad_defaults)), UINT8, 0, 1 },
 	{ "RECENTS", (void*)(&(cfg.recents)), UINT8, 0, 1 },
 	{ "CONTROLLER_INFO", (void*)(&(cfg.controller_info)), UINT8, 0, 10 },
@@ -108,6 +109,9 @@ static const ini_var_t ini_vars[] =
 	{ "BT_RESET_BEFORE_PAIR", (void*)(&(cfg.bt_reset_before_pair)), UINT8, 0, 1 },
 	{ "WAITMOUNT", (void*)(&(cfg.waitmount)), STRING, 0, sizeof(cfg.waitmount) - 1 },
 	{ "RUMBLE", (void *)(&(cfg.rumble)), UINT8, 0, 1 },
+	{ "WIIMOTE_GYRO", (void*)(&(cfg.wiimote_gyro)), UINT8, 0, 1 },
+	{ "WIIMOTE_FILTER", (void*)(&(cfg.wiimote_filter)), UINT8, 0, 1 },
+	{ "WIIMOTE_GYRO_TIMEOUT", (void*)(&(cfg.wiimote_gyro_timeout)), UINT16, 100, 20000 },
 	{ "WHEEL_FORCE", (void*)(&(cfg.wheel_force)), UINT8, 0, 100 },
 	{ "WHEEL_RANGE", (void*)(&(cfg.wheel_range)), UINT16, 0, 1000 },
 	{ "HDMI_GAME_MODE", (void *)(&(cfg.hdmi_game_mode)), UINT8, 0, 1 },
@@ -142,9 +146,13 @@ static const ini_var_t ini_vars[] =
 	{ "AUTOFIRE_RATES", (void *)(&(cfg.autofire_rates)), STRING, 0, sizeof(cfg.autofire_rates) - 1 },
 	{ "AUTOFIRE_ON_DIRECTIONS", (void *)(&(cfg.autofire_on_directions)), UINT8, 0, 1 },
 	{ "SCREENSHOT_IMAGE_FORMAT", (void *)(&(cfg.screenshot_image_format)), STRING, 0, sizeof(cfg.screenshot_image_format) - 1 },
+	{ "SCREENSHOT_INFO", (void *)(&(cfg.screenshot_info)), UINT8, 0, 1 },
 	{ "XBE2_SHIFT", (void*)(&(cfg.xbe2_shift)), UINT16, 0, 0x22F },
 	{ "SPD_QUIRK", (void*)(&(cfg.spd_quirk)), UINT8, 0, 3 },
 	{ "HDMI_OFF", (void*)(&(cfg.hdmi_off)), UINT16, 0, 1440 },
+	{ "KEYBOARD_AS_JOYSTICK", (void*)(cfg.keyboard_as_joystick), HEX32ARR, 0, 0xFFFFFFFF },
+	{ "SANITY_CHECK", (void *)(&(cfg.sanity_check)), UINT8, 0, 1 },
+	{ "REMEMBER_LAST_CORE", (void *)(&(cfg.remember_last_core)), UINT8, 0, 1 },
 };
 
 static const int nvars = (int)(sizeof(ini_vars) / sizeof(ini_var_t));
@@ -517,52 +525,71 @@ static constexpr int CFG_ERRORS_STRLEN = 128;
 static char cfg_errors[CFG_ERRORS_MAX][CFG_ERRORS_STRLEN];
 static int cfg_error_count = 0;
 
-const char* cfg_get_name(uint8_t alt)
+static char cfg_alt_names[CFG_ALT_MAX][128] = {};
+static int cfg_alt_num = 0;
+
+static void cfg_scan_dir(const char *dir, int root, int max)
+{
+	DIR *d = opendir(root ? getRootDir() : getFullPath(dir));
+	if (!d) return;
+
+	int base = cfg_alt_num, num = 0;
+	struct dirent *de;
+	while ((de = readdir(d)))
+	{
+		int len = strlen(de->d_name);
+		if (de->d_name[0] == '.' || de->d_type == DT_DIR || len < 5 || strcasecmp(de->d_name + len - 4, ".ini")) continue;
+		if (root && strncasecmp(de->d_name, "MiSTer_", 7)) continue;
+
+		char name[sizeof(cfg_alt_names[0])];
+		if (snprintf(name, sizeof(name), "%s%s%s", root ? "" : dir, root ? "" : "/", de->d_name) >= (int)sizeof(name)) continue;
+
+		int pos = num;
+		while (pos > 0 && strcasecmp(cfg_alt_names[base + pos - 1], name) > 0) pos--;
+		if (pos >= max) continue;
+
+		int last = (num < max) ? num++ : max - 1;
+		for (int i = last; i > pos; i--) strcpy(cfg_alt_names[base + i], cfg_alt_names[base + i - 1]);
+		strcpy(cfg_alt_names[base + pos], name);
+	}
+	closedir(d);
+	cfg_alt_num = base + num;
+}
+
+static void cfg_scan_names()
 {
 	static int done = 0;
-	static char names[3][64] = {};
-	static char name[64];
+	if (done) return;
+	done = 1;
 
-	if (!done)
-	{
-		done = 1;
-		DIR *d = opendir(getRootDir());
-		if (!d)
-		{
-			printf("Couldn't open dir: %s\n", getRootDir());
-		}
-		else
-		{
-			struct dirent *de;
-			int i = 0;
-			while ((de = readdir(d)) && i < 3)
-			{
-				int len = strlen(de->d_name);
-				if (!strncasecmp(de->d_name, "MiSTer_", 7) && !strcasecmp(de->d_name + len - 4, ".ini"))
-				{
-					snprintf(names[i], sizeof(names[0]), "%s", de->d_name);
-					i++;
-				}
-			}
-			closedir(d);
-		}
+	cfg_scan_dir("", 1, 3);
+	cfg_alt_num = 3;
+	cfg_scan_dir(CFG_INI_DIR, 0, CFG_ALT_MAX - cfg_alt_num);
+}
 
-		for (int i = 1; i < 3; i++)
-		{
-			for (int j = 1; j < 3; j++)
-			{
-				if ((!names[j - 1][0] && names[j][0]) || (names[j - 1][0] && names[j][0] && strcasecmp(names[j - 1], names[j]) > 0))
-				{
-					strcpy(name, names[j - 1]);
-					strcpy(names[j - 1], names[j]);
-					strcpy(names[j], name);
-				}
-			}
-		}
-	}
+int cfg_get_count()
+{
+	cfg_scan_names();
+	return cfg_alt_num + 1;
+}
 
-	strcpy(name, "MiSTer.ini");
-	if (alt && alt < 4) strcpy(name, names[alt-1]);
+const char* cfg_get_name(uint8_t alt)
+{
+	cfg_scan_names();
+	if (!alt) return "MiSTer.ini";
+	return (alt <= cfg_alt_num) ? cfg_alt_names[alt - 1] : "";
+}
+
+const char* cfg_get_short_name(uint8_t alt)
+{
+	static char name[128];
+	const char *p = cfg_get_name(alt);
+	const char *base = strrchr(p, '/');
+	base = base ? base + 1 : p;
+	if (!strncasecmp(base, "MiSTer", 6)) base += 6;
+	snprintf(name, sizeof(name), "%s", base);
+	char *ext = strrchr(name, '.');
+	if (ext) *ext = 0;
 	return name;
 }
 
@@ -573,16 +600,17 @@ const char* cfg_get_label(uint8_t alt)
 	const char *name = cfg_get_name(alt);
 	if (!name[0]) return " -- ";
 
+	const char *sname = cfg_get_short_name(alt);
+	if (sname[0] == '_') sname++;
+
 	static char label[6];
-	snprintf(label, sizeof(label), "%s", name + 7);
-	char *p = strrchr(label, '.');
-	if (p) *p = 0;
+	snprintf(label, sizeof(label), "%s", sname);
 	if (!strcasecmp(label, "alt"))   return "Alt1";
 	if (!strcasecmp(label, "alt_1")) return "Alt1";
 	if (!strcasecmp(label, "alt_2")) return "Alt2";
 	if (!strcasecmp(label, "alt_3")) return "Alt3";
 
-	for (int i = 0; i < 4; i++) if (!label[i]) label[i] = ' ';
+	for (int i = strlen(label); i < 4; i++) label[i] = ' ';
 	label[4] = 0;
 	return label;
 }
@@ -597,8 +625,13 @@ void cfg_parse()
 	cfg.browse_expand = 1;
 	cfg.logo = 1;
 	cfg.rumble = 1;
+	cfg.wiimote_gyro = 1;
+	cfg.wiimote_filter = 1;
+	cfg.wiimote_gyro_timeout = 5000;
+	cfg.dpad_threshold = 50;
 	cfg.wheel_force = 50;
 	cfg.dvi_mode = 2;
+	cfg.hdmi_audio_96k = HDMI_AUDIO_AUTO;
 	cfg.lookahead = 1;
 	cfg.hdmi_cec_input_mode = 1;
 	cfg.hdmi_cec_power_on = 1;
@@ -614,6 +647,7 @@ void cfg_parse()
 	cfg_error_count = 0;
 	strcpy(cfg.autofire_rates, "10,15,30");
 	strcpy(cfg.screenshot_image_format, "png");
+	cfg.screenshot_info = 1;
 
 	ini_parse(altcfg(), video_get_core_mode_name(1));
 	if (has_video_sections && !using_video_section)

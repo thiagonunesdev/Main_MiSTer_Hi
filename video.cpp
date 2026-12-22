@@ -19,6 +19,7 @@
 #include "file_io.h"
 #include "mat4x4.h"
 #include "menu.h"
+#include "osd.h"
 #include "video.h"
 #include "frontend/frontend.h" // FRONTEND HOOK
 #include "cover.h"
@@ -77,6 +78,9 @@ static int fb_enabled = 0;
 static int fb_width = 0;
 static int fb_height = 0;
 static int fb_num = 0;
+static int con_width = 0;
+static int con_height = 0;
+static int con_crt = 0;
 static int brd_x = 0;
 static int brd_y = 0;
 
@@ -85,9 +89,24 @@ static int menu_bgn = 0;
 
 VideoInfo current_video_info;
 
+static bool minimig_rtg_hdmi = false;
+
+bool video_is_direct()
+{
+	return cfg.direct_video && !(is_minimig() && minimig_rtg_hdmi);
+}
+
+static int video_vsync_adjust()
+{
+	return cfg.direct_video ? 0 : cfg.vsync_adjust;
+}
+
 static int support_FHD = 0;
 
 yc_mode yc_modes[20];
+
+static int hdmi_power = 1;
+static int hdmi_need_init = 0;
 
 struct vrr_cap_t
 {
@@ -110,6 +129,7 @@ static float last_vrr_rate = 0.0f;
 static uint32_t last_vrr_vfp = 0;
 static uint8_t edid[8*256] = {};
 static int edid_version = 0;
+static enum { EDID_STALE, EDID_48K, EDID_96K } edid_audio = EDID_STALE;
 static uint16_t raw_edid_mfg_id = 0;
 static bool raw_edid_mfg_id_valid = false;
 
@@ -220,7 +240,7 @@ static uint32_t getPLLdiv(uint32_t div)
 	return ((div / 2) << 8) | (div / 2);
 }
 
-static int findPLLpar(double Fout, uint32_t *pc, uint32_t *pm, double *pko)
+static int findPLLpar(double Fout, uint32_t *pc, uint32_t *pm, double *pko, bool quiet = false)
 {
 	uint32_t c = 1;
 	while ((Fout*c) < 400) c++;
@@ -236,13 +256,13 @@ static int findPLLpar(double Fout, uint32_t *pc, uint32_t *pm, double *pko)
 
 		if (ko && (ko <= 0.05f || ko >= 0.95f))
 		{
-			printf("Fvco=%f, C=%d, M=%d, K=%f ", fvco, c, m, ko);
+			if (!quiet) printf("Fvco=%f, C=%d, M=%d, K=%f ", fvco, c, m, ko);
 			if (fvco > 1500.f)
 			{
-				printf("-> No exact parameters found\n");
+				if (!quiet) printf("-> No exact parameters found\n");
 				return 0;
 			}
-			printf("-> K is outside allowed range\n");
+			if (!quiet) printf("-> K is outside allowed range\n");
 			c++;
 		}
 		else
@@ -256,6 +276,25 @@ static int findPLLpar(double Fout, uint32_t *pc, uint32_t *pm, double *pko)
 
 	//will never reach here
 	return 0;
+}
+
+#define PLL_INT_GUARD_PPM 10.0
+
+static bool pll_request_on_integer(double Fout)
+{
+	uint32_t c, m;
+	double ko;
+
+	if (!findPLLpar(Fout, &c, &m, &ko, true))
+	{
+		// Match setPLL's fallback divider.
+		c = 1;
+		while ((Fout*c) < 400) c++;
+	}
+	else if (ko) return false;
+
+	double mk = (Fout*c) / 50;
+	return fabs(mk - round(mk)) < (mk * PLL_INT_GUARD_PPM / 1000000.0);
 }
 
 static void setPLL(double Fout, vmode_custom_t *v)
@@ -1240,7 +1279,7 @@ static void hdmi_config_set_csc()
 
 	const float pi = float(M_PI);
 
-	int ypbpr = (cfg.vga_mode_int == 1) && (cfg.direct_video == 1);
+	int ypbpr = (cfg.vga_mode_int == 1) && video_is_direct();
 
 	// out-of-scope defines, not used with ypbpr
 	int16_t csc_int16[12];
@@ -1438,14 +1477,69 @@ int hdmi_has_int()
 	return has_int;
 }
 
+bool video_audio_96k()
+{
+	if (cfg.hdmi_audio_96k != HDMI_AUDIO_AUTO) return cfg.hdmi_audio_96k == 1;
+	return cfg.dvi_mode != 1 && edid_audio == EDID_96K;
+}
+
+static void hdmi_config_audio()
+{
+	if (hdmi_main_fd < 0) return;
+	const bool audio_96k = video_audio_96k();
+
+	// address, value
+	uint8_t init_data[] = {
+
+		0xAF, (uint8_t)(0b00000100	// [7]=0 HDCP Disabled.
+								// [6:5] must be b00!
+								// [4]=0 Current frame is unencrypted
+								// [3:2] must be b01!
+			| ((cfg.dvi_mode == 1) ? 0b00 : 0b10)),	 //	[1]=1 HDMI Mode.
+								// [0] must be b0!
+
+		// (Audio stuff on Programming Guide, Page 66)...
+		0x0A, 0b00000000,		// [6:4] Audio Select. b000 = I2S.
+								// [3:2] Audio Mode. (HBR stuff, leave at 00!).
+
+		0x0B, 0b00001110,		//
+
+		0x0C, 0b00000100,		// [7] 0 = Use sampling rate from I2S stream.   1 = Use samp rate from I2C Register.
+								// [6] 0 = Use Channel Status bits from stream. 1 = Use Channel Status bits from I2C register.
+								// [2] 1 = I2S0 Enable.
+								// [1:0] I2S Format: 00 = Standard. 01 = Right Justified. 10 = Left Justified. 11 = AES.
+
+		0x0D, 0b00010000,		// [4:0] I2S Bit (Word) Width for Right-Justified.
+		0x14, 0b00000010,		// [3:0] Audio Word Length. b0010 = 16 bits.
+		0x15, (uint8_t)((audio_96k ? 0x80 : 0x00) | 0b0100000),	// I2S Sampling Rate [7:4]. b0000 = (44.1KHz). b0010 = 48KHz.
+								// Input ID [3:1] b000 (0) = 24-bit RGB 444 or YCrCb 444 with Separate Syncs.
+
+		// Audio Clock Config
+		0x01, 0x00,				//
+		0x02, (uint8_t)(audio_96k ? 0x30 : 0x18),	// Set N Value 12288/6144
+		0x03, 0x00,				//
+
+		0x07, 0x01,				//
+		0x08, 0x22,				// Set CTS Value 74250
+		0x09, 0x0A,				//
+	};
+
+	for (uint i = 0; i < sizeof(init_data); i += 2)
+	{
+		int res = i2c_smbus_write_byte_data(hdmi_main_fd, init_data[i], init_data[i + 1]);
+		if (res < 0) printf("i2c: write error (%02X %02X): %d\n", init_data[i], init_data[i + 1], res);
+	}
+}
+
 static void hdmi_config_init()
 {
-	int ypbpr = (cfg.vga_mode_int == 1) && (cfg.direct_video == 1);
+	int ypbpr = (cfg.vga_mode_int == 1) && video_is_direct();
 	uint8_t int0 = hdmi_has_int() ? 0xC0 : 0x00; // HPD + SENSE
 
 	if (hdmi_main_fd < 0)
 	{
-		hdmi_main_fd = i2c_open(0x39, 0);
+		int adv_bus = -1;
+		hdmi_main_fd = i2c_open(0x39, 0, -1, &adv_bus);
 		if (hdmi_main_fd < 0)
 		{
 			printf("ADV7513 not found on i2c bus! HDMI won't be available!\n");
@@ -1453,19 +1547,25 @@ static void hdmi_config_init()
 		}
 		else
 		{
+			// EDID/SPD are sub-maps of the same chip: pin them to the main bus
+			// instead of rescanning, or a phantom that ACKs on another bus can
+			// capture the handle and wedge the i2c controller on a real transfer.
 			if (hdmi_edid_fd < 0)
 			{
-				hdmi_edid_fd = i2c_open(0x3f, 0);
+				hdmi_edid_fd = i2c_open(0x3f, 0, adv_bus);
 				if (hdmi_edid_fd < 0) printf("ADV7513: cannot find EDID registers.\n");
 			}
 
 			if (hdmi_spd_fd < 0)
 			{
-				hdmi_spd_fd = i2c_open(0x38, 0);
+				hdmi_spd_fd = i2c_open(0x38, 0, adv_bus);
 				if (hdmi_spd_fd < 0) printf("ADV7513: cannot find SPD registers.\n");
 			}
 		}
 	}
+
+	hdmi_power = 1;
+	hdmi_need_init = 0;
 
 	// address, value
 	uint8_t init_data[] = {
@@ -1522,7 +1622,7 @@ static void hdmi_config_init()
 								// Bar Info [3:2] b00 Bars invalid. b01 Bars vertical. b10 Bars horizontal. b11 Bars both.
 								// Scan Info [1:0] b00 (No data). b01 TV. b10 PC. b11 None.
 
-		0x56, (uint8_t)( 0b00001000 | (cfg.hdr ? 0xb11000000 : 0)),		// [5:4] Picture Aspect Ratio
+		0x56, (uint8_t)( 0b00001000 | (cfg.hdr ? 0b11000000 : 0)),		// [7:6] Colorimetry (b11 = Extended, see 0x57 [6:4]). [5:4] Picture Aspect Ratio
 								// [3:0] Active Portion Aspect Ratio b1000 = Same as Picture Aspect Ratio
 
 		0x57, (uint8_t)((cfg.hdmi_game_mode ? 0x80 : 0x00)		// [7] IT Content. 0 - No. 1 - Yes (type set in register 0x59).
@@ -1556,13 +1656,6 @@ static void hdmi_config_init()
 		0xAA, 0x00,				// ADI required Write.
 		0xAB, 0x40,				// ADI required Write.
 
-		0xAF, (uint8_t)(0b00000100	// [7]=0 HDCP Disabled.
-								// [6:5] must be b00!
-								// [4]=0 Current frame is unencrypted
-								// [3:2] must be b01!
-			| ((cfg.dvi_mode == 1) ? 0b00 : 0b10)),	 //	[1]=1 HDMI Mode.
-								// [0] must be b0!
-
 		0xB9, 0x00,				// ADI required Write.
 
 		0xBA, 0b01100000,		// [7:5] Input Clock delay...
@@ -1580,31 +1673,6 @@ static void hdmi_config_init()
 		0xE2, 0x01,				// Power down the CEC.
 		0xE4, 0x60,				// ADI required Write.
 		0xFA, 0x7D,				// Nbr of times to search for good phase
-
-		// (Audio stuff on Programming Guide, Page 66)...
-		0x0A, 0b00000000,		// [6:4] Audio Select. b000 = I2S.
-								// [3:2] Audio Mode. (HBR stuff, leave at 00!).
-
-		0x0B, 0b00001110,		//
-
-		0x0C, 0b00000100,		// [7] 0 = Use sampling rate from I2S stream.   1 = Use samp rate from I2C Register.
-								// [6] 0 = Use Channel Status bits from stream. 1 = Use Channel Status bits from I2C register.
-								// [2] 1 = I2S0 Enable.
-								// [1:0] I2S Format: 00 = Standard. 01 = Right Justified. 10 = Left Justified. 11 = AES.
-
-		0x0D, 0b00010000,		// [4:0] I2S Bit (Word) Width for Right-Justified.
-		0x14, 0b00000010,		// [3:0] Audio Word Length. b0010 = 16 bits.
-		0x15, (uint8_t)((cfg.hdmi_audio_96k ? 0x80 : 0x00) | 0b0100000),	// I2S Sampling Rate [7:4]. b0000 = (44.1KHz). b0010 = 48KHz.
-								// Input ID [3:1] b000 (0) = 24-bit RGB 444 or YCrCb 444 with Separate Syncs.
-
-		// Audio Clock Config
-		0x01, 0x00,				//
-		0x02, (uint8_t)(cfg.hdmi_audio_96k ? 0x30 : 0x18),	// Set N Value 12288/6144
-		0x03, 0x00,				//
-
-		0x07, 0x01,				//
-		0x08, 0x22,				// Set CTS Value 74250
-		0x09, 0x0A,				//
 	};
 
 	for (uint i = 0; i < sizeof(init_data); i += 2)
@@ -1638,6 +1706,7 @@ static void hdmi_config_set_hdr()
 		0x1a,
 		0x00, // Checksum, calculate later
 		(cfg.hdr == 1 ? uint8_t(0x03) : uint8_t(0x02)),
+		0x00, // Static_Metadata_Descriptor_ID: Static Metadata Type 1
 		0x48,
 		0x8a,
 		0x08,
@@ -1654,7 +1723,6 @@ static void hdmi_config_set_hdr()
 		0x3d,
 		0x42,
 		0x40,
-		0x00,
 		maxNitsLSB,
 		maxNitsMSB,
 		0x01,
@@ -1684,6 +1752,13 @@ static uint8_t last_sync_invert = 0xff;
 static uint8_t last_pr_flags = 0xff;
 static uint8_t last_vic_mode = 0xff;
 
+static void hdmi_invalidate_mode_cache()
+{
+	last_sync_invert = 0xff;
+	last_pr_flags = 0xff;
+	last_vic_mode = 0xff;
+}
+
 static void hdmi_config_set_mode(vmode_custom_t *vm)
 {
 	PROFILE_FUNCTION();
@@ -1691,7 +1766,7 @@ static void hdmi_config_set_mode(vmode_custom_t *vm)
 	const uint8_t vic_mode = (uint8_t)vm->param.vic;
 	uint8_t pr_flags;
 
-	if (cfg.direct_video && is_menu()) pr_flags = 0; // automatic pixel repetition
+	if (video_is_direct() && is_menu()) pr_flags = 0; // automatic pixel repetition
 	else if (vm->param.pr != 0) pr_flags = 0b01001000; // manual pixel repetition with 2x clock
 	else pr_flags = 0b01000000; // manual pixel repetition
 
@@ -1724,21 +1799,24 @@ static void hdmi_config_set_mode(vmode_custom_t *vm)
 
 static void edid_parse_cea_ext(uint8_t *cea)
 {
+	if (cea[2] < 4 || cea[2] > 127) return;
+
 	uint8_t *data_block_end = cea + cea[2];
 	uint8_t *cur_blk_start = cea + 4;
 	uint8_t *cur_blk_data = cur_blk_start;
-	while (cur_blk_start != data_block_end)
+	while (cur_blk_start < data_block_end)
 	{
 		cur_blk_data = cur_blk_start;
 		uint8_t blk_tag = (*cur_blk_data & 0xe0) >> 5;
 		uint8_t blk_size = *cur_blk_data & 0x1f;
 		uint8_t blk_data_size = blk_size; //size of actual data in the block, it might be adjusted if the first byte is extended tag
+		if (cur_blk_start + blk_size + 1 > data_block_end) break;
 		cur_blk_data++;
 		//vendor specific block might be the only one?
 
 		uint8_t is_vendor_specific = 0;
 		if (blk_tag == 0x03) is_vendor_specific = 1;
-		if (blk_tag == 0x07)
+		if (blk_tag == 0x07 && blk_size)
 		{
 			if (*cur_blk_data == 0x01) is_vendor_specific = 1;
 			cur_blk_data++; //The extended tag uses the next byte for the type. We may not need it?
@@ -1750,7 +1828,7 @@ static void edid_parse_cea_ext(uint8_t *cea)
 			int oui = cur_blk_data[0] | cur_blk_data[1] << 8 | cur_blk_data[2] << 16;
 			cur_blk_data += 3;
 			blk_data_size -= 3;
-			if (oui == 0x00001a) //AMD block
+			if (oui == 0x00001a && blk_data_size >= 4) //AMD block
 			{
 				uint8_t min_fr = cur_blk_data[2];
 
@@ -1787,6 +1865,7 @@ static int find_edid_vrr_capability()
 {
 	uint8_t *cur_ext = NULL;
 	uint8_t ext_cnt = edid[126];
+	if (ext_cnt > 15) ext_cnt = 15;
 
 	//Probably only one extension, but just in case...
 	for (int i = 0; i < ext_cnt; i++)
@@ -1807,21 +1886,83 @@ static int find_edid_vrr_capability()
 
 }
 
-static int is_edid_valid()
+static int is_edid_valid_buf(const uint8_t *buf)
 {
 	static const uint8_t magic[] = { 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00 };
 	if (sizeof(edid) < sizeof(magic)) return 0;
-	return !memcmp(edid, magic, sizeof(magic));
+	return !memcmp(buf, magic, sizeof(magic));
 }
 
-static void cache_raw_edid_mfg_id()
+static int is_edid_valid()
 {
-	raw_edid_mfg_id = (edid[0x08] << 8) | edid[0x09];
+	return is_edid_valid_buf(edid);
+}
+
+static bool edid_checksum_valid(const uint8_t *block)
+{
+	uint8_t sum = 0;
+	for (int i = 0; i < 128; i++) sum += block[i];
+	return !sum;
+}
+
+static bool edid_has_basic_audio()
+{
+	for (size_t i = 1; i <= edid[126] && i < sizeof(edid) / 128; i++)
+	{
+		const uint8_t *cta = edid + i * 128;
+		if (cta[0] == 2 && cta[1] >= 3 && (cta[3] & 0x40)) return true;
+	}
+	return false;
+}
+
+static bool cta_supports_96k(const uint8_t *cta)
+{
+	const int end = cta[2];
+	if (end < 4 || end > 127) return false;
+
+	bool supported = false;
+	for (int pos = 4; pos < end; )
+	{
+		const uint8_t tag = cta[pos++];
+		const int len = tag & 0x1f;
+		if (pos + len > end) return false;
+		const int start = pos;
+		pos += len;
+		if ((tag >> 5) != 1) continue;
+		if (len % 3) return false;
+
+		for (int j = start; j < pos; j += 3)
+		{
+			const uint8_t *sad = cta + j;
+			const bool stereo_pcm = (sad[0] >> 3) == 1 && (sad[0] & 7);
+			if (stereo_pcm && (sad[1] & 0x10) && (sad[2] & 1)) supported = true;
+		}
+	}
+	return supported;
+}
+
+static bool edid_supports_96k()
+{
+	if (!is_edid_valid() || !edid_checksum_valid(edid)) return false;
+
+	for (size_t i = 1; i <= edid[126] && i < sizeof(edid) / 128; i++)
+	{
+		const uint8_t *cta = edid + i * 128;
+		if (cta[0] == 2 && cta[1] >= 3 && edid_checksum_valid(cta) && cta_supports_96k(cta)) return true;
+	}
+	return false;
+}
+
+static void cache_raw_edid_mfg_id(const uint8_t *buf)
+{
+	raw_edid_mfg_id = (buf[0x08] << 8) | buf[0x09];
 	raw_edid_mfg_id_valid = true;
 }
 
-static void read_edid_segment(uint8_t segment, uint8_t *buf)
+static bool read_edid_segment(uint8_t segment, uint8_t *buf)
 {
+	i2c_smbus_write_byte_data(hdmi_main_fd, 0x96, 4); // clear possible pending EDID IRQ (auto EDID after HPD)
+
 	i2c_smbus_write_byte_data(hdmi_main_fd, 0xC4, segment);
 	i2c_smbus_write_byte_data(hdmi_main_fd, 0xC9, 0x03);
 	usleep(1000);
@@ -1830,65 +1971,90 @@ static void read_edid_segment(uint8_t segment, uint8_t *buf)
 	unsigned long timeout = GetTimer(500);
 	while (!CheckTimer(timeout))
 	{
-		if (i2c_smbus_read_byte_data(hdmi_main_fd, 0x96) & 4)
+		int status = i2c_smbus_read_byte_data(hdmi_main_fd, 0x96);
+		if (status >= 0 && (status & 4))
 		{
 			i2c_smbus_write_byte_data(hdmi_main_fd, 0x96, 4);
-			break;
+			for (uint16_t i = 0; i < 256; i++)
+			{
+				int value = i2c_smbus_read_byte_data(hdmi_edid_fd, (uint8_t)i);
+				buf[i] = (value < 0) ? 0 : (uint8_t)value;
+			}
+
+			i2c_smbus_write_byte_data(hdmi_main_fd, 0xC9, 0x03);
+			return true;
 		}
 		usleep(10000);
 	}
 
-	for (uint16_t i = 0; i < 256; i++)
-	{
-		int value = i2c_smbus_read_byte_data(hdmi_edid_fd, (uint8_t)i);
-		buf[i] = (value < 0) ? 0 : (uint8_t)value;
-	}
+	printf("EDID timeout.\n");
+	i2c_smbus_write_byte_data(hdmi_main_fd, 0xC9, 0x03);
+	return false;
 }
 
 static int read_edid(bool force = false)
 {
+	if (force) edid_audio = EDID_STALE;
 	if (hdmi_main_fd < 0 || hdmi_edid_fd < 0) return 0;
 	if (is_edid_valid() && !force) return 1;
 
-	memset(edid, 0, sizeof(edid));
-
-	//Test if adv7513 senses hdmi clock. If not, don't bother with the edid query
-	int hpd_state = i2c_smbus_read_byte_data(hdmi_main_fd, 0x42);
-	if (hpd_state < 0 || !(hpd_state & 0x20))
-	{
-		raw_edid_mfg_id_valid = false;
-		return 0;
-	}
+	// read into scratch; replace live edid[] only on a valid read, so a transient failure can't blank it
+	static uint8_t buf[sizeof(edid)];
+	memset(buf, 0, sizeof(buf));
+	bool ddc_responded = false;
 
 	// waiting for valid EDID
 	for (int k = 0; k < 20; k++)
 	{
-		read_edid_segment(0, edid);
-		if (is_edid_valid()) break;
+		//Test if adv7513 senses hdmi clock. If not, don't bother with the edid query
+		int hpd_state = i2c_smbus_read_byte_data(hdmi_main_fd, 0x42);
+		if (hpd_state < 0 || ((hpd_state & 0x60) != 0x60))
+		{
+			raw_edid_mfg_id_valid = false;
+			return 0;
+		}
+		bool got_interrupt = read_edid_segment(0, buf);
+		if (got_interrupt) ddc_responded = true;
+		if (is_edid_valid_buf(buf)) break;
+		if (!got_interrupt) break;  // no DDC response — display has no EDID, don't retry
+
+		printf("Invalid EDID: retry...\n");
 		usleep(100000);
 	}
 
-	if (is_edid_valid())
+	if (!is_edid_valid_buf(buf))
 	{
-		uint8_t max_blocks = sizeof(edid) / 256;
-		uint8_t blocks = (2 + edid[126]) / 2; // each block is 128 bytes
-		if (blocks > max_blocks) blocks = max_blocks;
-		for (uint8_t i = 1; i < blocks; i++) read_edid_segment(i, edid + (i * 256));
-	}
+		if (ddc_responded)
+		{
+			// header bad but DDC answered: still cache raw mfg id for non-conformant DAC EDIDs
+			cache_raw_edid_mfg_id(buf);
+			printf("Invalid EDID: incorrect header.\n");
+			hexdump(buf, 256, 0);
+		}
+		else
+		{
+			printf("Invalid EDID: no DDC response.\n");
+		}
+		// stored edid[], not buf: only when a prior valid read is being kept
+		if (is_edid_valid()) printf("Invalid EDID: keeping last valid EDID.\n");
 
-	printf("EDID:\n");
-	uint8_t n = edid[126] + 1;
-	if (n > sizeof(edid) / 128) n = sizeof(edid) / 128;
-	hexdump(edid, n*128, 0);
-
-	cache_raw_edid_mfg_id();
-
-	if (!is_edid_valid())
-	{
-		printf("Invalid EDID: incorrect header.\n");
-		bzero(edid, sizeof(edid));
 		return 0;
 	}
+
+	uint8_t max_blocks = sizeof(edid) / 256;
+	uint8_t blocks = (2 + buf[126]) / 2; // each block is 128 bytes
+	if (blocks > max_blocks) blocks = max_blocks;
+	for (uint8_t i = 1; i < blocks; i++) read_edid_segment(i, buf + (i * 256));
+
+	memcpy(edid, buf, sizeof(edid));
+	edid_audio = EDID_48K;
+
+	printf("EDID:\n");
+	uint8_t n = edid[126];
+	if (n > 15) n = 15;
+	hexdump(edid, (n + 1)*128, 0);
+
+	cache_raw_edid_mfg_id(edid);
 
 	edid_version++;
 	return 1;
@@ -1920,7 +2086,7 @@ static int get_edid_vmode(vmode_custom_t *v)
 
 	if (cfg.dvi_mode == 2)
 	{
-		cfg.dvi_mode = (edid[0x80] == 2 && edid[0x81] == 3 && (edid[0x83] & 0x40)) ? 0 : 1;
+		cfg.dvi_mode = edid_has_basic_audio() ? 0 : 1;
 		if (cfg.dvi_mode == 1) printf("EDID: using DVI mode.\n");
 	}
 
@@ -2022,13 +2188,11 @@ static int get_edid_vmode(vmode_custom_t *v)
 	return 1;
 }
 
-static void set_vrr_mode()
+static void set_vrr_infoframes()
 {
-	PROFILE_FUNCTION();
-
 	float vrateh = 100000000;
 
-	if (cfg.vrr_mode == 0 || is_menu())
+	if (cfg.vrr_mode == 0 || video_is_direct() || minimig_rtg_hdmi)
 	{
 		if (last_vrr_mode != 0)
 		{
@@ -2057,7 +2221,7 @@ static void set_vrr_mode()
 		return;
 	}
 
-	find_edid_vrr_capability();
+	if (is_edid_valid()) find_edid_vrr_capability();
 
 	if (cfg.vrr_mode == 1) //autodetect
 	{
@@ -2157,7 +2321,15 @@ static void set_vrr_mode()
 	last_vrr_rate = vrateh;
 	last_vrr_vfp = v_cur.param.vfp;
 
-	if (!supports_vrr() || cfg.vsync_adjust) use_vrr = 0;
+	if (!supports_vrr() || video_vsync_adjust()) use_vrr = 0;
+}
+
+static void set_vrr_mode()
+{
+	PROFILE_FUNCTION();
+
+	set_vrr_infoframes();
+	if (is_menu()) use_vrr = 0;
 }
 
 static void video_set_mode(vmode_custom_t *v, double Fpix)
@@ -2169,7 +2341,8 @@ static void video_set_mode(vmode_custom_t *v, double Fpix)
 
 	v_cur = *v;
 	vmode_custom_t v_fix = v_cur;
-	if (cfg.direct_video)
+	set_vrr_mode();
+	if (video_is_direct())
 	{
 		v_fix.item[2] = FB_DV_RBRD;
 		v_fix.item[4] = FB_DV_LBRD;
@@ -2180,10 +2353,6 @@ static void video_set_mode(vmode_custom_t *v, double Fpix)
 		v_fix.item[8] = FB_DV_UBRD;;
 		v_fix.item[5] += v_cur.item[6] - v_fix.item[6];
 		v_fix.item[5] += v_cur.item[8] - v_fix.item[8];
-	}
-	else
-	{
-		set_vrr_mode();
 	}
 
 	if (Fpix) setPLL(Fpix, &v_cur);
@@ -2248,7 +2417,7 @@ static void video_set_mode(vmode_custom_t *v, double Fpix)
 	for (int i = 9; i < 21; i++)
 	{
 		printf("0x%X, ", v_cur.item[i]);
-		if (i & 1) spi_w(v_cur.item[i] | ((i == 9 && Fpix && cfg.vsync_adjust == 2 && !is_menu()) ? 0x8000 : 0) | 0x4000);
+		if (i & 1) spi_w(v_cur.item[i] | ((i == 9 && Fpix && video_vsync_adjust() == 2 && !is_menu()) ? 0x8000 : 0) | 0x4000);
 		else
 		{
 			spi_w(v_cur.item[i]);
@@ -2395,7 +2564,8 @@ struct dac_config {
 	char name[64];
 };
 
-static dac_config dac_configs[32];
+static constexpr int MAX_DAC_CONFIGS = 32;
+static dac_config dac_configs[MAX_DAC_CONFIGS];
 static int dac_config_count = 0;
 
 static void load_dac_file(const char *filename)
@@ -2409,7 +2579,7 @@ static void load_dac_file(const char *filename)
 
 	printf("Loading DAC configuration from %s\n", filename);
 
-	while ((line = FileReadLine(&reader)) && dac_config_count < 32) {
+	while ((line = FileReadLine(&reader))) {
 		// Skip comments and empty lines
 		if (line[0] == '#' || line[0] == '\n' || line[0] == '\r' || line[0] == '\0') continue;
 
@@ -2431,6 +2601,7 @@ static void load_dac_file(const char *filename)
 
 		// Parse mfg_id, hdmi_limited, hdmi_audio_96k
 		if (sscanf(line, "%x,%u,%u", &mfg, &limited, &audio_96k) >= 2) {
+			if (audio_96k > 1) audio_96k = 0;
 			// Parse composite_sync field (between comma3 and comma4)
 			if (comma4 - comma3 > 1) {
 				char csync_char = comma3[1];
@@ -2461,7 +2632,7 @@ static void load_dac_file(const char *filename)
 				}
 			}
 
-			if (!found) {
+			if (!found && dac_config_count < MAX_DAC_CONFIGS) {
 				dac_configs[dac_config_count].mfg_id = mfg;
 				dac_configs[dac_config_count].hdmi_limited = limited;
 				dac_configs[dac_config_count].hdmi_audio_96k = audio_96k;
@@ -2482,11 +2653,7 @@ static void load_dac_config()
 	// Try to load main DAC file
 	load_dac_file("dv_dac.txt");
 
-	// Load user DAC file (overrides/adds to main file)
-	load_dac_file("dv_dac_user.txt");
-
 	if (dac_config_count == 0) {
-		// If no files found, use built-in defaults
 		dac_configs[0].mfg_id = 0x48F4;
 		dac_configs[0].hdmi_limited = 0;
 		dac_configs[0].hdmi_audio_96k = 0;
@@ -2500,13 +2667,14 @@ static void load_dac_config()
 		strcpy(dac_configs[1].name, "Limited-range DAC (built-in)");
 
 		dac_config_count = 2;
-		printf("No DAC config files found, using built-in defaults\n");
+		printf("No entries in dv_dac.txt, using built-in defaults\n");
 	}
 
+	load_dac_file("dv_dac_user.txt");
 	printf("Total: %d DAC configurations loaded\n", dac_config_count);
 }
 
-static int should_auto_enable_direct_video()
+static const dac_config *find_dac_config()
 {
 	// Load DAC config on first call
 	static bool dac_config_loaded = false;
@@ -2514,9 +2682,6 @@ static int should_auto_enable_direct_video()
 		load_dac_config();
 		dac_config_loaded = true;
 	}
-
-	// Read EDID if not already valid
-	read_edid();
 
 	uint16_t mfg_id = 0;
 	if (is_edid_valid()) {
@@ -2526,64 +2691,50 @@ static int should_auto_enable_direct_video()
 		mfg_id = raw_edid_mfg_id;
 		printf("EDID: Invalid header, using raw manufacturer ID 0x%04X for DAC detection.\n", mfg_id);
 	} else {
-		return 0;
+		return nullptr;
 	}
 
 	// Check against known DACs from config
 	for (int i = 0; i < dac_config_count; i++) {
 		if (mfg_id == dac_configs[i].mfg_id) {
 			printf("EDID: Detected known DAC: %s\n", dac_configs[i].name);
-			printf("EDID: Auto-enabling direct video with hdmi_limited=%d, hdmi_audio_96k=%d\n",
-				dac_configs[i].hdmi_limited, dac_configs[i].hdmi_audio_96k);
-			cfg.hdmi_limited = dac_configs[i].hdmi_limited;
-			cfg.hdmi_audio_96k = dac_configs[i].hdmi_audio_96k;
-
-			// Set composite sync if specified
-			if (dac_configs[i].composite_sync >= 0) {
-				cfg.csync = dac_configs[i].composite_sync;
-				printf("EDID: Auto-setting composite_sync=%d\n", dac_configs[i].composite_sync);
-			} else {
-				printf("EDID: Composite sync setting deferred to MiSTer.ini\n");
-			}
-			return 1;
+			return &dac_configs[i];
 		}
 	}
 
-	// Not a known DAC, don't enable direct video
-	return 0;
+	return nullptr;
 }
 
-static void video_mode_load(bool keep_direct_video_auto = false)
+static void video_mode_load(bool keep_config = false)
 {
 	static bool direct_video_auto = false;
+	static uint8_t configured_dvi_mode;
+	const dac_config *dac = nullptr;
 
-	if (cfg.direct_video == 2)
-		direct_video_auto = true;
-	else if (!keep_direct_video_auto)
-		direct_video_auto = false;
+	if (keep_config) cfg.dvi_mode = configured_dvi_mode;
+	else
+	{
+		configured_dvi_mode = cfg.dvi_mode;
+		direct_video_auto = cfg.direct_video == 2;
+	}
 
 	// Auto-detect and enable direct video if configured
 	if (direct_video_auto) {
-		if (should_auto_enable_direct_video()) {
-			printf("Auto-enabling direct video for known DAC.\n");
-			// Enable direct video, preserve all other user settings
-			cfg.direct_video = 1;
-		} else {
-			// Not a DAC, use normal HDMI mode
-			cfg.direct_video = 0;
+		read_edid();
+		dac = find_dac_config();
+		cfg.direct_video = dac != nullptr;
+		if (dac) {
+			cfg.hdmi_limited = dac->hdmi_limited;
+			if (dac->composite_sync >= 0) cfg.csync = dac->composite_sync;
+			printf("EDID: Auto-enabling direct video with hdmi_limited=%d, composite_sync=%d\n",
+				cfg.hdmi_limited, cfg.csync);
 		}
 
 		// direct_video=2 resolves here, so refresh HDMI CSC with final mode.
 		hdmi_config_set_csc();
 	}
 
-	if (cfg.direct_video && cfg.vsync_adjust)
-	{
-		printf("Disabling vsync_adjust because of enabled direct video.\n");
-		cfg.vsync_adjust = 0;
-	}
-
-	if (cfg.direct_video)
+	if (video_is_direct())
 	{
 		int mode = cfg.menu_pal ? 2 : 0;
 		if (cfg.forced_scandoubler) mode++;
@@ -2613,6 +2764,14 @@ static void video_mode_load(bool keep_direct_video_auto = false)
 			vmode_ntsc = store_custom_video_mode(cfg.video_conf_ntsc, &v_ntsc);
 		}
 	}
+
+	if (cfg.hdmi_audio_96k != HDMI_AUDIO_AUTO || edid_audio == EDID_STALE || configured_dvi_mode == 1) return;
+
+	if (!dac) dac = find_dac_config();
+	const bool edid_96k = edid_supports_96k();
+	const bool audio_96k = dac ? dac->hdmi_audio_96k && edid_checksum_valid(edid) : edid_96k;
+	edid_audio = audio_96k ? EDID_96K : EDID_48K;
+	if (edid_96k || audio_96k) cfg.dvi_mode = 0;
 }
 
 static void video_cfg_init()
@@ -2652,8 +2811,11 @@ void video_cfg_reset()
 	setShadowMask();
 }
 
+static void spd_config_update();
+
 void video_init()
 {
+	minimig_rtg_hdmi = false;
 	yc_parse(yc_modes, sizeof(yc_modes) / sizeof(yc_modes[0]));
 
 	fb_init();
@@ -2662,31 +2824,64 @@ void video_init()
 
 	hdmi_config_set_hdr();
 	video_mode_load();
+	hdmi_config_audio();
 
 	has_gamma = spi_uio_cmd(UIO_SET_GAMMA);
 
 	video_cfg_init();
 
 	video_set_mode(&v_def, 0);
+
+	// Early DV1 SPD before ROM load
+	if (video_is_direct() && cfg.spd_quirk < 2) spd_config_update();
 }
 
 void video_reinit()
 {
+	int prev_ver = edid_version;
+	const bool audio_96k = video_audio_96k();
+	read_edid(true);
+
+	// re-read gave nothing new but a valid EDID is still held: the mode is unchanged,
+	// so don't bounce a working link (some clones can't re-lock mid-operation)
+	if (edid_version == prev_ver && is_edid_valid())
+	{
+		if (video_audio_96k() != audio_96k)
+		{
+			hdmi_config_audio();
+			user_io_send_buttons(1);
+		}
+		printf("*** Video re-init skipped: EDID unchanged.\n");
+		return;
+	}
+
 	printf("*** Video re-initialization.\n");
 
 	hdmi_config_init();
-	read_edid(true);
+	// re-init resets 0x17/0x3B/0x3C - re-apply, or video stays black if any of them changed
+	hdmi_invalidate_mode_cache();
 	hdmi_config_set_hdr();
 
 	support_FHD = 0;
 	video_mode_load(true);
+	hdmi_config_audio();
 
 	video_cfg_init();
 	video_set_mode(&v_def, 0);
 	user_io_send_buttons(1);
 	video_mode_adjust(1);
 	video_menu_bg(-1);
-	return;
+}
+
+void tmds_power(int on)
+{
+	// ADV7513 power-down control. 0 = power on, 1 = power down.
+	if (hdmi_main_fd >= 0)
+	{
+		uint8_t val = on ? 0x10 : 0x50;
+		int res = i2c_smbus_write_byte_data(hdmi_main_fd, 0x41, val);
+		if (res < 0) printf("i2c: write error (41 %02X): %d\n", val, res);
+	}
 }
 
 void video_hdmi_power(int on)
@@ -2694,9 +2889,24 @@ void video_hdmi_power(int on)
 	// ADV7513 power-down control. 0 = power on, 1 = power down.
 	if (hdmi_main_fd >= 0)
 	{
-		uint8_t val = on ? 0x00 : 0x40;
-		int res = i2c_smbus_write_byte_data(hdmi_main_fd, 0x41, val);
-		if (res < 0) printf("i2c: write error (41 %02X): %d\n", val, res);
+		hdmi_power = on ? 1 : 0;
+		tmds_power(on);
+
+		if (on)
+		{
+			if (hdmi_need_init)
+			{
+				uint8_t current_status = i2c_smbus_read_byte_data(hdmi_main_fd, 0x42);
+				bool hpd_high = (current_status & 0x40) != 0; // Bit 6: HPD pin level
+				bool MS_high = (current_status & 0x20) != 0; // Bit 5: Monitor Sense level
+				if (hpd_high && MS_high) video_reinit();
+			}
+			else
+			{
+				// Audio must be re-inited.
+				hdmi_config_audio();
+			}
+		}
 	}
 }
 
@@ -2725,15 +2935,21 @@ void video_poll()
 			// and internal display termination (Monitor Sense) are fully high and stable
 			if (hpd_high && MS_high)
 			{
-				printf("[HDMI] HPD and Monitor Sense Stable. Power up, re-initializing...\n");
-				video_hdmi_power(1);
-				usleep(150000);
-				video_reinit();
+				hdmi_need_init = 1;
+				if (hdmi_power)
+				{
+					printf("[HDMI] HPD and Monitor Sense Stable. Power up, re-initializing...\n");
+					video_hdmi_power(1);
+				}
+				else
+				{
+					printf("[HDMI] HPD and Monitor Sense Stable, but HDMI is powered down. Will re-init upon wakeup.\n");
+				}
 			}
 			else
 			{
 				printf("[HDMI] Link lost or re-routing (HPD=%d, MS=%d)\n", hpd_high, MS_high);
-				video_hdmi_power(0);
+				tmds_power(0);
 			}
 		}
 	}
@@ -2769,6 +2985,8 @@ static bool get_video_info(bool force, VideoInfo *video_info)
 		video_info->pixrep = spi_w(0);
 		video_info->de_h = spi_w(0);
 		video_info->de_v = spi_w(0);
+		video_info->frame_clocks = spi_w(0);
+		video_info->frame_clocks |= (spi_w(0) & 0xFF) << 16;
 		video_info->interlaced = ( res & 0x100 ) != 0;
 		video_info->rotated = ( res & 0x200 ) != 0;
 	}
@@ -2780,10 +2998,11 @@ static bool get_video_info(bool force, VideoInfo *video_info)
 
 	static uint8_t fb_crc = 0;
 	uint8_t crc = spi_uio_cmd_cont(UIO_GET_FB_PAR);
-	if (fb_crc != crc || force || res_changed)
+	if (is_minimig() || fb_crc != crc || force || res_changed)
 	{
 		fb_changed |= (fb_crc != crc);
 		fb_crc = crc;
+		const VideoInfo previous = *video_info;
 		video_info->arx = spi_w(0);
 		video_info->arxy = !!(video_info->arx & 0x1000);
 		video_info->arx &= 0xFFF;
@@ -2792,6 +3011,12 @@ static bool get_video_info(bool force, VideoInfo *video_info)
 		video_info->fb_width = spi_w(0);
 		video_info->fb_height = spi_w(0);
 		video_info->fb_en = !!(video_info->fb_fmt & 0x40);
+		fb_changed |= previous.fb_fmt != video_info->fb_fmt ||
+		              previous.fb_width != video_info->fb_width ||
+		              previous.fb_height != video_info->fb_height ||
+		              previous.arx != video_info->arx ||
+		              previous.ary != video_info->ary ||
+		              previous.arxy != video_info->arxy;
 	}
 	DisableIO();
 
@@ -3014,7 +3239,7 @@ bool video_mode_select(uint32_t vtime, vmode_custom_t* out_mode)
 
 	printf("\033[1;33mvideo_mode_select(%u): ", vtime);
 
-	if (vtime == 0 || !cfg.vsync_adjust)
+	if (vtime == 0 || !video_vsync_adjust())
 	{
 		printf(", using default mode");
 		adjustable = false;
@@ -3059,6 +3284,34 @@ bool video_mode_select(uint32_t vtime, vmode_custom_t* out_mode)
 	return adjustable;
 }
 
+static uint64_t div_round_u64(uint64_t numerator, uint64_t denominator)
+{
+	return (numerator + denominator / 2) / denominator;
+}
+
+static uint64_t calc_frame_locked_phase(uint64_t fsc_num, uint64_t fsc_den,
+	uint32_t frame_ticks, uint32_t frame_clocks)
+{
+	if(!frame_ticks || !frame_clocks) return 0;
+
+	// Nearest whole number of subcarrier rotations in one frame.
+	// These products fit in uint64_t for the 32-bit frame timer and
+	// the NTSC/PAL subcarrier ratios used here.
+	const uint64_t frame_cycles = div_round_u64(
+		fsc_num * (uint64_t)frame_ticks,
+		fsc_den * 100000000ULL
+	);
+
+	// Calculate round(frame_cycles * 2^40 / frame_clocks).
+	// The whole-number quotient contributes only
+	// multiples of 2^40, which disappear under the 40-bit mask.
+	const uint64_t frame_remainder = frame_cycles % frame_clocks;
+	return div_round_u64(
+		frame_remainder * (1ULL << 40),
+		frame_clocks
+	) & 0xFFFFFFFFFFULL;
+}
+
 static void set_yc_mode()
 {
 	// Enable YC for S-Video/CVBS modes, or subcarrier for CXA2075 encoders
@@ -3067,12 +3320,68 @@ static void set_yc_mode()
 		float fps = current_video_info.vtime ? (100000000.f / current_video_info.vtime) : 0.f;
 		int pal = fps < 55.f;
 		double CLK_REF = (pal || (cfg.ntsc_mode == 1)) ? 4.43361875f : (cfg.ntsc_mode == 2) ? 3.575611f : 3.579545f;
-		double CLK_VIDEO = current_video_info.ctime * 100.f / current_video_info.ptime;
+		double CLK_VIDEO;
 
 		float prate = current_video_info.width * 100.f;
 		prate /= current_video_info.ptime;
 
-		int64_t PHASE_INC = ((int64_t)((CLK_REF / CLK_VIDEO) * 1099511627776LL)) & 0xFFFFFFFFFFLL;
+		int64_t PHASE_INC;
+		if(current_video_info.frame_clocks)
+		{
+			uint32_t frame_ticks = current_video_info.vtime;
+
+			/*
+			* vtime is the interval between VS boundaries.
+			* In an interlaced mode that is a field period, while
+			* frame_clocks was counted across both fields.
+			*/
+			if(current_video_info.interlaced)
+				frame_ticks *= 2;
+
+			CLK_VIDEO = current_video_info.frame_clocks * 100.0 /
+				frame_ticks;
+
+			uint64_t fsc_num =
+				(pal || (cfg.ntsc_mode == 1)) ? 17734475ULL :
+				(cfg.ntsc_mode == 2) ? 3575611ULL :
+				315000000ULL;
+
+			uint64_t fsc_den =
+				(pal || (cfg.ntsc_mode == 1)) ? 4ULL :
+				(cfg.ntsc_mode == 2) ? 1ULL :
+				88ULL;
+
+			/*
+			 * NES/SNES progressive NTSC use CLK_VIDEO = 12 * FSC.
+			 * Recognize the clock relationship instead of depending on
+			 * which member of the alternating frame pair vtime captured.
+			 */
+			const double fsc_ratio = CLK_VIDEO / CLK_REF;
+			if(!current_video_info.interlaced &&
+			   !pal && !cfg.ntsc_mode &&
+			   fabs(fsc_ratio - 12.0) < 0.001)
+			{
+				PHASE_INC = div_round_u64(1ULL << 40, 12ULL);
+				printf("YC exact clock ratio: CLK_VIDEO/FSC=12\n");
+			}
+			else
+			{
+				PHASE_INC = calc_frame_locked_phase(
+					fsc_num,
+					fsc_den,
+					frame_ticks,
+					current_video_info.frame_clocks
+				);
+			}
+		}
+		else
+		{
+			// Old framework and interlaced modes retain the existing path.
+			CLK_VIDEO = current_video_info.ctime * 100.f /
+				current_video_info.ptime;
+			PHASE_INC = ((int64_t)((CLK_REF / CLK_VIDEO) *
+				1099511627776LL)) & 0xFFFFFFFFFFLL;
+		}
 
 		int COLORBURST_START = (int)(3.7f * (CLK_VIDEO / CLK_REF));
 		int COLORBURST_END = (int)(9.0f * (CLK_VIDEO / CLK_REF)) + COLORBURST_START;
@@ -3129,19 +3438,28 @@ static void spd_config_update()
 {
 	if (use_freesync_spd) return;
 
-	if (cfg.direct_video && (cfg.spd_quirk < 3))
+	if ((video_is_direct() || minimig_rtg_hdmi) && (cfg.spd_quirk < 3))
 	{
-		// Custom SPD IF for additional DV1 metadata
-		VideoInfo *vi = &current_video_info;
-		if (!vi->width) return;
+		VideoInfo output_info = current_video_info;
+		if (minimig_rtg_hdmi)
+		{
+			output_info.width = v_cur.param.hact << v_cur.param.pr;
+			output_info.height = v_cur.param.vact;
+			output_info.pixrep = 1;
+			output_info.de_h = v_cur.param.hbp << v_cur.param.pr;
+			output_info.de_v = v_cur.param.vbp;
+			output_info.interlaced = false;
+			output_info.rotated = false;
+		}
+		const VideoInfo *vi = &output_info;
 
 		uint8_t data[31] = {
 			0x83, 0x01, 25, 0,
 			'D',
 			'V',
 			'1', // version
-			(uint8_t)((vi->interlaced ? 1 : 0) | ((menu_present() && (cfg.spd_quirk < 2)) ? 4 : 0) | (vi->rotated ? 8 : 0) | (arcade_get_direction() << 4)),
-			(uint8_t)(vi->pixrep ? vi->pixrep : (vi->ctime / vi->width)),
+			(uint8_t)((vi->interlaced ? 1 : 0) | ((menu_present() && (cfg.spd_quirk < 2)) ? 4 : 0) | (vi->rotated ? 8 : 0) | (minimig_rtg_hdmi ? 0 : (arcade_get_direction() << 4))),
+			(uint8_t)(vi->pixrep ? vi->pixrep : vi->width ? (vi->ctime / vi->width) : 0),
 			(uint8_t)vi->de_h,
 			(uint8_t)(vi->de_h >> 8),
 			(uint8_t)vi->de_v,
@@ -3185,6 +3503,10 @@ static void spd_config_update()
 
 		hdmi_spd_config(data);
 	}
+	else
+	{
+		hdmi_spd_config(0);
+	}
 }
 
 #define fr_constrain(fr) ((cfg.refresh_min && fr < cfg.refresh_min) ? cfg.refresh_min : (cfg.refresh_max && fr > cfg.refresh_max) ? cfg.refresh_max : fr)
@@ -3194,16 +3516,21 @@ void video_mode_adjust(bool force)
 	static bool rep_force = false;
 	if (force) rep_force = true;
 
-	VideoInfo video_info;
+	VideoInfo video_info = current_video_info;
 
 	const bool vid_changed = get_video_info(rep_force, &video_info);
 	current_video_info = video_info;
 
-	if (vid_changed || rep_force)
+	const bool rtg = is_minimig() && cfg.direct_video &&
+	                 ((video_info.fb_fmt & 0x80) ? minimig_rtg_hdmi : video_info.fb_en);
+	const bool output_changed = rtg != minimig_rtg_hdmi;
+	minimig_rtg_hdmi = rtg;
+
+	const bool refresh_info = vid_changed || rep_force || output_changed;
+	if (refresh_info)
 	{
 		show_video_info(&video_info, &v_cur);
 		set_yc_mode();
-		spd_config_update();
 	}
 	rep_force = false;
 
@@ -3212,20 +3539,37 @@ void video_mode_adjust(bool force)
 	if(menu != menu_now && cfg.spd_quirk < 2) spd_config_update();
 	menu = menu_now;
 
-	if (vid_changed && !is_menu())
+	if ((vid_changed || output_changed) && !is_menu())
 	{
 		if (cfg_has_video_sections())
 		{
+			const bool audio_96k = video_audio_96k();
+			const bool dvi = cfg.dvi_mode == 1;
 			cfg_parse();
 			video_mode_load();
+			if (video_audio_96k() != audio_96k || (cfg.dvi_mode == 1) != dvi) hdmi_config_audio();
 			user_io_send_buttons(1);
 		}
 
-		if ((cfg.vsync_adjust || cfg.vscale_mode >= 4))
+		if (output_changed)
+		{
+			printf("Minimig RTG: switching to %s\n", rtg ? "HDMI" : "Direct Video");
+			hdmi_spd_config(0);
+			video_mode_load(true);
+			hdmi_config_init();
+			hdmi_config_audio();
+			hdmi_invalidate_mode_cache();
+			hdmi_config_set_hdr();
+			last_vrr_mode = 0xFF;
+			video_set_mode(&v_def, 0);
+			user_io_send_buttons(1);
+			rep_force = true;
+		}
+		else if (!minimig_rtg_hdmi && (video_vsync_adjust() || cfg.vscale_mode >= 4))
 		{
 			const uint32_t vtime = video_info.vtime;
 
-			printf("\033[1;33madjust_video_mode(%u): vsync_adjust=%d vscale_mode=%d.\033[0m\n", vtime, cfg.vsync_adjust, cfg.vscale_mode);
+			printf("\033[1;33madjust_video_mode(%u): vsync_adjust=%d vscale_mode=%d.\033[0m\n", vtime, video_vsync_adjust(), cfg.vscale_mode);
 
 			vmode_custom_t new_mode;
 			bool adjust = video_mode_select(vtime, &new_mode);
@@ -3258,11 +3602,31 @@ void video_mode_adjust(bool force)
 				}
 			}
 
+			if (video_vsync_adjust() == 2 && Fpix && !video_is_direct() && pll_request_on_integer(Fpix))
+			{
+				uint32_t c, m;
+				double ko;
+				const uint32_t horz = v->param.hact + v->param.hfp + v->param.hs + v->param.hbp;
+				const uint32_t vert = v->param.vact + v->param.vfp + v->param.vs + v->param.vbp;
+				for (uint32_t lines = 1; lines <= 8 && vert + lines <= 4095; lines++)
+				{
+					double candidate = 100.0 * horz * (vert + lines) / vtime;
+					if (candidate > 300.f) break;
+					if (findPLLpar(candidate, &c, &m, &ko, true) && ko && candidate * c <= 1500.f)
+					{
+						v->param.vfp += lines;
+						printf("PLL integer boundary: adding %u VFP lines, Fpix %.6f -> %.6f MHz\n", lines, Fpix, candidate);
+						Fpix = candidate;
+						break;
+					}
+				}
+			}
+
 			video_set_mode(v, Fpix);
 			user_io_send_buttons(1);
 			rep_force = true;
 		}
-		else if (use_vrr == VRR_MISTER)
+		else if (!minimig_rtg_hdmi && use_vrr == VRR_MISTER)
 		{
 			int fr = 1000000000 / video_info.vtime;
 			int fr_min = (fr - 10) / 10;
@@ -3291,12 +3655,16 @@ void video_mode_adjust(bool force)
 	{
 		set_vfilter(0); // update filters if flags have changed
 	}
+
+	if (refresh_info || rep_force) spd_config_update();
 }
 
 static void fb_write_module_params()
 {
-	int width = fb_width;
-	int height = fb_height;
+	int width = con_width;
+	int height = con_height;
+	int font = !con_crt ? 0 : (height < 400) ? 8 : 16;
+
 	offload_add_work([=]
 	{
 		FILE *fp = fopen("/sys/module/MiSTer_fb/parameters/mode", "wt");
@@ -3304,6 +3672,13 @@ static void fb_write_module_params()
 		{
 			fprintf(fp, "%d %d %d %d %d\n", 8888, 1, width, height, width * 4);
 			fclose(fp);
+		}
+
+		for (int i = 1; font && i <= 2; i++)
+		{
+			char cmd[128];
+			snprintf(cmd, sizeof(cmd), "setfont -C /dev/tty%d /usr/share/consolefonts/lat1-%02d.psfu.gz", i, font);
+			system(cmd);
 		}
 	});
 }
@@ -3338,7 +3713,7 @@ void video_fb_enable(int enable, int n)
 				fb_num = n;
 
 				int xoff = 0, yoff = 0;
-				if (cfg.direct_video)
+				if (video_is_direct())
 				{
 					xoff = v_cur.item[4] - FB_DV_LBRD;
 					yoff = v_cur.item[8] - FB_DV_UBRD;
@@ -3350,13 +3725,13 @@ void video_fb_enable(int enable, int n)
 				spi_w((uint16_t)((fe_wait ? 0 : FB_EN) | FB_FMT_RxB | (fe565 ? FB_FMT_565 : FB_FMT_8888))); // format, enable flag
 				spi_w((uint16_t)fb_addr); // base address low word
 				spi_w(fb_addr >> 16);     // base address high word
-				spi_w(fb_width);          // frame width
-				spi_w(fb_height);         // frame height
+				spi_w(n ? fb_width : con_width);   // frame width
+				spi_w(n ? fb_height : con_height); // frame height
 				spi_w(xoff);                 // scaled left
 				spi_w(xoff + v_cur.item[1] - 1); // scaled right
 				spi_w(yoff);                 // scaled top
 				spi_w(yoff + v_cur.item[5] - 1); // scaled bottom
-				spi_w(fb_width * (fe565 ? 2 : 4)); // stride
+				spi_w((n ? fb_width : con_width) * (fe565 ? 2 : 4)); // stride
 				if (fe_wait)
 				{
 					DisableIO();
@@ -3396,7 +3771,7 @@ void video_fb_enable(int enable, int n)
 
 		DisableIO();
 		if (cfg.direct_video) set_vga_fb(enable);
-		if (is_menu()) user_io_status_set("[8:5]", (fb_enabled && !fb_num) ? 0x160 : 0);
+		if (is_menu()) user_io_status_set("[8:5]", (fb_enabled && !fb_num) ? 0xB : 0);
 	}
 }
 
@@ -3432,6 +3807,15 @@ static void video_fb_config()
 
 	fb_width = v_cur.item[1] / fb_scale_x;
 	fb_height = v_cur.item[5] / fb_scale_y;
+
+	con_width = fb_width;
+	con_height = fb_height;
+	con_crt = (cfg.fb_terminal == 2 && !cfg.vga_scaler && !video_is_direct());
+	if (con_crt)
+	{
+		con_width = 640;
+		con_height = (cfg.menu_pal ? 288 : 240) * (cfg.forced_scandoubler ? 2 : 1);
+	}
 
 	brd_x = cfg.vscale_border / fb_scale_x;
 	brd_y = cfg.vscale_border / fb_scale_y;
@@ -3708,11 +4092,10 @@ static Imlib_Image load_bg()
 		int alt = altcfg();
 
 		const char* cfg_name = cfg_get_name(alt);
-		snprintf(label, sizeof(label), "%s", cfg_name + 6);
-		char *p = strrchr(label, '.');
-		if (p) *p = 0;
+		const char* sname = cfg_get_short_name(alt);
+		snprintf(label, sizeof(label), "%s%s", (sname[0] == '_') ? "" : "_", sname);
 
-		sprintf(bgdir, "wallpapers%s", label);
+		snprintf(bgdir, sizeof(bgdir), "wallpapers%s", label);
 		if (alt <= 0 || !cfg_name[0] || !PathIsDir(bgdir)) strcpy(bgdir, "wallpapers");
 
 		if (PathIsDir(bgdir))
@@ -3761,9 +4144,9 @@ void video_menu_bg(int n, int idle)
 		n = menu_bg;
 		idle = cached_idle;
 
-		imlib_context_set_image(bg1); imlib_free_image(); bg1 = 0;
-		imlib_context_set_image(bg2); imlib_free_image(); bg2 = 0;
-		imlib_context_set_image(curtain); imlib_free_image(); curtain = 0;
+		if (bg1) { imlib_context_set_image(bg1); imlib_free_image(); bg1 = 0; }
+		if (bg2) { imlib_context_set_image(bg2); imlib_free_image(); bg2 = 0; }
+		if (curtain) { imlib_context_set_image(curtain); imlib_free_image(); curtain = 0; }
 	}
 	else
 	{
@@ -3798,10 +4181,11 @@ void video_menu_bg(int n, int idle)
 					vs_wait();
 				};
 
-				if (cfg.osd_rotate)
+				int rot = OsdGetRotation(true);
+				if (rot)
 				{
 					imlib_context_set_image(logo);
-					imlib_image_orientate(cfg.osd_rotate == 1 ? 3 : 1);
+					imlib_image_orientate(rot == 1 ? 3 : 1);
 				}
 			}
 			else
@@ -3905,11 +4289,12 @@ void video_menu_bg(int n, int idle)
 
 			int dst_w, dst_h;
 			int dst_x, dst_y;
-			if (cfg.osd_rotate)
+			int rot = OsdGetRotation(true);
+			if (rot)
 			{
 				dst_h = height / 2;
 				dst_w = src_w * dst_h / src_h;
-				if (cfg.osd_rotate == 1)
+				if (rot == 1)
 				{
 					dst_x = brd_x;
 					dst_y = height - dst_h;
@@ -3930,7 +4315,7 @@ void video_menu_bg(int n, int idle)
 
 			if (*bg)
 			{
-				if (cfg.direct_video && (v_cur.item[5] < 300)) dst_h /= 2;
+				if (video_is_direct() && (v_cur.item[5] < 300)) dst_h /= 2;
 
 				imlib_context_set_image(*bg);
 				imlib_blend_image_onto_image(logo, 1,
@@ -4083,7 +4468,7 @@ void video_cmd(char *cmd)
 
 			int divx = 1;
 			int divy = 1;
-			if (cfg.direct_video && (v_cur.item[5] < 300))
+			if (video_is_direct() && (v_cur.item[5] < 300))
 			{
 				// TV 240P/288P
 				while ((width*(divx + 1)) <= (int)v_cur.item[1]) divx++;
@@ -4149,7 +4534,7 @@ void video_cmd(char *cmd)
 			uint32_t addr = FB_ADDR + 4096;
 
 			int xoff = 0, yoff = 0;
-			if (cfg.direct_video)
+			if (video_is_direct())
 			{
 				xoff = v_cur.item[4] - FB_DV_LBRD;
 				yoff = v_cur.item[8] - FB_DV_UBRD;

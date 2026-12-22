@@ -34,6 +34,8 @@
 #include "shmem.h"
 #include "ide.h"
 #include "ide_cdrom.h"
+#include "support/minimig/akiko_cd32.h"
+#include "support/minimig/cdtv_cd.h"
 #ifdef PROFILING
 #include "profiling.h"
 #endif
@@ -41,16 +43,15 @@
 #include "scaler.h"
 #include "support.h"
 
+sd_service_t sd_service = nullptr;
+void (*core_poll)() = nullptr;
+
 static char core_path[1024] = {};
 static char rbf_path[1024] = {};
 
 static fileTYPE sd_image[16] = {};
 
-#define  SD_TYPE_DEFAULT 0
-#define  SD_TYPE_C64 1
-#define  SD_TYPE_A2 2
-
-static int      sd_type[16] = {};
+static sd_service_t sd_image_service[16] = {};
 static unsigned char last_file_ext_idx = 0;
 static int      sd_image_cangrow[16] = {};
 static uint64_t buffer_lba[16] = { ULLONG_MAX,ULLONG_MAX,ULLONG_MAX,ULLONG_MAX,
@@ -69,9 +70,6 @@ static unsigned char dual_sdr = 0;
 
 static int fio_size = 0;
 static int io_ver = 0;
-
-// keep state of caps lock
-static char caps_lock_toggle = 0;
 
 #define LED_FREQ 100   // 100 ms
 static unsigned long led_timer;
@@ -96,14 +94,14 @@ uint32_t user_io_get_activity_seq()
 	return input_seq;
 }
 
-void user_io_store_filename(char *filename)
+void user_io_store_filename(const char *filename)
 {
-	char *p = strrchr(filename, '/');
+	const char *p = strrchr(filename, '/');
 	if (p) strcpy(last_filename, p + 1);
 	else strcpy(last_filename, filename);
 
-	p = strrchr(last_filename, '.');
-	if (p) *p = 0;
+	char *dot = strrchr(last_filename, '.');
+	if (dot) *dot = 0;
 }
 
 const char *get_image_name(int i)
@@ -208,6 +206,14 @@ char *user_io_get_core_path(const char *suffix, int recheck)
 	return tmp;
 }
 
+// Guests that read the battery clock as UTC and apply their own time zone
+// (UNIX systems, and Genera on the XL1200); every other guest gets the
+// timestamp in local time.
+static char rtc_is_utc()
+{
+	return is_next() || is_hp9k_family() || is_xl1200();
+}
+
 static char is_arcade_type = 0;
 char is_arcade()
 {
@@ -217,194 +223,8 @@ char is_arcade()
 static int is_menu_type = 0;
 char is_menu()
 {
-	if (!is_menu_type) is_menu_type = strcasecmp(orig_name, "MENU") ? 2 : 1;
+	if (!is_menu_type && orig_name[0]) is_menu_type = strcasecmp(orig_name, "MENU") ? 2 : 1;
 	return (is_menu_type == 1);
-}
-
-static int is_x86_type = 0;
-char is_x86()
-{
-	if (!is_x86_type) is_x86_type = strcasecmp(orig_name, "AO486") ? 2 : 1;
-	return (is_x86_type == 1);
-}
-
-static int is_snes_type = 0;
-char is_snes()
-{
-	if (!is_snes_type) is_snes_type = strcasecmp(orig_name, "SNES") ? 2 : 1;
-	return (is_snes_type == 1);
-}
-
-static int is_sgb_type = 0;
-char is_sgb()
-{
-	if (!is_sgb_type) is_sgb_type = strcasecmp(orig_name, "SGB") ? 2 : 1;
-	return (is_sgb_type == 1);
-}
-
-static int is_cpc_type = 0;
-char is_cpc()
-{
-	if (!is_cpc_type) is_cpc_type = strcasecmp(orig_name, "amstrad") ? 2 : 1;
-	return (is_cpc_type == 1);
-}
-
-static int is_zx81_type = 0;
-char is_zx81()
-{
-	if (!is_zx81_type) is_zx81_type = strcasecmp(orig_name, "zx81") ? 2 : 1;
-	return (is_zx81_type == 1);
-}
-
-static int is_neogeo_type = 0;
-char is_neogeo()
-{
-	if (!is_neogeo_type) is_neogeo_type = strcasecmp(orig_name, "neogeo") ? 2 : 1;
-	return (is_neogeo_type == 1);
-}
-
-char is_neogeo_cd() {
-    return is_neogeo() && neocd_is_en();
-}
-
-static int is_minimig_type = 0;
-char is_minimig()
-{
-	if (!is_minimig_type) is_minimig_type = strcasecmp(orig_name, "minimig") ? 2 : 1;
-	return (is_minimig_type == 1);
-}
-
-static int is_megacd_type = 0;
-char is_megacd()
-{
-	if (!is_megacd_type) is_megacd_type = strcasecmp(orig_name, "MEGACD") ? 2 : 1;
-	return (is_megacd_type == 1);
-}
-
-static int is_pce_type = 0;
-char is_pce()
-{
-	if (!is_pce_type) is_pce_type = strcasecmp(orig_name, "TGFX16") ? 2 : 1;
-	return (is_pce_type == 1);
-}
-
-static int is_archie_type = 0;
-char is_archie()
-{
-	if (!is_archie_type) is_archie_type = strcasecmp(orig_name, "ARCHIE") ? 2 : 1;
-	return (is_archie_type == 1);
-}
-
-static int is_pcxt_type = 0;
-char is_pcxt()
-{
-	if (!is_pcxt_type)
-	{
-		if (!strcasecmp(orig_name, "PCXT") ||
-		    !strcasecmp(orig_name, "Tandy1000") ||
-			!strcasecmp(orig_name, "PCjr")
-		   )
-			is_pcxt_type = 1;
-		else
-			is_pcxt_type = 2;
-	}
-	return (is_pcxt_type == 1);
-}
-
-static int is_gba_type = 0;
-char is_gba()
-{
-	if (!is_gba_type) is_gba_type = strcasecmp(orig_name, "GBA") ? 2 : 1;
-	return (is_gba_type == 1);
-}
-
-static int is_c64_type = 0;
-char is_c64()
-{
-	if (!is_c64_type) is_c64_type = strcasecmp(orig_name, "C64") ? 2 : 1;
-	return (is_c64_type == 1);
-}
-
-static int is_c128_type = 0;
-char is_c128()
-{
-	if (!is_c128_type) is_c128_type = strcasecmp(orig_name, "C128") ? 2 : 1;
-	return (is_c128_type == 1);
-}
-
-static int is_atari800_type = 0;
-char is_atari800()
-{
-	if (!is_atari800_type) is_atari800_type = strcasecmp(orig_name, "Atari800") ? 2 : 1;
-	return (is_atari800_type == 1);
-}
-
-static int is_atari5200_type = 0;
-char is_atari5200()
-{
-	if (!is_atari5200_type) is_atari5200_type = strcasecmp(orig_name, "Atari5200") ? 2 : 1;
-	return (is_atari5200_type == 1);
-}
-
-static int is_psx_type = 0;
-char is_psx()
-{
-	if (!is_psx_type) is_psx_type = strcasecmp(orig_name, "PSX") ? 2 : 1;
-	return (is_psx_type == 1);
-}
-
-static int is_cdi_type = 0;
-char is_cdi()
-{
-	if (!is_cdi_type) is_cdi_type = strcasecmp(orig_name, "CD-i") ? 2 : 1;
-	return (is_cdi_type == 1);
-}
-
-static int is_st_type = 0;
-char is_st()
-{
-	if (!is_st_type) is_st_type = strcasecmp(orig_name, "AtariST") ? 2 : 1;
-	return (is_st_type == 1);
-}
-
-char is_sharpmz()
-{
-	return(core_type == CORE_TYPE_SHARPMZ);
-}
-
-static int is_electron_type = 0;
-char is_electron()
-{
-	if (!is_electron_type) is_electron_type = strcasecmp(orig_name, "AcornElectron") ? 2 : 1;
-	return (is_electron_type == 1);
-}
-
-static int is_saturn_type = 0;
-char is_saturn()
-{
-	if (!is_saturn_type) is_saturn_type = strcasecmp(orig_name, "Saturn") ? 2 : 1;
-	return (is_saturn_type == 1);
-}
-
-static int is_n64_type = 0;
-char is_n64()
-{
-	if (!is_n64_type) is_n64_type = strcasecmp(orig_name, "N64") ? 2 : 1;
-	return (is_n64_type == 1);
-}
-
-static int is_uneon_type = 0;
-char is_uneon()
-{
-	if (!is_uneon_type) is_uneon_type = strcasecmp(orig_name, "Uneon") ? 2 : 1;
-	return (is_uneon_type == 1);
-}
-
-static int is_3do_type = 0;
-char is_3do()
-{
-	if (!is_3do_type) is_3do_type = strcasecmp(orig_name, "3DO") ? 2 : 1;
-	return (is_3do_type == 1);
 }
 
 static int is_no_type = 0;
@@ -419,31 +239,7 @@ char has_menu()
 
 void user_io_read_core_name()
 {
-	is_menu_type = 0;
-	is_x86_type  = 0;
-	is_no_type   = 0;
-	is_snes_type = 0;
-	is_sgb_type = 0;
-	is_cpc_type = 0;
-	is_zx81_type = 0;
-	is_neogeo_type = 0;
-	is_minimig_type = 0;
-	is_megacd_type = 0;
-	is_pce_type = 0;
-	is_archie_type = 0;
-	is_gba_type = 0;
-	is_c64_type = 0;
-	is_c128_type = 0;
-	is_atari800_type = 0;
-	is_atari5200_type = 0;
-	is_psx_type = 0;
-	is_cdi_type = 0;
-	is_st_type = 0;
-	is_pcxt_type = 0;
-	is_electron_type = 0;
-	is_saturn_type = 0;
-	is_n64_type = 0;
-	is_uneon_type = 0;
+	is_no_type = 0;
 	core_name[0] = 0;
 
 	char *p = user_io_get_confstr(0);
@@ -570,8 +366,9 @@ void user_io_status_set(const char *opt, uint32_t value, int ex)
 
 	if (!is_st())
 	{
+		uint32_t ext = minimig_core_extcfg();
 		spi_uio_cmd_cont(UIO_SET_STATUS2);
-		for (uint32_t i = 0; i < sizeof(cur_status); i += 2) spi_w((cur_status[i + 1] << 8) | cur_status[i]);
+		for (uint32_t i = 0; i < sizeof(cur_status); i += 2) spi_w((is_minimig() && (i >> 2) == 1) ? (uint16_t)(ext >> ((i & 2) << 3)) : (cur_status[i + 1] << 8) | cur_status[i]);
 		DisableIO();
 	}
 }
@@ -587,7 +384,7 @@ void user_io_status_reset()
 	user_io_status_set("[0]", 0);
 }
 
-static void set_kbd_led(int led, int state)
+void user_io_set_kbd_led(int led, int state)
 {
 	if (led & HID_LED_CAPS_LOCK)
 	{
@@ -617,25 +414,25 @@ static void set_emu_mode(int mode)
 	{
 	case EMU_JOY0:
 		emu_led = 0x20;
-		set_kbd_led(HID_LED_NUM_LOCK | HID_LED_SCROLL_LOCK, HID_LED_NUM_LOCK);
+		user_io_set_kbd_led(HID_LED_NUM_LOCK | HID_LED_SCROLL_LOCK, HID_LED_NUM_LOCK);
 		Info("Kbd mode: Joystick 1", 1000);
 		break;
 
 	case EMU_JOY1:
 		emu_led = 0x40;
-		set_kbd_led(HID_LED_NUM_LOCK | HID_LED_SCROLL_LOCK, HID_LED_SCROLL_LOCK);
+		user_io_set_kbd_led(HID_LED_NUM_LOCK | HID_LED_SCROLL_LOCK, HID_LED_SCROLL_LOCK);
 		Info("Kbd mode: Joystick 2", 1000);
 		break;
 
 	case EMU_MOUSE:
 		emu_led = 0x60;
-		set_kbd_led(HID_LED_NUM_LOCK | HID_LED_SCROLL_LOCK, HID_LED_NUM_LOCK | HID_LED_SCROLL_LOCK);
+		user_io_set_kbd_led(HID_LED_NUM_LOCK | HID_LED_SCROLL_LOCK, HID_LED_NUM_LOCK | HID_LED_SCROLL_LOCK);
 		Info("Kbd mode: Mouse", 1000);
 		break;
 
 	default:
 		emu_led = 0;
-		set_kbd_led(HID_LED_NUM_LOCK | HID_LED_SCROLL_LOCK, 0);
+		user_io_set_kbd_led(HID_LED_NUM_LOCK | HID_LED_SCROLL_LOCK, 0);
 		Info("Kbd mode: Normal", 1000);
 	}
 
@@ -962,7 +759,7 @@ static void parse_config()
 				{
 					int idx = p[2] - '0';
 					StoreIdx_S(idx, str);
-					if (is_x86() || is_pcxt() || (is_uneon() && idx >= 2))
+					if (is_x86() || is_pcxt() || is_pcat286())
 					{
 						x86_set_image(idx, str);
 					}
@@ -976,6 +773,14 @@ static void parse_config()
 						pcecd_set_image(idx, str);
 						game_docs_init(str, 0);
 						cheats_init(str, 0);
+					}
+					else if (is_marty())
+					{
+						marty_set_image(idx, str);
+					}
+					else if (is_pcfx())
+					{
+						pcfx_set_image(idx, str);
 					}
 					else
 					{
@@ -1059,7 +864,7 @@ static void parse_config()
 }
 
 //MSM6242B layout
-static void send_rtc(int type)
+void user_io_send_rtc(int type)
 {
 	//printf("Update RTC\n");
 
@@ -1090,7 +895,20 @@ static void send_rtc(int type)
 
 	if (type & 2)
 	{
-		t += t - mktime(gmtime(&t));
+		if (!rtc_is_utc())
+		{
+			if (is_mac_scsi_family())
+			{
+				struct tm tm_utc;
+				gmtime_r(&t, &tm_utc);
+				tm_utc.tm_isdst = -1;
+				t += t - mktime(&tm_utc);
+			}
+			else
+			{
+				t += t - mktime(gmtime(&t));
+			}
+		}
 
 		spi_uio_cmd_cont(UIO_TIMESTAMP);
 		spi_w(t);
@@ -1138,7 +956,7 @@ void MakeFile(const char *filename, const char *data)
 uint16_t f12_mod;
 char is_f12_mod_needed()
 {
-	return (is_x86() || is_pcxt() || is_archie() || (f12_mod != 0));
+	return (is_x86() || is_pcxt() || is_pcat286() || is_archie() || (f12_mod != 0));
 }
 
 int GetUARTMode()
@@ -1288,6 +1106,93 @@ void SetMidiLinkMode(int mode)
 	}
 }
 
+// A missing profile must not change the external synthesizer.
+uint8_t mt32pi_usb_synth = 0xFF;
+bool mt32pi_usb_enabled = false;
+static bool mt32pi_usb_pending = false;
+static decltype(GetTimer(0)) mt32pi_usb_deadline;
+static decltype(GetTimer(0)) mt32pi_usb_retry;
+
+void mt32pi_usb_set_enabled(bool enabled)
+{
+	mt32pi_usb_enabled = enabled;
+	if (!enabled) mt32pi_usb_pending = false;
+}
+
+static bool mt32pi_usb_mode()
+{
+	return GetUARTMode() == 3 && GetMidiLinkMode() == 2;
+}
+
+static bool mt32pi_usb_send_synth(unsigned int synth)
+{
+	if (!mt32pi_usb_enabled || !mt32pi_usb_mode() || synth >= 4 ||
+	    access("/tmp/ML_CONTROL", F_OK) != 0)
+		return false;
+
+	char command[96];
+	snprintf(command, sizeof(command),
+	         "/sbin/mlinkutil SYSEX F0 7D 03 %02X F7", synth);
+	return system(command) == 0;
+}
+
+void mt32pi_usb_select_synth(bool previous)
+{
+	mt32pi_usb_pending = false;
+	unsigned int next = mt32pi_usb_synth < 4
+	    ? (mt32pi_usb_synth + (previous ? 3 : 1)) & 3
+	    : (previous ? 3 : 0);
+	if (mt32pi_usb_send_synth(next))
+		mt32pi_usb_synth = next;
+}
+
+void mt32pi_usb_save_synth()
+{
+	if (!mt32pi_usb_mode()) return;
+	char name[256];
+	snprintf(name, sizeof(name), "mt32pimode.%s", user_io_get_core_name());
+	uint8_t profile[] = { mt32pi_usb_synth, uint8_t(mt32pi_usb_enabled) };
+	FileSaveConfig(name, profile, sizeof(profile));
+}
+
+static void mt32pi_usb_load_synth()
+{
+	mt32pi_usb_set_enabled(false);
+	mt32pi_usb_synth = 0xFF;
+	if (!mt32pi_usb_mode()) return;
+
+	char name[256];
+	uint8_t profile[] = { 0xFF, 0 };
+	snprintf(name, sizeof(name), "mt32pimode.%s", user_io_get_core_name());
+	const int size = FileLoadConfig(name, 0, 0);
+	if (size != 1 && size != 2) return;
+	if (!FileLoadConfig(name, profile, size)) return;
+
+	if (profile[0] < 4) mt32pi_usb_synth = profile[0];
+	mt32pi_usb_set_enabled(size == 2 && profile[1] == 1);
+	if (!mt32pi_usb_enabled || mt32pi_usb_synth >= 4) return;
+	mt32pi_usb_pending = true;
+	mt32pi_usb_deadline = GetTimer(5000);
+	mt32pi_usb_retry = GetTimer(125);
+}
+
+static void mt32pi_usb_poll_synth()
+{
+	if (!mt32pi_usb_pending) return;
+	if (!mt32pi_usb_mode() || CheckTimer(mt32pi_usb_deadline))
+	{
+		mt32pi_usb_pending = false;
+		return;
+	}
+	if (!CheckTimer(mt32pi_usb_retry)) return;
+
+	mt32pi_usb_retry = GetTimer(100);
+	if (mt32pi_usb_send_synth(mt32pi_usb_synth))
+	{
+		mt32pi_usb_pending = false;
+	}
+}
+
 void ResetUART()
 {
 	if (uart_mode)
@@ -1389,6 +1294,21 @@ void user_io_init(const char *path, const char *xml)
 	// Clean up old game ID when loading a new core
 	unlink("/tmp/GAMEID");
 
+	// Stop the A2065 threads left over from a previous core. The Minimig boot
+	// path below restarts them if the card is enabled.
+	a2065_stop();
+
+	// Same for the NeXT ethernet bridge.
+	next_enet_stop();
+	sun_enet_stop();
+	b3_eth_stop();
+	hp9k_enet_stop();
+	ibmrs6k_enet_stop();
+	sgi_enet_stop();
+	decalpha_enet_stop();
+	xl1200_enet_stop();
+	bebox_enet_stop();
+
 	// we need to set the directory to where the XML file (MRA) is
 	// not the RBF. The RBF will be in arcade, which the user shouldn't
 	// browse
@@ -1408,8 +1328,7 @@ void user_io_init(const char *path, const char *xml)
 		core_type = CORE_TYPE_8BIT;
 	}
 
-	if ((core_type != CORE_TYPE_8BIT) &&
-		(core_type != CORE_TYPE_SHARPMZ))
+	if (core_type != CORE_TYPE_8BIT)
 	{
 		core_type = CORE_TYPE_UNKNOWN;
 		fio_size = 0;
@@ -1431,10 +1350,6 @@ void user_io_init(const char *path, const char *xml)
 
 		// send a reset
 		user_io_status_set("[0]", 1);
-	}
-	else if (core_type == CORE_TYPE_SHARPMZ)
-	{
-		user_io_set_core_name("sharpmz");
 	}
 
 	user_io_read_confstr();
@@ -1458,6 +1373,24 @@ void user_io_init(const char *path, const char *xml)
 		sleep(1);
 	}
 
+	if (cfg.remember_last_core)
+	{
+		FILE *f = fopen(getFullPath("config/core.txt"), "r");
+		if (f)
+		{
+			rbf_path[0] = 0;
+			fgets(rbf_path, sizeof(rbf_path), f);
+			if (rbf_path[0]) rbf_path[strlen(rbf_path) - 1] = 0;
+
+			core_path[0] = 0;
+			fgets(core_path, sizeof(core_path), f);
+			if (core_path[0]) core_path[strlen(core_path) - 1] = 0;
+			if (!strlen(core_path)) strcpy(core_path, rbf_path);
+
+			fclose(f);
+		}
+	}
+
 	const char *main = getFullPath(cfg.main);
 	if (strcasecmp(main, getappname()) && FileExists(main))
 	{
@@ -1468,6 +1401,7 @@ void user_io_init(const char *path, const char *xml)
 	uint8_t hotswap[4] = {};
 	ide_reset(hotswap);
 
+	if (is_msx()) msx_init();
 	parse_config();
 	if (!xml && defmra[0] && FileExists(defmra))
 	{
@@ -1481,6 +1415,37 @@ void user_io_init(const char *path, const char *xml)
 		printf("Using default MRA: %s\n", xml);
 	}
 
+	is_minimig();
+	is_mac_scsi_family();
+	is_next();
+	is_sun_family();
+	is_hp9k_family();
+	is_ibmrs6k();
+	is_sgi_family();
+	is_decalpha();
+	is_xl1200();
+	is_bebox();
+	is_marty();
+	is_pcfx();
+	is_playdia();
+	is_apple3();
+	is_pc88();
+	is_st();
+	is_falcon();
+	is_3b1();
+	is_iigs();
+	is_neogeo();
+	is_megacd();
+	is_pce();
+	is_saturn();
+	is_videobrain();
+	is_cdi();
+	is_psx();
+	is_n64();
+	is_atari800();
+	is_atari5200();
+	is_3do();
+
 	if (cfg.log_file_entry) MakeFile("/tmp/STARTPATH", core_path);
 
 	if (cfg.bootcore[0] != '\0')
@@ -1493,19 +1458,12 @@ void user_io_init(const char *path, const char *xml)
 	load_volume();
 
 	user_io_send_buttons(1);
-	if (xml && isXmlName(xml) == 2) mgl_parse(xml);
+	if (xml && isXmlName(xml)) mgl_parse(xml);
 
 	switch (core_type)
 	{
 	case CORE_TYPE_UNKNOWN:
 		printf("Unable to identify core (%x)!\n", core_type);
-		break;
-
-	case CORE_TYPE_SHARPMZ:
-		printf("Identified Sharp MZ Series core");
-		user_io_set_core_name("sharpmz");
-		sharpmz_init();
-		parse_buttons();
 		break;
 
 	case CORE_TYPE_8BIT:
@@ -1517,7 +1475,8 @@ void user_io_init(const char *path, const char *xml)
 			{
 				printf("Loading config %s\n", name);
 				memset(cur_status, 0, sizeof(cur_status));
-				if (FileLoadConfig(name, cur_status, sizeof(cur_status)))
+				int config_found = FileLoadConfig(name, cur_status, sizeof(cur_status));
+				if (config_found)
 				{
 					printf("Found config:\n");
 					hexdump(cur_status, sizeof(cur_status));
@@ -1527,6 +1486,7 @@ void user_io_init(const char *path, const char *xml)
 					memset(cur_status, 0, sizeof(cur_status));
 				}
 
+				if (xml && isXmlName(xml) == 2) mgl_apply_options(config_found);
 				user_io_status_set("[0]", 1);
 			}
 
@@ -1544,6 +1504,21 @@ void user_io_init(const char *path, const char *xml)
 			}
 			else
 			{
+				// The ethernet bridge is an addition to the NeXT core, not
+				// a replacement for its start-up: arming it must not claim
+				// a branch of the chain below, or the core skips the boot
+				// ROM load at its end and comes up with no ROM at all.
+				if (is_next()) next_enet_start();
+				// before the boot ROMs: the Sun-2's ID PROM goes in while it is held in reset
+				if (is_sun_family()) sun_enet_start();
+				if (is_hp9k_family()) hp9k_enet_start();
+				if (is_3b1()) b3_eth_start();
+				if (is_ibmrs6k()) ibmrs6k_enet_start();
+				if (is_sgi_family()) sgi_enet_start();
+				if (is_decalpha()) decalpha_enet_start();
+				if (is_xl1200()) xl1200_enet_start();
+				if (is_bebox()) bebox_enet_start();
+
 				if (xml && isXmlName(xml) == 1)
 				{
 					arcade_send_rom(xml);
@@ -1553,11 +1528,12 @@ void user_io_init(const char *path, const char *xml)
 				{
 					printf("Identified Minimig V2 core");
 					BootInit();
+					a2065_start();
 				}
-				else if (is_x86() || is_pcxt())
+				else if (is_x86() || is_pcxt() || is_pcat286())
 				{
 					x86_config_load();
-					x86_init();
+					x86_init(1);
 				}
 				else if (is_archie())
 				{
@@ -1576,8 +1552,10 @@ void user_io_init(const char *path, const char *xml)
 				{
 					const char *home = HomeDir();
 
-					if (is_uneon()) x86_ide_set();
 					if (is_cdi()) cdi_load_root_nvram();
+					if (is_marty()) marty_init();
+					if (is_videobrain()) videobrain_init();
+					if (is_pcfx()) pcfx_init();
 
 					if (!strlen(path) || !user_io_file_tx(path, 0, 0, 0, 1))
 					{
@@ -1586,6 +1564,7 @@ void user_io_init(const char *path, const char *xml)
 							// check for multipart rom
 							for (char i = (boot0_loaded ? 1 : 0); i < 4; i++)
 							{
+								if (is_n64() && i == 3) continue; // 64DD IPLs are loaded when an NDD is mounted.
 								sprintf(mainpath, "%s/boot%d.rom", home, i);
 								user_io_file_tx(mainpath, i << 6);
 							}
@@ -1673,22 +1652,23 @@ void user_io_init(const char *path, const char *xml)
 			parse_buttons();
 		}
 
-		send_rtc(3);
+		user_io_send_rtc(3);
+		if (is_marty() && xml && isXmlName(xml) == 2) marty_mgl_premount();
+		if (is_pcfx() && xml && isXmlName(xml) == 2) pcfx_mgl_premount();
+		if (is_playdia() && xml && isXmlName(xml) == 2) playdia_mgl_premount();
 
 		// release reset
 		if (!is_minimig() && !is_st()) user_io_status_set("[0]", 0);
 		if (xml && isXmlName(xml) == 1) arcade_check_error();
 
 		char cfg_errs[512];
-		if (cfg_check_errors(cfg_errs, sizeof(cfg_errs)))
+		if (cfg.sanity_check && cfg_check_errors(cfg_errs, sizeof(cfg_errs)))
 		{
 			Info(cfg_errs, 5000);
 			sleep(5);
 		}
 		break;
 	}
-
-	OsdRotation((cfg.osd_rotate == 1) ? 3 : (cfg.osd_rotate == 2) ? 1 : 0);
 
 	uart_mode = spi_uio_cmd16(UIO_GETUARTFLG, 0) || uart_speeds[0];
 	uint32_t mode = 0;
@@ -1728,10 +1708,11 @@ void user_io_init(const char *path, const char *xml)
 	if (uartmode < 3 || uartmode > 4) midilink = 0;
 	SetMidiLinkMode(midilink);
 	SetUARTMode(uartmode);
+	mt32pi_usb_load_synth();
 
 	f12_mod = spi_uio_cmd(UIO_GET_F12_MOD);
 
-	if (!mgl_get()->count || is_menu() || is_st() || is_archie() || user_io_core_type() == CORE_TYPE_SHARPMZ)
+	if (!mgl_get()->count || is_menu() || is_archie())
 	{
 		mgl_get()->done = 1;
 	}
@@ -1745,6 +1726,7 @@ static int joyswap = 0;
 void user_io_set_joyswap(int swap)
 {
 	joyswap = swap;
+	input_analog_triggers_resync(osd_is_visible);
 }
 
 int user_io_get_joyswap()
@@ -1782,6 +1764,21 @@ void user_io_r_analog_joystick(unsigned char joystick, char valueX, char valueY)
 			spi8(valueX);
 			spi8(valueY);
 		}
+		DisableIO();
+	}
+}
+
+void user_io_analog_triggers(unsigned char joystick, uint8_t l2, uint8_t r2)
+{
+	static uint8_t sent[NUMPLAYERS][2] = {};
+	uint8_t joy = (joystick > 1 || !joyswap) ? joystick : joystick ^ 1;
+
+	if (core_type == CORE_TYPE_8BIT && joy < NUMPLAYERS && (sent[joy][0] != l2 || sent[joy][1] != r2))
+	{
+		sent[joy][0] = l2;
+		sent[joy][1] = r2;
+		spi_uio_cmd8_cont(UIO_ATRIG, joy);
+		spi_w((r2 << 8) | l2);
 		DisableIO();
 	}
 }
@@ -1862,45 +1859,6 @@ uint8_t user_io_ps2_ctl(uint8_t *kbd_ctl, uint8_t *mouse_ctl)
 	return res;
 }
 
-// 16 byte fifo for amiga key codes to limit max key rate sent into the core
-#define KBD_FIFO_SIZE  16   // must be power of 2
-static unsigned short kbd_fifo[KBD_FIFO_SIZE];
-static unsigned char kbd_fifo_r = 0, kbd_fifo_w = 0;
-static long kbd_timer = 0;
-
-static void kbd_fifo_minimig_send(uint32_t code)
-{
-	spi_uio_cmd8((code&OSD) ? UIO_KBD_OSD : UIO_KEYBOARD, code & 0xff);
-	kbd_timer = GetTimer(10);  // next key after 10ms earliest
-}
-
-static void kbd_fifo_enqueue(unsigned short code)
-{
-	// if fifo full just drop the value. This should never happen
-	if (((kbd_fifo_w + 1)&(KBD_FIFO_SIZE - 1)) == kbd_fifo_r)
-		return;
-
-	// store in queue
-	kbd_fifo[kbd_fifo_w] = code;
-	kbd_fifo_w = (kbd_fifo_w + 1)&(KBD_FIFO_SIZE - 1);
-}
-
-// send pending bytes if timer has run up
-static void kbd_fifo_poll()
-{
-	// timer enabled and runnig?
-	if (kbd_timer && !CheckTimer(kbd_timer))
-		return;
-
-	kbd_timer = 0;  // timer == 0 means timer is not running anymore
-
-	if (kbd_fifo_w == kbd_fifo_r)
-		return;
-
-	kbd_fifo_minimig_send(kbd_fifo[kbd_fifo_r]);
-	kbd_fifo_r = (kbd_fifo_r + 1)&(KBD_FIFO_SIZE - 1);
-}
-
 int process_ss(const char *rom_name, int enable)
 {
 	static char ss_name[1024] = {};
@@ -1920,6 +1878,32 @@ int process_ss(const char *rom_name, int enable)
 		uint32_t map_addr = ss_base;
 		fileTYPE f = {};
 
+		// Apple-II: per-game savestates, keyed by the game disk.
+		const char *ss_media = rom_name;
+		if (is_apple2())
+		{
+			static char a2_ss_core[64];
+			snprintf(a2_ss_core, sizeof(a2_ss_core), "%s.", user_io_get_core_name());
+			ss_media = a2_ss_core;
+			static const int a2_ss_slot[3] = {0, 2, 1};
+			for (int p = 0; p < 3; p++)
+			{
+				if (sd_image[a2_ss_slot[p]].size)
+				{
+					// use .name (basename) as it is updated on every open
+					const char *q = sd_image[a2_ss_slot[p]].name;
+					const char *slash = strrchr(q, '/');
+					const char *base = slash ? slash + 1 : q;
+					// media name must have a dot or the handler may crash
+					if (strchr(base, '.'))
+					{
+						ss_media = base;
+						break;
+					}
+				}
+			}
+		}
+
 		for (int i = 0; i < 4; i++)
 		{
 			if (!base[i]) base[i] = shmem_map(map_addr, len);
@@ -1934,13 +1918,13 @@ int process_ss(const char *rom_name, int enable)
 
 				if (!i)
 				{
-					FileGenerateSavestatePath(rom_name, ss_name, 1);
+					FileGenerateSavestatePath(ss_media, ss_name, 1);
 					printf("Base SavestatePath=%s\n", ss_name);
-					if (!FileExists(ss_name)) FileGenerateSavestatePath(rom_name, ss_name, 0);
+					if (!FileExists(ss_name)) FileGenerateSavestatePath(ss_media, ss_name, 0);
 				}
 				else
 				{
-					FileGenerateSavestatePath(rom_name, ss_name, i + 1);
+					FileGenerateSavestatePath(ss_media, ss_name, i + 1);
 				}
 
 				if (FileExists(ss_name))
@@ -1962,7 +1946,7 @@ int process_ss(const char *rom_name, int enable)
 			map_addr += len;
 		}
 
-		FileGenerateSavestatePath(rom_name, ss_name, 1);
+		FileGenerateSavestatePath(ss_media, ss_name, 1);
 		ss_sufx = ss_name + strlen(ss_name) - 4;
 		return 1;
 	}
@@ -1973,7 +1957,6 @@ int process_ss(const char *rom_name, int enable)
 	if (ss_timer && !CheckTimer(ss_timer)) return 0;
 	ss_timer = GetTimer(1000);
 
-	fileTYPE f = {};
 	for (int i = 0; i < 4; i++)
 	{
 		if (base[i])
@@ -1991,16 +1974,8 @@ int process_ss(const char *rom_name, int enable)
 					Info("Saving the state", 500);
 
 					*ss_sufx = i + '1';
-					if (FileOpenEx(&f, ss_name, O_CREAT | O_TRUNC | O_RDWR | O_SYNC))
-					{
-						int ret = FileWriteAdv(&f, base[i], size);
-						FileClose(&f);
-						printf("Wrote %d bytes to file: %s\n", ret, ss_name);
-					}
-					else
-					{
-						printf("Unable to create file: %s\n", ss_name);
-					}
+					int ret = FileSave(ss_name, base[i], size);
+					if (ret) printf("Wrote %d bytes to file: %s\n", ret, ss_name);
 				}
 			}
 		}
@@ -2081,7 +2056,7 @@ void user_io_file_info(const char *ext)
 	DisableFpga();
 }
 
-int user_io_file_mount(const char *name, unsigned char index, char pre, int pre_size)
+int user_io_file_mount(const char *name, unsigned char index, char pre, int pre_size, int image)
 {
 	int writable = 0;
 	int ret = 0;
@@ -2089,7 +2064,8 @@ int user_io_file_mount(const char *name, unsigned char index, char pre, int pre_
 	int img_type = 0; // disk image type (for C128 core): bit 0=dual sided, 1=raw GCR supported, 2=raw MFM supported, 3=high density
 
 	sd_image_cangrow[index] = (pre != 0);
-	sd_type[index] = SD_TYPE_DEFAULT ;
+	sd_image_service[index] = nullptr;
+	st_fdd_unmount(index);
 	if (len)
 	{
 		if (!ret)
@@ -2106,7 +2082,7 @@ int user_io_file_mount(const char *name, unsigned char index, char pre, int pre_
 				{
 					img_type = c64_openGCR(name, sd_image + index, index);
 					ret = img_type < 0 ? 0 : 1;
-					sd_type[index] = SD_TYPE_C64;
+					if (ret) sd_image_service[index] = c64_sd_service;
 					if (!ret) FileClose(&sd_image[index]);
 
 					if (ret && is_c128())
@@ -2124,7 +2100,10 @@ int user_io_file_mount(const char *name, unsigned char index, char pre, int pre_
 					const char *core_name = user_io_get_core_name();
 					const char *orig_core_name = user_io_get_core_name(1);
 					const unsigned char ext_idx = last_file_ext_idx;
-					const bool a2_core = !strcasecmp(core_name, "apple-ii") || !strcasecmp(core_name, "TK2000");
+					// The Apple //e core now takes WOZ only (its floppies go through iigs_mount
+					// below, like the IIgs); only TK2000 still uses the on-the-fly nibblizer.
+					const bool a2_core = !strcasecmp(core_name, "TK2000") ||
+						(!strcasecmp(core_name, "apple-ii") && !user_io_a2_woz_enabled());
 					const bool oric_core =
 						!strcasecmp(core_name, "Oric") ||
 						!strcasecmp(core_name, "Pravetz 8D") ||
@@ -2133,6 +2112,10 @@ int user_io_file_mount(const char *name, unsigned char index, char pre, int pre_
 					const bool oric_a2_slot = oric_core && index < 2 && (ext_idx == 1 || ext_idx == 2);
 					const bool dsk_ext = !strcasecmp(name + len - 4, ".dsk");
 					const bool do_ext = len > 3 && !strcasecmp(name + len - 3, ".do");
+					// .po only on the floppy slots: the Apple-II core also mounts .po as a hard disk.
+					const bool po_ext = index < 2 && len > 3 && !strcasecmp(name + len - 3, ".po");
+					// A .dsk/.do/.po that is really a 35-track NIB is passed through as-is.
+					const bool nib_sized = sd_image[index].size == A2NIB_IMAGE_SIZE;
 					if (!strcasecmp(name + len - 4, ".d64")
 						|| !strcasecmp(name + len - 4, ".g64")
 						|| !strcasecmp(name + len - 4, ".d71")
@@ -2140,19 +2123,54 @@ int user_io_file_mount(const char *name, unsigned char index, char pre, int pre_
 					{
 						img_type = c64_openGCR(name, sd_image + index, index);
 						ret = img_type < 0 ? 0 : 1;
-						sd_type[index] = SD_TYPE_C64;
+						if (ret) sd_image_service[index] = c64_sd_service;
 						if(!ret) FileClose(&sd_image[index]);
 					}
 					else if (!strcasecmp(name + len - 4, ".d81"))
 					{
 						img_type = G64_SUPPORT_HD | G64_SUPPORT_DS;
 					}
-					else if ((dsk_ext && (a2_core || oric_a2_slot)) || (do_ext && oric_a2_slot))
+					else if (!nib_sized && (((dsk_ext || do_ext || po_ext) && a2_core) || ((dsk_ext || do_ext) && oric_a2_slot)))
 					{
-						printf("FOUND A2 DSK/DO type\n");
-						sd_type[index] = SD_TYPE_A2;
+						printf("FOUND A2 %s type (nibblized on the fly)\n", po_ext ? "PO" : "DSK/DO");
+						sd_image_service[index] = a2_sd_service;
+						a2_set_image(index, po_ext);
 					}
 				}
+
+				// Apple IIgs: classify/validate/convert the image for its slot.
+				if (ret && iigs_is_core())
+				{
+					int iigs_w = writable;
+					int r = iigs_mount(index, name, &sd_image[index], &iigs_w);
+					if (r == IIGS_REJECT)
+					{
+						FileClose(&sd_image[index]);
+						ret = 0;
+					}
+					else if (r == IIGS_HANDLED)
+					{
+						sd_image_service[index] = iigs_sd_service;
+						writable = iigs_w;
+					}
+				}
+
+				// Mac CD slot: CUE/CHD/raw image translation (support/mac)
+				if (ret) ret = mac_mount_hook(index, name, &sd_image[index], &writable);
+				// Sun CD slot: CUE/CHD/raw image translation (support/sun)
+				if (ret) ret = sun_mount_hook(index, name, &sd_image[index], &writable);
+				if (ret) ret = firebeat_mount_hook(index, name, &sd_image[index], &writable);
+				if (ret) ret = hp9k_mount_hook(index, name, &sd_image[index], &writable);
+				if (ret) ret = ibmrs6k_mount_hook(index, name, &sd_image[index], &writable);
+				if (ret) ret = sgi_mount_hook(index, name, &sd_image[index], &writable);
+				if (ret) ret = decalpha_mount_hook(index, name, &sd_image[index], &writable);
+			if (ret) ret = next_mount_hook(index, name, &sd_image[index], &writable);
+				if (ret) ret = a3_mount_hook(index, name, &sd_image[index], &writable);
+
+				// Falcon SCSI slots: image registration, CD cue/bin translation (support/falcon)
+				if (ret) ret = falcon_scsi_mount_hook(index, name, &sd_image[index], &writable);
+
+				if (ret) ret = st_fdd_mount_hook(index, name, &sd_image[index], &writable);
 
 				if (ret && is_c128())
 				{
@@ -2171,9 +2189,25 @@ int user_io_file_mount(const char *name, unsigned char index, char pre, int pre_
 	{
 		FileClose(&sd_image[index]);
 		c64_closeGCR(index);
+		mac_cdrom_unmount(index);
+		sun_unmount(index);
+		firebeat_unmount(index);
+		hp9k_unmount(index);
+		ibmrs6k_unmount(index);
+		sgi_unmount(index);
+		decalpha_unmount(index);
+		next_unmount(index);
+		a3_unmount(index);
+		falcon_scsi_unmount(index);
+		st_fdd_unmount(index);
 	}
 
 	buffer_lba[index] = -1;
+	if (!pc88_mount(index, ret ? &sd_image[index] : NULL, name, image, &writable))
+	{
+		FileClose(&sd_image[index]);
+		ret = 0;
+	}
 	if (!index || is_cdi() || (is_saturn() && index==1)) use_save = pre;
 
 	if (!ret)
@@ -2192,6 +2226,14 @@ int user_io_file_mount(const char *name, unsigned char index, char pre, int pre_
 	}
 	else
 	{
+		if (is_apple2())
+		{
+			if (ss_base)
+			{
+				process_ss(name); // mount .ss file to persist savestates on SD card
+			}
+			user_io_store_filename(name); // name screenshots after the loaded disk
+		}
 		printf("Mount %s as %s on %d slot\n", name, writable ? "read-write" : "read-only", index);
 	}
 
@@ -2201,7 +2243,8 @@ int user_io_file_mount(const char *name, unsigned char index, char pre, int pre_
 	EnableIO();
 	spi8(UIO_SET_SDINFO);
 
-	__off64_t size = sd_image[index].size;
+	__off64_t size = pc88_size(index, sd_image[index].size);
+	if (ret) size = (__off64_t)st_fdd_size(index, (uint64_t)size);
 	if (!ret && pre)
 	{
 		sd_image[index].type = 2;
@@ -2930,6 +2973,49 @@ void user_io_read_confstr()
 	DisableIO();
 }
 
+
+// Number of ;-separated fields in the confstr (0 if empty).
+static int user_io_confstr_field_count()
+{
+	int c = 0;
+	for (int i = 0; cfgstr[i]; i++)
+		if (cfgstr[i] == ';') c++;
+	return c + 1;
+}
+
+// Build date (YYMM) from the confstr V field ("V,v<YYMMDD>")
+static int user_io_confstr_yymm()
+{
+	const char *p = cfgstr;
+	while (*p)
+	{
+		// fields are ;-separated; the type char is the field's first byte
+		if (p[0] == 'V' && p[1] == ',' && p[2] == 'v' &&
+		    p[3] >= '0' && p[3] <= '9' && p[4] >= '0' && p[4] <= '9' &&
+		    p[5] >= '0' && p[5] <= '9' && p[6] >= '0' && p[6] <= '9')
+		{
+			return (p[3]-'0')*1000 + (p[4]-'0')*100 + (p[5]-'0')*10 + (p[6]-'0');
+		}
+		p = strchr(p, ';');
+		if (!p) break;
+		p++;
+	}
+	return 0;
+}
+
+// Apple-II backward compatibility - allow using older builds of the core
+// checks number of fields (must be much more than existing cores)
+// and build date must be in the past
+#define A2_WOZ_MIN_FIELDS 50
+#define A2_WOZ_MIN_DATE 2607
+char user_io_a2_woz_enabled()
+{
+	const char *n = user_io_get_core_name();
+	return n && !strcasecmp(n, "Apple-II") &&
+		user_io_confstr_field_count() > A2_WOZ_MIN_FIELDS &&
+		user_io_confstr_yymm() >= A2_WOZ_MIN_DATE;
+}
+
 char *user_io_get_confstr(int index)
 {
 	int lidx = 0;
@@ -2996,12 +3082,12 @@ void user_io_send_buttons(char force)
 	if (cfg.csync) map |= CONF_CSYNC;
 	if (cfg.vga_mode_int == 1) map |= CONF_YPBPR;
 	if (cfg.forced_scandoubler) map |= CONF_FORCED_SCANDOUBLER;
-	if (cfg.hdmi_audio_96k) map |= CONF_AUDIO_96K;
+	if (video_audio_96k()) map |= CONF_AUDIO_96K;
 	if (cfg.dvi_mode == 1) map |= CONF_DVI;
 	if (cfg.hdmi_limited & 1) map |= CONF_HDMI_LIMITED1;
 	if (cfg.hdmi_limited & 2) map |= CONF_HDMI_LIMITED2;
-	if (cfg.direct_video) map |= CONF_DIRECT_VIDEO;
-	if (cfg.direct_video == 2) map |= CONF_DIRECT_VIDEO2;
+	if (video_is_direct()) map |= CONF_DIRECT_VIDEO;
+	if (video_is_direct() && cfg.direct_video == 2) map |= CONF_DIRECT_VIDEO2;
 	if (vga_fb) map |= CONF_VGA_FB;
 
 	if ((map != key_map) || force)
@@ -3024,8 +3110,7 @@ void user_io_send_buttons(char force)
 			if (is_neogeo_cd()) neocd_reset();
 			if (is_pce()) pcecd_reset();
 			if (is_saturn()) saturn_reset();
-			if (is_x86() || is_pcxt()) x86_init();
-			if (is_uneon()) x86_ide_set();
+			if (is_x86() || is_pcxt() || is_pcat286()) x86_init();
 			if (is_st()) tos_reset(0);
 			if (is_3do()) p3do_reset();
 			ResetUART();
@@ -3050,22 +3135,12 @@ void user_io_set_kbd_reset(int reset)
 
 void user_io_set_ini(int ini_num)
 {
-	const char *name = rbf_path;
-	const char *xml = strcasecmp(rbf_path, core_path) ? core_path : NULL;
-
-	if (!name[0])
-	{
-		name = "menu.rbf";
-		xml = NULL;
-	}
-
 	if (FileExists(cfg_get_name(ini_num)))
 	{
 		altcfg(ini_num);
-		fpga_load_rbf(name, NULL, xml);
+		fpga_load_rbf((is_menu() || !rbf_path[0]) ? NULL : rbf_path, NULL, strcasecmp(rbf_path, core_path) ? core_path : NULL);
 	}
 }
-
 
 static uint32_t diskled_timer = 0;
 static uint32_t diskled_is_on = 0;
@@ -3091,17 +3166,17 @@ static void mouse_reply(char code)
 static uint8_t use_ps2ctl = 0;
 static unsigned long rtc_timer = 0;
 
-void user_io_rtc_reset()
-{
-	rtc_timer = 0;
-}
-
 static int coldreset_req = 0;
 
 static uint32_t res_timer = 0;
+void user_io_reset_res_timer()
+{
+	res_timer = 0;
+}
 
 void user_io_poll()
 {
+	mt32pi_usb_poll_synth();
 	#ifdef PROFILING
 		PROFILE_FUNCTION();
 	#endif
@@ -3111,61 +3186,21 @@ void user_io_poll()
 	// is being updated and getting a corrupted image.
 	add_frame_callback(screenshot_cb);
 
-	if ((core_type != CORE_TYPE_SHARPMZ) &&
-		(core_type != CORE_TYPE_8BIT))
+	if (core_type != CORE_TYPE_8BIT)
 	{
 		return;  // no user io for the installed core
 	}
 
 	user_io_send_buttons(0);
-
-	if (is_minimig())
-	{
-		//HDD & FDD query
-		unsigned char  c1, c2;
-		EnableFpga();
-		uint16_t tmp = spi_w(0);
-		c1 = (uint8_t)(tmp >> 8); // cmd request and drive number
-		c2 = (uint8_t)tmp;      // track number
-		spi_w(0);
-		spi_w(0);
-		DisableFpga();
-		sysled_enable(0);
-		HandleFDD(c1, c2);
-		sysled_enable(1);
-
-		uint16_t sd_req = ide_check();
-		ide_io(0, sd_req & 7);
-		ide_io(1, (sd_req >> 3) & 7);
-		if (sd_req & 0x0100) ide_cdda_send_sector();
-		UpdateDriveStatus();
-
-		kbd_fifo_poll();
-
-		if (!rtc_timer || CheckTimer(rtc_timer))
-		{
-			// Update once per minute should be enough
-			rtc_timer = GetTimer(60000);
-			send_rtc(1);
-		}
-
-		minimig_share_poll();
-	}
+	if (core_poll) core_poll();
 
 	if (core_type == CORE_TYPE_8BIT && !is_menu())
 	{
 		check_status_change();
 	}
 
-	// sd card emulation
-	if (is_x86() || is_pcxt())
+	if (!is_x86() && !is_pcxt() && !is_pcat286() && (core_type == CORE_TYPE_8BIT) && !is_menu())
 	{
-		x86_poll(0);
-	}
-	else if ((core_type == CORE_TYPE_8BIT) && !is_menu() && !is_minimig())
-	{
-		if (is_st()) tos_poll();
-		if (is_snes() || is_sgb()) snes_poll();
 		mdplus_poll(); // MD+ CDDA poll
 
 		for (int i = 0; i < 4; i++)
@@ -3176,12 +3211,6 @@ void user_io_poll()
 			static uint8_t buffer[16][UIO_BUFFER_SIZE];
 			uint64_t lba = 0;
 			uint32_t blksz, blks, sz;
-
-			if (is_uneon() && i == 3)
-			{
-				x86_poll(1);
-				break;
-			}
 
 			uint16_t c = spi_uio_cmd_cont(UIO_GET_SDSTAT);
 			if (c & 0x8000)
@@ -3197,6 +3226,12 @@ void user_io_poll()
 					blksz = 2352;
 				else if (disk == 0 && is_cdi())
 					blksz = CDI_CDIC_BUFFER_SIZE;
+				else if (mac_cdda_window(disk, lba))
+					blksz = 2352;   // Mac CD-DA: one whole frame per transaction
+				else if (is_marty())
+					blksz = marty_block_size(disk, 128 << ((c >> 6) & 7));
+				else if (is_pcfx() && disk == PCFX_SLOT_CD)
+					blksz = PCFX_CD_BLOCK;
 				else
 					blksz = 128 << ((c >> 6) & 7);
 
@@ -3253,18 +3288,10 @@ void user_io_poll()
 				blks = 1;
 			}
 			DisableIO();
-			if ( sd_type[disk] == SD_TYPE_A2)
+			sd_service_t service = sd_image_service[disk] ? sd_image_service[disk] : sd_service;
+			if (int result = service ? service(disk, &sd_image[disk], op, lba, sz, ack) : 0)
 			{
-				//if (op) printf("A2 %x %llu on %d\n", op,lba, disk);
-				if (op == 2) a2_writeDSK(&sd_image[disk], lba, ack);
-				else if (op & 1) a2_readDSK(&sd_image[disk], lba, ack);
-				else break;
-			}
-			else if ((blks == G64_BLOCK_COUNT_1541+1 || blks == G64_BLOCK_COUNT_1571+1) && sd_type[disk]==SD_TYPE_C64)
-			{
-				if (op == 2) c64_writeGCR(disk, lba, blks-1);
-				else if (op & 1) c64_readGCR(disk, lba, blks-1);
-				else break;
+				if (result < 0) break;
 			}
 			else if (is_n64() && n64_process_save(use_save, op, lba, blksz, ack, buffer_lba[disk], buffer[disk], sizeof(*buffer), sz))
 			{
@@ -3465,11 +3492,8 @@ void user_io_poll()
 	{
 		// Update once per minute should be enough
 		rtc_timer = GetTimer(60000);
-		send_rtc(1);
+		user_io_send_rtc(1);
 	}
-
-	if (is_archie()) archie_poll();
-	if (core_type == CORE_TYPE_SHARPMZ) sharpmz_poll();
 
 	static uint8_t leds = 0;
 
@@ -3713,14 +3737,6 @@ void user_io_poll()
 			if (is_minimig()) minimig_adjust_vsize(0);
 			video_mode_adjust();
 		}
-
-		/*
-		uint32_t frcnt = spi_uio_cmd(UIO_GET_FR_CNT);
-		if (frcnt & 0x100)
-		{
-			printf("frames:%d\n", frcnt & 0xFF);
-		}
-		*/
 	}
 
 	static int prev_coldreset_req = 0;
@@ -3730,10 +3746,7 @@ void user_io_poll()
 		reset_timer = GetTimer(1000);
 	}
 
-	if (!coldreset_req && prev_coldreset_req)
-	{
-		fpga_load_rbf("menu.rbf");
-	}
+	if (!coldreset_req && prev_coldreset_req) fpga_load_rbf(0);
 
 	prev_coldreset_req = coldreset_req;
 	if (reset_timer && CheckTimer(reset_timer))
@@ -3749,21 +3762,6 @@ void user_io_poll()
 		diskled_is_on = 0;
 	}
 
-	if (is_megacd()) mcd_poll();
-	if (is_pce()) pcecd_poll();
-	if (is_saturn()) saturn_poll();
-	if (is_cdi()) cdi_poll();
-	if (is_psx()) psx_poll();
-	if (is_neogeo_cd()) neocd_poll();
-	if (is_n64()) n64_poll();
-	if (is_c64() || is_c128())
-	{
-		uint16_t save_req = spi_uio_cmd(UIO_CHK_UPLOAD);
-		if (save_req) c64_save_cart(save_req >> 8);
-	}
-	if (is_atari800()) atari800_poll();
-	if (is_atari5200()) atari5200_poll();
-	if (is_3do()) p3do_poll();
 	process_ss(0);
 
 	if (cfg.hdmi_off)
@@ -3808,62 +3806,10 @@ static void send_keycode(unsigned short key, int press)
 			return;
 		}
 	}
+
 	if (is_minimig())
 	{
-		if (press > 1) return;
-
-		uint32_t code = get_amiga_code(key);
-		if (code == NONE) return;
-
-		if (code & CAPS_TOGGLE)
-		{
-			if (press)
-			{
-				// send alternating make and break codes for caps lock
-				if(caps_lock_toggle) code |= 0x80;
-				caps_lock_toggle ^= HID_LED_CAPS_LOCK;
-				set_kbd_led(HID_LED_CAPS_LOCK, caps_lock_toggle);
-			}
-			else
-			{
-				return;
-			}
-		}
-		else
-		{
-			// amiga has "break" marker in msb
-			if (!press) code |= 0x80;
-		}
-
-		code &= 0xff;
-		if (minimig_get_adjust())
-		{
-			if (code == 0x44)
-			{
-				minimig_set_adjust(0);
-				res_timer = 0;
-				return;
-			}
-
-			if (code == 0x45)
-			{
-				Info("Canceled");
-				res_timer = 0;
-				minimig_set_adjust(2);
-				return;
-			}
-			code |= OSD;
-		}
-
-		// send immediately if possible
-		if (CheckTimer(kbd_timer) && (kbd_fifo_w == kbd_fifo_r))
-		{
-			kbd_fifo_minimig_send(code);
-		}
-		else
-		{
-			kbd_fifo_enqueue(code);
-		}
+		minimig_send_keycode(key, press);
 		return;
 	}
 
@@ -3982,29 +3928,6 @@ static void send_keycode(unsigned short key, int press)
                     else
                         spi8(0xf0);
             }
-			// send code itself
-			spi8(code & 0xff);
-
-			DisableIO();
-		}
-	}
-
-	if (core_type == CORE_TYPE_SHARPMZ)
-	{
-		uint32_t code = get_ps2_code(key);
-		if (code == NONE) return;
-
-		{
-			if (press > 1 && !use_ps2ctl) return;
-
-			spi_uio_cmd_cont(UIO_KEYBOARD);
-
-			// prepend extended code flag if required
-			if (code & EXT) spi8(0xe0);
-
-			// prepend break code if required
-			if (!press) spi8(0xf0);
-
 			// send code itself
 			spi8(code & 0xff);
 
@@ -4149,8 +4072,11 @@ void user_io_check_reset(unsigned short modifiers, char useKeys)
 
 void user_io_osd_key_enable(char on)
 {
+	on = !!on;
 	//printf("OSD is now %s\n", on ? "visible" : "invisible");
+	if (osd_is_visible != on) input_analog_triggers_resync(on);
 	osd_is_visible = on;
+
 	if (cfg.log_file_entry) MakeFile("/tmp/OSD_VISIBLE", on ? "1" : "0");
 	input_switch(-1);
 }

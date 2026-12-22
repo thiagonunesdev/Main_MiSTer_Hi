@@ -52,7 +52,52 @@ void p3do_poll()
 	}
 }
 
-static char buf[1024];
+static char buf[2048];
+
+static void p3do_get_save_without_disk(char *path)
+{
+	char *p1, *p2;
+
+	if ((p1 = strstr(path, "disc")) != 0 || (p1 = strstr(path, "Disc")) != 0 || (p1 = strstr(path, "DISC")) != 0 ||
+		(p1 = strstr(path, "disk")) != 0 || (p1 = strstr(path, "Disk")) != 0 || (p1 = strstr(path, "DISK")) != 0)
+	{
+		p2 = p1 + 4;
+
+		if (p1 > path && *(--p1) == '(') p1--;
+		if (p1 > path && *(--p1) == ' ') p1--;
+		if (*p2 == ' ') p2++;
+		if ((*p2 >= '0' && *p2 <= '9') || (*p2 >= 'a' && *p2 <= 'f') || (*p2 >= 'A' && *p2 <= 'F')) {
+			p2++;
+			if (*p2 == ')') p2++;
+			p1++;
+			strcpy(p1, p2);
+		}
+	}
+}
+
+// The 3DO OS keeps a file system in the NVRAM. A missing or empty save file is served as a blank
+// volume (p3do_fill_blanksave), but a file without the volume label (zero-filled or foreign) is
+// loaded as it is: the FZ-1 BIOS does not format it, and games then report the NVRAM as full.
+// Such a file gets the blank volume before it is mounted.
+static void p3do_format_save(const char *path)
+{
+	static uint8_t nvram[32 * 1024];
+	uint8_t blank[512];
+	fileTYPE f;
+
+	if (!FileOpen(&f, path, 1)) return;
+	int len = (f.size > 0 && f.size <= (int)sizeof(nvram)) ? FileReadAdv(&f, nvram, 7) : 0;
+	FileClose(&f);
+	if (len != 7) return;
+
+	p3do_fill_blanksave(blank, 0);
+	if (!memcmp(nvram, blank, 7)) return;
+
+	printf("3DO: %s holds no NVRAM volume, formatting it.\n", path);
+	memset(nvram, 0, sizeof(nvram));
+	memcpy(nvram, blank, sizeof(blank));
+	FileSave(path, nvram, sizeof(nvram));
+}
 
 static void p3do_mount_save(const char *filename)
 {
@@ -61,6 +106,8 @@ static void p3do_mount_save(const char *filename)
 	if (strlen(filename))
 	{
 		FileGenerateSavePath(filename, buf);
+		p3do_get_save_without_disk(buf);
+		p3do_format_save(buf);
 #ifdef P3DO_DEBUG
 		printf("Saturn save filename = %s\n", buf);
 #endif // P3DO_DEBUG
@@ -96,7 +143,7 @@ void p3do_set_image(int num, const char *filename)
 	p3docdd.Unload();
 	p3docdd.Reset();
 
-	int same_game = *filename && *last_dir && !strncmp(last_dir, filename, strlen(last_dir));
+	int same_game = 0;//*filename && *last_dir && !strncmp(last_dir, filename, strlen(last_dir));
 	strcpy(last_dir, filename);
 	char *p = strrchr(last_dir, '/');
 	if (p) *p = 0;
@@ -205,3 +252,14 @@ void p3do_fill_blanksave(uint8_t *buf, uint32_t lba)
 	}
 }
 
+
+char is_3do()
+{
+	static int is_3do_type = 0;
+	if (!is_3do_type)
+	{
+		is_3do_type = strcasecmp(user_io_get_core_name(1), "3DO") ? 2 : 1;
+		if (is_3do_type == 1) core_poll = p3do_poll;
+	}
+	return (is_3do_type == 1);
+}

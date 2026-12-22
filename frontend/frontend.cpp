@@ -663,7 +663,7 @@ int fe_active()
 	if (!video_get_fb_base() || video_get_fb_width() <= 0) return 0; // video is not up yet
 
 	fe_state = -1;
-	if (cfg.osd_rotate || !access(FE_DISABLE_FILE, F_OK) || !access(FE_CRASH_OFF, F_OK)) return 0;
+	if ((cfg.osd_rotate && cfg.osd_rotate != 3) || !access(FE_DISABLE_FILE, F_OK) || !access(FE_CRASH_OFF, F_OK)) return 0;
 	int ok = spi_uio_cmd_cont(UIO_SET_FBUF);
 	DisableIO();
 	if (!ok) { printf("Frontend: core has no framebuffer support, using the stock OSD\n"); return 0; }

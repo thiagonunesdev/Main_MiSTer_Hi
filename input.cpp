@@ -19,6 +19,7 @@
 #include <math.h>
 
 #include "input.h"
+#include "input_hotplug.h"
 #include "autofire.h"
 #include "user_io.h"
 #include "menu.h"
@@ -36,15 +37,17 @@
 #include "frame_timer.h"
 #include "scaler.h"
 #include "file_io.h"
+#include "wiimote_input.h"
+#include "wiimote_gyro.h"
 
-#define NUMDEV 30
 #define UINPUT_NAME "MiSTer virtual input"
 
 bool update_advanced_state(int devnum, uint16_t evcode, int evstate);
 
 char joy_bnames[NUMBUTTONS][32] = {};
 int  joy_bcount = 0;
-static struct pollfd pool[NUMDEV + 3];
+struct pollfd pool[NUMDEV + 3];
+static InputHotplug input_hotplug;
 int  xbe2_shift = 0;
 
 static bool gcdb_use_usb_bcd_device(uint16_t vid, uint16_t pid)
@@ -454,7 +457,7 @@ static const int ev2ps2[] =
 	0x61, //86  KEY_102ND
 	0x78, //87  KEY_F11
 	0x07, //88  KEY_F12
-	0x13, //89  KEY_RO
+	0x51, //89  KEY_RO
 	0x13, //90  KEY_KATAKANA
 	0x13, //91  KEY_HIRAGANA
 	0x64, //92  KEY_HENKAN
@@ -1430,109 +1433,9 @@ uint32_t get_key_mod()
 	return modifier & MODMASK;
 }
 
-enum QUIRK
-{
-	QUIRK_NONE = 0,
-	QUIRK_WIIMOTE,
-	QUIRK_DS3,
-	QUIRK_DS4,
-	QUIRK_DS4TOUCH,
-	QUIRK_MADCATZ360,
-	QUIRK_PDSP,
-	QUIRK_PDSP_ARCADE,
-	QUIRK_JAMMA,
-	QUIRK_JAMMA2,
-	QUIRK_MSSP,
-	QUIRK_TOUCHGUN,
-	QUIRK_VCS,
-	QUIRK_JOYCON,
-	QUIRK_LIGHTGUN_CRT,
-	QUIRK_LIGHTGUN,
-	QUIRK_LIGHTGUN_MOUSE,
-	QUIRK_WHEEL,
-	QUIRK_SHIFT,
-};
+#define FFB_CAP_AUTOC 0x80
 
-typedef struct
-{
-	uint16_t bustype, vid, pid, version, gcdb_version;
-	char     idstr[256];
-	char     mod;
-
-	uint8_t  led;
-	uint8_t  mouse;
-	uint8_t  axis_edge[256];
-	int8_t   axis_pos[256];
-
-	uint8_t  num;
-	uint8_t  has_map;
-	uint32_t map[NUMBUTTONS];
-	int      map_shown;
-
-	uint8_t  osd_combo;
-
-	uint8_t  has_mmap;
-	uint32_t mmap[NUMBUTTONS];
-	int      stick_l[2];
-	int      stick_r[2];
-
-	uint8_t  has_kbdmap;
-	uint8_t  kbdmap[256];
-
-	int32_t  guncal[4];
-
-	int      accx, accy;
-	int      startx, starty;
-	int      lastx, lasty;
-	int      quirk;
-
-	int      misc_flags;
-	int      paddle_val;
-	int      spinner_prev;
-	int      spinner_acc;
-	int      spinner_prediv;
-	int      spinner_dir;
-	int      spinner_accept;
-	int      old_btn;
-	int      ds_mouse_emu;
-
-	int      lightgun_req;
-	int      lightgun;
-
-	int      has_rumble;
-	int      rumble_en;
-	uint16_t last_rumble;
-	ff_effect rumble_effect;
-
-	int8_t   wh_steer;
-	int8_t   wh_accel;
-	int8_t   wh_brake;
-	int8_t   wh_clutch;
-	int8_t   wh_combo;
-	int8_t   wh_pedal_invert;
-
-	int      timeout;
-	char     mac[64];
-
-	int      bind;
-	uint32_t unique_hash;
-	char     devname[32];
-	char     id[80];
-	char     name[128];
-	char     sysfs[512];
-
-	int      ss_range[2];
-	int 	 max_cardinal[2];
-	float    max_range[2];
-
-	uint32_t deadzone;
-	advancedButtonMap advanced_map[ADVANCED_MAP_MAX];
-	advancedButtonState advanced_state[ADVANCED_MAP_MAX];
-	bool has_advanced_map;
-	uint16_t advanced_last_pressed_keycode;
-} devInput;
-
-static devInput input[NUMDEV] = {};
+devInput input[NUMDEV] = {};
 static devInput player_pad[NUMPLAYERS] = {};
 static devInput player_pdsp[NUMPLAYERS] = {};
 
@@ -1550,14 +1453,14 @@ int mwd = -1;
 static int set_watch()
 {
 	mwd = -1;
-	mfd = inotify_init1(IN_CLOEXEC);
+	mfd = inotify_init1(IN_CLOEXEC | IN_NONBLOCK);
 	if (mfd < 0)
 	{
 		printf("ERR: inotify_init");
 		return -1;
 	}
 
-	mwd = inotify_add_watch(mfd, "/dev/input", IN_MODIFY | IN_CREATE | IN_DELETE);
+	mwd = inotify_add_watch(mfd, "/dev/input", IN_CREATE | IN_DELETE | IN_MOVED_FROM | IN_MOVED_TO);
 
 	if (mwd < 0)
 	{
@@ -1573,64 +1476,29 @@ static int set_watch()
 
 static int check_devs()
 {
+	PROFILE_FUNCTION();
 	int result = 0;
-	int length, i = 0;
-	char buffer[BUF_LEN];
-	length = read(mfd, buffer, BUF_LEN);
-
+	alignas(struct inotify_event) char buffer[BUF_LEN];
+	int length = read(mfd, buffer, sizeof(buffer));
 	if (length < 0)
 	{
-		printf("ERR: read\n");
+		if (errno != EAGAIN && errno != EINTR) printf("ERR: input inotify read\n");
 		return 0;
 	}
 
-	while (i<length)
+	for (int i = 0; i < length;)
 	{
-		struct inotify_event *event = (struct inotify_event *) &buffer[i];
-		if (event->len)
+		const auto *event = reinterpret_cast<const struct inotify_event *>(&buffer[i]);
+		if (event->mask & IN_Q_OVERFLOW) result = 1;
+		// js nodes and by-id/by-path links are not opened by this input loop.
+		if (event->len && !(event->mask & IN_ISDIR) &&
+			(!strncmp(event->name, "event", 5) || !strncmp(event->name, "mouse", 5)))
 		{
-			if (event->mask & IN_CREATE)
-			{
-				result = 1;
-				if (event->mask & IN_ISDIR)
-				{
-					printf("The directory %s was created.\n", event->name);
-				}
-				else
-				{
-					printf("The file %s was created.\n", event->name);
-				}
-			}
-			else if (event->mask & IN_DELETE)
-			{
-				result = 1;
-				if (event->mask & IN_ISDIR)
-				{
-					printf("The directory %s was deleted.\n", event->name);
-				}
-				else
-				{
-					printf("The file %s was deleted.\n", event->name);
-				}
-			}
-			/*
-			else if ( event->mask & IN_MODIFY )
-			{
-				result = 1;
-				if ( event->mask & IN_ISDIR )
-				{
-					printf( "The directory %s was modified.\n", event->name );
-				}
-				else
-				{
-					printf( "The file %s was modified.\n", event->name );
-				}
-			}
-			*/
+			result = 1;
+			printf("Input device %s changed.\n", event->name);
 		}
 		i += EVENT_SIZE + event->len;
 	}
-
 	return result;
 }
 
@@ -1646,7 +1514,6 @@ static void INThandler(int code)
 	exit(0);
 }
 
-#define test_bit(bit, array)  (array [bit / 8] & (1 << (bit % 8)))
 
 
 static char has_led(int fd)
@@ -1688,237 +1555,33 @@ void sysled_enable(int en)
 	sysled_is_enabled = en;
 }
 
-#define JOYMAP_DIR  "inputs/"
-static int load_map(const char *name, void *pBuffer, int size)
-{
-	char path[256] = { JOYMAP_DIR };
-	strcat(path, name);
-	int ret = FileLoadConfig(path, pBuffer, size);
-	if (!ret) return FileLoadConfig(name, pBuffer, size);
-	return ret;
-}
-
-static void delete_map(const char *name)
-{
-	char path[256] = { JOYMAP_DIR };
-	strcat(path, name);
-	FileDeleteConfig(name);
-	FileDeleteConfig(path);
-}
-
-static int save_map(const char *name, void *pBuffer, int size)
-{
-	char path[256] = { JOYMAP_DIR };
-	strcat(path, name);
-	FileDeleteConfig(name);
-	return FileSaveConfig(path, pBuffer, size);
-}
-
-static int mapping = 0;
-static int mapping_button;
-static int mapping_dev = -1;
-static int mapping_type;
-static int mapping_count;
-static int mapping_clear;
-static int mapping_finish;
-static int mapping_set;
-
-
-static int mapping_current_key = 0;
-static int mapping_current_dev = -1;
-static advancedButtonMap *mapping_store = NULL;
-
-static uint32_t tmp_axis[4];
-static int tmp_axis_n = 0;
-
 static int grabbed = 1;
-
-static uint32_t osd_timer = 0;
-static uint32_t map_advance_timer = 0;
-
-void start_map_setting(int cnt, int set, advancedButtonMap *abm_store)
-{
-	mapping_current_key = 0;
-	mapping_current_dev = -1;
-
-	mapping_button = 0;
-	mapping = 1;
-	mapping_set = set;
-
-	if (abm_store)
-	{
-		mapping_type = 3;
-		mapping_store = abm_store;
-		mapping_dev = -1;
-		mapping_set = (cnt == 3) ? 1 : set;
-		if (cnt != 3)
-			memset((set == 1) ? abm_store->input_codes : abm_store->output_codes, 0, sizeof(abm_store->input_codes));
-		osd_timer = 0;
-		map_advance_timer = 0;
-	} else if (!mapping_set) {
-		mapping_dev = -1;
-		mapping_type = (cnt < 0) ? 3 : cnt ? 1 : 2;
-	}
-	mapping_count = cnt;
-	mapping_clear = 0;
-	mapping_finish = 0;
-	tmp_axis_n = 0;
-
-	if (mapping_type <= 1 && is_menu()) mapping_button = -6;
-	memset(tmp_axis, 0, sizeof(tmp_axis));
-
-	//un-stick the enter key
-	user_io_kbd(KEY_ENTER, 0);
-}
-
-advancedButtonMap *get_map_code_store()
-{
-	return mapping_store;
-}
-
-int get_map_count()
-{
-	return mapping_count;
-}
-
-int get_map_set()
-{
-	return mapping_set;
-}
-
-int get_map_button()
-{
-	return mapping_button;
-}
-
-int get_map_type()
-{
-	return mapping_type;
-}
-
-int get_map_clear()
-{
-	return mapping_clear;
-}
-
-int get_map_finish()
-{
-	return mapping_finish;
-}
-
-
-int get_map_dev()
-{
-	return mapping_dev;
-}
-
-
-int get_map_cancel()
-{
-	return (mapping && !is_menu() && osd_timer && CheckTimer(osd_timer));
-}
-
-int get_map_advance()
-{
-	return (mapping && !is_menu() && map_advance_timer && CheckTimer(map_advance_timer));
-}
-
-static char *get_unique_mapping(int dev, int force_unique = 0)
-{
-	uint32_t vidpid = (input[dev].vid << 16) | input[dev].pid;
-	static char str[128];
-
-	for (uint i = 0; i < cfg.controller_unique_mapping[0]; i++)
-	{
-		if (!cfg.controller_unique_mapping[i + 1]) break;
-		if (force_unique || cfg.controller_unique_mapping[i + 1] == 1 || cfg.controller_unique_mapping[i + 1] == vidpid)
-		{
-			sprintfz(str, "%s_%08x", input[dev].idstr, input[dev].unique_hash);
-			return str;
-		}
-	}
-
-	sprintfz(str, "%s", input[dev].idstr);
-	return str;
-}
-
-static char *get_map_name(int dev, int def)
-{
-	static char name[1024];
-	char *id = get_unique_mapping(dev);
-
-	if (def || is_menu()) sprintfz(name, "input_%s%s_v3.map", id, input[dev].mod ? "_m" : "");
-	else sprintfz(name, "%s_input_%s%s_v3.map", user_io_get_core_name(), id, input[dev].mod ? "_m" : "");
-	return name;
-}
-
-static char *get_jkmap_name(int dev)
-{
-	static char name[1024];
-	char *id = get_unique_mapping(dev);
-	sprintfz(name, "%s_input_%s_jk.map", user_io_get_core_name(), id);
-	return name;
-}
-
-static char *get_kbdmap_name(int dev)
-{
-	static char name[128];
-	char *id = get_unique_mapping(dev);
-
-	sprintfz(name, "kbd_%s.map", id);
-	return name;
-}
-
-void finish_map_setting(int dismiss)
-{
-	mapping = 0;
-	if (mapping_dev<0) return;
-
-	if (mapping_type == 3)
-	{
-		if (!dismiss) return;
-		if (mapping_count == 3)
-		{
-			input_advanced_clear(mapping_dev);
-			if (mapping_store) memset(mapping_store, 0, sizeof(advancedButtonMap));
-		} else if (mapping_store) {
-			memset(mapping_set == 2 ? mapping_store->output_codes : mapping_store->input_codes, 0, sizeof(mapping_store->input_codes));
-		}
-		return;
-	}
-
-	if (mapping_type == 2)
-	{
-		input[mapping_dev].has_kbdmap = 0;
-		if (dismiss) FileDeleteConfig(get_kbdmap_name(mapping_dev));
-		else FileSaveConfig(get_kbdmap_name(mapping_dev), &input[mapping_dev].kbdmap, sizeof(input[mapping_dev].kbdmap));
-	}
-	else
-	{
-		for (int i = 0; i < NUMDEV; i++)
-		{
-			input[i].has_map = 0;
-			input[i].has_mmap = 0;
-		}
-
-		if (!dismiss) save_map(get_map_name(mapping_dev, 0), &input[mapping_dev].map, sizeof(input[mapping_dev].map));
-		if (dismiss == 2) delete_map(get_map_name(mapping_dev, 0));
-	}
-}
 
 void input_lightgun_save(int idx, int32_t *cal)
 {
 	static char name[128];
-	sprintf(name, "%s_gun_cal_%04x_%04x_v2.cfg", user_io_get_core_name(), input[idx].vid, input[idx].pid);
+	sprintf(name, "%s_gun_cal_%04x_%04x_v%d.cfg", user_io_get_core_name(), input[idx].vid, input[idx].pid,
+		input[idx].quirk == QUIRK_WIIMOTE ? 3 : 2);
 	FileSaveConfig(name, cal, 4 * sizeof(int32_t));
-	memcpy(input[idx].guncal, cal, sizeof(input[idx].guncal));
+	// Buttons and IR tracking can use separate input nodes (e.g. Wiimote).
+	// Update every node sharing this calibration file so it takes effect immediately.
+	for (int i = 0; i < NUMDEV; i++)
+	{
+		if (input[i].vid == input[idx].vid && input[i].pid == input[idx].pid)
+		{
+			memcpy(input[i].guncal, cal, sizeof(input[i].guncal));
+			if (input[i].quirk == QUIRK_WIIMOTE) wiimote_input_calibration_saved(i);
+		}
+	}
 }
 
 static void input_lightgun_load(int idx)
 {
 	static char name[128];
-	sprintf(name, "%s_gun_cal_%04x_%04x_v2.cfg", user_io_get_core_name(), input[idx].vid, input[idx].pid);
-	FileLoadConfig(name, input[idx].guncal, 4 * sizeof(int32_t));
+	sprintf(name, "%s_gun_cal_%04x_%04x_v%d.cfg", user_io_get_core_name(), input[idx].vid, input[idx].pid,
+		input[idx].quirk == QUIRK_WIIMOTE ? 3 : 2);
+	if (input[idx].quirk == QUIRK_WIIMOTE) wiimote_input_load_calibration(idx, name);
+	else FileLoadConfig(name, input[idx].guncal, 4 * sizeof(int32_t));
 }
 
 int input_has_lightgun()
@@ -1932,21 +1595,6 @@ int input_has_lightgun()
 		if (input[i].quirk == QUIRK_LIGHTGUN_MOUSE) return 1;
 	}
 	return 0;
-}
-
-uint16_t get_map_vid()
-{
-	return (mapping && mapping_dev >= 0) ? input[mapping_dev].vid : 0;
-}
-
-uint16_t get_map_pid()
-{
-	return (mapping && mapping_dev >= 0) ? input[mapping_dev].pid : 0;
-}
-
-int has_default_map()
-{
-	return (mapping_dev >= 0) ? (input[mapping_dev].has_mmap == 1) : 0;
 }
 
 static char kr_fn_table[] =
@@ -2370,7 +2018,7 @@ static void joy_digital(int jnum, uint32_t mask, uint32_t code, char press, int 
 	if (num < NUMPLAYERS)
 	{
 		// autofire handler moved to helper function for clarity
-		if (handle_autofire_toggle(num, mask, code, press, bnum, dont_save)) {
+		if (num >= 0 && handle_autofire_toggle(num, mask, code, press, bnum, dont_save)) {
 			return;
 		}
 
@@ -2402,7 +2050,7 @@ static void joy_digital(int jnum, uint32_t mask, uint32_t code, char press, int 
 
 		// toggling autofire via OSD button consumes the "press" event of OSD but not the release event
 		// this suppresses that so toggling autofire on a button doesn't immediately disable the button
-		if (bnum == BTN_OSD && !press && osd_autofire_consumed[num]) {
+		if (bnum == BTN_OSD && !press && num >= 0 && osd_autofire_consumed[num]) {
 			osd_autofire_consumed[num] = false;
 			return;
 		}
@@ -2649,6 +2297,153 @@ static void joy_analog(int dev, int axis, int offset, int stick = 0)
 	}
 }
 
+static uint8_t analog_trigger_pos[NUMPLAYERS][2] = {};
+
+static int analog_triggers_resync_req = 0;
+
+void input_analog_triggers_resync(int suppress)
+{
+	if (!grabbed) suppress = 1;
+
+	for (int num = 0; num < NUMPLAYERS; num++)
+	{
+		const uint8_t l2 = suppress ? 0 : analog_trigger_pos[num][0];
+		const uint8_t r2 = suppress ? 0 : analog_trigger_pos[num][1];
+
+		user_io_analog_triggers(num, l2, r2);
+	}
+}
+
+static void reset_analog_triggers()
+{
+	memset(analog_trigger_pos, 0, sizeof(analog_trigger_pos));
+	input_analog_triggers_resync(0);
+}
+
+uint8_t normalize_analog_trigger(uint32_t map, int value, const input_absinfo *absinfo)
+{
+	if (!absinfo || absinfo->maximum <= absinfo->minimum)
+		return 0;
+
+	if (value < absinfo->minimum) value = absinfo->minimum;
+	if (value > absinfo->maximum) value = absinfo->maximum;
+
+	int64_t released = absinfo->minimum;
+	int64_t pressed = absinfo->maximum;
+
+	if (map & MAP_FLAG_CENTERED)
+	{
+		released = (released + pressed) / 2;
+		pressed = (map & MAP_FLAG_NEGATIVE) ? absinfo->minimum : absinfo->maximum;
+		if ((map & MAP_FLAG_NEGATIVE) ? value > released : value < released) return 0;
+		if (map & MAP_FLAG_INVERT)
+		{
+			const int64_t center = released;
+			released = pressed;
+			pressed = center;
+		}
+	}
+	else if (map & MAP_FLAG_NEGATIVE)
+	{
+		released = absinfo->maximum;
+		pressed = absinfo->minimum;
+	}
+
+	const int64_t denom = pressed - released;
+	if (!denom)
+		return 0;
+
+	const int64_t span = llabs(denom);
+	int64_t deadzone = span / 50;
+	if (deadzone < 5) deadzone = 5;
+	if (deadzone * 4 > span) deadzone = span / 4;
+
+	const int64_t travel = (value - released) * ((denom > 0) ? 1 : -1) - deadzone;
+	int64_t out = (travel * 255) / (span - 2 * deadzone);
+	if (out < 0) out = 0;
+	if (out > 255) out = 255;
+	return (uint8_t)out;
+}
+
+#define TRIGGER_PRESS_LEVEL   77
+#define TRIGGER_RELEASE_LEVEL 51
+
+static int is_8bitdo_menu_axis(int dev, uint16_t axis)
+{
+	return axis == 9 && input[dev].vid == 0x2dc8 && (input[dev].pid == 0x3100 || input[dev].pid == 0x3104);
+}
+
+static int axis_has_negative_binding(int dev, uint16_t axis)
+{
+	// Wheel axes (steering, pedals) give only the 'max' direction. Their stick slots
+	// are cleared when the map loads, but the stick tests of the joystick setup put
+	// them back for the rest of that setup: a released pedal then rests on its 'min'
+	// edge and holds a key that locks out every button and d-pad prompt.
+	if (input[dev].quirk == QUIRK_WHEEL) return 0;
+
+	for (int n = SYS_AXIS1_X; n <= SYS_AXIS2_Y; n++)
+		if (input[dev].mmap[n] && map_axis_code(input[dev].mmap[n]) == axis) return 1;
+
+	if (is_8bitdo_menu_axis(dev, axis)) return 0;
+
+	const uint32_t key = KEY_EMU + (axis << 1);
+	for (int n = 0; n < NUMBUTTONS; n++)
+	{
+		const uint32_t codes[] = { input[dev].map[n], input[dev].mmap[n] };
+		for (uint32_t code : codes)
+			if ((code & 0xFFFF) == key || (code >> 16) == key) return 1;
+	}
+	return 0;
+}
+
+static int trigger_axis_edge(int dev, uint16_t axis, int value, const input_absinfo *absinfo, uint8_t last_edge, uint8_t *edge)
+{
+	int is_trigger = 0;
+	*edge = 0;
+
+	for (int trigger = 0; trigger < 2; trigger++)
+	{
+		const uint32_t map = input[dev].mmap[SYS_AXIS_L2 + trigger];
+		if (!(map & MAP_FLAG_TRIGGER) || map_axis_code(map) != axis)
+			continue;
+
+		is_trigger = 1;
+		const uint16_t button = input[dev].mmap[SYS_BTN_L2 + trigger] & 0xFFFF;
+		const uint16_t key_min = KEY_EMU + (axis << 1);
+		const uint8_t pressed_edge = (button == key_min) ? 1 : (button == key_min + 1) ? 2 :
+			((map & MAP_FLAG_NEGATIVE) ? 1 : 2);
+		const uint8_t level = normalize_analog_trigger(map, value, absinfo);
+		if (level >= ((last_edge & pressed_edge) ? TRIGGER_RELEASE_LEVEL : TRIGGER_PRESS_LEVEL))
+			*edge |= pressed_edge;
+	}
+
+	return is_trigger;
+}
+
+static int joy_analog_triggers(int dev, int axis, int value, const input_absinfo *absinfo)
+{
+	if (!input[dev].num || input[dev].num > NUMPLAYERS)
+		return 0;
+
+	const int num = input[dev].num - 1;
+	int handled = 0;
+
+	for (int trigger = 0; trigger < 2; trigger++)
+	{
+		const uint32_t map = input[dev].mmap[SYS_AXIS_L2 + trigger];
+		if (!(map & MAP_FLAG_TRIGGER) || map_axis_code(map) != axis)
+			continue;
+
+		analog_trigger_pos[num][trigger] = normalize_analog_trigger(map, value, absinfo);
+		handled = 1;
+	}
+
+	if (handled && grabbed && !user_io_osd_is_visible())
+		user_io_analog_triggers(num, analog_trigger_pos[num][0], analog_trigger_pos[num][1]);
+
+	return handled;
+}
+
 static char* get_led_path(int dev, int add_id = 1)
 {
 	static char path[1024];
@@ -2699,6 +2494,61 @@ static int get_led(char *base, const char *led)
 	return 0;
 }
 
+static void set_lightbar(char *led_path, int r, int g, int b)
+{
+	static char path[1024];
+	snprintf(path, sizeof(path), "%s:red/brightness", led_path);
+	if (!access(path, F_OK))
+	{
+		set_led(led_path, ":blue", b);
+		set_led(led_path, ":green", g);
+		set_led(led_path, ":red", r);
+		return;
+	}
+
+	// mainline hid-playstation (as in the 6.18 kernel) names the lightbar after the input device:
+	// "inputN:rgb:indicator" (DualSense, multicolor) or "inputN:red/green/blue" (DualShock 4)
+	char dir[1024];
+	snprintf(dir, sizeof(dir), "%s", led_path);
+	char *slash = strrchr(dir, '/');
+	if (!slash) return;
+	*slash = 0;
+
+	DIR *d = opendir(dir);
+	if (!d) return;
+
+	struct dirent *de;
+	while ((de = readdir(d)))
+	{
+		char *suffix = strchr(de->d_name, ':');
+		if (!suffix) continue;
+
+		char base[1024];
+		snprintf(base, sizeof(base), "%s/%.*s", dir, (int)(suffix - de->d_name), de->d_name);
+		if (!strcmp(suffix, ":rgb:indicator"))
+		{
+			snprintf(path, sizeof(path), "%s/%s/multi_intensity", dir, de->d_name);
+			FILE* f = fopen(path, "w");
+			if (f)
+			{
+				fprintf(f, "%d %d %d", r, g, b);
+				fclose(f);
+			}
+			set_led(base, ":rgb:indicator", (r || g || b) ? 255 : 0);
+			break;
+		}
+
+		if (!strcmp(suffix, ":red"))
+		{
+			set_led(base, ":blue", b);
+			set_led(base, ":green", g);
+			set_led(base, ":red", r);
+			break;
+		}
+	}
+	closedir(d);
+}
+
 static void update_num_hw(int dev, int num)
 {
 	char *led_path;
@@ -2712,9 +2562,7 @@ static void update_num_hw(int dev, int num)
 			if (set_led(led_path, ":player_id", (num > 5) ? 0 : num))
 			{
 				//duslsense
-				set_led(led_path, ":blue", (num == 0) ? 128 : 64);
-				set_led(led_path, ":green", (num == 0) ? 128 : 64);
-				set_led(led_path, ":red", (num == 0) ? 128 : 0);
+				set_lightbar(led_path, (num == 0) ? 128 : 0, (num == 0) ? 128 : 64, (num == 0) ? 128 : 64);
 			}
 			else
 			{
@@ -2731,9 +2579,7 @@ static void update_num_hw(int dev, int num)
 					{ 0x00, 0x00, 0x00 }  // none
 				};
 
-				set_led(led_path, ":blue", color_code[num][2]);
-				set_led(led_path, ":green", color_code[num][1]);
-				set_led(led_path, ":red", color_code[num][0]);
+				set_lightbar(led_path, color_code[num][0], color_code[num][1], color_code[num][2]);
 			}
 		}
 	}
@@ -2768,11 +2614,12 @@ static void update_num_hw(int dev, int num)
 			led_path = get_led_path(dev);
 			if (led_path)
 			{
-				set_led(led_path, ":home", num ? 1 : 15);
-				set_led(led_path, ":player1", (num == 0 || num == 1 || num == 5));
-				set_led(led_path, ":player2", (num == 0 || num == 2 || num == 6));
-				set_led(led_path, ":player3", (num == 0 || num == 3));
-				set_led(led_path, ":player4", (num == 0 || num == 4 || num == 5 || num == 6));
+				// 5.15 names first, then the mainline hid-nintendo names used by 6.18
+				if (!set_led(led_path, ":home", num ? 1 : 15)) set_led(led_path, ":blue:player-5", num ? 1 : 15);
+				if (!set_led(led_path, ":player1", (num == 0 || num == 1 || num == 5))) set_led(led_path, ":green:player-1", (num == 0 || num == 1 || num == 5));
+				if (!set_led(led_path, ":player2", (num == 0 || num == 2 || num == 6))) set_led(led_path, ":green:player-2", (num == 0 || num == 2 || num == 6));
+				if (!set_led(led_path, ":player3", (num == 0 || num == 3))) set_led(led_path, ":green:player-3", (num == 0 || num == 3));
+				if (!set_led(led_path, ":player4", (num == 0 || num == 4 || num == 5 || num == 6))) set_led(led_path, ":green:player-4", (num == 0 || num == 4 || num == 5 || num == 6));
 			}
 
 			if (repeat && JOYCON_COMBINED(dev)) dev = input[dev].bind; else break;
@@ -2794,6 +2641,7 @@ void reset_players()
 	for (int i = 0; i < NUMPLAYERS; i++) {
 		clear_autofire(i);
 	}
+	reset_analog_triggers();
 	memset(player_pad, 0, sizeof(player_pad));
 	memset(player_pdsp, 0, sizeof(player_pdsp));
 }
@@ -2938,8 +2786,15 @@ static uint16_t def_mmap[] = {
 	0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 	0x0000, 0x0000, 0x013C, 0x0000, 0x013C, 0x0000, 0x0131, 0x0130,
 	0x0000, 0x0002, 0x0001, 0x0002, 0x0003, 0x0002, 0x0004, 0x0002,
-	0x0000, 0x0002, 0x0001, 0x0002, 0x0000, 0x0000, 0x0000, 0x0000
+	0x0000, 0x0002, 0x0001, 0x0002, 0x0000, 0x0000, 0x0000, 0x0000,
+	0x0000, 0x0000, 0x0000, 0x0000
 };
+
+static void apply_joycon_orientation(int dev, uint32_t *map, int loaded_saved_map)
+{
+	if (loaded_saved_map || input[dev].quirk != QUIRK_JOYCON) return;
+	for (int i = SYS_AXIS1_X; i <= SYS_AXIS_Y; i++) map[i] &= ~MAP_FLAG_INVERT;
+}
 
 static void assign_player(int dev, int num, int force = 0)
 {
@@ -2949,17 +2804,101 @@ static void assign_player(int dev, int num, int force = 0)
 	printf("Device %s %sassigned to player %d\n", input[dev].id, force ? "forcebly " : "", input[dev].num);
 }
 
+static int osd_combo_event(int dev, const input_event *ev, bool menu_event)
+{
+	const int old_combo = input[dev].osd_combo;
+	const uint32_t *mmap = input[dev].mmap;
+
+	if (ev->type == EV_KEY && osd_map_is_hold(mmap))
+	{
+		if (ev->code == mmap[SYS_BTN_OSD_2] && ev->value <= 1)
+		{
+			if (!ev->value && old_combo == 2 && input[dev].num && input[dev].num <= NUMPLAYERS)
+				osd_autofire_consumed[input[dev].num - 1] = false;
+			input[dev].osd_hold_timer = ev->value ? GetTimer(osd_map_hold_ms(mmap)) : 0;
+			input[dev].osd_combo = ev->value ? 2 : 0;
+		}
+		else if (ev->value == 1 && !menu_event)
+		{
+			input[dev].osd_hold_timer = 0;
+		}
+	}
+	else if (ev->type == EV_KEY)
+	{
+		if (ev->code == mmap[SYS_BTN_OSD_2])
+		{
+			if (ev->value) input[dev].osd_combo |= 2;
+			else input[dev].osd_combo &= ~2;
+		}
+
+		if (ev->code == mmap[SYS_BTN_OSD_1])
+		{
+			if (ev->value) input[dev].osd_combo |= 1;
+			else input[dev].osd_combo &= ~1;
+		}
+	}
+
+	if (old_combo != 3 && input[dev].osd_combo == 3) return 1;
+	if (old_combo == 3 && input[dev].osd_combo != 3) return 2;
+	return 0;
+}
+
+static int osd_hold_expired(int dev)
+{
+	if (!input[dev].osd_hold_timer || !CheckTimer(input[dev].osd_hold_timer)) return 0;
+	input[dev].osd_hold_timer = 0;
+	if (input[dev].osd_combo != 2 || !osd_map_is_hold(input[dev].mmap)) return 0;
+	input[dev].osd_combo = 3;
+	return 1;
+}
+
+#define OSD_HOLD_CLICK_MS 100
+
+static void osd_hold_poll()
+{
+	map_osd_hold_poll();
+	for (int dev = 0; dev < NUMDEV; dev++)
+	{
+		if (input[dev].osd_hold_release_at && CheckTimer(input[dev].osd_hold_release_at))
+		{
+			input[dev].osd_hold_release_at = 0;
+			joy_digital(input[dev].num, 0, 0, 0, BTN_OSD);
+		}
+
+		if (!osd_hold_expired(dev)) continue;
+
+		if (mapping)
+		{
+			mapping_osd_owned = 1;
+			if (!is_menu() && !(dev == mapping_dev && map_hold_action_for_key(dev, input[dev].mmap[SYS_BTN_OSD_2])))
+				osd_timer = mapping_type == 3 ? ((mapping_count < 3 || mapping_set == 1) ? GetTimer(5000) : 0) : 1;
+			continue;
+		}
+
+		input[dev].osd_combo = 0;
+		if (input[dev].lightgun_req && !user_io_osd_is_visible())
+		{
+			input[dev].lightgun = !input[dev].lightgun;
+			Info(input[dev].lightgun ? "Light Gun mode is ON" : "Light Gun mode is OFF");
+		}
+		else
+		{
+			joy_digital(input[dev].num, 0, 0, 1, BTN_OSD);
+			input[dev].osd_hold_release_at = GetTimer(OSD_HOLD_CLICK_MS);
+		}
+	}
+}
+
 static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int dev, bool menu_event)
 {
 	if (ev->type != EV_KEY && ev->type != EV_ABS && ev->type != EV_REL) return;
 	if (ev->type == EV_KEY && (!ev->code || ev->code == KEY_UNKNOWN)) return;
 
-	static uint16_t last_axis = 0;
-
 	int sub_dev = dev;
 
 	//check if device is a part of multifunctional device
 	if (!JOYCON_COMBINED(dev) && input[dev].bind >= 0) dev = input[dev].bind;
+	if (mapping && mapping_dev < 0) mapping_node = sub_dev;
 
 	if (ev->type == EV_KEY)
 	{
@@ -2981,7 +2920,7 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 		}
 	}
 
-	if (ev->type == EV_KEY && ev->code < 256 && !(mapping && mapping_type == 2))
+	if (ev->type == EV_KEY && ev->code < 256 && !(mapping && mapping_type == 2) && !input[dev].force_joy)
 	{
 		if (!input[dev].has_kbdmap)
 		{
@@ -2995,15 +2934,20 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 		if (input[dev].kbdmap[ev->code]) ev->code = input[dev].kbdmap[ev->code];
 	}
 
-	static int key_mapped = 0;
-
-	int map_skip = (ev->type == EV_KEY && mapping && ((ev->code == KEY_SPACE && mapping_type == 1) || ev->code == KEY_ALTERASE) && (mapping_dev >= 0 || mapping_button<0));
+	int map_skip = (ev->type == EV_KEY && mapping && ((ev->code == KEY_SPACE && mapping_type == 1) || ev->code == KEY_ALTERASE) && (mapping_dev >= 0 || mapping_button<0 || mapping_type <= 1));
 	int cancel   = (ev->type == EV_KEY && ev->code == KEY_ESC && !(mapping && mapping_type == 3 && mapping_button));
 	int enter    = (ev->type == EV_KEY && ev->code == KEY_ENTER && !(mapping && mapping_type == 3 && mapping_button));
+	int map_back = (ev->type == EV_KEY && ev->code == KEY_BACKSPACE && mapping && mapping_type == 1);
 	int origcode = ev->code;
+
+	if (map_confirm_event(dev, ev, menu_event)) return;
 
 	if (!input[dev].has_mmap)
 	{
+		input[dev].osd_hold_timer = 0;
+		input[dev].gcdb_mmap = 0;
+		memset(input[dev].right_directions, 0, sizeof(input[dev].right_directions));
+		input[dev].misc1 = 0;
 		if (input[dev].quirk == QUIRK_TOUCHGUN)
 		{
 			memset(input[dev].mmap, 0, sizeof(input[dev].mmap));
@@ -3014,18 +2958,58 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 		}
 		else if (input[dev].quirk != QUIRK_PDSP && input[dev].quirk != QUIRK_MSSP)
 		{
-			if (!load_map(get_map_name(dev, 1), &input[dev].mmap, sizeof(input[dev].mmap)))
+			char legacy_name[1024];
+			int loaded_saved_map = 0;
+			memset(input[dev].mmap, 0, sizeof(input[dev].mmap));
+			build_map_name(legacy_name, dev, 1, 3);
+			system_map_file saved_map = {};
+			const int file_size = load_map(get_map_name(dev, 1), NULL, 0);
+			const int saved_size = load_map(get_map_name(dev, 1), &saved_map, sizeof(saved_map));
+			if (saved_size)
 			{
-				if (!gcdb_map_for_controller(input[sub_dev].bustype, input[sub_dev].vid, input[sub_dev].pid, input[sub_dev].gcdb_version, pool[sub_dev].fd, input[dev].mmap))
+				memcpy(input[dev].mmap, saved_map.map, sizeof(input[dev].mmap));
+				const bool directions_only = saved_map.magic == RIGHT_DIRECTIONS_MAGIC &&
+					file_size == sizeof(saved_map) - sizeof(saved_map.misc1);
+				const bool has_misc1 = saved_map.magic == MISC1_MAGIC && file_size == sizeof(saved_map);
+				if (saved_size == file_size && (directions_only || has_misc1))
+				{
+					bool valid = true;
+					for (int direction = 0; direction < 4; direction++)
+						if (saved_map.directions[direction] > KEY_MAX) valid = false;
+					if (has_misc1 && saved_map.misc1 > KEY_MAX) valid = false;
+					if (valid)
+					{
+						memcpy(input[dev].right_directions, saved_map.directions, sizeof(saved_map.directions));
+						if (has_misc1) input[dev].misc1 = saved_map.misc1;
+					}
+				}
+				loaded_saved_map = 1;
+			}
+			else
+			{
+				if (load_map(legacy_name, &input[dev].mmap, sizeof(input[dev].mmap)))
+				{
+					loaded_saved_map = 1;
+					default_v3_stick(dev, pool[sub_dev].fd, input[dev].mmap);
+				}
+				else if (gcdb_map_for_controller(input[sub_dev].bustype, input[sub_dev].vid, input[sub_dev].pid, input[sub_dev].gcdb_version, pool[sub_dev].fd, input[dev].mmap, input[dev].right_directions, &input[dev].misc1))
+				{
+					input[dev].gcdb_mmap = 1;
+				}
+				else
 				{
 					memset(input[dev].mmap, 0, sizeof(input[dev].mmap));
 					memcpy(input[dev].mmap, def_mmap, sizeof(def_mmap));
 					//input[dev].has_mmap++;
 				}
-			} else {
-				gcdb_show_string_for_ctrl_map(input[sub_dev].bustype, input[sub_dev].vid, input[sub_dev].pid, input[sub_dev].gcdb_version, pool[sub_dev].fd, input[sub_dev].name, input[dev].mmap);
 			}
-			if (!input[dev].mmap[SYS_BTN_OSD_KTGL + 2]) input[dev].mmap[SYS_BTN_OSD_KTGL + 2] = input[dev].mmap[SYS_BTN_OSD_KTGL + 1];
+			osd_map_fill_second(input[dev].mmap);
+			if (loaded_saved_map)
+			{
+				gcdb_show_string_for_ctrl_map(input[sub_dev].bustype, input[sub_dev].vid, input[sub_dev].pid, input[sub_dev].gcdb_version, pool[sub_dev].fd, input[sub_dev].name, input[dev].mmap, input[dev].right_directions, input[dev].misc1);
+			}
+
+			apply_joycon_orientation(dev, input[dev].mmap, loaded_saved_map);
 
 			if (input[dev].quirk == QUIRK_WHEEL)
 			{
@@ -3037,28 +3021,40 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 				input[dev].mmap[SYS_AXIS1_Y] = -1;
 				input[dev].mmap[SYS_AXIS2_X] = -1;
 				input[dev].mmap[SYS_AXIS2_Y] = -1;
+				const int8_t wheel_axes[] = { input[dev].wh_steer, input[dev].wh_accel, input[dev].wh_brake, input[dev].wh_clutch, input[dev].wh_combo };
+				for (int i = SYS_BTN_L2; i <= SYS_BTN_R2; i++)
+					for (int n = 0; n < (int)sizeof(wheel_axes); n++)
+						if (wheel_axes[n] >= 0 && map_entry_uses_axis(input[dev].mmap[i], wheel_axes[n])) input[dev].mmap[i] = 0;
+				input[dev].mmap[SYS_AXIS_L2] = 0;
+				input[dev].mmap[SYS_AXIS_R2] = 0;
 			}
 			else
 			{
-				if (input[dev].mmap[SYS_AXIS_X] == input[dev].mmap[SYS_AXIS1_X])
+				// "Stick 1: Tilt RIGHT/DOWN" skipped while defining the buttons: fall back to stick 1
+				// (as gamecontroller_db.cpp does), otherwise 0 == 0 matches the unmapped stick 2 slots
+				// and the Y axis ends up on the right stick.
+				if (!input[dev].mmap[SYS_AXIS_X]) input[dev].mmap[SYS_AXIS_X] = input[dev].mmap[SYS_AXIS1_X];
+				if (!input[dev].mmap[SYS_AXIS_Y]) input[dev].mmap[SYS_AXIS_Y] = input[dev].mmap[SYS_AXIS1_Y];
+
+				if ((input[dev].mmap[SYS_AXIS_X] & MAP_FLAG_ANALOG) && input[dev].mmap[SYS_AXIS_X] == input[dev].mmap[SYS_AXIS1_X])
 				{
 					input[dev].stick_l[0] = SYS_AXIS1_X;
-					if ((input[dev].mmap[SYS_AXIS2_X] >> 16) == 2) input[dev].stick_r[0] = SYS_AXIS2_X;
+					if (input[dev].mmap[SYS_AXIS2_X] & MAP_FLAG_ANALOG) input[dev].stick_r[0] = SYS_AXIS2_X;
 				}
-				if (input[dev].mmap[SYS_AXIS_Y] == input[dev].mmap[SYS_AXIS1_Y])
+				if ((input[dev].mmap[SYS_AXIS_Y] & MAP_FLAG_ANALOG) && input[dev].mmap[SYS_AXIS_Y] == input[dev].mmap[SYS_AXIS1_Y])
 				{
 					input[dev].stick_l[1] = SYS_AXIS1_Y;
-					if ((input[dev].mmap[SYS_AXIS2_Y] >> 16) == 2) input[dev].stick_r[1] = SYS_AXIS2_Y;
+					if (input[dev].mmap[SYS_AXIS2_Y] & MAP_FLAG_ANALOG) input[dev].stick_r[1] = SYS_AXIS2_Y;
 				}
-				if (input[dev].mmap[SYS_AXIS_X] == input[dev].mmap[SYS_AXIS2_X])
+				if ((input[dev].mmap[SYS_AXIS_X] & MAP_FLAG_ANALOG) && input[dev].mmap[SYS_AXIS_X] == input[dev].mmap[SYS_AXIS2_X])
 				{
 					input[dev].stick_l[0] = SYS_AXIS2_X;
-					if ((input[dev].mmap[SYS_AXIS1_X] >> 16) == 2) input[dev].stick_r[0] = SYS_AXIS1_X;
+					if (input[dev].mmap[SYS_AXIS1_X] & MAP_FLAG_ANALOG) input[dev].stick_r[0] = SYS_AXIS1_X;
 				}
-				if (input[dev].mmap[SYS_AXIS_Y] == input[dev].mmap[SYS_AXIS2_Y])
+				if ((input[dev].mmap[SYS_AXIS_Y] & MAP_FLAG_ANALOG) && input[dev].mmap[SYS_AXIS_Y] == input[dev].mmap[SYS_AXIS2_Y])
 				{
 					input[dev].stick_l[1] = SYS_AXIS2_Y;
-					if ((input[dev].mmap[SYS_AXIS1_Y] >> 16) == 2) input[dev].stick_r[1] = SYS_AXIS1_Y;
+					if (input[dev].mmap[SYS_AXIS1_Y] & MAP_FLAG_ANALOG) input[dev].stick_r[1] = SYS_AXIS1_Y;
 				}
 			}
 		}
@@ -3072,22 +3068,30 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 			memset(input[dev].map, 0, sizeof(input[dev].map));
 			input[dev].map[map_paddle_btn()] = 0x120;
 		}
-		else if (!load_map(get_map_name(dev, 0), &input[dev].map, sizeof(input[dev].map)))
+		else
 		{
+			char legacy_name[1024];
 			memset(input[dev].map, 0, sizeof(input[dev].map));
-			if (!is_menu())
+			build_map_name(legacy_name, dev, 0, 3);
+			if (!load_map(get_map_name(dev, 0), &input[dev].map, sizeof(input[dev].map)))
 			{
-				if (input[dev].has_mmap == 1)
+				if (!load_map(legacy_name, &input[dev].map, sizeof(input[dev].map)))
 				{
-					// not defined try to guess the mapping
-					map_joystick(input[dev].map, input[dev].mmap);
-				}
-				else
-				{
+					if (!is_menu())
+					{
+						if (input[dev].has_mmap == 1)
+						{
+							// not defined try to guess the mapping
+							map_joystick(input[dev].map, input[dev].mmap, input[dev].right_directions, input[dev].misc1);
+						}
+						else
+						{
+							input[dev].has_map++;
+						}
+					}
 					input[dev].has_map++;
 				}
 			}
-			input[dev].has_map++;
 		}
 		input[dev].has_map++;
 	}
@@ -3098,16 +3102,29 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 		input[dev].has_advanced_map = true;
 	}
 
+	const bool misc1_event = ev->type == EV_KEY && input[dev].misc1 && ev->code == input[dev].misc1;
 	if (!input[dev].num)
 	{
 		bool assign_btn = ((input[dev].quirk == QUIRK_PDSP || input[dev].quirk == QUIRK_MSSP) && (ev->type == EV_REL || ev->type == EV_KEY));
 		assign_btn |= (input[dev].quirk == QUIRK_LIGHTGUN_MOUSE && ev->type == EV_KEY && ev->value == 1 && ev->code == BTN_MOUSE);
+		assign_btn |= input[dev].force_joy && !menu_event;
+		assign_btn |= misc1_event && ev->value >= 1;
 
 		if (!assign_btn && ev->type == EV_KEY && ev->value >= 1 && ev->code >= 256)
 		{
 			for (int i = SYS_BTN_RIGHT; i <= SYS_BTN_START; i++)
 			{
 				if (ev->code == input[dev].mmap[i]) assign_btn = 1;
+			}
+
+			for (int i = SYS_BTN_L2; !assign_btn && i <= SYS_BTN_R3; i++)
+			{
+				if (ev->code == input[dev].mmap[i]) assign_btn = 1;
+			}
+
+			for (int i = 0; !assign_btn && i < 4; i++)
+			{
+				if (ev->code == input[dev].right_directions[i]) assign_btn = 1;
 			}
 		}
 
@@ -3188,32 +3205,23 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 		}
 	}
 
-	int old_combo = input[dev].osd_combo;
-
-	if (ev->type == EV_KEY)
+	int osd_event = osd_combo_event(dev, ev, menu_event);
+	if (osd_event == 1)
 	{
-		if (ev->code == input[dev].mmap[SYS_BTN_OSD_KTGL + 2])
+		if (mapping && !is_menu())
 		{
-			if (ev->value) input[dev].osd_combo |= 2;
-			else input[dev].osd_combo &= ~2;
-		}
-
-		if (ev->code == input[dev].mmap[SYS_BTN_OSD_KTGL + 1])
-		{
-			if (ev->value) input[dev].osd_combo |= 1;
-			else input[dev].osd_combo &= ~1;
+			osd_timer = mapping_type == 3 ? ((mapping_count < 3 || mapping_set == 1) ? GetTimer(5000) : 0) : GetTimer(1000);
+			mapping_osd_owned = 1;
 		}
 	}
+	else if (osd_event == 2)
+	{
+		if (mapping && !is_menu() && !mapping_osd_owned && mapping_type < 2)
+		{
+			joy_digital(input[dev].num, 0, 0, 0, BTN_OSD);
+			return;
+		}
 
-	int osd_event = 0;
-	if (old_combo != 3 && input[dev].osd_combo == 3)
-	{
-		osd_event = 1;
-		if (mapping && !is_menu()) osd_timer = mapping_type == 3 ? ((mapping_count < 3 || mapping_set == 1) ? GetTimer(5000) : 0) : GetTimer(1000);
-	}
-	else if (old_combo == 3 && input[dev].osd_combo != 3)
-	{
-		osd_event = 2;
 		if (mapping && !is_menu())
 		{
 			if (CheckTimer(osd_timer))
@@ -3229,6 +3237,7 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 			}
 		}
 		osd_timer = 0;
+		mapping_osd_owned = 0;
 	}
 
 
@@ -3236,378 +3245,29 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 
 	if (mapping && mapping_type == 3 && ev->type == EV_KEY)
 	{
-		bool jkm_can_intr = mapping_count == 3 && mapping_button <= 1 && mapping_set == 1;
-		if (mapping_dev < 0) mapping_dev = dev;
-		if (ev->value == 1 && ev->code == KEY_ENTER) map_skip = 1;
-		if (map_skip && jkm_can_intr)
-			mapping_finish = 1;
-
-		if (jkm_can_intr
-			  && (ev->code == (input[mapping_dev].mmap[SYS_BTN_MENU_FUNC] & 0xFFFF) || ev->code == KEY_F12))
-					map_advance_timer = ev->value ? (ev->code == KEY_F12) ? 1 : GetTimer(5000) : 0;
-
-		if (ev->value == 1)
-		{
-			uint16_t *code_store = mapping_set ==  1 ? mapping_store->input_codes : mapping_store->output_codes;
-			code_store[mapping_button++] = ev->code;
-			mapping_current_dev = mapping_dev;
-			if (mapping_button == sizeof(mapping_store->input_codes)/sizeof(mapping_store->input_codes[0])) //Don't overflow, just keep replacing the last entry
-				mapping_button--;
-			if (mapping_button > 1)
-				osd_timer = map_advance_timer = 0;
-		} else if (ev->value == 0 && mapping_button > 0) {
-			if (ev->code == KEY_ESC && (jkm_can_intr || (mapping_count < 3 && mapping_button <= 1)))
-			{
-				osd_timer = 1;
-				return;
-			}
-
-			if (mapping_count == 3)
-			{
-				mapping_set++;
-				mapping_button = 0;
-				if (mapping_set > 2)
-				{
-					mapping_set = 1;
-					input_advanced_save_entry(mapping_store, mapping_dev);
-					memset(mapping_store, 0, sizeof(advancedButtonMap));
-				}
-			} else {
-				mapping_finish = 1;
-			}
-			osd_timer = 0;
-		}
+		map_advanced_key(ev, dev, map_skip);
 		return;
 	}
 
-	if (mapping && (mapping_dev >= 0 || ev->value)
+	if (mapping && !menu_event && (mapping_dev >= 0 || ev->value)
 		&& !((mapping_type < 2 || !mapping_button) && (cancel || enter))
+		&& !map_back
 		&& input[dev].quirk != QUIRK_PDSP
 		&& input[dev].quirk != QUIRK_MSSP)
 	{
-		int idx = 0;
 		osdbtn = 0;
-
-		if (is_menu())
-		{
-			spi_uio_cmd(UIO_KEYBOARD); //ping the Menu core to wakeup
-			osd_event = 0;
-		}
-
-		// paddle axis - skip from mapping
-		if ((ev->type == EV_ABS || ev->type == EV_REL) && (ev->code == 7 || ev->code == 8) && input[dev].quirk != QUIRK_WHEEL) return;
-
-		// protection against joysticks generating 2 codes per button
-		if (ev->type == EV_KEY && !(is_menu() && mapping < 2 && mapping_button == SYS_BTN_OSD_KTGL) && !map_skip)
-		{
-			if (!mapping_current_key)
-			{
-				if (ev->value == 1)
-				{
-					mapping_current_key = ev->code;
-					mapping_current_dev = dev;
-				}
-				else return;
-			}
-			else
-			{
-				if (ev->value == 0 && mapping_current_key == ev->code && mapping_current_dev == dev)
-				{
-					mapping_current_key = 0;
-				}
-				else return;
-			}
-		}
-
-		if (map_skip) mapping_current_key = 0;
-
-		if (ev->type == EV_KEY && mapping_button>=0 && !osd_event)
-		{
-			if (mapping_type == 2) // keyboard remap
-			{
-				if (ev->code < 256)
-				{
-					if (!mapping_button)
-					{
-						if (ev->value == 1)
-						{
-							if (mapping_dev < 0)
-							{
-								mapping_dev = dev;
-								mapping_button = 0;
-							}
-
-							if (!mapping_button) mapping_button = ev->code;
-							mapping_current_dev = mapping_dev;
-						}
-					}
-					else
-					{
-						if (ev->value == 0 && mapping_dev >= 0 && mapping_button != ev->code)
-						{
-							input[mapping_dev].kbdmap[mapping_button] = ev->code;
-							mapping_button = 0;
-						}
-					}
-				}
-				return;
-			}
-			else
-			{
-				int clear = (ev->code == KEY_F12 || ev->code == KEY_MENU || ev->code == KEY_HOMEPAGE) && !is_menu();
-				if (ev->value == 1 && mapping_dev < 0 && !clear)
-				{
-					mapping_dev = dev;
-					mapping_type = (ev->code >= 256) ? 1 : 0;
-					key_mapped = 0;
-					memset(input[mapping_dev].map, 0, sizeof(input[mapping_dev].map));
-				}
-
-				mapping_clear = 0;
-				if (mapping_dev >= 0 && !map_skip && (mapping_dev == dev || clear) && mapping_button < (is_menu() ? (mapping_type ? SYS_BTN_CNT_ESC + 1 : SYS_BTN_OSD_KTGL + 1) : mapping_count))
-				{
-					if (ev->value == 1 && !key_mapped)
-					{
-						if (is_menu())
-						{
-							if (mapping_dev == dev && !(!mapping_button && last_axis && ((ev->code == last_axis) || (ev->code == last_axis + 1))))
-							{
-								if (!mapping_button) memset(input[dev].map, 0, sizeof(input[dev].map));
-								input[dev].osd_combo = 0;
-
-								int found = 0;
-								if (mapping_button < SYS_BTN_CNT_OK)
-								{
-									for (int i = (mapping_button >= BUTTON_DPAD_COUNT) ? BUTTON_DPAD_COUNT : 0; i < mapping_button; i++) if (input[dev].map[i] == ev->code) found = 1;
-								}
-
-								if (!found || (mapping_button == SYS_BTN_OSD_KTGL && mapping_type))
-								{
-									if (mapping_button == SYS_BTN_CNT_OK) input[dev].map[SYS_BTN_MENU_FUNC] = ev->code & 0xFFFF;
-									else if (mapping_button == SYS_BTN_CNT_ESC) input[dev].map[SYS_BTN_MENU_FUNC] = (ev->code << 16) | input[dev].map[SYS_BTN_MENU_FUNC];
-									else if (mapping_button == SYS_BTN_OSD_KTGL)
-									{
-										input[dev].map[SYS_BTN_OSD_KTGL + mapping_type] = ev->code;
-										input[dev].map[SYS_BTN_OSD_KTGL + 2] = input[dev].map[SYS_BTN_OSD_KTGL + 1];
-										mapping_current_key = 0; // allow 2 buttons to be pressed
-									}
-									else input[dev].map[mapping_button] = ev->code;
-
-									key_mapped = ev->code;
-
-									//check if analog stick has been used for mouse
-									if (mapping_button == BUTTON_DPAD_COUNT + 1 || mapping_button == BUTTON_DPAD_COUNT + 3)
-									{
-										if (input[dev].map[mapping_button] >= KEY_EMU &&
-											input[dev].map[mapping_button - 1] >= KEY_EMU &&
-											(input[dev].map[mapping_button - 1] - input[dev].map[mapping_button] == 1) && // same axis
-											absinfo)
-										{
-											input[dev].map[SYS_AXIS_MX + (mapping_button - (BUTTON_DPAD_COUNT + 1)) / 2] = ((input[dev].map[mapping_button] - KEY_EMU) / 2) | 0x20000;
-										}
-									}
-								}
-							}
-						}
-						else
-						{
-							if (clear)
-							{
-								memset(input[mapping_dev].map, 0, sizeof(input[mapping_dev].map));
-								mapping_button = 0;
-								mapping_clear = 1;
-							}
-							else
-							{
-								if (!mapping_button)
-								{
-									for (uint i = 0; i < sizeof(input[0].map) / sizeof(input[0].map[0]); i++)
-									{
-										input[dev].map[i] &= mapping_set ? 0x0000FFFF : 0xFFFF0000;
-									}
-								}
-
-								int found = 0;
-								for (int i = 0; i < mapping_button; i++)
-								{
-									if (mapping_set && (input[dev].map[i] >> 16) == ev->code) found = 1;
-									if (!mapping_set && (input[dev].map[i] & 0xFFFF) == ev->code) found = 1;
-								}
-
-								if (!found)
-								{
-									if (mapping_set) input[dev].map[mapping_button] = (input[dev].map[mapping_button] & 0xFFFF) | (ev->code << 16);
-									else input[dev].map[mapping_button] = (input[dev].map[mapping_button] & 0xFFFF0000) | ev->code;
-									key_mapped = ev->code;
-								}
-							}
-						}
-					}
-					//combo for osd button
-					if (ev->value == 1 && key_mapped && key_mapped != ev->code && is_menu() && mapping_button == SYS_BTN_OSD_KTGL && mapping_type)
-					{
-						input[dev].map[SYS_BTN_OSD_KTGL + 2] = ev->code;
-						printf("Set combo: %x + %x\n", input[dev].map[SYS_BTN_OSD_KTGL + 1], input[dev].map[SYS_BTN_OSD_KTGL + 2]);
-					}
-					else if(mapping_dev == dev && ev->value == 0 && key_mapped == ev->code)
-					{
-						mapping_button++;
-						key_mapped = 0;
-					}
-
-					if(!ev->value && mapping_dev == dev && ((ev->code == last_axis) || (ev->code == last_axis+1)))
-					{
-						last_axis = 0;
-					}
-				}
-			}
-		}
-		else if (is_menu())
-		{
-			//Define min-0-max analogs
-			switch (mapping_button)
-			{
-				case 23: idx = SYS_AXIS_X;  break;
-				case 24: idx = SYS_AXIS_Y;  break;
-				case -4: idx = SYS_AXIS1_X; break;
-				case -3: idx = SYS_AXIS1_Y; break;
-				case -2: idx = SYS_AXIS2_X; break;
-				case -1: idx = SYS_AXIS2_Y; break;
-			}
-
-			if (mapping_dev == dev || (mapping_dev < 0 && mapping_button < 0))
-			{
-				int max = 0; // , min = 0;
-
-				if (ev->type == EV_ABS)
-				{
-					int threshold = (absinfo->maximum - absinfo->minimum) / 5;
-
-					max = (ev->value >= (absinfo->maximum - threshold));
-					//min = (ev->value <= (absinfo->minimum + threshold));
-					//printf("threshold=%d, min=%d, max=%d\n", threshold, min, max);
-				}
-
-				//check DPAD horz
-				if (mapping_button == -6)
-				{
-					last_axis = 0;
-					if (ev->type == EV_ABS && max)
-					{
-						if (mapping_dev < 0) mapping_dev = dev;
-						mapping_type = 1;
-
-						if (absinfo->maximum > 2)
-						{
-							tmp_axis[tmp_axis_n++] = ev->code | 0x20000;
-							mapping_button++;
-						}
-						else
-						{
-							//Standard DPAD event
-							mapping_button += 2;
-						}
-					}
-					else if (ev->type == EV_KEY && ev->value == 1)
-					{
-						//DPAD uses simple button events
-						if (!map_skip)
-						{
-							mapping_button += 2;
-							if (mapping_dev < 0) mapping_dev = dev;
-							if (ev->code < 256)
-							{
-								// keyboard, skip stick 1/2
-								mapping_button += 4;
-								mapping_type = 0;
-							}
-						}
-					}
-				}
-				//check DPAD vert
-				else if (mapping_button == -5)
-				{
-					if (ev->type == EV_ABS && max && absinfo->maximum > 1 && ev->code != (tmp_axis[0] & 0xFFFF))
-					{
-						tmp_axis[tmp_axis_n++] = ev->code | 0x20000;
-						mapping_button++;
-					}
-				}
-				//Sticks
-				else if (ev->type == EV_ABS && idx)
-				{
-					if (mapping_dev < 0) mapping_dev = dev;
-
-					if (idx && max && absinfo->maximum > 2)
-					{
-						if (mapping_button < 0)
-						{
-							int found = 0;
-							for (int i = 0; i < tmp_axis_n; i++) if (ev->code == (tmp_axis[i] & 0xFFFF)) found = 1;
-							if (!found)
-							{
-								mapping_type = 1;
-								tmp_axis[tmp_axis_n++] = ev->code | 0x20000;
-								//if (min) tmp_axis[idx - AXIS1_X] |= 0x10000;
-								mapping_button++;
-								if (tmp_axis_n >= 4) mapping_button = 0;
-								last_axis = KEY_EMU + (ev->code << 1);
-							}
-						}
-						else
-						{
-							if (idx == SYS_AXIS_X || ev->code != (input[dev].map[idx - 1] & 0xFFFF))
-							{
-								input[dev].map[idx] = ev->code | 0x20000;
-								//if (min) input[dev].map[idx] |= 0x10000;
-								mapping_button++;
-							}
-						}
-					}
-				}
-			}
-		}
-
-		while (mapping_type <= 1 && mapping_button < mapping_count)
-		{
-			if (map_skip)
-			{
-				if (map_skip == 2 || ev->value == 1)
-				{
-					if (mapping_dev >= 0)
-					{
-						if (idx) input[mapping_dev].map[idx] = 0;
-						else if (mapping_button > 0)
-						{
-							if (!is_menu()) input[mapping_dev].map[mapping_button] &= mapping_set ? 0x0000FFFF : 0xFFFF0000;
-						}
-					}
-					last_axis = 0;
-					mapping_button++;
-					if (mapping_button < 0 && (mapping_button & 1)) mapping_button++;
-				}
-			}
-
-			map_skip = 0;
-			if (mapping_button >= 4 && !is_menu() && !strcmp(joy_bnames[mapping_button - 4], "-")) map_skip = 2;
-			if (!map_skip) break;
-		}
-
-		if (is_menu() && mapping_type <= 1 && mapping_dev >= 0)
-		{
-			memcpy(&input[mapping_dev].mmap[SYS_AXIS1_X], tmp_axis, sizeof(tmp_axis));
-			memcpy(&input[mapping_dev].map[SYS_AXIS1_X], tmp_axis, sizeof(tmp_axis));
-		}
+		map_input_event(ev, absinfo, dev, map_skip, osd_event);
 	}
 	else
 	{
-		key_mapped = 0;
+		mapping_key_mapped = 0;
 		switch (ev->type)
 		{
 		case EV_KEY:
 
 			//joystick buttons, digital directions
-			if (ev->code >= 256)
+			if (ev->code >= 256 || (!(mapping && cancel) && input[dev].misc1 && ev->code == input[dev].misc1) ||
+				(input[dev].force_joy && !menu_event))
 			{
 				if (input[dev].lightgun_req && !user_io_osd_is_visible())
 				{
@@ -3702,16 +3362,14 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 						{
 							if (input[dev].mmap[SYS_AXIS_X])
 							{
-								uint16_t key = KEY_EMU + ((uint16_t)input[dev].mmap[SYS_AXIS_X] * 2);
-								if (ev->code == (key + 1)) joy_digital(0, 1 << 0, 0, ev->value, 0);
-								if (ev->code == key) joy_digital(0, 1 << 1, 0, ev->value, 1);
+								const int direction = menu_axis_direction(input[dev].mmap[SYS_AXIS_X], ev->code);
+								if (direction >= 0) joy_digital(0, 1 << direction, 0, ev->value, direction);
 							}
 
 							if (input[dev].mmap[SYS_AXIS_Y])
 							{
-								uint16_t key = KEY_EMU + ((uint16_t)input[dev].mmap[SYS_AXIS_Y] * 2);
-								if (ev->code == (key + 1)) joy_digital(0, 1 << 2, 0, ev->value, 2);
-								if (ev->code == key) joy_digital(0, 1 << 3, 0, ev->value, 3);
+								const int direction = menu_axis_direction(input[dev].mmap[SYS_AXIS_Y], ev->code);
+								if (direction >= 0) joy_digital(0, 1 << (direction + 2), 0, ev->value, direction + 2);
 							}
 						}
 					}
@@ -3757,10 +3415,10 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 						input[dev].has_map = 1;
 					}
 
-					for (uint i = 0; i < BTN_NUM; i++)
+					for (uint i = 0; i < BTN_NUM && i < 32; i++)
 					{
 						if (ev->code == (input[dev].map[i] & 0xFFFF) || ev->code == (input[dev].map[i] >> 16)) {
-							if (ev->value <= 1) joy_digital(input[dev].num, 1 << i, origcode, ev->value, i, (ev->code == input[dev].mmap[SYS_BTN_OSD_KTGL + 1] || ev->code == input[dev].mmap[SYS_BTN_OSD_KTGL + 2]));
+							if (ev->value <= 1) joy_digital(input[dev].num, 1u << i, origcode, ev->value, i, osd_map_has_code(input[dev].mmap, ev->code));
 						}
 					}
 
@@ -3816,11 +3474,11 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 				{
 					if (!kbd_toggle)
 					{
-						for (uint i = 0; i < BTN_NUM; i++)
+						for (uint i = 0; i < BTN_NUM && i < 32; i++)
 						{
 							if (ev->code == (uint16_t)input[dev].map[i])
 							{
-								if (ev->value <= 1) joy_digital((user_io_get_kbdemu() == EMU_JOY0) ? 1 : 2, 1 << i, origcode, ev->value, i);
+								if (ev->value <= 1) joy_digital((user_io_get_kbdemu() == EMU_JOY0) ? 1 : 2, 1u << i, origcode, ev->value, i);
 								return;
 							}
 						}
@@ -3907,30 +3565,45 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 
 		//analog joystick
 		case EV_ABS:
-			if (!user_io_osd_is_visible())
+			if (user_io_osd_is_visible())
 			{
 				int value = ev->value;
 				if (ev->value < absinfo->minimum) value = absinfo->minimum;
 				else if (ev->value > absinfo->maximum) value = absinfo->maximum;
 
+				joy_analog_triggers(dev, ev->code, value, absinfo);
+				break;
+			}
+
+			{
+				int value = ev->value;
+				if (ev->value < absinfo->minimum) value = absinfo->minimum;
+				else if (ev->value > absinfo->maximum) value = absinfo->maximum;
+
+				if (joy_analog_triggers(dev, ev->code, value, absinfo))
+					break;
+
 				if (ev->code == 8 && input[dev].quirk != QUIRK_WHEEL)
 				{
 					if (input[dev].num && input[dev].num <= NUMPLAYERS)
 					{
-						value -= absinfo->minimum;
-						value = (value * 255) / (absinfo->maximum - absinfo->minimum);
+						value = (int)((((int64_t)value - absinfo->minimum) * 255) / ((int64_t)absinfo->maximum - absinfo->minimum));
 						user_io_l_analog_joystick(((input[dev].num - 1) << 4) | 0xF, value, 0);
 					}
 					break;
 				}
 
-				int hrange = (absinfo->maximum - absinfo->minimum) / 2;
+				const int64_t hrange = ((int64_t)absinfo->maximum - absinfo->minimum) / 2;
 
 				// normalize to -range/2...+range/2
-				value -= (absinfo->minimum + absinfo->maximum) / 2;
+				const int64_t centred = value - ((int64_t)absinfo->minimum + absinfo->maximum) / 2;
 
 				int range = is_psx() ? 128 : 127;
-				value = (value * range) / hrange;
+
+				if (hrange == 0)
+					value = (int)((centred * range));
+				else
+					value = (int)((centred * range) / hrange);
 
 				// final check to eliminate additive error
 				if (value < -range) value = -range;
@@ -3942,14 +3615,14 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 				if (ev->code == (input[dev].mmap[SYS_AXIS_MX] & 0xFFFF) && mouse_emu)
 				{
 					mouse_emu_x = 0;
-					if (value < -1 || value > 1) mouse_emu_x = value;
+					if (value < -1 || value > 1) mouse_emu_x = map_axis_offset(input[dev].mmap[SYS_AXIS_MX], value);
 					mouse_emu_x /= 12;
 					return;
 				}
 				else if (ev->code == (input[dev].mmap[SYS_AXIS_MY] & 0xFFFF) && mouse_emu)
 				{
 					mouse_emu_y = 0;
-					if (value < -1 || value > 1) mouse_emu_y = value;
+					if (value < -1 || value > 1) mouse_emu_y = map_axis_offset(input[dev].mmap[SYS_AXIS_MY], value);
 					mouse_emu_y /= 12;
 					return;
 				}
@@ -3960,7 +3633,7 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 
 					if (input[dev].quirk == QUIRK_WHEEL)
 					{
-						int wh_value = ((127 * (ev->value - absinfo->minimum)) / (absinfo->maximum - absinfo->minimum)) - 127;
+						int wh_value = (int)((127 * ((int64_t)ev->value - absinfo->minimum)) / ((int64_t)absinfo->maximum - absinfo->minimum)) - 127;
 						if (input[dev].wh_pedal_invert > 0) {
 							// invert pedal values range for wheel setups that require it
 							wh_value = ~(wh_value + 127);
@@ -4006,21 +3679,21 @@ static void input_cb(struct input_event *ev, struct input_absinfo *absinfo, int 
 					else
 					{
 						int offset = (value < -1 || value > 1) ? value : 0;
-						if (input[dev].stick_l[0] && ev->code == (uint16_t)input[dev].mmap[input[dev].stick_l[0]])
+						if (input[dev].stick_l[0] && ev->code == map_axis_code(input[dev].mmap[input[dev].stick_l[0]]))
 						{
-							joy_analog(dev, 0, offset, 0);
+							joy_analog(dev, 0, map_axis_offset(input[dev].mmap[input[dev].stick_l[0]], offset), 0);
 						}
-						else if (input[dev].stick_l[1] && ev->code == (uint16_t)input[dev].mmap[input[dev].stick_l[1]])
+						else if (input[dev].stick_l[1] && ev->code == map_axis_code(input[dev].mmap[input[dev].stick_l[1]]))
 						{
-							joy_analog(dev, 1, offset, 0);
+							joy_analog(dev, 1, map_axis_offset(input[dev].mmap[input[dev].stick_l[1]], offset), 0);
 						}
-						else if (input[dev].stick_r[0] && ev->code == (uint16_t)input[dev].mmap[input[dev].stick_r[0]])
+						else if (input[dev].stick_r[0] && ev->code == map_axis_code(input[dev].mmap[input[dev].stick_r[0]]))
 						{
-							joy_analog(dev, 0, offset, 1);
+							joy_analog(dev, 0, map_axis_offset(input[dev].mmap[input[dev].stick_r[0]], offset), 1);
 						}
-						else if (input[dev].stick_r[1] && ev->code == (uint16_t)input[dev].mmap[input[dev].stick_r[1]])
+						else if (input[dev].stick_r[1] && ev->code == map_axis_code(input[dev].mmap[input[dev].stick_r[1]]))
 						{
-							joy_analog(dev, 1, offset, 1);
+							joy_analog(dev, 1, map_axis_offset(input[dev].mmap[input[dev].stick_r[1]], offset), 1);
 						}
 					}
 				}
@@ -4055,6 +3728,12 @@ void send_map_cmd(int key)
 		ev.value = 1;
 		input_cb(&ev, 0, mapping_dev);
 	}
+	else if (mapping && key == KEY_ALTERASE && mapping_type <= 1 && mapping_button < mapping_count)
+	{
+		advance_map_button();
+		prepare_mapping_trigger_capture();
+		if (is_menu() && !menu_mouse_map && mapping_button < 0) record_menu_tmp_axis_stage();
+	}
 }
 
 #define CMD_FIFO "/dev/MiSTer_cmd"
@@ -4063,11 +3742,14 @@ void send_map_cmd(int key)
 // add sequential suffixes for non-merged devices
 void make_unique(uint16_t vid, uint16_t pid, int type)
 {
-	int cnt = 0;
 	int lastmin = -1;
 	int min;
+	char base_id[NUMDEV][sizeof(input[0].id)];
+	bool done[NUMDEV] = {};
 
 	printf("make_unique(%04X,%04X,%d)\n", vid, pid, type);
+
+	for (int i = 0; i < NUMDEV; i++) strcpy(base_id[i], input[i].id);
 
 	while(1)
 	{
@@ -4093,7 +3775,15 @@ void make_unique(uint16_t vid, uint16_t pid, int type)
 		if (idx < 0) break;
 
 		lastmin = min;
-		sprintf(input[idx].id + strlen(input[idx].id), "/%d", cnt++);
+
+		int cnt = 0;
+		for (int i = 0; i < NUMDEV; i++)
+		{
+			if (done[i] && !strcmp(base_id[i], base_id[idx])) cnt++;
+		}
+
+		done[idx] = true;
+		sprintf(input[idx].id + strlen(input[idx].id), "/%d", cnt);
 	}
 }
 
@@ -4184,6 +3874,7 @@ void mergedevs()
 	make_unique(0x16D0, 0x127E, 1);  // Reflex Adapt to USB
 	make_unique(0x16D0, 0x1460, 1);  // Reflex Adapt Classic2USB
 	make_unique(0x1209, 0x595A, 1);  // RetroZord adapter
+	make_unique(0x303A, 0x83F7, 1);  // USB SuperSNAC Adapter
 
 	if (cfg.no_merge_vid)
 	{
@@ -4834,8 +4525,10 @@ int process_joycon(int dev, input_event *ev, input_absinfo *absinfo)
 			printf("Close all devices.\n");
 			for (int i = 0; i < NUMDEV; i++) if (pool[i].fd >= 0)
 			{
+				input_hotplug.forget(pool[i].fd);
 				ioctl(pool[i].fd, EVIOCGRAB, 0);
 				close(pool[i].fd);
+				pool[i].fd = -1;
 			}
 			update_num_hw(l, 7);
 			update_num_hw(r, 7);
@@ -4963,6 +4656,9 @@ static void setup_wheels()
 			input[i].wh_combo = -1;
 			// invert pedal values range (if >0)
 			input[i].wh_pedal_invert = -1;
+			// default centring set up here: 0 - none, 1 - FF_AUTOCENTER, 2 - FF_SPRING effect
+			input[i].wh_centre = 0;
+			input[i].wh_spring_id = -1;
 
 			// Logitech Wheels
 			if (input[i].vid == 0x046d)
@@ -5006,6 +4702,7 @@ static void setup_wheels()
 					ie.code = FF_AUTOCENTER;
 					ie.value = 0xFFFFUL * cfg.wheel_force / 100;
 					write(pool[i].fd, &ie, sizeof(ie));
+					input[i].wh_centre = 1;
 
 					set_wheel_range(i, cfg.wheel_range);
 				}
@@ -5053,6 +4750,8 @@ static void setup_wheels()
 						play_ev.code = fef.id;
 						play_ev.value = 1;
 						write(pool[i].fd, (const void *)&play_ev, sizeof(play_ev));
+						input[i].wh_centre = 2;
+						input[i].wh_spring_id = fef.id;
 					}
 
 					set_wheel_range(i, cfg.wheel_range);
@@ -5080,6 +4779,7 @@ static void setup_wheels()
 					ie.code = FF_AUTOCENTER;
 					ie.value = 0xFFFFUL * cfg.wheel_force / 100;
 					write(pool[i].fd, &ie, sizeof(ie));
+					input[i].wh_centre = 1;
 
 					set_wheel_range(i, cfg.wheel_range);
 				}
@@ -5107,6 +4807,23 @@ static void setup_wheels()
 				}
 			}
 
+			// HORI Wheels
+			else if (input[i].vid == 0x0f0d)
+			{
+				switch (input[i].pid)
+				{
+				case 0x015d: // FFB Racing Wheel (PC mode)
+					input[i].wh_steer = 0;
+					input[i].wh_accel = 1;
+					input[i].wh_brake = 2;
+					input[i].wh_clutch = 5;
+					// pedals go from minimum (released) to maximum (pressed)
+					input[i].wh_pedal_invert = 1;
+					input[i].quirk = QUIRK_WHEEL;
+					break;
+				}
+			}
+
 			//Namco NeGcon via Arduino, RetroZord or Reflex Adapt
 			else if (((input[i].vid == 0x2341 || (input[i].vid == 0x1209 && input[i].pid == 0x595A)) && strstr(input[i].name, "RZordPsWheel")) ||
 					 (input[i].vid == 0x16D0 && input[i].pid == 0x127E && strstr(input[i].name, "ReflexPSWheel")))
@@ -5120,15 +4837,277 @@ static void setup_wheels()
 	}
 }
 
+// Core-driven force feedback.
+//
+// UIO_GET_FFB | (player << 8) answers with a header word, then three data words:
+//   hdr: [15:8] 0xFB - present; any other value means the core has no FFB channel
+//        [7:0]  flags: bit 0 - active, bit 1 - core provides the centring spring
+//   w1:  signed constant force, -32768..32767, positive pushes the wheel right
+//   w2:  [15:8] spring, [7:0] damper     (0..255)
+//   w3:  [15:8] friction, [7:0] vibration (0..255)
+//
+// A core without the channel (or with it inactive) leaves the device exactly as
+// setup_wheels() left it. All strengths are scaled by wheel_force.
+//
+// Main asks a few times after the core starts whether it has the channel, and
+// polls only a core that answered, so other cores cost nothing.
+
+#define FFB_MAGIC      0xFB
+#define FFB_F_ACTIVE   0x01
+#define FFB_F_CENTRE   0x02
+#define FFB_INTERVAL   8      // ms between reads, so at most 125 updates/s per effect
+#define FFB_VIB_PERIOD 50     // ms, sine period of the vibration effect
+#define FFB_DIR_RIGHT  0xC000 // with a positive level this pushes the wheel right
+
+struct ffb_req
+{
+	uint8_t flags;
+	int16_t constant;
+	uint8_t spring, damper, friction, vib;
+};
+
+static int ffb_read(int player, ffb_req *req)
+{
+	uint16_t hdr = spi_uio_cmd_cont(UIO_GET_FFB | (player << 8));
+	if ((hdr >> 8) != FFB_MAGIC)
+	{
+		DisableIO();
+		return 0;
+	}
+
+	req->flags = (uint8_t)hdr;
+	req->constant = (int16_t)spi_w(0);
+	uint16_t w = spi_w(0);
+	req->spring = w >> 8;
+	req->damper = (uint8_t)w;
+	w = spi_w(0);
+	req->friction = w >> 8;
+	req->vib = (uint8_t)w;
+	DisableIO();
+	return 1;
+}
+
+static void ffb_autocentre(int dev, int value)
+{
+	struct input_event ie = {};
+	ie.type = EV_FF;
+	ie.code = FF_AUTOCENTER;
+	ie.value = value;
+	write(pool[dev].fd, &ie, sizeof(ie));
+}
+
+static void ffb_play(int dev, int id, int on)
+{
+	struct input_event ie = {};
+	ie.type = EV_FF;
+	ie.code = id;
+	ie.value = on;
+	write(pool[dev].fd, &ie, sizeof(ie));
+}
+
+// switch the centring that setup_wheels() applied
+static void ffb_default_centre(int dev, int on)
+{
+	if (input[dev].wh_centre == 1) ffb_autocentre(dev, on ? 0xFFFFUL * cfg.wheel_force / 100 : 0);
+	else if (input[dev].wh_centre == 2 && input[dev].wh_spring_id >= 0) ffb_play(dev, input[dev].wh_spring_id, on);
+}
+
+// val: constant level (signed) for FFB_CONST, otherwise 0..0x7FFF strength
+static void ffb_update(int dev, int slot, int32_t val)
+{
+	uint8_t bit = 1 << slot;
+	if (!(input[dev].ffb_caps & bit)) return;
+	if (val == input[dev].ffb_val[slot]) return;
+	input[dev].ffb_val[slot] = val;
+
+	if (!val)
+	{
+		if (input[dev].ffb_playing & bit) ffb_play(dev, input[dev].ffb_effect[slot].id, 0);
+		input[dev].ffb_playing &= ~bit;
+		return;
+	}
+
+	ff_effect *e = &input[dev].ffb_effect[slot];
+	if (!(input[dev].ffb_loaded & bit))
+	{
+		memset(e, 0, sizeof(*e));
+		e->id = -1;
+	}
+
+	e->direction = FFB_DIR_RIGHT;
+	e->replay.length = 0; // infinite, until stopped
+	e->replay.delay = 0;
+
+	switch (slot)
+	{
+	case FFB_CONST:
+		e->type = FF_CONSTANT;
+		e->u.constant.level = (int16_t)val;
+		break;
+
+	case FFB_VIB:
+		e->type = FF_PERIODIC;
+		e->u.periodic.waveform = FF_SINE;
+		e->u.periodic.period = FFB_VIB_PERIOD;
+		e->u.periodic.magnitude = (int16_t)val;
+		break;
+
+	default:
+		e->type = (slot == FFB_SPRING) ? FF_SPRING : (slot == FFB_DAMPER) ? FF_DAMPER : FF_FRICTION;
+		// The spring pulls with its full strength a short way off centre, as arcade
+		// drive boards do: steepest slope, the strength as the limit.
+		for (int k = 0; k < 2; k++)
+		{
+			int16_t coeff = (slot == FFB_SPRING) ? 0x7FFF : (int16_t)val;
+			e->u.condition[k].right_coeff = coeff;
+			e->u.condition[k].left_coeff = coeff;
+			e->u.condition[k].right_saturation = (uint16_t)(val * 2);
+			e->u.condition[k].left_saturation = (uint16_t)(val * 2);
+			e->u.condition[k].deadband = 0;
+			e->u.condition[k].center = 0;
+		}
+		break;
+	}
+
+	if (ioctl(pool[dev].fd, EVIOCSFF, e) < 0)
+	{
+		printf("FFB: upload of effect %d failed on %s: %s\n", slot, input[dev].devname, strerror(errno));
+		if (!(input[dev].ffb_loaded & bit)) input[dev].ffb_caps &= ~bit; // don't retry an effect the device refuses
+		return;
+	}
+
+	input[dev].ffb_loaded |= bit;
+	if (!(input[dev].ffb_playing & bit))
+	{
+		ffb_play(dev, e->id, 1);
+		input[dev].ffb_playing |= bit;
+	}
+}
+
+static void ffb_release(int dev)
+{
+	for (int slot = 0; slot < FFB_NUM; slot++)
+	{
+		if (input[dev].ffb_loaded & (1 << slot)) ioctl(pool[dev].fd, EVIOCRMFF, input[dev].ffb_effect[slot].id);
+		input[dev].ffb_val[slot] = 0;
+	}
+	input[dev].ffb_loaded = 0;
+	input[dev].ffb_playing = 0;
+
+	if (input[dev].ffb_autoc >= 0 && input[dev].wh_centre != 1) ffb_autocentre(dev, 0);
+	input[dev].ffb_autoc = -1;
+	if (input[dev].ffb_flags & FFB_F_CENTRE) ffb_default_centre(dev, 1);
+
+	input[dev].ffb_flags = 0;
+	input[dev].ffb_on = 0;
+	printf("FFB: released %s\n", input[dev].devname);
+}
+
+static void ffb_apply(int dev, const ffb_req *req)
+{
+	if (!req || !(req->flags & FFB_F_ACTIVE))
+	{
+		if (input[dev].ffb_on) ffb_release(dev);
+		return;
+	}
+
+	if (!input[dev].ffb_on)
+	{
+		input[dev].ffb_on = 1;
+		input[dev].ffb_flags = 0;
+		printf("FFB: core drives %s\n", input[dev].devname);
+	}
+
+	int centre = req->flags & FFB_F_CENTRE;
+	if (centre != (input[dev].ffb_flags & FFB_F_CENTRE))
+	{
+		ffb_default_centre(dev, !centre);
+		if (!centre)
+		{
+			ffb_update(dev, FFB_SPRING, 0);
+			if (input[dev].ffb_autoc >= 0 && input[dev].wh_centre != 1) ffb_autocentre(dev, 0);
+			input[dev].ffb_autoc = -1;
+		}
+	}
+	input[dev].ffb_flags = req->flags;
+
+	int32_t force = cfg.wheel_force;
+	if (force > 100) force = 100;
+
+	ffb_update(dev, FFB_CONST, (int32_t)req->constant * force / 100);
+
+	if (centre)
+	{
+		int32_t spring = (int32_t)req->spring * 0x7FFF / 255 * force / 100;
+		if (input[dev].ffb_caps & (1 << FFB_SPRING)) ffb_update(dev, FFB_SPRING, spring);
+		else if ((input[dev].ffb_caps & FFB_CAP_AUTOC) && input[dev].ffb_autoc != spring * 2)
+		{
+			// no spring effect on this device: use its built-in autocentre instead
+			input[dev].ffb_autoc = spring * 2;
+			ffb_autocentre(dev, spring * 2);
+		}
+	}
+
+	ffb_update(dev, FFB_DAMPER, (int32_t)req->damper * 0x7FFF / 255 * force / 100);
+	ffb_update(dev, FFB_FRICTION, (int32_t)req->friction * 0x7FFF / 255 * force / 100);
+	ffb_update(dev, FFB_VIB, (int32_t)req->vib * 0x7FFF / 255 * force / 100);
+}
+
+// asked once per core: hps_io with FFB=1 answers from the first request
+static int ffb_present()
+{
+	static int present = -1;
+	if (present < 0) present = (spi_uio_cmd(UIO_GET_FFB) >> 8) == FFB_MAGIC;
+	return present;
+}
+
+static void ffb_poll()
+{
+	if (!ffb_present()) return;
+
+	static uint32_t timer = 0;
+	if (timer && !CheckTimer(timer)) return;
+	timer = GetTimer(FFB_INTERVAL);
+
+	ffb_req req[NUMPLAYERS];
+	int8_t state[NUMPLAYERS];
+	memset(state, -1, sizeof(state));
+
+	for (int i = 0; i < NUMDEV; i++)
+	{
+		if (!input[i].has_ffb || pool[i].fd < 0) continue;
+
+		int dev = i;
+		if (input[i].bind >= 0) dev = input[i].bind;
+		int player = input[dev].num - 1;
+
+		if (player < 0 || player >= NUMPLAYERS)
+		{
+			ffb_apply(i, NULL);
+			continue;
+		}
+
+		if (state[player] < 0) state[player] = ffb_read(player, &req[player]);
+		ffb_apply(i, state[player] ? &req[player] : NULL);
+	}
+}
+
 int input_test(int getchar)
 {
 	PROFILE_FUNCTION();
 	static char cur_leds = 0;
-	static int state = 0;
+	enum { INPUT_INIT, INPUT_SCAN, INPUT_ACTIVE, INPUT_CONFIGURE, INPUT_ACTIVATE };
+	static int state = INPUT_INIT;
 	struct input_absinfo absinfo;
 	struct input_event ev;
 	static uint32_t timeout = 0;
 	static int stick_debug = 0;
+	static uint32_t hotplug_timer = 0;
+	static struct pollfd prepared_pool[NUMDEV];
+	static std::vector<int> prepared_fds;
+	static std::vector<int> auxiliary_fds;
+	static std::vector<int> failed_fds;
+	static bool prepared_grab = false;
 
 	if (touch_rel && CheckTimer(touch_rel))
 	{
@@ -5137,7 +5116,7 @@ int input_test(int getchar)
 		mouse_btn_req();
 	}
 
-	if (state == 0)
+	if (state == INPUT_INIT)
 	{
 		input_uinp_setup();
 		memset(pool, -1, sizeof(pool));
@@ -5155,18 +5134,54 @@ int input_test(int getchar)
 		pool[NUMDEV + 2].fd = open(LED_MONITOR, O_RDONLY | O_CLOEXEC);
 		pool[NUMDEV + 2].events = POLLPRI;
 
-		state++;
+		state = INPUT_SCAN;
 	}
 
-	if (state == 1)
+	if (state == INPUT_SCAN)
 	{
+		PROFILE_SCOPE("input devices: start scan");
+		// Mapping setup resets effect IDs. Reopen force-feedback descriptors on
+		// the worker so the kernel frees their old effects before we recreate them.
+		std::vector<int> reopen = failed_fds;
+		for (int i = 0; i < NUMDEV; i++)
+			if (pool[i].fd >= 0 && (input[i].has_rumble || input[i].has_ffb || input[i].quirk == QUIRK_WHEEL))
+				reopen.push_back(pool[i].fd);
+		if (!input_hotplug.scan(reopen)) return 0;
+		failed_fds.clear();
+		// Descriptors belong to the worker until scan and activation complete.
+		for (int i = 0; i < NUMDEV; i++) pool[i] = {-1, 0, 0};
+		state = INPUT_CONFIGURE;
+		return 0;
+	}
+
+	if (state == INPUT_ACTIVATE)
+	{
+		if (!input_hotplug.ready()) return 0;
+		bool grab = (grabbed | user_io_osd_is_visible()) != 0;
+		if (grab != prepared_grab)
+		{
+			prepared_grab = grab;
+			input_hotplug.activate(prepared_fds, grab, auxiliary_fds);
+			return 0;
+		}
+		memcpy(pool, prepared_pool, sizeof(prepared_pool));
+		state = INPUT_ACTIVE;
+	}
+
+	if (state == INPUT_CONFIGURE && !input_hotplug.ready()) return 0;
+	if (state == INPUT_CONFIGURE)
+	{
+		PROFILE_SCOPE("input devices: configure");
+		invalidate_map_setting();
 		timeout = 0;
-		printf("Open up to %d input devices.\n", NUMDEV);
+		printf("Configure up to %d input devices.\n", NUMDEV);
 		for (int i = 0; i < NUMDEV; i++)
 		{
 			pool[i].fd = -1;
 			pool[i].events = 0;
 		}
+
+		reset_analog_triggers();
 
 		// clear button reference counts and key states
 		memset(key_states, 0, sizeof(key_states));
@@ -5175,26 +5190,28 @@ int input_test(int getchar)
 		}
 
 		memset(input, 0, sizeof(input));
+		wiimote_input_reset();
+		auxiliary_fds.clear();
+
+		clear_mapping_current_input();
+		clear_mapping_osd_hold_capture();
+		clear_mapping_trigger_capture();
 
 		int n = 0;
-		DIR *d = opendir("/dev/input");
-		if (d)
 		{
-			struct dirent *de;
-			while ((de = readdir(d)))
+			for (const auto &device : input_hotplug.devices())
 			{
-				if (!strncmp(de->d_name, "event", 5) || !strncmp(de->d_name, "mouse", 5))
+				if (n < NUMDEV)
 				{
 					memset(&input[n], 0, sizeof(input[n]));
-					sprintf(input[n].devname, "/dev/input/%s", de->d_name);
-					int fd = open(input[n].devname, O_RDWR | O_CLOEXEC);
-					//printf("open(%s): %d\n", input[n].devname, fd);
+					snprintf(input[n].devname, sizeof(input[n].devname), "%s", device.path.c_str());
+					int fd = device.fd;
 
-					if (fd > 0)
+					if (fd >= 0)
 					{
 						pool[n].fd = fd;
 						pool[n].events = POLLIN;
-						input[n].mouse = !strncmp(de->d_name, "mouse", 5);
+						input[n].mouse = !strncmp(strrchr(input[n].devname, '/') + 1, "mouse", 5);
 
 						char uniq[32] = {};
 						if (!input[n].mouse)
@@ -5216,8 +5233,6 @@ int input_test(int getchar)
 						//skip our virtual device
 						if (!strcmp(input[n].name, UINPUT_NAME))
 						{
-							close(pool[n].fd);
-
 							pool[n].fd = -1;
 							continue;
 						}
@@ -5237,6 +5252,17 @@ int input_test(int getchar)
 									if (test_bit(FF_RUMBLE, ff_features)) {
 										input[n].rumble_effect.id = -1;
 										input[n].has_rumble = true;
+									}
+
+									if (test_bit(FF_CONSTANT, ff_features)) {
+										input[n].has_ffb = true;
+										input[n].ffb_autoc = -1;
+										input[n].ffb_caps = 1 << FFB_CONST;
+										if (test_bit(FF_SPRING, ff_features)) input[n].ffb_caps |= 1 << FFB_SPRING;
+										if (test_bit(FF_DAMPER, ff_features)) input[n].ffb_caps |= 1 << FFB_DAMPER;
+										if (test_bit(FF_FRICTION, ff_features)) input[n].ffb_caps |= 1 << FFB_FRICTION;
+										if (test_bit(FF_PERIODIC, ff_features) && test_bit(FF_SINE, ff_features)) input[n].ffb_caps |= 1 << FFB_VIB;
+										if (test_bit(FF_AUTOCENTER, ff_features)) input[n].ffb_caps |= FFB_CAP_AUTOC;
 									}
 								}
 							}
@@ -5277,7 +5303,6 @@ int input_test(int getchar)
 							if (strcasestr(input[n].name, "Motion"))
 							{
 								// don't use Accelerometer
-								close(pool[n].fd);
 								pool[n].fd = -1;
 								continue;
 							}
@@ -5303,15 +5328,19 @@ int input_test(int getchar)
 						{
 							if (strcasestr(input[n].name, "Accelerometer"))
 							{
-								// don't use Accelerometer
-								close(pool[n].fd);
+								// Keep gravity sensing separate from controller mapping.
+								// Retain the worker-owned sensor without polling/grabbing it.
+								if (wiimote_input_add_accelerometer(pool[n].fd, uniq))
+									auxiliary_fds.push_back(pool[n].fd);
 								pool[n].fd = -1;
 								continue;
 							}
 							else if (strcasestr(input[n].name, "Motion Plus"))
 							{
-								// don't use Accelerometer
-								close(pool[n].fd);
+								// Motion Plus is used automatically when present.
+								// The module borrows it; rejected sensors close on activation.
+								if (wiimote_gyro_add(pool[n].fd, uniq))
+									auxiliary_fds.push_back(pool[n].fd);
 								pool[n].fd = -1;
 								continue;
 							}
@@ -5319,19 +5348,30 @@ int input_test(int getchar)
 							{
 								input[n].quirk = QUIRK_WIIMOTE;
 								input[n].guncal[0] = 0;
-								input[n].guncal[1] = 767;
+								input[n].guncal[1] = 65535;
 								input[n].guncal[2] = 1;
-								input[n].guncal[3] = 1023;
+								input[n].guncal[3] = 65535;
 								input_lightgun_load(n);
+								wiimote_input_init(n);
 							}
 						}
 
 						if (input[n].vid == 0x057e)
 						{
-							if (strstr(input[n].name, " IMU"))
+							if (strstr(input[n].name, " IMU") || strstr(input[n].name, "(IMU)"))
 							{
 								// don't use Accelerometer
-								close(pool[n].fd);
+								pool[n].fd = -1;
+								continue;
+							}
+						}
+
+						// Drop all accelerometer/gyroscope devices by checking for the kernel flag, e.g. hid-steam
+						if (!input[n].mouse)
+						{
+							unsigned char props[INPUT_PROP_CNT / 8 + 1] = {};
+							if (ioctl(pool[n].fd, EVIOCGPROP(sizeof(props)), props) >= 0 && test_bit(INPUT_PROP_ACCELEROMETER, props))
+							{
 								pool[n].fd = -1;
 								continue;
 							}
@@ -5387,6 +5427,18 @@ int input_test(int getchar)
 							input[n].guncal[0] = -32768;
 							input[n].guncal[1] = 32767;
 							input[n].guncal[2] = -32768;
+							input[n].guncal[3] = 32767;
+							input_lightgun_load(n);
+						}
+
+						//X-Gunner Lightgun
+						if (input[n].vid == 0x1209 && input[n].pid >= 0x0001 && input[n].pid <= 0x0004)
+						{
+							input[n].quirk = QUIRK_LIGHTGUN_MOUSE;
+							input[n].lightgun = 1;
+							input[n].guncal[0] = 0;
+							input[n].guncal[1] = 32767;
+							input[n].guncal[2] = 0;
 							input[n].guncal[3] = 32767;
 							input_lightgun_load(n);
 						}
@@ -5502,7 +5554,8 @@ int input_test(int getchar)
 						//Arduino and Teensy devices may share the same VID:PID, so additional field UNIQ is used to differentiate them
 						//Reflex Adapt also uses the UNIQ field to differentiate between device modes
 						//RetroZord Adapter also uses the UNIQ field to differentiate between device modes
-						if ((input[n].vid == 0x2341 || (input[n].vid == 0x16C0 && (input[n].pid>>8) == 0x4) || (input[n].vid == 0x16D0 && (input[n].pid == 0x127E || input[n].pid == 0x1460)) || (input[n].vid == 0x1209 && input[n].pid == 0x595A)) && strlen(uniq))
+						//USB SuperSNAC Adapter also uses the UNIQ field to differentiate between device modes
+						if ((input[n].vid == 0x2341 || (input[n].vid == 0x16C0 && (input[n].pid>>8) == 0x4) || (input[n].vid == 0x16D0 && (input[n].pid == 0x127E || input[n].pid == 0x1460)) || (input[n].vid == 0x1209 && input[n].pid == 0x595A) || (input[n].vid == 0x303A && input[n].pid == 0x83F7)) && strlen(uniq))
 						{
 							snprintf(input[n].idstr, sizeof(input[n].idstr), "%04x_%04x_%s", input[n].vid, input[n].pid, uniq);
 							char *p;
@@ -5531,14 +5584,14 @@ int input_test(int getchar)
 						//Works only through cable or USB dongle.
 						if (input[n].vid == 0x045e && input[n].pid == 0x0b00) input[n].quirk = QUIRK_SHIFT;
 
-						ioctl(pool[n].fd, EVIOCGRAB, (grabbed | user_io_osd_is_visible()) ? 1 : 0);
+						// use specific keyboard(s) as a joystick
+						for (int i = 0; i < (int)cfg.keyboard_as_joystick[0]; i++) input[n].force_joy = (input[n].vid == (cfg.keyboard_as_joystick[i + 1] >> 16) && input[n].pid == (cfg.keyboard_as_joystick[i + 1] & 0xFFFF));
 
 						n++;
 						if (n >= NUMDEV) break;
 					}
 				}
 			}
-			closedir(d);
 
 			mergedevs();
 			for (int i = 0; i < n; i++)
@@ -5566,7 +5619,17 @@ int input_test(int getchar)
 			unflag_players();
 		}
 		cur_leds |= 0x80;
-		state++;
+		prepared_fds.clear();
+		memcpy(prepared_pool, pool, sizeof(prepared_pool));
+		for (int i = 0; i < NUMDEV; i++)
+		{
+			if (pool[i].fd >= 0) prepared_fds.push_back(pool[i].fd);
+			pool[i] = {-1, 0, 0};
+		}
+		prepared_grab = (grabbed | user_io_osd_is_visible()) != 0;
+		input_hotplug.activate(prepared_fds, prepared_grab, auxiliary_fds);
+		state = INPUT_ACTIVATE;
+		return 0;
 	}
 
 	if (cfg.bt_auto_disconnect)
@@ -5597,14 +5660,14 @@ int input_test(int getchar)
 		}
 	}
 
-	if (state == 2)
+	if (state == INPUT_ACTIVE)
 	{
 		int timeout = 0;
 		if (is_menu() && video_fb_state()) timeout = 25;
 
 		while (1)
 		{
-
+			if (!getchar) wiimote_input_poll(input_cb);
 			if (cfg.rumble && !is_menu())
 			{
 				for (int i = 0; i < NUMDEV; i++)
@@ -5619,10 +5682,14 @@ int input_test(int getchar)
 				}
 			}
 
+			if (cfg.rumble && !is_menu()) ffb_poll();
 
-			int return_value = poll(pool, NUMDEV + 3, timeout);
-			if (!return_value) break;
 
+			int return_value;
+			{
+				PROFILE_SCOPE("input devices: poll");
+				return_value = poll(pool, NUMDEV + 3, timeout);
+			}
 			if (return_value < 0)
 			{
 				printf("ERR: poll\n");
@@ -5631,19 +5698,29 @@ int input_test(int getchar)
 
 			if ((pool[NUMDEV].revents & POLLIN) && check_devs())
 			{
-				printf("Close all devices.\n");
-				for (int i = 0; i < NUMDEV; i++) if (pool[i].fd >= 0)
-				{
-					ioctl(pool[i].fd, EVIOCGRAB, 0);
-					close(pool[i].fd);
-				}
-				state = 1;
+				// Let all interfaces of a controller arrive before rebuilding maps.
+				hotplug_timer = GetTimer(100);
+			}
+			if (hotplug_timer && CheckTimer(hotplug_timer))
+			{
+				hotplug_timer = 0;
+				state = INPUT_SCAN;
 				return 0;
 			}
+			if (!return_value) break;
 
 			for (int pos = 0; pos < NUMDEV; pos++)
 			{
 				int i = pos;
+				if (pool[i].fd >= 0 && (pool[i].revents & (POLLHUP | POLLERR | POLLNVAL)))
+				{
+					// The worker still owns this fd. Stop polling it while the
+					// notification burst settles, otherwise HUP spins this loop.
+					failed_fds.push_back(pool[i].fd);
+					pool[i] = {-1, 0, 0};
+					if (!hotplug_timer) hotplug_timer = GetTimer(100);
+					continue;
+				}
 
 				if ((pool[i].fd >= 0) && (pool[i].revents & POLLIN))
 				{
@@ -5659,12 +5736,20 @@ int input_test(int getchar)
 									return ev.code;
 								}
 							}
-							else if (ev.type)
+							// EV_SYN is zero. Wiimote IR needs SYN_REPORT to emit a
+							// complete position and SYN_DROPPED to resynchronise.
+							else if (ev.type || wiimote_input_active(i))
 							{
 								int dev = i;
 								if (!JOYCON_COMBINED(i) && input[dev].bind >= 0) dev = input[dev].bind;
 
 								int noabs = 0;
+
+								if (wiimote_input_active(i) && (ev.type == EV_ABS || ev.type == EV_SYN))
+								{
+									wiimote_input_process(i, dev, ev, input_cb);
+									continue;
+								}
 
 								if (input[i].quirk == QUIRK_DS4TOUCH && ev.type == EV_KEY)
 								{
@@ -5724,8 +5809,9 @@ int input_test(int getchar)
 										if (stick_debug & 4)
 										{
 											static int x = 0, y = 0;
-											if (ev.code == 0 || ev.code == 3 || ev.code == 2) x = (255 * (ev.value - absinfo.minimum)) / (absinfo.maximum - absinfo.minimum);
-											if (ev.code == 1 || ev.code == 4 || ev.code == 5) y = (255 * (ev.value - absinfo.minimum)) / (absinfo.maximum - absinfo.minimum);
+											const int64_t span = (int64_t)absinfo.maximum - absinfo.minimum;
+											if (ev.code == 0 || ev.code == 3 || ev.code == 2) x = (int)((255 * ((int64_t)ev.value - absinfo.minimum)) / span);
+											if (ev.code == 1 || ev.code == 4 || ev.code == 5) y = (int)((255 * ((int64_t)ev.value - absinfo.minimum)) / span);
 											dbg_draw_cursor(x, y);
 											if (ev.code <= 5) return 0;
 										}
@@ -5756,23 +5842,7 @@ int input_test(int getchar)
 										if (input[i].quirk == QUIRK_WIIMOTE)
 										{
 											input[dev].lightgun = 0;
-											if (absinfo.maximum == 1023 || absinfo.maximum == 767)
-											{
-												if (ev.code == 16)
-												{
-													ev.value = absinfo.maximum - ev.value;
-													ev.code = 0;
-													input[dev].lightgun = 1;
-												}
-												else if (ev.code == 17)
-												{
-													ev.code = 1;
-													input[dev].lightgun = 1;
-												}
-												// other 3 IR tracking aren't used
-												else continue;
-											}
-											else if (absinfo.maximum == 62)
+											if (absinfo.maximum == 62)
 											{
 												//LT/RT analog
 												continue;
@@ -5850,7 +5920,7 @@ int input_test(int getchar)
 								{
 									if (process_joycon(i, &ev, &absinfo))
 									{
-										state = 1;
+										state = INPUT_SCAN;
 										return 0;
 									}
 								}
@@ -5980,25 +6050,6 @@ int input_test(int getchar)
 									}
 								}
 
-								if (ev.type == EV_ABS && input[i].quirk == QUIRK_WIIMOTE && input[dev].lightgun)
-								{
-									menu_lightgun_cb(i, ev.type, ev.code, ev.value);
-
-									// don't pass IR tracking to OSD
-									if (user_io_osd_is_visible()) continue;
-
-									if (!ev.code)
-									{
-										absinfo.minimum = input[i].guncal[2];
-										absinfo.maximum = input[i].guncal[3];
-									}
-									else
-									{
-										absinfo.minimum = input[i].guncal[0];
-										absinfo.maximum = input[i].guncal[1];
-									}
-								}
-
 								if (ev.type == EV_ABS && (input[i].quirk == QUIRK_LIGHTGUN || input[i].quirk == QUIRK_LIGHTGUN_MOUSE))
 								{
 									menu_lightgun_cb(i, ev.type, ev.code, ev.value);
@@ -6084,10 +6135,11 @@ int input_test(int getchar)
 									dev = i;
 								}
 
+								const int dpad_test = mapping && mapping_type <= 1 && mapping_button < -4;
 								if (!noabs) input_cb(&ev, &absinfo, i);
 
 								// simulate digital directions from analog
-								if (ev.type == EV_ABS && !(mapping && mapping_type <= 1 && mapping_button < -4) && !(ev.code <= 1 && input[dev].lightgun) && input[dev].quirk != QUIRK_PDSP && input[dev].quirk != QUIRK_MSSP)
+								if (ev.type == EV_ABS && !dpad_test && !(ev.code <= 1 && input[dev].lightgun) && input[dev].quirk != QUIRK_PDSP && input[dev].quirk != QUIRK_MSSP)
 								{
 									input_absinfo *pai = 0;
 									uint8_t axis_edge = 0;
@@ -6099,15 +6151,15 @@ int input_test(int getchar)
 									else
 									{
 										pai = &absinfo;
-										int range = absinfo.maximum - absinfo.minimum + 1;
-										int center = absinfo.minimum + (range / 2);
-										int treshold = range / 4;
+										const int64_t range = (int64_t)absinfo.maximum - absinfo.minimum + 1;
+										const int64_t center = absinfo.minimum + (range / 2);
+										const int64_t treshold = (range * cfg.dpad_threshold) / 200;
 
-										int only_max = 1;
-										for (int n = 0; n < 4; n++) if (input[dev].mmap[SYS_AXIS1_X + n] && ((input[dev].mmap[SYS_AXIS1_X + n] & 0xFFFF) == ev.code)) only_max = 0;
-
-										if (ev.value < center - treshold && !only_max) axis_edge = 1;
-										if (ev.value > center + treshold) axis_edge = 2;
+										if (!trigger_axis_edge(dev, ev.code, ev.value, &absinfo, input[dev].axis_edge[ev.code & 255], &axis_edge))
+										{
+											if (ev.value < center - treshold && axis_has_negative_binding(dev, ev.code)) axis_edge = 1;
+											if (ev.value > center + treshold) axis_edge = 2;
+										}
 									}
 
 									uint8_t last_state = input[dev].axis_edge[ev.code & 255];
@@ -6118,23 +6170,18 @@ int input_test(int getchar)
 									{
 										uint16_t ecode = KEY_EMU + (ev.code << 1) - 1;
 										ev.type = EV_KEY;
-										if (last_state)
-										{
-											ev.value = 0;
-											ev.code = ecode + last_state;
-											input_cb(&ev, pai, i);
-										}
-
-										if (axis_edge)
-										{
-											ev.value = 1;
-											ev.code = ecode + axis_edge;
-											input_cb(&ev, pai, i);
-										}
+										for (int pressed = 0; pressed <= 1; pressed++)
+											for (int edge = 1; edge <= 2; edge++)
+												if (((last_state ^ axis_edge) & edge) && (!!(axis_edge & edge) == pressed))
+												{
+													ev.value = pressed;
+													ev.code = ecode + edge;
+													input_cb(&ev, pai, i);
+												}
 									}
 
 									// Menu button on 8BitDo Receiver in D-Input mode
-									if (ev.code == 9 && input[dev].vid == 0x2dc8 && (input[dev].pid == 0x3100 || input[dev].pid == 0x3104))
+									if (is_8bitdo_menu_axis(dev, ev.code))
 									{
 										ev.type = EV_KEY;
 										ev.code = KEY_EMU + (ev.code << 1);
@@ -6341,6 +6388,14 @@ int input_poll(int getchar)
 	int ret = input_test(getchar);
 	if (getchar) return ret;
 
+	osd_hold_poll();
+
+	if (analog_triggers_resync_req)
+	{
+		analog_triggers_resync_req = 0;
+		input_analog_triggers_resync(user_io_osd_is_visible());
+	}
+
 	uinp_check_key();
 
 	static int prev_dx = 0;
@@ -6461,12 +6516,18 @@ void input_notify_mode()
 
 void input_switch(int grab)
 {
-	if (grab >= 0) grabbed = grab;
+	if (grab >= 0 && grab != grabbed)
+	{
+		grabbed = grab;
+		analog_triggers_resync_req = 1;
+	}
 	//printf("input_switch(%d), grabbed = %d\n", grab, grabbed);
 
 	for (int i = 0; i < NUMDEV; i++)
 	{
-		if (pool[i].fd >= 0) ioctl(pool[i].fd, EVIOCGRAB, (grabbed | user_io_osd_is_visible()) ? 1 : 0);
+		bool grab = (grabbed | user_io_osd_is_visible()) != 0;
+		if (pool[i].fd >= 0 && !ioctl(pool[i].fd, EVIOCGRAB, grab ? 1 : 0))
+			input_hotplug.note_grab(pool[i].fd, grab);
 	}
 }
 
@@ -6574,8 +6635,9 @@ uint32_t advanced_get_btn_mask_for_code(uint16_t evcode, int devnum)
 
 	for (uint i = 0; i < BTN_NUM; i++)
 	{
-		if (evcode == (input[devnum].map[i] & 0xFFFF)) mask |= 1 << i;
-		else if (evcode == (input[devnum].map[i] >> 16)) mask |= 1 << i;
+		if (i >= 32) break;
+		if (evcode == (input[devnum].map[i] & 0xFFFF)) mask |= 1u << i;
+		else if (evcode == (input[devnum].map[i] >> 16)) mask |= 1u << i;
 	}
 
 	return mask;
@@ -6614,7 +6676,7 @@ uint8_t advanced_entry_pressed_state(advancedButtonMap *abm, advancedButtonState
 	int pressed_cnt = 0;
 	bool chord_has_osd = false;
 	bool is_pressed = true;
-	bool code_is_osd_btn = (evcode == input[devnum].mmap[SYS_BTN_OSD_KTGL+1] || evcode == input[devnum].mmap[SYS_BTN_OSD_KTGL+2]);
+	bool code_is_osd_btn = osd_map_has_code(input[devnum].mmap, evcode);
 
 	for (unsigned int i = 0; i < sizeof(abm->input_codes)/sizeof(abm->input_codes[0]); i++)
 	{
@@ -6630,7 +6692,7 @@ uint8_t advanced_entry_pressed_state(advancedButtonMap *abm, advancedButtonState
 		}
 		code_cnt++;
 		if (abs->input_state & 1<<i) pressed_cnt++;
-		if (abm->input_codes[i] == input[devnum].mmap[SYS_BTN_OSD_KTGL+1] || abm->input_codes[i] == input[devnum].mmap[SYS_BTN_OSD_KTGL+2])
+		if (osd_map_has_code(input[devnum].mmap, abm->input_codes[i]))
 			chord_has_osd = true;
 	}
 
@@ -6746,8 +6808,8 @@ advancedButtonMap *get_advanced_map_defs(int devnum)
 void get_button_name_for_code(uint16_t btn_code, int devnum, char *bname, size_t bname_sz)
 {
 	static int last_devnum = -1;
-	static uint16_t btn_map[KEY_MAX - BTN_JOYSTICK] = {0};
-	static uint16_t abs_map[ABS_MAX] = {0};
+	static uint16_t btn_map[GCDB_BUTTON_MAP_SIZE] = {};
+	static uint16_t abs_map[GCDB_AXIS_MAP_SIZE] = {};
 	if (devnum != last_devnum)
 	{
 		memset(btn_map, 0xFFFF, sizeof(btn_map));
