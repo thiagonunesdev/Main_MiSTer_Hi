@@ -1,0 +1,48 @@
+3D Bowling (USA, Europe)||Emerson Radio Corp|Emerson Radio Corp|Sports|1
+3D Soccer (Europe)||Emerson Radio Corp||Sports|2
+Alien Invaders (USA, Europe)||Emerson Radio Corp||Action|1
+American Football (USA, Europe)||Emerson Radio Corp|Emerson Radio Corp|Sports|2
+Astro Invader (Europe)||Emerson Radio Corp||Action|1
+Autorace (Europe)||Emerson Radio Corp||Racing|2
+Baseball (USA, Europe)||Emerson Radio Corp||Sports|2
+Basketball (Europe)||Emerson Radio Corp||Action|2
+Blackjack and Poker (Europe)||Emerson Radio Corp||Gambling|1
+Boxing (Europe)||Emerson Radio Corp||Sports|2
+Brain Quiz (USA, Europe)||Emerson Radio Corp||Various|2
+Breakaway (USA, Europe)||Emerson Radio Corp||Action|2
+Capture (USA, Europe)||Emerson Radio Corp||Action|2
+Cat Trax (USA, Europe)||Emerson Radio Corp||Action|2
+Circus (Europe)||Emerson Radio Corp||Action|2
+Combat (Europe)||Emerson Radio Corp||Action|2
+Crazy Climber (Europe)||Emerson Radio Corp||Action|1
+Crazy Gobbler (Europe)||Emerson Radio Corp||Action|2
+Escape (USA, Europe)||Emerson Radio Corp||Action|1
+Funky Fish (Europe)||Emerson Radio Corp||Action|1
+Golf (Europe)||Emerson Radio Corp||Sports|2
+Grand Slam Tennis (USA, Europe)||Emerson Radio Corp||Sports|2
+Hobo (Europe)||Emerson Radio Corp||Action|2
+Horse Racing (Europe)||Emerson Radio Corp||Sports|8
+Jump Bug (Europe)||Emerson Radio Corp||Action|2
+Jungler (USA, Europe)||Emerson Radio Corp||Action|2
+Missile War (USA, Europe)||Emerson Radio Corp||Action|1
+Monaco Grand Prix (Europe)||Emerson Radio Corp||Racing|2
+Nibblemen (Europe)||Emerson Radio Corp||Action|1
+Ocean Battle (USA, Europe)||Emerson Radio Corp||Strategy|2
+Parashooter (Europe)||Emerson Radio Corp||Action|2
+Pleiades (Europe)||Emerson Radio Corp||Action|1
+R2D Tank (Europe)||Emerson Radio Corp||Action|2
+Red Clash (USA, Europe)||Emerson Radio Corp||Action|1
+Robot Killer (Europe)||Emerson Radio Corp||Action|1
+Route 16 (Europe)||Emerson Radio Corp||Racing|1
+Soccer (USA, Europe)||Emerson Radio Corp||Sports|2
+Space Attack (USA, Europe)||Emerson Radio Corp||Action|1
+Space Mission (USA, Europe)||Emerson Radio Corp||Strategy|1
+Space Raiders (USA, Europe)||Emerson Radio Corp||Action|1
+Space Squadron (Europe)||Emerson Radio Corp||Action|1
+Space Vultures (USA, Europe)||Emerson Radio Corp||Action|1
+Spiders (USA, Europe)||Emerson Radio Corp||Action|1
+Star Chess (USA, Europe)||Emerson Radio Corp||Action|2
+Super Gobbler (Europe)||Emerson Radio Corp||Action|2
+Tanks a Lot (USA, Europe)||Emerson Radio Corp||Action|1
+The End (Europe)||Emerson Radio Corp||Action|1
+Turtles (Europe)||Emerson Radio Corp||Action|1

@@ -1,0 +1,43 @@
+3D Crazy Coaster (USA)||GCE|GCE|Simulation|1
+3D Mine Storm (USA)||GCE|GCE|Shooter|2
+3D Narrow Escape (USA)||GCE|GCE|Shooter|1
+AnimAction - Advanced Animation (USA)|1983|GCE|GCE|Educational|1
+Armor..Attack (World)|1982|GCE|Cinematronics|Shooter|2
+Art Master (USA)|1983|GCE|GCE|Educational|1
+Bedlam (USA, Europe)||Milton Bradley Co.|GCE|Shooter|2
+Berzerk (World)|1982|GCE|Stern Electronics, Inc.|Action|2
+Blitz! - Action Football (USA, Europe) (0F11CE0C)||GCE|GCE|Sports|2
+Blitz! - Action Football (USA, Europe) (881B27C5)||GCE|GCE|Sports|2
+Clean Sweep (World)|1982|GCE|GCE|Action|2
+Cosmic Chasm (World)|1982|Milton Bradley Co.|GCE|Shooter|2
+Dark Tower (USA) (Proto)||GCE|GCE|Role-playing (RPG)|1
+Engine Analyzer (USA) (Proto)||GCE|GCE|Various|1
+Fortress of Narzod (USA, Europe)||GCE|GCE|Shooter|2
+Heads-Up - Action Soccer (USA)||Milton Bradley Co.|GCE|Sports|2
+HyperChase - Auto Race (World)|1982|GCE|GCE|Racing|2
+Mail Plane (USA) (Proto) (05838962)||GCE|GCE|Simulation|1
+Mail Plane (USA) (Proto) (DA1AC0DB)||GCE|GCE|Simulation|1
+Melody Master - Music Composition and Entertainment (USA)|1983|GCE|GCE|Educational|1
+Mine Storm (World)||GCE|GCE|Shooter|2
+Mine Storm II (USA) (Rev 2)||GCE|GCE|Shooter|2
+Mr. Boston Clean Sweep (Europe)||GCE|GCE||2
+Pitcher's Duel (USA) (Proto)||CGE Services Corporation|GCE|Sports|2
+Polar Rescue (USA) (Beta)||GCE|GCE|Shooter|2
+Polar Rescue (USA)||GCE|GCE|Shooter|2
+Pole Position (USA) (A00ED3D6)||GCE|Namco|Racing|1
+Pole Position (USA) (C10F37D8)||GCE|Namco|Racing|1
+RA+A Spectrum I+ Stress Tester (USA) (Proto)||GCE|GCE|Simulation|1
+Rip Off (World)|1982|GCE|Cinematronics|Shooter|2
+Scramble (USA, Europe)||GCE|Konami|Shooter|2
+Sledge 3D (USA) (Sample)||GCE|GCE|Simulation|1
+Solar Quest (World)|1982|GCE|GCE|Shooter|2
+Space Wars (World)|1982|GCE|Cinematronics|Shooter|2
+Spike (USA, Europe)||GCE|GCE|Platform|2
+Spin ball (USA)||GCE|GCE|Pinball|2
+Star Castle (USA)||GCE|Cinematronics|Shooter|2
+Star Ship (Europe)||GCE|GCE|Shooter|2
+Star Trek - The Motion Picture (USA)||GCE|GCE|Shooter|2
+StarHawk (World)|1982|GCE|Cinematronics|Shooter|2
+Tour De France (USA) (Proto)||GCE|GCE|Sports|1
+WebWarp (Europe)||GCE|GCE|Shooter|2
+WebWars (USA)||GCE|GCE|Shooter|2

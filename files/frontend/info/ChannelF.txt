@@ -1,0 +1,34 @@
+Alien Invasion (USA)|1981|Zircon Software|Fairlight|Shooter|2
+Backgammon, Acey-Deucey (USA)|1977|Fairlight|Fairlight|Board|2
+Baseball (USA)|1977|Fairlight|Fairlight|Sports|2
+Bowling (USA)|1978|Fairlight|Fairlight|Sports|2
+Casino Poker (USA)|1981|Zircon Software|Fairlight|Gambling|2
+Checkers (USA)|1980|Zircon Software|Fairlight|Board|1
+Demonstration Cartridge (USA)|1977|Fairlight|Fairlight|Demo|1
+Demonstration Cartridge 2 (USA)|1977|Fairlight|Fairlight|Demo|1
+Desert Fox, Shooting Gallery (USA)|1976|Fairlight|Fairlight|Action|2
+Dodge It (USA)|1978|Fairlight|Fairlight|Sports|2
+Drag Race (USA)|1977|Fairlight|Fairlight|Racing|2
+Galactic Space Wars, Lunar Lander (USA)|1980|Zircon Software|Fairlight|Action|2
+Hangman (USA)|1978|Fairlight|Fairlight|Puzzle|2
+Magic Numbers - Mind Reader + Nim (USA)|1977|Fairlight|Fairlight|Puzzle|1
+Math Quiz I - Addition + Subtraction (USA)|1977|Fairlight|Fairlight|Educational|1
+Math Quiz II - Multiplication + Division (USA)|1977|Fairlight|Fairlight|Educational|1
+Maze, Jailbreak, Blind-man's-bluff, Trailblazer (USA) (Alt)|1977|Fairlight|Fairlight|Action|2
+Maze, Jailbreak, Blind-man's-bluff, Trailblazer (USA)|1977|Fairlight|Fairlight|Action|2
+Memory Match 1 & 2 (USA)|1978|Fairlight|Fairlight|Puzzle|2
+Muehle, Tontauben-Schiessen, Kreatives Malspiel, Videoscope (Germany)|1976|Fairlight|Fairlight|Casual Game|2
+Ordtaevling (Sweden)|1978|Fairlight|Fairlight|Puzzle|2
+Pinball Challenge (USA) (Alt)|1978|Fairlight|Fairlight|Action|2
+Pinball Challenge (USA)|1978|Fairlight|Fairlight|Action|2
+Pro Football (USA)|1980|Zircon Software|Fairlight|Sports|2
+Rat' Mal (Germany)|1978|Fairlight|Fairlight|Puzzle|2
+Robot War, Torpedo Alley (USA)|1977|Fairlight|Fairlight|Shoot'em Up|2
+Schach (Germany)|1979|SABA|SABA|Board|1
+Slot Machine (USA)|1980|Zircon Software|Fairlight|Gambling|1
+Sonar Search (USA)|1977|Fairlight|Fairlight|Strategy|2
+Space War (USA)|1977|Fairlight|Fairlight|Shoot'em Up|2
+Spitfire (USA)|1977|Fairlight|Fairlight|Shooter|2
+Tic-Tac-Toe, Shooting Gallery, Doodle, Quadra-Doodle (USA)|1976|Fairlight|Fairlight|Casual Game|2
+Video Blackjack (USA)|1976|Fairlight|Fairlight|Gambling|2
+Video Whizball (USA)|1978|Fairlight|Fairlight|Shoot'em Up|2
