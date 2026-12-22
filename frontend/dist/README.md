@@ -1,4 +1,4 @@
-# MiSTer Frontend (beta)
+# MiSTer Hi (beta)
 
 **[Português](#português)** | **[English](#english)**
 
@@ -14,9 +14,9 @@ Um menu novo para o MiSTer FPGA, com capas e informações dos jogos. Abre ao li
 
 O MiSTer precisa estar na internet.
 
-1. Baixe [frontend_install.sh](https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/frontend_install.sh) (botão direito, salvar link como).
+1. Baixe [mister_hi_install.sh](https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/mister_hi_install.sh) (botão direito, salvar link como).
 2. Copie o arquivo para a pasta `Scripts` do cartão.
-3. No MiSTer, abra **Scripts** e escolha **frontend_install**.
+3. No MiSTer, abra **Scripts** e escolha **mister_hi_install**.
 4. Desligue e ligue o MiSTer.
 
 As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto.
@@ -42,7 +42,7 @@ As capas não vêm no pacote. Coloque as suas em:
 
 ### Desinstalar
 
-Em **Scripts**, escolha **frontend_uninstall**. O menu oficial volta, e seus favoritos, capas, screenshots e saves ficam no cartão. Se o menu não abrir, apague no computador a linha `main=frontend/MiSTer_Frontend` do arquivo `MiSTer.ini`.
+Em **Scripts**, escolha **mister_hi_uninstall**. O menu oficial volta, e seus favoritos, capas, screenshots e saves ficam no cartão. Se o menu não abrir, apague no computador a linha `main=frontend/MiSTer_Frontend` do arquivo `MiSTer.ini`.
 
 ### Limites desta versão
 
@@ -64,9 +64,9 @@ A new menu for the MiSTer FPGA with artwork and game information. It opens at po
 
 The MiSTer must be online.
 
-1. Download [frontend_install.sh](https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/frontend_install.sh) (right click, save link as).
+1. Download [mister_hi_install.sh](https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/mister_hi_install.sh) (right click, save link as).
 2. Copy it to the `Scripts` folder of the card.
-3. On the MiSTer, open **Scripts** and choose **frontend_install**.
+3. On the MiSTer, open **Scripts** and choose **mister_hi_install**.
 4. Turn the MiSTer off and on.
 
 Later versions arrive with the Downloader and update_all.
@@ -92,7 +92,7 @@ Artwork is not included. Put yours in:
 
 ### Uninstall
 
-In **Scripts**, choose **frontend_uninstall**. The official menu comes back; favorites, artwork, screenshots and saves stay on the card. If the menu does not open, delete the line `main=frontend/MiSTer_Frontend` from `MiSTer.ini` on a computer.
+In **Scripts**, choose **mister_hi_uninstall**. The official menu comes back; favorites, artwork, screenshots and saves stay on the card. If the menu does not open, delete the line `main=frontend/MiSTer_Frontend` from `MiSTer.ini` on a computer.
 
 ### Limits of this version
 
@@ -111,4 +111,4 @@ Found a problem? Open an [issue](https://github.com/thiagonunesdev/Main_MiSTer_H
 - Console photos: Evan-Amos, Wikimedia Commons, public domain or CC BY-SA 3.0. See [LICENSE.txt](files/frontend/systems/LICENSE.txt).
 - List of consoles: [mrext](https://github.com/wizzomafizzo/mrext), GPL-3.0.
 
-This is not an official MiSTer project.
+MiSTer Hi is a community project, not an official MiSTer one.

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Installs or updates the MiSTer Frontend. Run it from the Scripts menu or over SSH.
-# The official MiSTer program is not changed. frontend_uninstall.sh takes everything back.
+# Installs or updates the MiSTer Hi. Run it from the Scripts menu or over SSH.
+# The official MiSTer program is not changed. mister_hi_uninstall.sh takes everything back.
 set -u
 FAT=${FAT:-/media/fat}
 URL=${URL:-https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db}
@@ -17,7 +17,7 @@ done
 get() { curl -fsSL "${CERT[@]}" --retry 3 --connect-timeout 20 -o "$2" "$URL/$1"; }
 
 [ -d "$FAT" ] || { echo "ERROR: $FAT not found. Run this on the MiSTer."; exit 1; }
-echo "MiSTer Frontend"
+echo "MiSTer Hi"
 echo
 FREE=$(df -Pk "$FAT" | awk 'END { print $4 }')
 [ "${FREE:-0}" -gt 51200 ] || { echo "ERROR: 50 MB of free space are needed."; exit 1; }
@@ -29,7 +29,7 @@ grep -q "  frontend/MiSTer_Frontend$" "$NEW/files.txt" || fail "the list of file
 ALL=$(grep -c . "$NEW/files.txt"); N=0; TODO=()
 while read -r MD5 FILE; do
 	N=$((N + 1))
-	case $FILE in frontend/*|Scripts/frontend_*) ;; *) fail "unexpected file $FILE" ;; esac
+	case $FILE in frontend/*|Scripts/mister_hi_*) ;; *) fail "unexpected file $FILE" ;; esac
 	case $FILE in *..*) fail "unexpected file $FILE" ;; esac
 	if [ "$(md5sum "$FAT/$FILE" 2>/dev/null | cut -d' ' -f1)" = "$MD5" ]; then continue; fi
 	printf '\r%d of %d  %-44s' $N $ALL "${FILE##*/}"
@@ -54,7 +54,7 @@ awk '
 		next
 	}
 	in_main && low ~ /^[ \t]*main[ \t]*=[ \t]*frontend\/mister_frontend[ \t]*(;.*)?$/ { next }
-	in_main && low ~ /^[ \t]*main[ \t]*=/ { print ";before_frontend " $0; next }
+	in_main && low ~ /^[ \t]*main[ \t]*=/ { print ";before_mister_hi " $0; next }
 	{ print }
 	END { if (!done) { cr = ""; if (NR) print ""; print "[MiSTer]"; put() } }
 ' "$SRC" > "$NEW/MiSTer.ini" || fail "cannot prepare MiSTer.ini"
@@ -65,14 +65,14 @@ for FILE in ${TODO[@]+"${TODO[@]}"}; do
 	mv -f "$NEW/$FILE" "$FAT/$FILE" || { echo; echo "ERROR: cannot write $FILE. Run the installer again."; exit 1; }
 done
 mv -f "$NEW/files.txt" "$FAT/frontend/files.txt"
-chmod +x "$FAT/frontend/MiSTer_Frontend" "$FAT"/Scripts/frontend_*.sh 2>/dev/null
+chmod +x "$FAT/frontend/MiSTer_Frontend" "$FAT"/Scripts/mister_hi_*.sh 2>/dev/null
 if ! cmp -s "$NEW/MiSTer.ini" "$INI"; then
-	[ -e "$INI" ] && [ ! -e "$FAT/MiSTer.ini.before_frontend" ] && cp "$INI" "$FAT/MiSTer.ini.before_frontend"
+	[ -e "$INI" ] && [ ! -e "$FAT/MiSTer.ini.before_mister_hi" ] && cp "$INI" "$FAT/MiSTer.ini.before_mister_hi"
 	mv -f "$NEW/MiSTer.ini" "$INI"
 fi
 # Later updates come with the Downloader and update_all
 grep -qsF "[$ID]" "$FAT/downloader.ini" ||
-	printf '[%s]\ndb_url = %s/db.json\n' "$ID" "$URL" > "$FAT/downloader_frontend.ini"
+	printf '[%s]\ndb_url = %s/db.json\n' "$ID" "$URL" > "$FAT/downloader_mister_hi.ini"
 rm -rf "$NEW"; sync
 
 echo; echo

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Removes the MiSTer Frontend and goes back to the official menu.
+# Removes the MiSTer Hi and goes back to the official menu.
 # Favorites, covers, screenshots and saves stay on the card.
 set -u
 FAT=${FAT:-/media/fat}
@@ -12,16 +12,16 @@ if [ -z "${TEST:-}" ] && [ -n "$CORE" ] && [ "$CORE" != MENU ]; then
 	exit 1
 fi
 
-echo "Removing the MiSTer Frontend"
+echo "Removing the MiSTer Hi"
 if [ -e "$INI" ]; then
 	awk '
 		{ line = $0; sub(/\r$/, "", line); low = tolower(line) }
 		low ~ /^[ \t]*main[ \t]*=[ \t]*frontend\/mister_frontend[ \t]*(;.*)?$/ { next }
-		{ sub(/^;before_frontend /, ""); print }
+		{ sub(/^;before_mister_hi /, ""); print }
 	' "$INI" > "$INI.new" && { [ -s "$INI.new" ] || [ ! -s "$INI" ]; } && mv -f "$INI.new" "$INI" || {
 		echo "ERROR: cannot change MiSTer.ini. Nothing was removed."; rm -f "$INI.new"; exit 1; }
 fi
-rm -f "$FAT/downloader_frontend.ini"
+rm -f "$FAT/downloader_mister_hi.ini"
 
 # Only what was installed: a file changed by the user stays
 if [ -e "$DIR/files.txt" ]; then
@@ -32,7 +32,7 @@ if [ -e "$DIR/files.txt" ]; then
 fi
 rm -f "$DIR"/MiSTer_Frontend* "$DIR/files.txt" "$DIR/library.txt" "$DIR/last.txt" "$DIR/crash.txt" "$DIR/disabled"
 rmdir "$DIR/info" "$DIR/systems" "$DIR" 2>/dev/null
-rm -f "$FAT/Scripts/frontend_install.sh" "$FAT/Scripts/frontend_uninstall.sh"
+rm -f "$FAT/Scripts/mister_hi_install.sh" "$FAT/Scripts/mister_hi_uninstall.sh"
 sync
 
 echo "Done. The official menu is back."

@@ -1,11 +1,11 @@
-# MiSTer Frontend
+# MiSTer Hi (the `frontend` of the code)
 
 Replaces the MiSTer menu on HDMI (CRTs are not supported yet),
 both in the main menu and during games. The official `MiSTer` binary is not modified.
 
 ## Install
 
-Users: run `dist/frontend_install.sh` on the MiSTer, see [dist/README.md](dist/README.md).
+Users: run `dist/mister_hi_install.sh` on the MiSTer, see [dist/README.md](dist/README.md).
 
 By hand, with a build of this branch (`make`, output `bin/MiSTer`):
 
