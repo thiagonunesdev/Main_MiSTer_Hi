@@ -1,0 +1,38 @@
+Photos from Wikimedia Commons, reduced in size, otherwise unchanged.
+
+3DO: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:3DO-FZ1-Console-Set.png
+ATARI5200: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Atari-5200-Console-Set.png
+ATARI7800: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Atari-7800-Console-Set.png
+ATARI800: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Atari-130XE.png
+Arcadia: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Emerson-Arcadia-2001.png
+Atari2600: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Atari-2600-Wood-4Sw-Set.png
+AtariLynx: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Atari-Lynx-I-Handheld.png
+C128: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Commodore-128.png
+C64: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-FL.png
+CD-i: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:CD-i-910-Console-Set.png
+Casio_PV-1000: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Casio-PV1000-Console-Set.png
+ChannelF: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Fairchild-Channel-F.png
+Coleco: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:ColecoVision-wController-L.jpg
+GAMEBOY, GAMEBOY2P, SGB: Transfrom JPEG version and remove white background. Original by Evan-Amos., Public domain, https://commons.wikimedia.org/wiki/File:Game-Boy-FL.png
+GBA, GBA2P: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Advance-Purple-FL.png
+GBC: Evan-Amos, modified by Gunnar.offel, Public domain, https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Color-FL.png
+GameGear, GameGear2P: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Sega-Game-Gear-WB.png
+Genesis: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Sega-Genesis-NA-Mk2-Console-Set.png
+Intellivision: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Intellivision-Console-Set.png
+Jaguar: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Atari-Jaguar-Console-Set.png
+MegaCD: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Sega-CD-Model2-Set.png
+MegaDrive: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.png
+N64: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:N64-Console-Set.png
+NEOGEO: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Neo-Geo-AES-Console-Set.png
+NES: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:NES-Console-Set.png
+NeoGeo-CD: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Neo-Geo-CD-TL-FL.png
+ODYSSEY2: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Magnavox-Odyssey-2-Console-Set.png
+PSX: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:PSX-Console-wController.png
+S32X: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Sega-Genesis-Model2-32X.png
+SMS: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Sega-Master-System-Set.png
+SNES: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:SNES-Mod1-Console-Set.png
+Saturn: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Sega-Saturn-Console-Set-Mk1.png
+TGFX16-CD: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:NEC-TurboGrafx-16-CD-FL.png
+TGFX16: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:TurboGrafx16-Console-Set.png
+VECTREX: Evan-Amos, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), https://commons.wikimedia.org/wiki/File:Vectrex-Console-Set.png
+VirtualBoy: Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Virtual-Boy-Set.png

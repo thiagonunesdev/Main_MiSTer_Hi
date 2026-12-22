@@ -1,0 +1,211 @@
+{
+ "v": 1,
+ "db_id": "thiagonunesdev/Main_MiSTer_Hi",
+ "timestamp": 1797974528,
+ "base_files_url": "https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/files/",
+ "files": {
+  "Scripts/frontend_install.sh": {
+   "hash": "55e04ef64670bf3d053a5e080dc17bc5",
+   "size": 3562
+  },
+  "Scripts/frontend_uninstall.sh": {
+   "hash": "399ed1d10ad8ad69e864f707e6bde2f9",
+   "size": 1559
+  },
+  "frontend/MiSTer_Frontend": {
+   "hash": "f87fdd3e53c91bd04def9b4ef79f653f",
+   "size": 1814244,
+   "reboot": true
+  },
+  "frontend/files.txt": {
+   "hash": "37d5ff0fc2b9fb37bcda5854f0595652",
+   "size": 2985
+  },
+  "frontend/info/LICENSE.txt": {
+   "hash": "322dee51541f1a12edd5ad8cb249e27b",
+   "size": 189
+  },
+  "frontend/info/MegaDrive.txt": {
+   "hash": "fb23c5abb9035e433cd5122f428025a8",
+   "size": 219118
+  },
+  "frontend/info/NES.txt": {
+   "hash": "3e6a5dd6bc4eebfd2e4328da824dc6af",
+   "size": 277932
+  },
+  "frontend/info/SNES.txt": {
+   "hash": "f81a8c2abf0b8249ce5291cd63cdf642",
+   "size": 330630
+  },
+  "frontend/systems/3DO.png": {
+   "hash": "210cc936a2c66fb308999faaf9079c8e",
+   "size": 296408
+  },
+  "frontend/systems/ATARI5200.png": {
+   "hash": "f5cd0472bfae77f4c285cf22b70cacfd",
+   "size": 357238
+  },
+  "frontend/systems/ATARI7800.png": {
+   "hash": "42158391b726b8c295c30b74f728bd15",
+   "size": 273584
+  },
+  "frontend/systems/ATARI800.png": {
+   "hash": "f06e5d15e56c3480411b0798ccfede6d",
+   "size": 308364
+  },
+  "frontend/systems/Arcadia.png": {
+   "hash": "b1617b6c0e9038bb5092516a06def5b8",
+   "size": 379858
+  },
+  "frontend/systems/Atari2600.png": {
+   "hash": "ef8d6a6a111b70f65b1ba995f75647a1",
+   "size": 369688
+  },
+  "frontend/systems/AtariLynx.png": {
+   "hash": "8fa0e05e541c331aed896b6c093fd3b0",
+   "size": 349664
+  },
+  "frontend/systems/C128.png": {
+   "hash": "881b47ea4fede0728126634232a35aaf",
+   "size": 267717
+  },
+  "frontend/systems/C64.png": {
+   "hash": "047c8293b101256cb39260cdf15ce418",
+   "size": 349109
+  },
+  "frontend/systems/CD-i.png": {
+   "hash": "f25ecad76ed411365b8c3e1dc9a6156b",
+   "size": 359932
+  },
+  "frontend/systems/Casio_PV-1000.png": {
+   "hash": "48fb419d1aba4ca1d96bd46fe20716ad",
+   "size": 278815
+  },
+  "frontend/systems/ChannelF.png": {
+   "hash": "d6f2fec10aa180a9f7986f9cd1be4d5b",
+   "size": 467026
+  },
+  "frontend/systems/Coleco.png": {
+   "hash": "8e2f1f7167aae14a585b2c94ab75fff4",
+   "size": 77621
+  },
+  "frontend/systems/GAMEBOY.png": {
+   "hash": "1f70b64d8ca9bbb124421ce269f51f07",
+   "size": 649426
+  },
+  "frontend/systems/GAMEBOY2P.png": {
+   "hash": "1f70b64d8ca9bbb124421ce269f51f07",
+   "size": 649426
+  },
+  "frontend/systems/GBA.png": {
+   "hash": "34780564dfa0f652088deac84b3899e5",
+   "size": 501924
+  },
+  "frontend/systems/GBA2P.png": {
+   "hash": "34780564dfa0f652088deac84b3899e5",
+   "size": 501924
+  },
+  "frontend/systems/GBC.png": {
+   "hash": "46d209204493876f1bed220cc4698e01",
+   "size": 1178663
+  },
+  "frontend/systems/GameGear.png": {
+   "hash": "cf38945db1170d6540e54de99d0ad393",
+   "size": 422320
+  },
+  "frontend/systems/GameGear2P.png": {
+   "hash": "cf38945db1170d6540e54de99d0ad393",
+   "size": 422320
+  },
+  "frontend/systems/Genesis.png": {
+   "hash": "46580e70048100ad7ea06466c5ce8eec",
+   "size": 258055
+  },
+  "frontend/systems/Intellivision.png": {
+   "hash": "82bd87cb8dbb77a1030ace83c2926d8f",
+   "size": 420169
+  },
+  "frontend/systems/Jaguar.png": {
+   "hash": "241b428590a7faf5dc9d7ca35b187ac9",
+   "size": 273137
+  },
+  "frontend/systems/LICENSE.txt": {
+   "hash": "e2287c3a43386e3e6f5301361b517f9c",
+   "size": 4512
+  },
+  "frontend/systems/MegaCD.png": {
+   "hash": "12d01e4e711e7ba0ed1ff98807574e50",
+   "size": 399575
+  },
+  "frontend/systems/MegaDrive.png": {
+   "hash": "5605826b7b992f295b3b405da44023db",
+   "size": 237857
+  },
+  "frontend/systems/N64.png": {
+   "hash": "1dba2e361b8a8da0a3fbc8e67d06b011",
+   "size": 344867
+  },
+  "frontend/systems/NEOGEO.png": {
+   "hash": "cc2c7aef6dca0319bdd14db4a883b4d3",
+   "size": 188422
+  },
+  "frontend/systems/NES.png": {
+   "hash": "c9588952f557b505578b2cc15de67b8e",
+   "size": 251156
+  },
+  "frontend/systems/NeoGeo-CD.png": {
+   "hash": "289fdf21d1744c833acf7fbe98a002b7",
+   "size": 358479
+  },
+  "frontend/systems/ODYSSEY2.png": {
+   "hash": "df69b77fc261714fff5efb9db3984d4b",
+   "size": 369363
+  },
+  "frontend/systems/PSX.png": {
+   "hash": "6e117c007cc594d778cb052d6d97d290",
+   "size": 236429
+  },
+  "frontend/systems/S32X.png": {
+   "hash": "300d7d26302a056387bb75a44340772e",
+   "size": 563673
+  },
+  "frontend/systems/SGB.png": {
+   "hash": "1f70b64d8ca9bbb124421ce269f51f07",
+   "size": 649426
+  },
+  "frontend/systems/SMS.png": {
+   "hash": "4e1c01284f68e43e0e544bc8537648c2",
+   "size": 382741
+  },
+  "frontend/systems/SNES.png": {
+   "hash": "ddb4115d1380f204ffa4937d3db5e53d",
+   "size": 253311
+  },
+  "frontend/systems/Saturn.png": {
+   "hash": "2893e81acea14251813c1e5f04719d26",
+   "size": 310101
+  },
+  "frontend/systems/TGFX16-CD.png": {
+   "hash": "caf5c20eba8c1e47d7d84d0facaeb4f4",
+   "size": 339710
+  },
+  "frontend/systems/TGFX16.png": {
+   "hash": "11ae5c5014d424fb435bd2169a057355",
+   "size": 407642
+  },
+  "frontend/systems/VECTREX.png": {
+   "hash": "a37458e1f760ef250857c59fdbb0e9cb",
+   "size": 727131
+  },
+  "frontend/systems/VirtualBoy.png": {
+   "hash": "731c9a8f6e72dc9d473db90e04c5ed50",
+   "size": 692278
+  }
+ },
+ "folders": {
+  "Scripts": {},
+  "frontend": {},
+  "frontend/info": {},
+  "frontend/systems": {}
+ }
+}

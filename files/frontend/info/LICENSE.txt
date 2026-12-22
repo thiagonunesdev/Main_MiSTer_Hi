@@ -1,0 +1,2 @@
+Game information from the libretro database (https://github.com/libretro/libretro-database),
+CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), converted by tools/make_info.js.
