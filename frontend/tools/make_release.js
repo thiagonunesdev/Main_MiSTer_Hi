@@ -1,0 +1,36 @@
+// Makes the contents of the "db" branch, which the installer and the MiSTer Downloader read.
+// usage: node make_release.js <MiSTer_Frontend> <folder with info/ and systems/> <output folder>
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const id = 'thiagonunesdev/Main_MiSTer_Hi', url = `https://raw.githubusercontent.com/${id}/db/`;
+const [program, assets, out] = process.argv.slice(2);
+const dist = path.join(__dirname, '..', 'dist'), root = path.join(out, 'files');
+const md5 = b => crypto.createHash('md5').update(b).digest('hex');
+const text = f => Buffer.from(fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n')); // a Windows checkout has CRLF
+const put = (name, data) => {
+	const f = path.join(out, name);
+	fs.mkdirSync(path.dirname(f), { recursive: true });
+	fs.writeFileSync(f, data);
+};
+fs.rmSync(root, { recursive: true, force: true });
+put('files/frontend/MiSTer_Frontend', fs.readFileSync(program));
+for (const d of ['info', 'systems'])
+	for (const f of fs.readdirSync(path.join(assets, d)))
+		put(`files/frontend/${d}/${f}`, f.endsWith('.txt') ? text(path.join(assets, d, f)) : fs.readFileSync(path.join(assets, d, f)));
+for (const f of ['frontend_install.sh', 'frontend_uninstall.sh']) put('files/Scripts/' + f, text(path.join(dist, f)));
+put('frontend_install.sh', text(path.join(dist, 'frontend_install.sh')));
+put('README.md', text(path.join(dist, 'README.md')));
+
+const list = fs.readdirSync(root, { recursive: true, withFileTypes: true }).filter(e => e.isFile())
+	.map(e => path.relative(root, path.join(e.parentPath || e.path, e.name)).replace(/\\/g, '/')).sort();
+put('files/frontend/files.txt', list.map(f => md5(fs.readFileSync(path.join(root, f))) + '  ' + f + '\n').join(''));
+list.push('frontend/files.txt');
+const files = {}, folders = {};
+for (const f of list.sort()) {
+	const b = fs.readFileSync(path.join(root, f));
+	files[f] = { hash: md5(b), size: b.length };
+	if (f === 'frontend/MiSTer_Frontend') files[f].reboot = true;
+	for (let d = path.posix.dirname(f); d !== '.'; d = path.posix.dirname(d)) folders[d] = {};
+}
+put('db.json', JSON.stringify({ v: 1, db_id: id, timestamp: Math.floor(Date.now() / 1000), base_files_url: url + 'files/', files, folders }, null, 1) + '\n');
+put('.gitattributes', '* -text\n');
+console.log(list.length, 'files');

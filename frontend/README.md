@@ -1,18 +1,24 @@
 # MiSTer Frontend
 
-Replaces the MiSTer menu on HDMI (and on a CRT fed by `direct_video` or `vga_scaler=1`),
+Replaces the MiSTer menu on HDMI (CRTs are not supported yet),
 both in the main menu and during games. The official `MiSTer` binary is not modified.
 
 ## Install
 
-1. Copy `MiSTer_Frontend` to `/media/fat/frontend/MiSTer_Frontend`.
-2. In `/media/fat/MiSTer.ini`, inside the `[MiSTer]` section, add:
+Users: run `dist/frontend_install.sh` on the MiSTer, see [dist/README.md](dist/README.md).
 
-       main=frontend/MiSTer_Frontend
+By hand, with a build of this branch (`make`, output `bin/MiSTer`):
 
+1. Copy it to `/media/fat/frontend/MiSTer_Frontend`.
+2. In `/media/fat/MiSTer.ini`, inside the `[MiSTer]` section, add `main=frontend/MiSTer_Frontend`.
 3. Reboot.
 
-Artwork: `/media/fat/covers/<core>/<file name>.png` (or `.jpg`), arcade in `covers/Mame/`.
+Artwork: `/media/fat/covers/<core>/<file name>.png` (or `.jpg`), arcade in `covers/Mame/<setname>.png`.
+
+## Release
+
+`node tools/make_release.js <program> <folder with info/ and systems/> <output>` makes the contents
+of the `db` branch: the files, `db.json` for the Downloader and `files.txt` for the installer.
 
 ## Turn off
 
@@ -102,7 +108,7 @@ Changes to official files are marked `FRONTEND HOOK`.
   (https://github.com/wizzomafizzo/mrext, GPL-3.0)
 - `fe_info.cpp`: facts about a game
 - `fe_crash.cpp`: starts MiSTer again after a crash and writes the reason to `crash.txt`
-- `tools/fe_log.sh`: started at boot, records the state of the system in `logs/`, to find out why
+- `tools/fe_log.sh`: optional, not installed; started at boot, records the state of the system in `logs/`, to find out why
   a machine froze
 - `fe_image.cpp`: image loading and scaling
 - `tools/viewtest.cpp`: checks the drawing on a PC and renders the screens to PNG
