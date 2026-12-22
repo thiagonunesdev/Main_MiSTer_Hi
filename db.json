@@ -1,16 +1,16 @@
 {
  "v": 1,
  "db_id": "thiagonunesdev/Main_MiSTer_Hi",
- "timestamp": 1797974647,
+ "timestamp": 1797974885,
  "base_files_url": "https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/files/",
  "files": {
-  "Scripts/frontend_install.sh": {
-   "hash": "fd33f297ef1c7ca159d52dd15b8f3f7f",
-   "size": 3714
+  "Scripts/mister_hi_install.sh": {
+   "hash": "ade34015e93b63f91c01719fe213b11d",
+   "size": 3709
   },
-  "Scripts/frontend_uninstall.sh": {
-   "hash": "399ed1d10ad8ad69e864f707e6bde2f9",
-   "size": 1559
+  "Scripts/mister_hi_uninstall.sh": {
+   "hash": "18ca53d3d010f3e3df237fd7ef22841f",
+   "size": 1551
   },
   "frontend/MiSTer_Frontend": {
    "hash": "f87fdd3e53c91bd04def9b4ef79f653f",
@@ -18,8 +18,8 @@
    "reboot": true
   },
   "frontend/files.txt": {
-   "hash": "9aa3fbc78fa7743f5c7f65780022d5ca",
-   "size": 2985
+   "hash": "5fb971a81c77de068e64001cfc302d24",
+   "size": 2987
   },
   "frontend/info/LICENSE.txt": {
    "hash": "322dee51541f1a12edd5ad8cb249e27b",

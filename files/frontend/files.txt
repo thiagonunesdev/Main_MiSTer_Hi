@@ -1,5 +1,5 @@
-fd33f297ef1c7ca159d52dd15b8f3f7f  Scripts/frontend_install.sh
-399ed1d10ad8ad69e864f707e6bde2f9  Scripts/frontend_uninstall.sh
+ade34015e93b63f91c01719fe213b11d  Scripts/mister_hi_install.sh
+18ca53d3d010f3e3df237fd7ef22841f  Scripts/mister_hi_uninstall.sh
 f87fdd3e53c91bd04def9b4ef79f653f  frontend/MiSTer_Frontend
 322dee51541f1a12edd5ad8cb249e27b  frontend/info/LICENSE.txt
 fb23c5abb9035e433cd5122f428025a8  frontend/info/MegaDrive.txt
