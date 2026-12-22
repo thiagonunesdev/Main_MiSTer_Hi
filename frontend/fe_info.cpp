@@ -34,8 +34,8 @@ struct Facts { std::string f[FIELDS]; };
 
 static bool lookup(const std::string &name, const std::string &db, Facts &out)
 {
-	static std::string loaded;
-	static std::map<std::string, Facts> exact, title;
+	static thread_local std::string loaded;
+	static thread_local std::map<std::string, Facts> exact, title;
 	if (loaded != db)
 	{
 		loaded = db;
@@ -75,6 +75,7 @@ static std::string tag(const std::string &xml, const char *name)
 	size_t e = xml.find('<', i);
 	std::string v = e == std::string::npos ? "" : xml.substr(i, e - i);
 	for (size_t p; (p = v.find("&amp;")) != std::string::npos;) v.replace(p, 5, "&");
+	for (size_t p; (p = v.find("&apos;")) != std::string::npos;) v.replace(p, 6, "'");
 	return v;
 }
 
@@ -101,6 +102,20 @@ static std::string read_mra(const std::string &mra)
 std::string fe_mra_setname(const std::string &mra)
 {
 	return tag(read_mra(mra), "setname");
+}
+
+FeRaw fe_raw_info(const std::string &name, const std::string &db, const std::string &mra)
+{
+	FeRaw r;
+	if (!mra.empty())
+	{
+		const std::string x = read_mra(mra);
+		r.year = tag(x, "year"); r.genre = tag(x, "category"); r.players = tag(x, "players"); r.set = tag(x, "setname");
+		return r;
+	}
+	Facts v;
+	if (lookup(name, db, v)) { r.year = v.f[YEAR]; r.genre = v.f[GENRE]; r.players = v.f[PLAYERS]; }
+	return r;
 }
 
 std::vector<std::string> fe_game_info(const std::string &name, const std::string &db, const std::string &mra)

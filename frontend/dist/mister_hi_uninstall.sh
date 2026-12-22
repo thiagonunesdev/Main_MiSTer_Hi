@@ -1,6 +1,6 @@
 #!/bin/bash
 # Removes the MiSTer Hi and goes back to the official menu.
-# Favorites, covers, screenshots and saves stay on the card.
+# Favorites, collections, play time, covers, screenshots and saves stay on the card.
 set -u
 FAT=${FAT:-/media/fat}
 INI=$FAT/MiSTer.ini
@@ -30,7 +30,7 @@ if [ -e "$DIR/files.txt" ]; then
 		[ "$(md5sum "$FAT/$FILE" 2>/dev/null | cut -d' ' -f1)" = "$MD5" ] && rm -f "$FAT/$FILE"
 	done < "$DIR/files.txt"
 fi
-rm -f "$DIR"/MiSTer_Frontend* "$DIR/files.txt" "$DIR/library.txt" "$DIR/last.txt" "$DIR/crash.txt" "$DIR/disabled"
+rm -f "$DIR"/MiSTer_Frontend* "$DIR/files.txt" "$DIR/library.txt" "$DIR/last.txt" "$DIR/arcade.txt" "$DIR/covers_checked.txt" "$DIR/crash.txt" "$DIR/disabled"
 rmdir "$DIR/info" "$DIR/systems" "$DIR" 2>/dev/null
 rm -f "$FAT/Scripts/mister_hi_install.sh" "$FAT/Scripts/mister_hi_uninstall.sh"
 sync

@@ -12,6 +12,9 @@
 #define FE_DATA "/media/fat/frontend/"
 #endif
 
+std::string fe_read_file(const std::string &name, size_t most = 16 << 20);
+bool fe_write_file(const std::string &name, const std::string &text); // complete or not at all
+
 struct FeGame
 {
 	std::string name;  // as shown

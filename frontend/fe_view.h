@@ -60,6 +60,11 @@ private:
 	void game_box(const FeState &s, int x, int y, int w, int h, const FeSide &side, const FeEntry *card = nullptr);
 	void games_menu(const FeState &s, int x, int y, int w, int h, const FeSide &side);
 	void star(int x, int y, int v);
+	void page(const FeState &s, int x, int y, int w, int h, const FeSide &side);
+	void whole(const FeState &s, const FeSide &side);
+	int  above(const FeState &s, int x, int y, int w);
+	int  fields(const FeState &s, int x, int y, int w);
+	void columns(unsigned char ch, uint16_t *c);
 	int  search_keys(const FeState &s, int x, int y, int w);
 	bool flag(int x, int y, const std::string &region);
 	void play_box(const FeState &s, int x, int y, int w, int h, const FeSide &side);

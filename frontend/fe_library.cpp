@@ -174,7 +174,7 @@ static std::string text_of(const FeLibrary &l)
 }
 
 // A file is complete or not there at all
-static bool write_file(const std::string &name, const std::string &text)
+bool fe_write_file(const std::string &name, const std::string &text)
 {
 	const std::string t = name + ".new";
 	FILE *f = fopen(t.c_str(), "wb");
@@ -187,7 +187,7 @@ static bool write_file(const std::string &name, const std::string &text)
 	return !rename(t.c_str(), name.c_str());
 }
 
-static std::string read_file(const std::string &name, size_t most = 16 << 20)
+std::string fe_read_file(const std::string &name, size_t most)
 {
 	std::string o;
 	if (FILE *f = fopen(name.c_str(), "rb"))
@@ -238,7 +238,7 @@ static void library_thread(std::string root, bool look)
 #ifdef __linux__
 	setpriority(PRIO_PROCESS, syscall(SYS_gettid), 15);
 #endif
-	const std::string old = read_file(FE_LIBRARY);
+	const std::string old = fe_read_file(FE_LIBRARY);
 	auto l = std::make_shared<FeLibrary>();
 	const bool known = parse(old, *l);
 	if (known) { std::lock_guard<std::mutex> g(lib_lock); lib = l; }
@@ -248,7 +248,7 @@ static void library_thread(std::string root, bool look)
 	const std::string t = text_of(*n);
 	if (known && t == old) return;
 	{ std::lock_guard<std::mutex> g(lib_lock); lib = n; }
-	write_file(FE_LIBRARY, t);
+	fe_write_file(FE_LIBRARY, t);
 }
 
 void fe_library_start(const std::string &root, bool look) { std::thread(library_thread, root, look).detach(); }
@@ -387,19 +387,19 @@ std::string fe_mgl(const FeGame &g, const std::string &file)
 void fe_last_save(const std::string &path, const std::string &rbf)
 {
 	const std::string t = path + "\n" + (rbf.empty() ? "" : rbf + "\n");
-	if (read_file(FE_LAST, 4096) != t) write_file(FE_LAST, t);
+	if (fe_read_file(FE_LAST, 4096) != t) fe_write_file(FE_LAST, t);
 }
 
 std::string fe_last_core()
 {
-	const std::string t = read_file(FE_LAST, 4096);
+	const std::string t = fe_read_file(FE_LAST, 4096);
 	const size_t a = t.find('\n');
 	return a == std::string::npos ? "" : t.substr(a + 1, t.find('\n', a + 1) - a - 1);
 }
 
 std::string fe_last_load()
 {
-	std::string t = read_file(FE_LAST, 4096);
+	std::string t = fe_read_file(FE_LAST, 4096);
 	t.resize(std::min(t.size(), t.find('\n')));
 	return t;
 }
@@ -436,7 +436,7 @@ FeCore fe_core(const std::string &root, const std::string &file)
 	if (ends(file, ".rbf")) rbf = file.substr(0, file.size() - 4);
 	else if (ends(file, ".mgl"))
 	{
-		const std::string t = read_file(root + "/" + file, 65536);
+		const std::string t = fe_read_file(root + "/" + file, 65536);
 		if (t.find("<file") != std::string::npos && strncasecmp(file.c_str(), "_Console", 8)) return c; // a game of its own
 		rbf = between(t, "<rbf>", "</rbf>");
 		set = between(t, "<setname>", "</setname>");
@@ -489,7 +489,7 @@ std::string fe_core_memo(const std::string &root, const FeGame &g, const std::st
 
 static bool from_mgl(const std::string &root, const std::string &file, FeGame &g)
 {
-	const std::string t = read_file(file, 65536);
+	const std::string t = fe_read_file(file, 65536);
 	std::string path = between(t, "path=\"", "\""), core = between(t, "<rbf>", "</rbf>"), rbf = file_of(core), set = between(t, "<setname>", "</setname>");
 	if (path.empty()) return false;
 	const size_t at = lower(path).find("/games/"); // "../../../../media/fat/games/..." is common
@@ -563,7 +563,7 @@ bool fe_favorite_set(const std::string &root, const FeGame &g, const std::string
 	{
 		if (i == fav_file.end()) return true;
 		const std::string file = i->second;
-		fav_was[key] = read_file(root + "/" + file);
+		fav_was[key] = fe_read_file(root + "/" + file);
 		if (unlink((root + "/" + file).c_str())) return false;
 		for (auto j = fav_file.begin(); j != fav_file.end();) if (j->second == file) j = fav_file.erase(j); else ++j;
 		return true; // fav_game stays: the open list still shows the line
@@ -589,14 +589,14 @@ bool fe_favorite_set(const std::string &root, const FeGame &g, const std::string
 	std::string text = mgl;
 	if (g.sys < 0)
 	{
-		text = read_file(g.path[0] == '/' ? g.path : root + "/" + g.path);
+		text = fe_read_file(g.path[0] == '/' ? g.path : root + "/" + g.path);
 #ifdef __linux__
 		// where the arcade loader looks for the core of a game in this folder
 		if (access((dir + "/cores").c_str(), F_OK) && symlink((root + "/_Arcade/cores").c_str(), (dir + "/cores").c_str())) return false;
 #endif
 	}
 	if (text.empty()) text = fav_was[key];
-	if (text.empty() || !write_file(root + "/" + file, text)) return false;
+	if (text.empty() || !fe_write_file(root + "/" + file, text)) return false;
 	add_favorite(file, g, true);
 	return true;
 }
