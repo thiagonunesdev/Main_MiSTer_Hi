@@ -10,7 +10,7 @@
 #ifndef FRONTEND_H
 #define FRONTEND_H
 
-#define FE_VERSION "1.0-beta3" // shown in the settings; a new one for each release
+#define FE_VERSION "1.0-beta4" // shown in the settings; a new one for each release
 
 // Nonzero when the frontend draws the menus. Zero means the stock OSD is in use:
 // core without framebuffer support, rotated OSD, or /media/fat/frontend/disabled exists.
