@@ -28,6 +28,13 @@ static std::vector<std::string> split(const std::string &s, char by)
 	return o;
 }
 
+// A file that is there but cannot be read is not an empty one: it must not be written again
+static bool damaged(const std::string &file)
+{
+	struct stat s;
+	return !stat(file.c_str(), &s) && s.st_size > 0 && fe_read_file(file).empty();
+}
+
 static std::vector<std::string> lines_of(const std::string &file)
 {
 	std::vector<std::string> o;
@@ -61,16 +68,16 @@ FeOptions fe_options_load()
 	return o;
 }
 
-void fe_options_save(const FeOptions &o)
+bool fe_options_save(const FeOptions &o)
 {
-	fe_write_file(FE_OPTIONS_FILE, std::string("language=") + codes[o.language] + "\nshow_ip=" + (o.ip ? "1" : "0") + "\nshow_icons=" + (o.icons ? "1" : "0") + "\nclear_menu=" + std::to_string(o.clear) + "\nnarrow_menu=" + std::to_string(o.narrow) +
+	return fe_write_file(FE_OPTIONS_FILE, std::string("language=") + codes[o.language] + "\nshow_ip=" + (o.ip ? "1" : "0") + "\nshow_icons=" + (o.icons ? "1" : "0") + "\nclear_menu=" + std::to_string(o.clear) + "\nnarrow_menu=" + std::to_string(o.narrow) +
 		"\nstart_in_last_list=" + (o.last_list ? "1" : "0") + "\ndownload_covers=" + std::to_string(o.covers) + "\n");
 }
 
 // --- Time ----------------------------------------------------------------------------
 static std::mutex time_lock, time_file;
 static std::map<std::string, FeTime> times;
-static bool times_known = false;
+static bool times_known = false, times_bad = false;
 static std::string running;
 static uint32_t unsaved = 0;
 
@@ -80,6 +87,7 @@ static void load_times() // time_lock is held
 {
 	if (times_known) return;
 	times_known = true;
+	times_bad = damaged(FE_TIME_FILE);
 	for (auto &l : lines_of(FE_TIME_FILE))
 	{
 		const auto f = split(l, '\t');
@@ -122,7 +130,7 @@ void fe_time_save(uint32_t least)
 {
 	{
 		std::lock_guard<std::mutex> l(time_lock);
-		if (!unsaved || unsaved < least) return;
+		if (!unsaved || unsaved < least || times_bad) return;
 		unsaved = 0;
 	}
 	// the card may take its time, the core must not wait for it
@@ -240,6 +248,7 @@ bool fe_collection_set(const std::string &name, const std::string &path, bool on
 	else now.paths.erase(now.paths.begin() + at);
 	std::string text;
 	for (auto &p : now.paths) text += p + "\n";
+	if (damaged(FE_COLLECTIONS + now.name + ".txt")) return false;
 	make_dir(FE_COLLECTIONS);
 	if (!fe_write_file(FE_COLLECTIONS + now.name + ".txt", text)) return false;
 	if (l) *l = now;

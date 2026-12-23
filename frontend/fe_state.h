@@ -8,10 +8,10 @@
 #include "fe_image.h"
 
 #define FE_ENTRIES 64
-#define FE_ROOT    24
+#define FE_ROOT    64
 
 // Entries of the main menu above and below the folders
-enum { FE_CONTINUE = 0, FE_SEARCH, FE_FILTER, FE_RANDOM, FE_LISTS, FE_RECENT, FE_SHOTS, FE_DOCS, FE_SCRIPTS, FE_SETTINGS, FE_EXTRAS, FE_TOP = FE_SHOTS };
+enum { FE_CONTINUE = 0, FE_SEARCH, FE_FILTER, FE_RANDOM, FE_LISTS, FE_RECENT, FE_SHOTS, FE_DOCS, FE_SCRIPTS, FE_SETTINGS, FE_RESTART, FE_EXTRAS, FE_TOP = FE_SHOTS };
 enum { FE_TAB_SYSTEMS, FE_TAB_LIBRARY, FE_TAB_MISTER, FE_TABS }; // of the main menu: the folders, up to FE_TOP and the favorites, the rest
 
 // Rows of the settings: a value, something that opens, a level from 0 to 8 in value[0]
@@ -38,6 +38,7 @@ struct FeEntry
 	char game;         // artwork is expected for it
 	char file[256];    // arcade: name of the .mra file
 	char fav;          // a favorite
+	int  count;        // a core: how many games it has
 	char key[512];     // artwork, when the name and the folder do not tell
 };
 

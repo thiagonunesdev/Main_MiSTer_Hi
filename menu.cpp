@@ -696,6 +696,15 @@ void menu_key_set(unsigned int c)
 // get key status
 static int hold_cnt = 0;
 static bool fe_press = false; // FRONTEND HOOK: choose the entry of the next menu, whatever button is held
+static bool fe_stray = false;
+// FRONTEND HOOK: a program had the screen and the buttons. The release of the button that started it never
+// came here, and the one that closed it may still be held: its release means nothing to the menu
+static void fe_fresh_keys()
+{
+	menu_key_set(0);
+	fe_stray = true;
+}
+
 static uint32_t menu_key_get(void)
 {
 	static uint32_t prev_key = 0;
@@ -719,6 +728,12 @@ static uint32_t menu_key_get(void)
 		{
 			c = c1;
 			hold_cnt = 1;
+			repeat = GetTimer(REPEATDELAY); // FRONTEND HOOK: also when another button was still held
+			if (fe_stray && c1)
+			{
+				if (c1 & UPSTROKE) c = 0;
+				fe_stray = false;
+			}
 		}
 		c2 = c1;
 
@@ -1362,6 +1377,8 @@ void HandleUI(void)
 	static uint32_t manual_submenu;
 	static uint32_t shot_submenu, leave_submenu; // FRONTEND HOOK
 	static bool leave_asked = false; // FRONTEND HOOK
+	static char fe_list[1024]; // FRONTEND HOOK: the list a manual was opened from
+	static bool fe_manual_open = false; // FRONTEND HOOK
 	static int need_reset = 0;
 	static int flat = 0;
 	static int menusub_parent = 0;
@@ -2528,9 +2545,17 @@ void HandleUI(void)
 			if (!entry) break;
 
 			// FRONTEND HOOK: screenshot and the way out, after everything of the core so that its entries keep their numbers
-			if (!page && !is_menu() && selentry < 61)
+			if (!page && !is_menu() && selentry < 60)
 			{
-				for (; entry < OsdGetSize() - 3; entry++) MenuWrite(entry, "", 0, 0);
+				for (; entry < OsdGetSize() - 3 - (manual_submenu == (uint32_t)-1 && game_docs_manual_available()); entry++) MenuWrite(entry, "", 0, 0);
+				if (manual_submenu == (uint32_t)-1 && game_docs_manual_available()) // cores without cheats have no such entry
+				{
+					manual_submenu = selentry;
+					MenuWrite(entry, " Manual", menusub == selentry, 0);
+					menumask = (menumask << 1) | 1;
+					entry++;
+					selentry++;
+				}
 				shot_submenu = selentry;
 				MenuWrite(entry, " Screenshot", menusub == selentry, 0);
 				menumask = (menumask << 1) | 1;
@@ -3546,7 +3571,11 @@ void HandleUI(void)
 			}
 		}
 
-		if(!hold_cnt && reboot_req) fpga_load_rbf(0);
+		if(!hold_cnt && reboot_req)
+		{
+			fe_forget_place(); // FRONTEND HOOK
+			fpga_load_rbf(0);
+		}
 		break;
 
 	case MENU_VIDEOPROC1:
@@ -3780,7 +3809,7 @@ void HandleUI(void)
 		if (cfg.fb_terminal)
 		{
 			memcpy(Selected_tmp, selPath, sizeof(Selected_tmp));
-			static char cmd[1024 * 2];
+			static char cmd[1024 * 4];
 			const char *path = getFullPath(selPath);
 			menustate = MENU_DOC_FILE_SELECTED_2;
 			video_chvt(2);
@@ -3793,7 +3822,13 @@ void HandleUI(void)
 			printf("extension: [%s]\n",ext);
 			strcpy(binary,"/media/fat/linux/pdfviewer --cache_size=1");
 			if (!strcasecmp(ext,".pdf")) {
-				sprintf(binary,"/media/fat/linux/pdfviewer --zoom_to_fit --cache_size=1 \"%s\" 2>/tmp/pdfviewer.log || { S=$?; tail -n 5 /tmp/pdfviewer.log; (exit $S); }",path); // FRONTEND HOOK: its warnings went over the page
+				// FRONTEND HOOK: its warnings went over the page; with one page kept, going back or moving drew it again.
+				// JPEG 2000 takes seconds for each page: tell why. The viewer clears the screen when it starts, so again a little later
+				snprintf(binary, sizeof(binary), "PDF=\"%s\"\n"
+					"tell() { printf '\\033[3;4H\\033[1;33m%%s\\033[5;4H\\033[0;37m%%s' \"%s\" \"%s\"; }\n"
+					"if head -c 8000000 \"$PDF\" 2>/dev/null | LC_ALL=C grep -qF /JPXDecode; then clear; tell; (sleep 0.6; tell; sleep 0.8; tell) & fi\n"
+					"/media/fat/linux/pdfviewer --zoom_to_fit --cache_size=3 \"$PDF\" 2>/tmp/pdfviewer.log || { S=$?; tail -n 5 /tmp/pdfviewer.log; (exit $S); }",
+					path, fe_slow_pdf(0), fe_slow_pdf(1));
 				fe_pdf = 1; // FRONTEND HOOK: buttons for the zoom
 			} else if (!strcasecmp(ext,".txt")) {
 				sprintf(binary,"less \"%s\"",path);
@@ -3801,7 +3836,7 @@ void HandleUI(void)
 				sprintf(binary,"/media/fat/linux/glow --style dark  \"%s\" | less -R",path);
 			}
 
-			sprintf(cmd, "#!/bin/bash\nexport LC_ALL=en_US.UTF-8\nexport HOME=/root\nexport LESSKEY=/media/fat/linux/lesskey\n cd $(dirname \"%s\")\n%s \nEXITSTATUS=$? \necho \"Press any key to continue\"\nexit $EXITSTATUS\n", path, binary  );
+			snprintf(cmd, sizeof(cmd), "#!/bin/bash\nexport LC_ALL=en_US.UTF-8\nexport HOME=/root\nexport LESSKEY=/media/fat/linux/lesskey\n cd $(dirname \"%s\")\n%s \nEXITSTATUS=$? \necho \"Press any key to continue\"\nexit $EXITSTATUS\n", path, binary  );
 			printf("CMD [%s]\n",cmd);
 			unlink("/tmp/script");
 			FileSave("/tmp/script", cmd, strlen(cmd));
@@ -3831,6 +3866,7 @@ void HandleUI(void)
 				ttypid = 0;
 				fe_pdf = 0; // FRONTEND HOOK
 				user_io_osd_key_enable(1);
+				fe_fresh_keys(); // FRONTEND HOOK
 			}
 		}
 		else
@@ -3843,7 +3879,13 @@ void HandleUI(void)
 				menusub = 3;
 				OsdClear();
 				OsdEnable(DISABLE_KEYBOARD);
-				if (is_menu()) SelectFile(Selected_tmp, "PDFTXTMD ", SCANO_DIR | SCANO_TXT, MENU_DOC_FILE_SELECTED, MENU_SYSTEM1); // FRONTEND HOOK: back to the list
+				if (fe_manual_open) // FRONTEND HOOK: back to the same list
+				{
+					fe_manual_open = false;
+					snprintf(selPath, sizeof(selPath), "%s", fe_list);
+					menustate = MENU_FILE_SELECT1;
+				}
+				else if (is_menu()) SelectFile(Selected_tmp, "PDFTXTMD ", SCANO_DIR | SCANO_TXT, MENU_DOC_FILE_SELECTED, MENU_SYSTEM1); // FRONTEND HOOK: back to the list
 			}
 		}
 		break;
@@ -6434,6 +6476,13 @@ void HandleUI(void)
 				menustate = MENU_SYSTEM1;
 			}
 			else if (item == 17) menustate = fs_MenuCancel;
+			else if (item == 19)
+			{
+				snprintf(fe_list, sizeof(fe_list), "%s", selPath);
+				fe_manual_open = true;
+				snprintf(selPath, sizeof(selPath), "%s", fe_manual_file());
+				menustate = MENU_DOC_FILE_SELECTED;
+			}
 			else if (item == 18) SelectFile("", 0, SCANO_CORES, MENU_CORE_FILE_SELECTED1, MENU_SYSTEM1);
 			else if (item > 10)
 			{
@@ -8742,6 +8791,7 @@ void HandleUI(void)
 			{
 				ttypid = 0;
 				user_io_osd_key_enable(1);
+				fe_fresh_keys(); // FRONTEND HOOK
 			}
 		}
 		else

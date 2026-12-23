@@ -10,6 +10,8 @@
 #ifndef FRONTEND_H
 #define FRONTEND_H
 
+#define FE_VERSION "1.0-beta3" // shown in the settings; a new one for each release
+
 // Nonzero when the frontend draws the menus. Zero means the stock OSD is in use:
 // core without framebuffer support, rotated OSD, or /media/fat/frontend/disabled exists.
 int  fe_active();
@@ -44,7 +46,7 @@ void fe_played(const char *path);     // a file was loaded into a core: from rec
 // first, 7 open fe_folder(), 8 show the list again, 9 leave the folder, 10 start the core itself:
 // leave the games of a console, then choose the entry under the cursor. From 11 on, of the settings:
 // 11 buttons of the joypad, 12 of the mouse, 13 keyboard, 14 forget the buttons, 16 documents,
-// 17 leave the documents or the scripts
+// 17 leave the documents or the scripts, 18 the list of cores, for another tab, 19 read fe_manual_file()
 const char *fe_folder();
 int  fe_home(unsigned int key, bool up, bool down, bool select);
 // A menu of the system is about to open in the main menu. Nonzero: ours take its place, show the list of cores
@@ -57,8 +59,12 @@ const char *fe_extra_line(const char *path);
 // Left and right held in a list of games jump from letter to letter. hold: how often this press
 // has repeated, 1 the first time. 0 not handled, 1 the cursor has moved, 2 nothing to do
 int  fe_letter(unsigned int key, int hold);
+const char *fe_slow_pdf(int line);         // why this PDF takes long, two lines for the terminal
+void fe_forget_place();                   // the MiSTer starts again: the main menu opens at the systems
 extern int fe_pdf;                       // the PDF viewer is open: Start and Select zoom
 int  fe_turn(unsigned int key);          // L and R with the tabs in sight, outside of their lists. Nonzero: open the list of cores
+const char *fe_manual_file();            // the manual that was chosen, relative to the root
+int  fe_find_manual(const char *rom, char *path, int size); // of a game that was loaded. Nonzero: found
 int  fe_stays();                        // settings, search, lists: not hidden after osd_timeout, like the settings of the menu
 int  fe_menu_button(uint32_t *key, unsigned char *menu, bool list); // main menu. Below zero: hide it, above: show it again
 int  fe_once(unsigned int key);           // nonzero: this key does not repeat while it is held

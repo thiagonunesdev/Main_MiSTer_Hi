@@ -1,7 +1,7 @@
 // Writes ../fe_signs.h: the drawings of the menu as masks, 16 levels, two pixels per byte.
 //   make_signs cat.png signs.png > ../fe_signs.h
 // cat.png: the cat of the MiSTer project, black on light. signs.png: signs.html in a browser window
-// of 2048x220, for example  msedge --headless --window-size=2048,220 --screenshot=signs.png signs.html
+// of 2176x220, for example  msedge --headless --window-size=2176,220 --screenshot=signs.png signs.html
 #include <stdio.h>
 #include <string>
 #include <vector>
@@ -35,7 +35,7 @@ static void mask(const FeImage &p, double x0, double y0, double size, int n, con
 
 int main(int, char **v)
 {
-	static const char *names[] = { "CONTINUE", "SEARCH", "FILTER", "RANDOM", "LISTS", "RECENT", "SHOTS", "SCRIPTS", "SETTINGS", "ARCADE", "COMPUTER", "CONSOLE", "FAVORITES", "FOLDER", "UTILITY", "DOCS" };
+	static const char *names[] = { "CONTINUE", "SEARCH", "FILTER", "RANDOM", "LISTS", "RECENT", "SHOTS", "SCRIPTS", "SETTINGS", "ARCADE", "COMPUTER", "CONSOLE", "FAVORITES", "FOLDER", "UTILITY", "DOCS", "RESTART" };
 	const int n = sizeof(names) / sizeof(*names);
 	FeImage cat, signs;
 	if (!fe_load_image(v[1], cat) || !fe_load_image(v[2], signs)) return 1;

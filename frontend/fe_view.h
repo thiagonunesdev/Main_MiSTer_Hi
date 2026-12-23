@@ -52,14 +52,15 @@ private:
 	std::string drop_key;
 
 	// Drawings with the pixels of the screen instead of those of the OSD
-	struct Sign { FeRect r; int id; bool light; bool operator==(const Sign &o) const { return r.x == o.r.x && r.y == o.r.y && r.h == o.r.h && id == o.id && light == o.light; } };
+	struct Sign { FeRect r; int id, look; bool operator==(const Sign &o) const { return r.x == o.r.x && r.y == o.r.y && r.h == o.r.h && id == o.id && look == o.look; } };
 	std::vector<Sign> signs, last_signs;
 	std::vector<uint8_t> ink;  // one of them in its size on the screen
 	int ink_id = -1, ink_w = 0, ink_h = 0;
 	void ink_of(int id, int w, int h);
 
 	void fill(int x, int y, int w, int h, int v);
-	int  sign(int x, int y, int h, int id, bool light); // light: on the dark ground. Returns the width
+	enum { ON_INK, ON_PANEL, ON_YELLOW };
+	int  sign(int x, int y, int h, int id, int look); // look: what it is drawn on. Returns the width
 	void text(int x, int y, const std::string &s, int v = INK);
 	void tabs(int x, int y, int w, int at);
 	void strip(int x, int y, int h, const std::string &title);

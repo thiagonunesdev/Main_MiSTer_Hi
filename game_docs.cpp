@@ -5,6 +5,7 @@
 #include "file_io.h"
 #include "user_io.h"
 #include "support.h"
+#include "frontend/frontend.h" // FRONTEND HOOK
 
 static char manual_path[1024] = {};
 
@@ -29,6 +30,8 @@ void game_docs_init(const char *rom_path, uint32_t romcrc)
 
 	if (findGameAsset(manual_path, sizeof(manual_path), rom_path, romcrc, ".pdf", manuals_dir, pcecd_dir, NULL))
 	{
+		printf("Using manual file: %s\n", manual_path);
+	} else if (fe_find_manual(rom_path, manual_path, sizeof(manual_path))) { // FRONTEND HOOK: by title, without region and version
 		printf("Using manual file: %s\n", manual_path);
 	} else {
 		manual_path[0] = 0;

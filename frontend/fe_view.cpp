@@ -203,9 +203,12 @@ int FeView::search_keys(const FeState &s, int x, int y, int w)
 	const int step = std::min(17, (w - 6) / FE_KB_COLS), left = x + (w - step * FE_KB_COLS) / 2;
 	const std::string count = s.query[0] && !naming ? std::to_string(s.total) : "";
 	fill(x, y, w, 11, s.menu_core ? INK : TINT);
-	const std::string what = std::string(s.query) + "_", name = T(naming ? "Name: " : "Search: ");
+	const std::string what = std::string(s.query) + "_", name = naming ? T("Name: ") : s.hint[0] ? plain(s.path) + ": " : T("Search: "); // in one console, or in all
 	const bool titled = (s.menu_core || naming) && (int)(name.size() + what.size() + count.size() + 1) * 8 + 12 <= w;
-	text(x + 6, y + 2, (titled ? name : "") + what, on);
+	const std::string line = (titled ? name : "") + what, hint = naming ? "" : plain(s.hint);
+	text(x + 6, y + 2, line, on);
+	const int hint_x = x + w - 6 - (int)(hint.size() + (count.empty() ? 0 : count.size() + 2)) * 8;
+	if (hint_x >= x + 6 + (int)(line.size() + 2) * 8) text(hint_x, y + 2, hint, on);
 	text(x + w - 6 - (int)count.size() * 8, y + 2, count, on);
 	for (int k = 0; k <= FE_KB_DEL; k++)
 	{
@@ -389,7 +392,8 @@ void FeView::note(const FeState &s, const FeEntry *e, int x, int y, int w, int h
 	{
 		title = plain(e->name);
 		hint = T(e->is_dir ? "Open folder" : "Start");
-		if (e->is_dir && e->tag[0]) hint = number(atoi(e->tag), "%d games", "%d game"); // a console
+		if (e->count) hint = number(e->count, "%d games", "%d game"); // they come first
+		else if (e->is_dir && e->tag[0]) hint = number(atoi(e->tag), "%d games", "%d game"); // a console
 	}
 	else
 	{
@@ -404,7 +408,7 @@ void FeView::note(const FeState &s, const FeEntry *e, int x, int y, int w, int h
 		if (s.search) count.clear();
 		else if (e && games)
 		{
-			hint = "Y      " + T("Favorite"); more = "X      " + T("Collection"); last = "Start  " + T("Search");
+			hint = "Y      " + T("Favorite"); more = "X      " + T("Options"); last = "Start  " + T("Search");
 			const size_t n = std::max(hint.size(), std::max(more.size(), last.size()));
 			for (auto *l : { &hint, &more, &last }) l->resize(n, ' ');
 		}
@@ -446,14 +450,20 @@ void FeView::game_box(const FeState &s, int x, int y, int w, int h, const FeSide
 
 	std::vector<std::string> name = wrap(plain(no_zip(e.name)), chars);
 	if (name.size() > 3) name.resize(3);
-	const int ah = std::max(16, h - 8 - 26 - 62), bar_h = (int)name.size() * 10 + 5, left = h - ah - bar_h - 14;
+	const int ah = std::max(16, h - 8 - 26 - 62), bar_h = (int)name.size() * 10 + 5, manual_h = 15;
+	const int left = h - ah - bar_h - 14;
 	struct Line { std::string label, value; };
 	std::vector<Line> facts;
+	bool manual = false;
+	if (c) for (auto &i : c->info) manual |= !i.compare(0, 6, "Manual");
+	if (s.page || s.search == FE_NAMING) manual = false; // X does something else there
+	const int top = manual ? manual_h : 0; // the notice takes its room from the picture, never from the facts
 	for (int pass = 0; c && pass < 2 && (!pass || (int)facts.size() * 9 > left + 1); pass++)
 	{
 		facts.clear();
 		for (auto &i : c->info)
 		{
+			if (!i.compare(0, 6, "Manual")) continue;
 			if (pass && !i.compare(0, 6, "Studio")) continue; // the first to go when there is no room
 			if ((int)i.size() <= label) { facts.push_back({ "", plain(i) }); continue; }
 			std::string word = i.substr(0, label), l, value = i.substr(label);
@@ -465,8 +475,8 @@ void FeView::game_box(const FeState &s, int x, int y, int w, int h, const FeSide
 		}
 	}
 
-	if (art_ok) picture(*c, x + 6, y + 4, w - 12, ah);
-	else if (c && c->stand && c->stand->img.ok()) picture(*c->stand, x + 6, y + 4, w - 12, ah - 11, false);
+	if (art_ok) picture(*c, x + 6, y + 4 + top, w - 12, ah - top);
+	else if (c && c->stand && c->stand->img.ok()) picture(*c->stand, x + 6, y + 4 + top, w - 12, ah - 11 - top, false);
 	if (!art_ok && (!side.pending || (c && c->stand))) { const std::string t = T(s.getting ? "Downloading..." : "No artwork"); text(x + (w - (int)t.size() * 8) / 2, y + ah - 5, t, COLOURS + DIM); }
 
 	int ly = y + ah + 8;
@@ -480,6 +490,13 @@ void FeView::game_box(const FeState &s, int x, int y, int w, int h, const FeSide
 		text(x + 6, ly, i.label, COLOURS + DIM);
 		text(x + 6 + (i.label.empty() && facts.size() == 1 ? 0 : label * 8), ly, i.value);
 		ly += step;
+	}
+	if (manual)
+	{
+		const std::string t = "X: " + T("Read the manual");
+		const int size = 11, all = (int)(size / pixel + .5f) + 6 + (int)t.size() * 8, sx = x + (w - all) / 2;
+		fill(x, y, w, manual_h, COLOURS + YELLOW);
+		text(sx + sign(sx, y + 2, size, SIGN_DOCS, ON_YELLOW) + 6, y + 4, t, COLOURS + NIGHT);
 	}
 }
 
@@ -608,13 +625,20 @@ void FeView::play_box(const FeState &s, int x, int y, int w, int h, const FeSide
 
 	if (picture) this->picture(*c, x + 4, y + 3, w - 8, ly - y - 6);
 	else if (!side.pending) { const std::string t = T(s.getting ? "Downloading..." : "No artwork"); text(x + (w - (int)t.size() * 8) / 2, (y + ly) / 2 - 4, t); }
+	if (!fact("Manual").empty() && !s.page && s.search != FE_NAMING)
+	{
+		const std::string t = "X: " + T("Manual");
+		const int tw = 13 + (int)t.size() * 8 + 6;
+		fill(x + 1, y + 1, tw, 13, COLOURS + YELLOW);
+		text(x + 4 + sign(x + 4, y + 2, 10, SIGN_DOCS, ON_YELLOW) + 3, y + 4, t, COLOURS + NIGHT);
+	}
 }
 
-int FeView::sign(int x, int y, int h, int id, bool light)
+int FeView::sign(int x, int y, int h, int id, int look)
 {
 	const int w = std::max(1, (int)(h / pixel + .5f));
 	if (x < 0 || y < 0 || x + w > cols || y + h > rows || signs.size() >= 256 - SIGNS) return w;
-	signs.push_back({ { x, y, w, h }, id, light });
+	signs.push_back({ { x, y, w, h }, id, look });
 	fill(x, y, w, h, SIGNS + (int)signs.size() - 1);
 	return w;
 }
@@ -648,10 +672,11 @@ void FeView::header(const FeState &s, int x, int y, int w, int h, bool wide)
 	int left = x + 6;
 	if (wide)
 	{
-		left += sign(left, ty - 1, 9, SIGN_CAT, false) + 5; // as high as the name
+		left += sign(left, ty - 1, 9, SIGN_CAT, ON_INK) + 5; // as high as the name
 	}
-	text(left, ty, "MiSTer", PANEL);
-	left += 6 * 8 + 6;
+	const std::string who = wide ? "MiSTer Hi" : "MiSTer";
+	text(left, ty, who, PANEL);
+	left += (int)who.size() * 8 + 6;
 
 	// " MiSTer", up to four icons, date, time
 	std::string net, icons, date, clock;
@@ -711,7 +736,8 @@ void FeView::games_menu(const FeState &s, int x, int y, int w, int h, const FeSi
 		const int n = s.total - s.lead, at = s.selected - s.lead + 1;
 		if (n > 0) count = (at > 0 ? std::to_string(at) + " / " : "") + std::to_string(n);
 		fill(x, y, lw, top, bar);
-		const std::string hint = s.asking ? "" : plain(s.hint);
+		std::string hint = s.asking ? "" : plain(s.hint);
+		if (!s.shots && (int)(plain(title).size() + hint.size() + count.size()) + 4 > (lw - 24) / 8) hint.clear(); // the name comes first
 		title = brief(title, (lw - 24) / 8 - (int)count.size() - (hint.empty() ? 0 : (int)hint.size() + 2));
 		text(x + 8, y + 3, title, on);
 		text(x + 8 + ((int)title.size() + 2) * 8, y + 3, hint, on);
@@ -863,9 +889,9 @@ static int sign_of(const std::string &folder)
 // osd: a window of the stock menu takes the place of the contents
 void FeView::main_menu(const FeState &s, const FeSide &side, const FeOsdText *osd)
 {
-	static const char *extras[FE_EXTRAS] = { "Continue", "Search", "Filter", "Random game", "My lists", "Recent", "Screenshots", "Manuals and PDF", "Scripts", "Settings" };
-	static const int signs[FE_EXTRAS] = { SIGN_CONTINUE, SIGN_SEARCH, SIGN_FILTER, SIGN_RANDOM, SIGN_LISTS, SIGN_RECENT, SIGN_SHOTS, SIGN_DOCS, SIGN_SCRIPTS, SIGN_SETTINGS };
-	static const char *about[FE_EXTRAS] = { "", "Find a game by its name", "Games by genre, year, players", "", "Most played, collections", "Cores and games used lately", "The pictures you have taken", "Read the files of the docs folder", "Update and other tools", "" };
+	static const char *extras[FE_EXTRAS] = { "Continue", "Search", "Filter", "Random game", "My lists", "Recent", "Screenshots", "Manuals and PDF", "Scripts", "Settings", "Restart" };
+	static const int signs[FE_EXTRAS] = { SIGN_CONTINUE, SIGN_SEARCH, SIGN_FILTER, SIGN_RANDOM, SIGN_LISTS, SIGN_RECENT, SIGN_SHOTS, SIGN_DOCS, SIGN_SCRIPTS, SIGN_SETTINGS, SIGN_RESTART };
+	static const char *about[FE_EXTRAS] = { "", "Find a game by its name", "Games by genre, year, players", "", "Most played, collections", "Cores and games used lately", "The pictures you have taken", "Read the files of the docs folder", "Update and other tools", "", "" };
 	const int w = 500 - 25 * s.narrow, h = std::max(208, std::min(240, rows - 26)), head = 14, x = (cols - w) / 2, y = (rows - h) / 2;
 	int by = y + head + 2, bh = h - head - 2;
 	const bool root = !s.path[0];
@@ -917,7 +943,7 @@ void FeView::main_menu(const FeState &s, const FeSide &side, const FeOsdText *os
 		const bool lit = i == current; // also while the cursor is on the right
 		const int size = std::min({ 10, step, (int)(13 * pixel) }), c = lit ? PANEL : INK;
 		if (lit) fill(lx, yy, lw, step, INK);
-		if (!s.no_icons) sign(lx + (s.narrow > 2 ? 3 : 5), yy + (step - size) / 2, size, e.sign, !lit);
+		if (!s.no_icons) sign(lx + (s.narrow > 2 ? 3 : 5), yy + (step - size) / 2, size, e.sign, lit ? ON_INK : ON_PANEL);
 		const int ink_x = s.no_icons ? 8 : s.narrow > 2 ? 19 : 22, chars = (lw - ink_x - 2) / 8;
 		const std::string name = fit(plain(e.name), std::min(20, chars)), count = e.count ? std::to_string(e.count) : "";
 		text(lx + ink_x, yy + (step - 8) / 2, name, c);
@@ -943,6 +969,17 @@ void FeView::main_menu(const FeState &s, const FeSide &side, const FeOsdText *os
 		const size_t slash = path.find_last_of('/');
 		if (slash != std::string::npos) { heading(rx, top, rw, path.substr(slash + 1)); ly += 9; lh -= 9; }
 		list(s, rx, ly, rw, lh, 10);
+		return;
+	}
+	if (s.extra == FE_RESTART) // what it does, how to change that, what to press
+	{
+		text(rx + 6, ly, "< " + plain(s.row[0].value) + " >");
+		ly += 16;
+		for (auto *t : { s.note, s.message })
+		{
+			for (auto &l : wrap(plain(t), (rw - 6) / 8)) { text(rx + 6, ly, l, t == s.message ? INK : COLOURS + DIM); ly += 10; }
+			ly += 6;
+		}
 		return;
 	}
 	if (s.extra >= 0)
@@ -1077,7 +1114,7 @@ void FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 				for (int j = y0; j < y1; j++) for (int i = x0; i < x1; i++)
 				{
 					const uint32_t f = bg.px[(size_t)j * W + i], dark = behind(f, dim_tint), light = ((f >> 3) & 0x1F1F1F) + 0xE0C0C0;
-					const uint32_t v = g.light ? light : dark, u = g.light ? dark : light, k = ink[(size_t)(j - gy) * gw + i - gx];
+					const uint32_t v = g.look == ON_PANEL ? light : g.look == ON_YELLOW ? colours[NIGHT] : dark, u = g.look == ON_PANEL ? dark : g.look == ON_YELLOW ? colours[YELLOW] : light, k = ink[(size_t)(j - gy) * gw + i - gx];
 					uint32_t p = 0xFF000000;
 					for (int c = 0; c < 24; c += 8) p |= ((v >> c & 255) * k + (u >> c & 255) * (255 - k)) / 255 << c;
 					img.px[(size_t)j * W + i] = p;

@@ -37,7 +37,7 @@ const same = { GAMEBOY2P: 'GAMEBOY', SGB: 'GAMEBOY', GBA2P: 'GBA', GameGear2P: '
 const fields = { releaseyear: 'releaseyear', publisher: 'publisher', developer: 'developer', genre: 'genre', maxusers: 'users' };
 const [src, out, fbneo, wikidata] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
-const clean = s => (s || '').replace(/\|/g, '/').trim();
+const clean = s => (s || '').replace(/\|/g, '/').replace(/\s*\?{3,}/g, '').trim(); // "Sega ???": the team is not known
 
 const all = new Map(); // folder -> games
 function write(folder, games)
@@ -158,8 +158,9 @@ for (const folder of wikidata ? Object.keys(first) : []) {
 }
 // Games of an add-on are often listed under its console only
 for (const [folder, from] of Object.entries({ 'NeoGeo-CD': 'NEOGEO', 'TGFX16-CD': 'TGFX16' })) {
-	const games = all.get(folder), known = count(games);
-	for (const [n, v] of all.get(from)) if (!known.has(title(n)) && !games.has(n)) games.set(n, v);
+	const games = all.get(folder) || new Map(), known = count(games);
+	all.set(folder, games);
+	for (const [n, v] of all.get(from) || []) if (!known.has(title(n)) && !games.has(n)) games.set(n, v);
 }
 for (const [folder, games] of all) write(folder, games);
 for (const [to, from] of Object.entries(same)) fs.copyFileSync(path.join(out, from + '.txt'), path.join(out, to + '.txt'));

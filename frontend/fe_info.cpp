@@ -39,7 +39,7 @@ std::string fe_title_of(const std::string &s)
 }
 
 // "Lion King, The" and "The Lion King" are the same
-static std::string title_key(std::string s)
+std::string fe_title_key(std::string s)
 {
 	size_t c = s.find(", The");
 	if (c != std::string::npos && (c + 5 == s.size() || !isalnum((unsigned char)s[c + 5]))) s = "The " + s.substr(0, c) + s.substr(c + 5);
@@ -71,14 +71,14 @@ static bool lookup(const std::string &name, const std::string &db, Facts &out)
 				if (n < FIELDS) continue;
 				Facts v;
 				for (int i = 0; i < FIELDS; i++) v.f[i] = part[i + 1];
-				Facts &t = title[title_key(part[0])]; // what one release lacks another may have
+				Facts &t = title[fe_title_key(part[0])]; // what one release lacks another may have
 				for (int i = 0; i < FIELDS; i++) if (t.f[i].empty()) t.f[i] = v.f[i];
 				exact[lower(part[0])] = v;
 			}
 			fclose(f);
 		}
 	}
-	auto e = exact.find(lower(name)), t = title.find(title_key(name));
+	auto e = exact.find(lower(name)), t = title.find(fe_title_key(name));
 	if (e == exact.end() && t == title.end()) return false;
 	if (e != exact.end()) out = e->second;
 	if (t != title.end()) for (int i = 0; i < FIELDS; i++) if (out.f[i].empty()) out.f[i] = t->second.f[i];

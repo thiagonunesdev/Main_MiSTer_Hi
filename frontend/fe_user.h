@@ -19,7 +19,7 @@ struct FeOptions
 	int  covers = 0;         // download missing pictures, FE_GET_...: only when the player asks for it
 };
 FeOptions fe_options_load();
-void fe_options_save(const FeOptions &o);
+bool fe_options_save(const FeOptions &o);
 
 struct FeTime
 {

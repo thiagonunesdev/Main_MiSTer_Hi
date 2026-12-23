@@ -496,7 +496,7 @@ std::string fe_last_load()
 // --- Favorites ----------------------------------------------------------------
 static bool fav_known = false;
 static std::map<std::string, std::string> fav_file; // key of the game, file in _Favorites
-static std::map<std::string, std::string> fav_was; // contents of the ones just removed, to bring them back
+static std::map<std::string, std::pair<std::string, std::string>> fav_was; // file and contents of the ones just removed, to bring back the same
 static std::map<std::string, FeGame> fav_game;      // file in _Favorites and its folders, lower case
 
 static std::string between(const std::string &t, const char *a, const char *b)
@@ -656,7 +656,7 @@ bool fe_favorite_set(const std::string &root, const FeGame &g, const std::string
 	{
 		if (i == fav_file.end()) return true;
 		const std::string file = i->second;
-		fav_was[key] = fe_read_file(root + "/" + file);
+		fav_was[key] = { file, fe_read_file(root + "/" + file) };
 		if (unlink((root + "/" + file).c_str())) return false;
 		for (auto j = fav_file.begin(); j != fav_file.end();) if (j->second == file) j = fav_file.erase(j); else ++j;
 		return true; // fav_game stays: the open list still shows the line
@@ -688,7 +688,12 @@ bool fe_favorite_set(const std::string &root, const FeGame &g, const std::string
 		if (access((dir + "/cores").c_str(), F_OK) && symlink((root + "/_Arcade/cores").c_str(), (dir + "/cores").c_str())) return false;
 #endif
 	}
-	if (text.empty()) text = fav_was[key];
+	const auto was = fav_was.find(key);
+	if (was != fav_was.end() && !was->second.second.empty())
+	{
+		text = was->second.second;
+		if (!taken(was->second.first)) file = was->second.first;
+	}
 	if (text.empty() || !fe_write_file(root + "/" + file, text)) return false;
 	add_favorite(file, g, true);
 	return true;

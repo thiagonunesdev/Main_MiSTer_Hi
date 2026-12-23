@@ -133,8 +133,9 @@ static void facts_thread(std::string root, std::shared_ptr<const FeLibrary> lib)
 		if (g.sys < 0) { auto a = arcade.find(g.path); if (a != arcade.end()) f->of[i] = fe_fact_of(a->second); }
 		else f->of[i] = fe_fact_of(fe_raw_info(g.base, std::string(FE_INFO) + fe_sys_folder(g.sys) + ".txt", ""));
 	}
-	percent = 100;
 	std::lock_guard<std::mutex> l(facts_lock);
+	if (facts_for != lib) return; // the games have changed meanwhile: another thread reads them
+	percent = 100;
 	facts = f;
 }
 

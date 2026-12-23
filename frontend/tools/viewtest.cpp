@@ -36,7 +36,7 @@ int main(int, char **v)
 	auto line = [&](int r, const char *t, bool inv) { for (int i = 0; t[i] && i < 32; i++) for (int b = 0; b < 8; b++) osd[r][i * 8 + b] = charfont[(unsigned char)t[i]][b] ^ (inv ? 255 : 0); };
 	line(2, "      Storage: SD card", 0); line(5, "  Remap keyboard            \x16", 1); line(6, "  Define joystick buttons   \x16", 0); line(7, "  Scripts                   \x16", 0);
 	const int modes[][4] = { {1920,1080,1920,1080}, {1280,720,1280,720}, {1280,720,2560,1440}, {720,480,720,480}, {640,240,1280,240}, {2560,810,2560,810} };
-	const char *names[] = { "root", "extra", "console", "arcade", "settings", "ingame", "idle", "hidden", "up", "folder", "letter", "continue", "random", "search", "searchgame", "consoles", "favorites", "noart", "options", "lists", "collect", "name", "filter", "shots", "whole", "playcollect", "playname", "docs", "window" };
+	const char *names[] = { "root", "extra", "console", "arcade", "settings", "ingame", "idle", "hidden", "up", "folder", "letter", "continue", "random", "search", "searchgame", "consoles", "favorites", "noart", "options", "lists", "collect", "name", "filter", "shots", "whole", "playcollect", "playname", "docs", "window", "game", "playgame" };
 	const int screens = sizeof(names) / sizeof(*names);
 	const bool pt = getenv("VT_PT");
 	fe_language_set(pt ? FE_PORTUGUESE : FE_ENGLISH);
@@ -48,7 +48,7 @@ int main(int, char **v)
 		{
 			const int scr = step < 100 ? rand() % screens : step - 100; const bool shot = step >= 100;
 			static FeState s; memset(&s, 0, sizeof(s));
-			const bool play = scr == 5 || (scr > 7 && scr < 11) || scr == 14 || scr == 25 || scr == 26;
+			const bool play = scr == 5 || (scr > 7 && scr < 11) || scr == 14 || scr == 25 || scr == 26 || scr == 30;
 			s.visible = scr != 7; s.menu_core = !play; s.size = 16; s.idle = scr == 6 ? 3 : 0; s.wallpaper = 1;
 			set(s.core, play ? "SNES" : "MENU", 64); set(s.status, step & 1 ? " MiSTer \x1c\x04\x94  Dec 22 Tu 21:47:05" : " MiSTer \x1c    Dec 22 Tu 21:47:05", 64);
 			if (rand() % 4 || shot) set(s.ip, "192.168.0.10", 24);
@@ -64,7 +64,7 @@ int main(int, char **v)
 			else if (scr == 3 || scr == 5)
 			{
 				set(s.path, scr == 3 ? "_Arcade" : "games/SNES", 256); fill(s, games, 9, shot ? 300 : 9, shot ? 119 : r, 1); s.games = 1;
-				const char *n = games[(shot ? 119 : r) % 9]; side.key = n; cov.info = fe_game_info(n, v[4], ""); side.data = rand() % 3 || shot ? &cov : nullptr; if (side.data) side.key += "+";
+				const char *n = games[(shot ? 119 : r) % 9]; side.key = n; cov.info = fe_game_info(n, v[4], ""); if (shot || r & 1) cov.info.push_back("Manual  press X"); side.data = rand() % 3 || shot ? &cov : nullptr; if (side.data) side.key += "+";
 			}
 			else if (scr == 11 || scr == 12)
 			{
@@ -142,7 +142,7 @@ int main(int, char **v)
 			if (scr == 18)
 			{
 				static const struct { const char *head, *name, *value; int kind; } rows[] = {
-					{ "", "Global volume", "\6", FE_ROW_LEVEL }, { "", "Core volume", "\10\2", FE_ROW_LEVEL }, { "MiSTer Hi", "Language", "English", 0 }, { "", "Start in", "Main menu", 0 }, { "", "Download pictures", "Cover", 0 }, { "", "Show the IP address", "On", 0 }, { "", "Show icons", "Off", 0 }, { "", "Opacity of the menu", "85%", 0 }, { "", "Width of the menu", "100%", 0 },
+					{ "", "Global volume", "\6", FE_ROW_LEVEL }, { "", "Core volume", "\10\2", FE_ROW_LEVEL }, { "MiSTer Hi 1.0-beta3", "Language", "English", 0 }, { "", "Start in", "Main menu", 0 }, { "", "Download pictures", "Cover", 0 }, { "", "Show the IP address", "On", 0 }, { "", "Show icons", "Off", 0 }, { "", "Opacity of the menu", "85%", 0 }, { "", "Width of the menu", "100%", 0 },
 					{ "Controllers", "Joypad buttons", "", 1 }, { "", "Keyboard", "", 1 }, { "", "Mouse buttons", "", 1 }, { "", "Forget the buttons", "", 1 },
 					{ "System", "SD card", "\142116 de 119 GB", FE_ROW_SPACE }, { "", "MiSTer.ini", "240p", 0 }, { "", "Games are on", "SD card", 0 }, { "", "Information", "1920x1080 60 Hz", 0 }, { "", "Restart", "Only the menu", 0 } };
 				fill(s, roots, 10, 10, 0, 0);
@@ -150,6 +150,15 @@ int main(int, char **v)
 				for (auto &r : rows) { auto &o = s.row[s.rows++]; set(o.head, tr(r.head), 24); set(o.name, tr(r.name), 32); set(o.value, r.kind ? r.value : tr(r.value), 24); o.kind = r.kind; }
 				set(s.note, s.row_at < 0 ? "MiSTer 261222  OS 250402  2.6 GB" : tr("From the libretro project, when the cursor stops on a game without one"), 128);
 				side.data = nullptr; side.key = ""; side.pending = false;
+			}
+			if (scr == 29 || scr == 30)
+			{
+				static const char *rows[] = { "Read the manual", "Collections", "Favorite" }, *tags[] = { "PDF", "", "[ ]" };
+				const char *n = "Legend of Zelda, The - A Link to the Past (USA)";
+				fill(s, roots, 3, 3, 0, 0); s.page = s.games = 1; s.lead = 3; set(s.path, tr("Options"), 256);
+				for (int i = 0; i < 3; i++) { set(s.entry[i].name, tr(rows[i]), 256); set(s.entry[i].tag, tags[i], 24); }
+				set(s.card.name, n, 256); set(s.card.tag, "SNES", 12); s.card.game = 1;
+				side.key = std::string("g") + n; cov.info = fe_game_info(n, v[4], ""); cov.info.push_back(std::string("Manual  ") + tr("press X")); side.data = &cov;
 			}
 			if (side.pending) side.data = nullptr;
 			if (play != (was == 1) || was < 0)
