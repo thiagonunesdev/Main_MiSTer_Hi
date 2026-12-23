@@ -1,5 +1,5 @@
-1300d866c296fd2cf76fd38e3e7a63b3  Scripts/mister_hi_install_update.sh
-404b458d97e56a893fe57c0b893f1da9  Scripts/mister_hi_uninstall.sh
+51a2fe60d5d730c6a5209734812cc4aa  Scripts/mister_hi_install_update.sh
+ecdd475d90d27c0ec67e44730be6a269  Scripts/mister_hi_uninstall.sh
 eb2f14b96cedc50770bf32933b7b4beb  frontend/MiSTer_Frontend
 09d479b52083f1c013d2a5366126805f  frontend/core_colour.dat
 6bd24d6eea4d2f78ece65053d03d14c2  frontend/info/3DO.txt

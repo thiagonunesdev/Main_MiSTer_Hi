@@ -8,10 +8,29 @@ ID=thiagonunesdev/Main_MiSTer_Hi
 NEW=$FAT/frontend/.new
 INI=$FAT/MiSTer.ini
 
+# Not at the very edge: many TVs cut it off
+say() { printf '   %s\n' "$@"; }
+# In 10 seconds, or at once with any key. Stays here until the MiSTer goes down: a script that ends
+# gives the screen back to the menu
+restart() {
+	trap '' INT TERM HUP QUIT TSTP
+	while read -rsn1 -t 0.05; do :; done # keys pressed before
+	for LEFT in 10 9 8 7 6 5 4 3 2 1; do
+		printf '\r   Restarting in %2d seconds. Press any key to restart now.  ' $LEFT
+		read -rsn1 -t 1; KEY=$?
+		[ $KEY = 0 ] && break
+		[ $KEY -gt 128 ] || sleep 1 # no keyboard to read from
+	done
+	printf '\r   %-60s\n' "Restarting..."
+	sync
+	reboot
+	sleep 60
+}
+
 # What was downloaded goes away, and the folder too when it was not there before
 clean() { rm -rf "$NEW"; rmdir "$FAT/frontend" 2>/dev/null; sync; }
-fail() { echo; echo "ERROR: $1"; echo "Nothing was changed."; clean; exit 1; }
-trap 'trap "" INT TERM HUP; echo; echo; echo "Cancelled. Nothing was changed."; clean; exit 1' INT TERM HUP
+fail() { echo; say "ERROR: $1"; say "Nothing was changed."; clean; exit 1; }
+trap 'trap "" INT TERM HUP; echo; echo; say "Cancelled. Nothing was changed."; clean; exit 1' INT TERM HUP
 
 CERT=()
 for PEM in "$FAT/Scripts/.config/downloader/cacert.pem" /etc/ssl/certs/cacert.pem; do # the Downloader keeps a newer one
@@ -20,13 +39,14 @@ done
 export RES_OPTIONS="timeout:1 attempts:5" # a name server that does not answer costs one second, not five
 get() { curl -fsSL "${CERT[@]}" --retry 3 --connect-timeout 20 -o "$2" "$URL/$1"; }
 
-[ -d "$FAT" ] || { echo "ERROR: $FAT not found. Run this on the MiSTer."; exit 1; }
-echo "MiSTer Hi: install or update"
-echo "Ctrl+C cancels while it downloads."
+[ -d "$FAT" ] || { say "ERROR: $FAT not found. Run this on the MiSTer."; exit 1; }
+say "MiSTer Hi: install or update"
+say "Ctrl+C cancels while it downloads."
 echo
 FREE=$(df -Pk "$FAT" | awk 'END { print $4 }')
-[ "${FREE:-0}" -gt 51200 ] || { echo "ERROR: 50 MB of free space are needed."; exit 1; }
+[ "${FREE:-0}" -gt 51200 ] || { say "ERROR: 50 MB of free space are needed."; exit 1; }
 
+printf '   Looking for what is new...'
 # Everything is downloaded and checked before the first change
 rm -rf "$NEW"; mkdir -p "$NEW" || fail "cannot write to the card"
 get files/frontend/files.txt "$NEW/files.txt" || fail "download failed. Check the network and the date of the MiSTer, or run update_all once"
@@ -44,13 +64,14 @@ done < "$NEW/files.txt"
 
 # All in one go: one connection for all of them, the address is asked for only once
 if [ ${#TODO[@]} -gt 0 ]; then
-	N=0; printf '0 of %d  Connecting...' ${#TODO[@]}
+	N=0; printf '\r   0 of %d  %-44s' ${#TODO[@]} "Downloading..."
 	# The names come through stderr: curl keeps what goes to a pipe until it has 4 KB of it
 	curl -fsSL "${CERT[@]}" --fail-early --retry 3 --connect-timeout 20 -w '%{stderr}%{url_effective}\n' -K "$NEW/get.txt" 2>&1 >/dev/null | while read -r FILE; do
-		case $FILE in http*) ;; *) echo; echo "$FILE"; continue ;; esac
-		N=$((N + 1)); printf '\r%d of %d  %-44s' $N ${#TODO[@]} "${FILE##*/}"
+		case $FILE in http*) ;; *) echo; say "$FILE"; continue ;; esac
+		N=$((N + 1)); printf '\r   %d of %d  %-44s' $N ${#TODO[@]} "${FILE##*/}"
 	done
 	[ "${PIPESTATUS[0]}" = 0 ] || fail "download failed, try again in a few minutes"
+	printf '\r   %-60s' "Checking and installing..."
 	while read -r MD5 FILE; do
 		[ -e "$NEW/$FILE" ] || continue
 		[ "$(md5sum "$NEW/$FILE" | cut -d' ' -f1)" = "$MD5" ] || fail "$FILE is damaged, try again in a few minutes"
@@ -90,13 +111,13 @@ sync
 trap '' INT TERM HUP # from here on it takes a few seconds, and is not left half done
 for FILE in ${TODO[@]+"${TODO[@]}"}; do
 	mkdir -p "$FAT/$(dirname "$FILE")"
-	mv -f "$NEW/$FILE" "$FAT/$FILE" || { echo; echo "ERROR: cannot write $FILE. Run the installer again."; exit 1; }
+	mv -f "$NEW/$FILE" "$FAT/$FILE" || { echo; say "ERROR: cannot write $FILE. Run the installer again."; exit 1; }
 done
 mv -f "$NEW/files.txt" "$FAT/frontend/files.txt"
 chmod +x "$FAT/frontend/MiSTer_Frontend" "$FAT"/Scripts/mister_hi_*.sh 2>/dev/null
 if ! cmp -s "$NEW/MiSTer.ini" "$INI"; then
 	sync # the program is complete before the MiSTer is told to start it
-	mv -f "$NEW/MiSTer.ini" "$INI" || { echo; echo "ERROR: cannot change MiSTer.ini. The official menu stays."; exit 1; }
+	mv -f "$NEW/MiSTer.ini" "$INI" || { echo; say "ERROR: cannot change MiSTer.ini. The official menu stays."; exit 1; }
 	INI_NEW=1
 fi
 # Later updates come with the Downloader and update_all
@@ -106,14 +127,12 @@ rm -f "$FAT/Scripts/mister_hi_install.sh" # its first name
 rm -rf "$NEW"; sync
 
 echo; echo
-echo "Installed: ${#TODO[@]} new files, $((ALL - ${#TODO[@]})) were already there."
-[ ${#TODO[@]} -gt 0 ] || [ -n "${INI_NEW:-}" ] || { echo "Everything is up to date."; exit 0; }
+say "Installed: ${#TODO[@]} new files, $((ALL - ${#TODO[@]})) were already there."
+[ ${#TODO[@]} -gt 0 ] || [ -n "${INI_NEW:-}" ] || { say "Everything is up to date."; exit 0; }
 CORE=$(cat /tmp/CORENAME 2>/dev/null)
 if [ -n "${TEST:-}" ] || [ "$CORE" != MENU ]; then # never while a game is running
-	echo "Turn the MiSTer off and on to start it."
+	say "Turn the MiSTer off and on to start it."
 	exit 0
 fi
-echo "The MiSTer restarts in 10 seconds and opens the MiSTer Hi."
-sleep 10
-sync
-reboot
+say "The MiSTer Hi opens after the restart."
+restart

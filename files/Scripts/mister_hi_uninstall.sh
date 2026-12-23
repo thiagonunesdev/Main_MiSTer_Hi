@@ -8,9 +8,28 @@ INI=$FAT/MiSTer.ini
 DIR=$FAT/frontend
 ID=thiagonunesdev/Main_MiSTer_Hi
 
+# Not at the very edge: many TVs cut it off
+say() { printf '   %s\n' "$@"; }
+# In 10 seconds, or at once with any key. Stays here until the MiSTer goes down: a script that ends
+# gives the screen back to the menu
+restart() {
+	trap '' INT TERM HUP QUIT TSTP
+	while read -rsn1 -t 0.05; do :; done # keys pressed before
+	for LEFT in 10 9 8 7 6 5 4 3 2 1; do
+		printf '\r   Restarting in %2d seconds. Press any key to restart now.  ' $LEFT
+		read -rsn1 -t 1; KEY=$?
+		[ $KEY = 0 ] && break
+		[ $KEY -gt 128 ] || sleep 1 # no keyboard to read from
+	done
+	printf '\r   %-60s\n' "Restarting..."
+	sync
+	reboot
+	sleep 60
+}
+
 CORE=$(cat /tmp/CORENAME 2>/dev/null)
 if [ -z "${TEST:-}" ] && [ -n "$CORE" ] && [ "$CORE" != MENU ]; then
-	echo "A game is running. Go back to the main menu and start this script again."
+	say "A game is running. Go back to the main menu and start this script again."
 	exit 1
 fi
 
@@ -30,7 +49,7 @@ if [ -e "$DIR/playtime.txt" ] || [ -d "$DIR/collections" ]; then
 fi
 [ -z "${TEST:-}" ] && clear
 
-echo "Removing the MiSTer Hi"
+say "Removing the MiSTer Hi"
 if [ -e "$INI" ]; then
 	awk '
 		{ line = $0; sub(/\r$/, "", line); low = tolower(line) }
@@ -38,13 +57,13 @@ if [ -e "$INI" ]; then
 		{ sub(/^;before_mister_hi /, ""); print }
 	' "$INI" > "$INI.new" && { [ -s "$INI.new" ] || [ ! -s "$INI" ]; } &&
 		[ "$(grep -c '' "$INI.new")" -ge "$(($(grep -c '' "$INI") - $(grep -ciE '^[[:space:]]*main[[:space:]]*=[[:space:]]*frontend/mister_frontend' "$INI")))" ] && mv -f "$INI.new" "$INI" || {
-		echo "ERROR: cannot change MiSTer.ini. Nothing was removed."; rm -f "$INI.new"; exit 1; }
+		say "ERROR: cannot change MiSTer.ini. Nothing was removed."; rm -f "$INI.new"; exit 1; }
 fi
 rm -f "$FAT/downloader_mister_hi.ini"
 # or the next update would bring everything back
 if grep -qsF "[$ID]" "$FAT/downloader.ini"; then
 	awk -v id="[$ID]" '/^[ \t]*\[/ { off = index($0, id) > 0 } !off' "$FAT/downloader.ini" > "$FAT/downloader.ini.new" && mv -f "$FAT/downloader.ini.new" "$FAT/downloader.ini" || {
-		echo "Take the section [$ID] out of downloader.ini yourself."; rm -f "$FAT/downloader.ini.new"; }
+		say "Take the section [$ID] out of downloader.ini yourself."; rm -f "$FAT/downloader.ini.new"; }
 fi
 cmp -s "$INI" "$INI.before_mister_hi" && rm -f "$INI.before_mister_hi"
 
@@ -83,8 +102,6 @@ rmdir "$DIR/stories" "$DIR/info" "$DIR/systems" "$DIR" 2>/dev/null
 rm -f "$FAT/Scripts/mister_hi_install_update.sh" "$FAT/Scripts/mister_hi_install.sh" "$FAT/Scripts/mister_hi_uninstall.sh"
 sync
 
-echo "Done. The official menu is back."
+say "Done. The official menu is back."
 [ -n "${TEST:-}" ] && exit 0
-echo "The MiSTer restarts in 10 seconds."
-sleep 10
-reboot
+restart
