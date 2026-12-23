@@ -28,7 +28,7 @@ O MiSTer precisa estar na internet.
 
 ### Atualizar
 
-As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. Nos dois casos, desligue e ligue o MiSTer depois. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta3**.
+As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. Nos dois casos, desligue e ligue o MiSTer depois. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta4**.
 
 ### Desempenho
 
@@ -129,7 +129,7 @@ The MiSTer must be online.
 
 ### Update
 
-Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. Either way, turn the MiSTer off and on afterwards. **Settings** shows your version, such as **MiSTer Hi 1.0-beta3**.
+Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. Either way, turn the MiSTer off and on afterwards. **Settings** shows your version, such as **MiSTer Hi 1.0-beta4**.
 
 ### Performance
 

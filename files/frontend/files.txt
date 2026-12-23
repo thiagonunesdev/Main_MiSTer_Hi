@@ -1,6 +1,6 @@
 369ff212fdecc86d34c90365b98717d1  Scripts/mister_hi_install_update.sh
 f01e6b8968c9ca4efe314a75d981f020  Scripts/mister_hi_uninstall.sh
-ad24ffbe66340254f65ae177621d221f  frontend/MiSTer_Frontend
+2f8257681a570a1f3a5eb4abc67327dd  frontend/MiSTer_Frontend
 6bd24d6eea4d2f78ece65053d03d14c2  frontend/info/3DO.txt
 3d68f0c384d3250860dc62f5119a0b72  frontend/info/ATARI5200.txt
 cc89d0fe1d4e22c5f345cbc2907ee59e  frontend/info/ATARI7800.txt
