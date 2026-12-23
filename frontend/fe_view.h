@@ -34,7 +34,7 @@ public:
 	void prepare(const FeCover &c);
 
 private:
-	enum { BACK, PANEL, INK, ART, BLACK, DROP, TINT, SHADE, COLOURS }; // SHADE: every other line of a list; DROP: backdrop of the box; from COLOURS on: fixed colours
+	enum { BACK, PANEL, INK, ART, BLACK, DROP, TINT, SHADE, COLOURS, SIGNS = 64 }; // SHADE: every other line of a list; DROP: backdrop of the box; from COLOURS on: fixed colours; from SIGNS on: smooth drawings
 	const unsigned char (*font)[8];
 	int cols = 0, rows = 0;    // screen size in OSD pixels
 	std::vector<uint8_t> now, last;
@@ -51,8 +51,17 @@ private:
 	struct { int w = 0, h = 0, box_h = 0; float pixel = 1, px = 1, py = 1; } room; // for artwork: OSD pixels, shape and size of these
 	std::string drop_key;
 
+	// Drawings with the pixels of the screen instead of those of the OSD
+	struct Sign { FeRect r; int id; bool light; bool operator==(const Sign &o) const { return r.x == o.r.x && r.y == o.r.y && r.h == o.r.h && id == o.id && light == o.light; } };
+	std::vector<Sign> signs, last_signs;
+	std::vector<uint8_t> ink;  // one of them in its size on the screen
+	int ink_id = -1, ink_w = 0, ink_h = 0;
+	void ink_of(int id, int w, int h);
+
 	void fill(int x, int y, int w, int h, int v);
+	int  sign(int x, int y, int h, int id, bool light); // light: on the dark ground. Returns the width
 	void text(int x, int y, const std::string &s, int v = INK);
+	void tabs(int x, int y, int w, int at);
 	void strip(int x, int y, int h, const std::string &title);
 	void list(const FeState &s, int x, int y, int w, int h, int step, int left = 6, int right = 6);
 	void picture(const FeCover &c, int x, int y, int w, int h, bool usual = true);
@@ -70,7 +79,9 @@ private:
 	void play_box(const FeState &s, int x, int y, int w, int h, const FeSide &side);
 	void backdrop(int x, int y, int w, int h, const FeSide &side);
 	void header(const FeState &s, int x, int y, int w, int h, bool wide);
-	void main_menu(const FeState &s, const FeSide &side);
+	void main_menu(const FeState &s, const FeSide &side, const FeOsdText *osd = nullptr);
+	void heading(int x, int y, int w, const std::string &t);
+	void settings(const FeState &s, int x, int y, int w, int h);
 	void stock_window(const FeState &s, const FeOsdText &osd);
 };
 

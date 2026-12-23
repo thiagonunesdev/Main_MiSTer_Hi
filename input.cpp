@@ -39,6 +39,7 @@
 #include "file_io.h"
 #include "wiimote_input.h"
 #include "wiimote_gyro.h"
+#include "frontend/frontend.h" // FRONTEND HOOK
 
 #define UINPUT_NAME "MiSTer virtual input"
 
@@ -2228,6 +2229,14 @@ static void joy_digital(int jnum, uint32_t mask, uint32_t code, char press, int 
 
 			case JOY_R:
 				uinp_send_key(KEY_PAGEDOWN, press);
+				break;
+
+			case JOY_L2: // FRONTEND HOOK: Start, zoom in
+				if (fe_pdf) uinp_send_key(KEY_EQUAL, press);
+				break;
+
+			case JOY_R2: // FRONTEND HOOK: Select, zoom out
+				if (fe_pdf) uinp_send_key(KEY_MINUS, press);
 				break;
 			}
 		}

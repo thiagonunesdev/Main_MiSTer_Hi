@@ -18,6 +18,7 @@
 #include <dirent.h>
 #include <fcntl.h>
 #include <sys/ioctl.h>
+#include <sys/statvfs.h>
 #ifdef __linux__
 #include <arpa/inet.h>
 #include <ifaddrs.h>
@@ -50,6 +51,7 @@
 #include "fe_user.h"
 
 #include "../audio.h"
+#include "../battery.h"
 #include "../cfg.h"
 #include "../charrom.h"
 #include "../file_io.h"
@@ -147,8 +149,10 @@ static bool is_picture(const std::string &n)
 	return !strcasecmp(e, ".png") || !strcasecmp(e, ".jpg") || !strcasecmp(e, ".jpeg");
 }
 
-static FeCoverDir cover_dir;
+static FeCoverDir cover_dir, screen_dir;
 static std::vector<std::pair<std::string, std::string>> cover_added; // folder and file, downloaded a moment ago; cmtx
+
+static std::atomic<int> cover_kind{FE_GET_NOTHING}; // the option, for the artwork thread
 
 static std::shared_ptr<FeCover> load_cover(const std::string &base)
 {
@@ -156,16 +160,24 @@ static std::shared_ptr<FeCover> load_cover(const std::string &base)
 	const std::string d = base.substr(0, sl);
 	{
 		std::lock_guard<std::mutex> l(cmtx);
-		for (auto &i : cover_added) if (i.first == cover_dir.dir) cover_dir.add(i.second);
+		for (auto &i : cover_added) for (auto *c : { &cover_dir, &screen_dir }) if (i.first == c->dir) c->add(i.second);
 		cover_added.clear();
 	}
 	if (d != cover_dir.dir) cover_dir.read(d);
-	const std::string f = cover_dir.find(base.substr(sl + 1));
-	if (f.empty()) return nullptr;
-	auto c = std::make_shared<FeCover>();
-	if (!fe_load_image((d + "/" + f).c_str(), c->img)) return nullptr;
-	fe_trim(c->img);
-	return c;
+	const std::string screens = FE_SCREENS + d.substr(std::min(d.size(), strlen(FE_COVERS)));
+	if (screens != screen_dir.dir) screen_dir.read(screens);
+	// The kind the player has chosen, or else the other one
+	const bool first = cover_kind == FE_GET_SCREENS;
+	for (const bool screen : { first, !first })
+	{
+		const FeCoverDir &in = screen ? screen_dir : cover_dir;
+		const std::string f = in.find(base.substr(sl + 1));
+		auto c = std::make_shared<FeCover>();
+		if (f.empty() || !fe_load_image((in.dir + "/" + f).c_str(), c->img)) continue;
+		if (!screen) fe_trim(c->img);
+		return c;
+	}
+	return nullptr;
 }
 
 // A cover has arrived, from the thread that downloads them: the game may be on screen without one
@@ -173,11 +185,13 @@ static void got_cover(const std::string &folder, const std::string &game, const 
 {
 	{
 		std::lock_guard<std::mutex> l(cmtx);
-		const std::string dir = FE_COVERS + folder;
-		cover_added.push_back({ dir, file });
-		const auto bare = [&](const std::string &key, const std::shared_ptr<FeCover> &c) { return !key.compare(0, dir.size() + 1, dir + "/") && !(c && c->img.ok()); };
+		cover_added.push_back({ FE_COVERS + folder, file });
+		const std::string dir = FE_COVERS + (folder.compare(0, 8, "screens/") ? folder : folder.substr(8));
+		const auto same = [&](const std::string &key) { return key.size() > dir.size() && !key.compare(dir.size() + 1, game.size() + 1, game + "\n"); };
+		// other games of the folder may take it too, for want of their own
+		const auto bare = [&](const std::string &key, const std::shared_ptr<FeCover> &c) { return !key.compare(0, dir.size() + 1, dir + "/") && (same(key) || !(c && c->img.ok())); };
 		ready.erase(std::remove_if(ready.begin(), ready.end(), [&](const Ready &r) { return bare(r.key, r.c); }), ready.end());
-		if (bare(cover_have, cover_img) && !cover_have.compare(dir.size() + 1, game.size() + 1, game + "\n")) cover_partial = true;
+		if (bare(cover_have, cover_img) && same(cover_have)) cover_partial = true;
 	}
 	ccv.notify_one();
 }
@@ -552,7 +566,7 @@ static void render_thread(bool menu, int w, int h)
 	if (menu)
 	{
 		// the TV static of the menu core stays on screen until the first frame is complete
-		memset(page, 0, (size_t)w * h * 2);
+		memset(page, 0, std::min((size_t)w * h, (size_t)video_get_fb_size()) * 2);
 	}
 
 	while (true)
@@ -567,7 +581,7 @@ static void render_thread(bool menu, int w, int h)
 			full = repaint;
 			job_new = cover_new = repaint = false;
 		}
-		if (!j.w || !j.h || j.w > 1920) continue;
+		if (j.w <= 0 || j.h <= 0 || (size_t)j.w * j.h > (size_t)video_get_fb_size()) continue; // the page has no room for it
 
 		if (j.st.menu_core)
 		{
@@ -703,15 +717,16 @@ int fe_active()
 	fe_crash_init();
 	options = fe_options_load();
 	fe_language_set(options.language);
+	cover_kind = options.covers;
 	cur.st.no_ip = !options.ip;
+	cur.st.no_icons = !options.icons;
+	cur.st.clear = options.clear;
+	cur.st.narrow = options.narrow;
 	std::thread(render_thread, (bool)is_menu(), video_get_fb_width(), video_get_fb_height()).detach();
 	std::thread(cover_thread, (bool)is_menu()).detach();
 	fe_library_start(getRootDir(), is_menu());
-	if (is_menu()) // never while a game runs
-	{
-		fe_covers_start(getRootDir(), got_cover);
-		fe_covers_set(options.covers);
-	}
+	fe_covers_start(getRootDir(), got_cover);
+	fe_covers_set(options.covers);
 	fe_state = 1;
 	touched = true;
 	if (cur.st.visible)
@@ -827,6 +842,13 @@ void fe_osd_line(int n, const char *s)
 	touched = true;
 }
 
+void fe_osd_title(const char *s)
+{
+	if (!strncmp(cur.st.title, s, sizeof(cur.st.title) - 1)) return;
+	setstr(cur.st.title, s, sizeof(cur.st.title));
+	touched = true;
+}
+
 void fe_osd_clear()
 {
 	leave_list();
@@ -898,7 +920,7 @@ static const FeCore &core_at(const std::string &file)
 
 const char *fe_extra_line(const char *path)
 {
-	return fe_state > 0 && is_menu() && foreign && !strcasecmp(path, (std::string("games/") + foreign->folder).c_str()) ? tr("Open without a game") : nullptr;
+	return fe_state > 0 && is_menu() && foreign && !strcasecmp(path, fe_home_in(path).c_str()) ? tr("Open without a game") : nullptr;
 }
 
 static bool has_disc(const char *ext) { return strcasestr(ext, "CUE") || strcasestr(ext, "CHD"); }
@@ -1012,17 +1034,24 @@ static bool load_mgl(const std::string &text)
 	return true;
 }
 
-// Empty for a zip that does not hold exactly one game
-static std::string mgl_of(const FeGame &g)
+static unsigned long notice_shown = 0;
+
+static void tell(const char *text)
 {
-	std::string file = g.path;
-	if (is_ext(file.c_str(), ".zip"))
-	{
-		const std::string in = fe_file_in_zip((file[0] == '/' ? "" : std::string(getRootDir()) + "/") + file, g.sys);
-		if (in.empty()) return "";
-		file += "/" + in;
-	}
-	return fe_mgl(g, core_path(g, file));
+	setstr(cur.st.notice, tr(text), sizeof(cur.st.notice));
+	notice_shown = GetTimer(4000);
+	touched = true;
+}
+
+// What the core has to load. Empty, and says why, for a zip that does not hold exactly one game
+static std::string file_of_game(const FeGame &g)
+{
+	const std::string full = (g.path[0] == '/' ? "" : std::string(getRootDir()) + "/") + g.path;
+	if (access(full.c_str(), F_OK)) { tell("The file of this game was not found"); return ""; }
+	if (g.sys < 0 || !is_ext(g.path.c_str(), ".zip") || !strcmp(fe_systems[g.sys].folder, "NEOGEO")) return g.path; // that core takes the zip
+	const std::string in = fe_file_in_zip(full, g.sys);
+	if (in.empty()) { tell("Several games in this zip. Open it in the folder of its console"); return ""; }
+	return g.path + "/" + in;
 }
 
 // The name in an .mgl file alone may bring up a variant of the core: "SNES" is also "SNES_sswip_..."
@@ -1037,17 +1066,9 @@ static bool load_game(FeGame g, const std::string &file)
 
 static bool start_game(const FeGame &g)
 {
-	if (g.sys >= 0)
-	{
-		std::string file = g.path;
-		if (is_ext(file.c_str(), ".zip"))
-		{
-			const std::string in = fe_file_in_zip((file[0] == '/' ? "" : std::string(getRootDir()) + "/") + file, g.sys);
-			if (in.empty()) return false;
-			file += "/" + in;
-		}
-		return load_game(g, file); // its core will call fe_played()
-	}
+	const std::string file = file_of_game(g);
+	if (file.empty()) return false;
+	if (g.sys >= 0) return load_game(g, file); // its core will call fe_played()
 	fe_last_save(g.path);
 	xml_load(getFullPath(g.path.c_str()));
 	return true;
@@ -1177,6 +1198,49 @@ static void draw_game()
 	has_drawn = true;
 }
 
+static void fill_settings();
+
+// How much there is in the folders of the main menu, counted on the side
+static std::mutex nmtx;
+static std::map<std::string, int> numbers;    // folder, or empty for the screenshots
+static std::atomic<bool> counting{false};
+static std::atomic<unsigned> counted{0};
+static bool in_root = false;
+
+static void show_numbers()
+{
+	std::lock_guard<std::mutex> l(nmtx);
+	for (int i = 0; i < cur.st.root_count; i++) cur.st.root_num[i] = numbers[cur.st.root[i]];
+	cur.st.extra_num[FE_SHOTS] = numbers[""];
+	touched = true;
+}
+
+static void count_folders()
+{
+	if (counting.exchange(true)) return;
+	std::vector<std::pair<std::string, std::string>> dirs;
+	for (int i = 0; i < flist_nDirEntries(); i++) dirs.push_back({ flist_DirItem(i)->altname + (flist_DirItem(i)->altname[0] == '_'), std::string(getRootDir()) + "/" + flist_DirItem(i)->de.d_name });
+	std::thread([dirs]
+	{
+		std::map<std::string, int> m;
+		for (auto &d : dirs) if (DIR *h = opendir(d.second.c_str()))
+		{
+			int &n = m[d.first];
+			while (struct dirent *e = readdir(h))
+			{
+				const char *x = strrchr(e->d_name, '.');
+				if (e->d_name[0] == '.') continue;
+				if (e->d_type == DT_DIR ? e->d_name[0] == '_' : x && (!strcasecmp(x, ".rbf") || !strcasecmp(x, ".mra") || !strcasecmp(x, ".mgl"))) n++;
+			}
+			closedir(h);
+		}
+		m[""] = (int)fe_shots(FE_SHOTS_DIR).size();
+		{ std::lock_guard<std::mutex> l(nmtx); numbers.swap(m); }
+		counted++;
+		counting = false;
+	}).detach();
+}
+
 static void set_card()
 {
 	FeState &s = cur.st;
@@ -1184,6 +1248,7 @@ static void set_card()
 	s.message[0] = 0;
 	s.extra = extra;
 	s.has_last = has_last;
+	if (extra == FE_SETTINGS) fill_settings();
 	if (extra == FE_CONTINUE && has_last) show_game(s.card, last_game);
 	if (extra == FE_RANDOM)
 	{
@@ -1191,7 +1256,7 @@ static void set_card()
 		if (has_drawn) show_game(s.card, drawn);
 	}
 	auto l = fe_library();
-	if (extra >= 0 && extra < FE_TOP && extra != FE_CONTINUE)
+	if (extra >= 0 && extra < FE_LISTS && extra != FE_CONTINUE)
 	{
 		if (!l) setstr(s.message, tr("Reading the games..."), sizeof(s.message));
 		else if (extra == FE_SEARCH || extra == FE_FILTER) snprintf(s.message, sizeof(s.message), tr("%d games"), (int)l->games.size());
@@ -1200,17 +1265,87 @@ static void set_card()
 	touched = true;
 }
 
+// --- Tabs of the main menu -------------------------------------------------------
+#ifndef FE_PLACE
+#define FE_PLACE "/tmp/frontend_place" // the cursor, for the way back from a game: until power off
+#endif
+static std::string tab_place[FE_TABS];
+
+static bool is_favorites(int folder) { return !strcasecmp(flist_DirItem(folder)->de.d_name, "_Favorites"); }
+
+static int tab_here()
+{
+	if (extra >= 0) return extra < FE_TOP ? FE_TAB_LIBRARY : FE_TAB_MISTER;
+	return flist_nDirEntries() && is_favorites(flist_iSelectedEntry()) ? FE_TAB_LIBRARY : FE_TAB_SYSTEMS;
+}
+
+// Folders by their number, the others as -1 - FE_
+static std::vector<int> tab_entries(int tab)
+{
+	std::vector<int> r;
+	if (tab == FE_TAB_LIBRARY) for (int i = has_last ? FE_CONTINUE : FE_SEARCH; i < FE_TOP; i++) r.push_back(-1 - i);
+	if (tab != FE_TAB_MISTER) for (int i = 0; i < flist_nDirEntries(); i++) if (is_favorites(i) == (tab == FE_TAB_LIBRARY)) r.push_back(i);
+	if (tab == FE_TAB_MISTER) for (int i = FE_TOP; i < FE_EXTRAS; i++) r.push_back(-1 - i);
+	return r;
+}
+
+static std::string place_name(int entry) { return entry < 0 ? "#" + std::to_string(-1 - entry) : flist_DirItem(entry)->de.d_name; }
+static int place_here() { return extra >= 0 ? -1 - extra : flist_iSelectedEntry(); }
+
+// The result is that of fe_home()
+static int go_to(int entry)
+{
+	fe_write_file(FE_PLACE, place_name(entry));
+	if (entry >= 0)
+	{
+		extra = -1;
+		flist_select(entry);
+		return 8;
+	}
+	extra = -1 - entry;
+	if (extra == FE_RANDOM) draw_game();
+	set_card();
+	return 4;
+}
+
+static int turn_tab(int by)
+{
+	int tab = tab_here();
+	if (extra >= 0 || flist_nDirEntries()) tab_place[tab] = place_name(place_here());
+	std::vector<int> l;
+	do { tab = (tab + by + FE_TABS) % FE_TABS; l = tab_entries(tab); } while (l.empty()); // two of them never are
+	for (int i : l) if (place_name(i) == tab_place[tab]) return go_to(i);
+	return go_to(l[0]);
+}
+
+static int turning = 0;                       // once the list of cores is there
+static std::string turn_from;
+
+int fe_turn(unsigned int key)
+{
+	const FeState &s = cur.st;
+	if (fe_state <= 0 || !is_menu() || panel || (key != KEY_MINUS && key != KEY_EQUAL)) return 0;
+	if (s.is_list && (!s.home || s.games || !s.path[0])) return 0; // no tabs, or they are at hand
+	turning = key == KEY_EQUAL ? 1 : -1;
+	turn_from = !s.is_list ? "#" + std::to_string(extra) : s.tool ? "#" + std::to_string(s.tool) : std::string(s.path).substr(0, std::string(s.path).find('/'));
+	return 1;
+}
+
 struct Below { int kind, at, kb; };
 static std::vector<Below> below;              // where the way back leads
 static std::string new_name, list_name;       // of a collection; list_name: the open one, empty: most played
-static std::string doomed;                    // a collection X was pressed on once
+static std::string doomed;                    // a collection or a screenshot X was pressed on once
 static FeGame subject;                        // the game that goes into a collection
 static FeFilter filter;
 static std::shared_ptr<const FeFacts> facts;
 static std::vector<FeCollection> collections;
 static std::vector<FeShot> shots;
 static bool full = false;
-enum { OPT_LANGUAGE, OPT_IP, OPT_START, OPT_COVERS, OPTS };
+enum { SET_VOLUME, SET_CORE_VOLUME, SET_LANGUAGE, SET_START, SET_COVERS, SET_IP, SET_LOOK, SET_CLEAR, SET_WIDTH, SET_PAD, SET_KEYS, SET_MOUSE, SET_FORGET, SET_SPACE, SET_INI, SET_STORAGE, SET_INFO, SET_RESTART, SETS };
+static int  settings_at = 0;
+static bool restart_asked = false, cold = false; // cold: the whole system
+static int  ini_at = -1;                      // the MiSTer.ini shown, not in use before OK
+static int came_from = 0;                     // FE_SCRIPTS or FE_DOCS: the menu of the system was opened for these
 
 static void leave_panels()
 {
@@ -1253,59 +1388,237 @@ static std::string covers_text()
 	switch (c.state)
 	{
 	case FE_COVERS_OFF:     return "";
-	case FE_COVERS_LOOKING: o = tr("Looking for missing covers"); break;
-	case FE_COVERS_LOADING: snprintf(b, sizeof(b), tr("%d to go"), c.left); o = std::string(c.sys < 0 ? "Arcade" : fe_sys_title(c.sys)) + ": " + b; break;
-	case FE_COVERS_DONE:    o = tr("Nothing left to download"); break;
+	case FE_COVERS_READY:
+	case FE_COVERS_LOADING: break;
 	case FE_COVERS_OFFLINE: o = tr("No connection. It will try again"); break;
 	case FE_COVERS_BUSY:    o = tr("The server is busy. It will try again"); break;
 	case FE_COVERS_FULL:    o = tr("Stopped: less than 1 GB free on the card"); break;
 	default:                o = tr("Paused"); break;
 	}
 	snprintf(b, sizeof(b), tr("%d downloaded"), c.got);
-	return "\n\n" + o + (c.got ? std::string("\n") + b : "");
+	return (o.empty() ? "" : "\n\n" + o) + (c.got ? std::string("\n\n") + b : "");
 }
 
-static void fill_option(FeEntry &e, int n, std::string *help)
+extern const char *version; // main.cpp
+
+static std::string about_system()
 {
-	static const char *names[OPTS] = { "Language", "Show the IP address", "Start in", "Download covers" };
-	static const char *helps[OPTS] =
+	std::string o = "MiSTer " + std::string(version + 5), os = fe_read_file("/MiSTer.version", 16);
+	while (!os.empty() && !isalnum((unsigned char)os.back())) os.pop_back();
+	if (!os.empty()) o += "  OS " + os;
+	return o;
+}
+
+// How full the card is: percent in use + 1, then the text
+static std::string space_text(double *left)
+{
+	struct statvfs v;
+	if (statvfs(getRootDir(), &v) || !v.f_blocks) return "";
+	const double gb = (double)v.f_bsize / (1 << 30), all = v.f_blocks * gb, used = all - v.f_bavail * gb;
+	*left = v.f_bavail * gb;
+	char b[24];
+	snprintf(b, sizeof(b), "%c%.0f %s %.0f GB", (char)(1 + (int)(used * 100 / all)), used, tr("of"), all);
+	return b;
+}
+
+static std::string ram_text()
+{
+	const std::string t = fe_read_file("/proc/meminfo", 4096);
+	const auto mb = [&](const char *key) { const size_t p = t.find(key); return p == std::string::npos ? 0 : atoi(t.c_str() + p + strlen(key)) / 1024; };
+	const int all = mb("MemTotal:"), left = mb("MemAvailable:");
+	if (!all) return "";
+	return "  RAM " + std::to_string(all - left) + " " + tr("of") + " " + std::to_string(all) + " MB";
+}
+
+static std::string ini_name(int n)
+{
+	if (!n) return "Main";
+	const char *name = cfg_get_short_name(n);
+	return name[0] == '_' ? name + 1 : name;
+}
+
+// Another file has a line of its own for the program
+static bool ini_has_us(int n)
+{
+	const std::string t = fe_read_file(std::string(getRootDir()) + "/" + cfg_get_name(n), 1 << 20);
+	for (size_t p = 0, e; p < t.size(); p = e + 1)
 	{
-		"The language of these screens. The menus of the cores and the system settings are always in English.",
-		"The address of the MiSTer in your network, at the top of the main menu.",
-		"What opens first: the main menu, or the list with the game you played last.",
-		"Gets missing covers from the libretro project, as RetroArch does. Yours are never replaced. About 0.4 MB each. It stops during games."
-	};
-	const char *v = "";
-	switch (n)
-	{
-	case OPT_LANGUAGE: v = fe_language_name(options.language); break;
-	case OPT_IP:       v = tr(options.ip ? "On" : "Off"); break;
-	case OPT_START:    v = tr(options.last_list ? "Last list" : "Main menu"); break;
-	case OPT_COVERS:   v = tr(options.covers ? "On" : "Off"); break;
+		e = std::min(t.size(), t.find('\n', p));
+		const std::string l = t.substr(p, e - p);
+		const size_t a = l.find_first_not_of(" \t");
+		if (a != std::string::npos && !strncasecmp(l.c_str() + a, "main", 4) && strcasestr(l.c_str(), "MiSTer_Frontend")) return true;
 	}
-	setstr(e.name, tr(names[n]), sizeof(e.name));
-	setstr(e.tag, v, sizeof(e.tag));
-	if (help) *help = tr(helps[n]) + (n == OPT_COVERS ? covers_text() : "");
+	return false;
 }
 
-static void change_option(int n, int by)
+static void next_ini(int by)
+{
+	const int n = cfg_get_count();
+	for (int i = 0; i < n; i++)
+	{
+		ini_at = (ini_at + by + n) % n;
+		if (cfg_get_name(ini_at)[0]) return;
+	}
+}
+
+static std::string output_text()
+{
+	char b[48] = "", mode[24] = "";
+	float mhz = 0, hz = 0;
+	video_scaler_description(b, sizeof(b));
+	if (sscanf(b, "%23s %fMHz %fHz", mode, &mhz, &hz) < 1) return "";
+	if (hz > 0) snprintf(b, sizeof(b), "%s %.0f Hz", mode, hz);
+	else snprintf(b, sizeof(b), "%s", mode);
+	return b;
+}
+
+static std::string network_text()
+{
+	std::string o;
+#ifdef __linux__
+	struct ifaddrs *all;
+	if (!getifaddrs(&all))
+	{
+		for (struct ifaddrs *i = all; i; i = i->ifa_next)
+		{
+			if (!i->ifa_addr || i->ifa_addr->sa_family != AF_INET || (strcmp(i->ifa_name, "eth0") && strncmp(i->ifa_name, "wlan", 4))) continue;
+			char ip[24];
+			inet_ntop(AF_INET, &((struct sockaddr_in*)i->ifa_addr)->sin_addr, ip, sizeof(ip));
+			o += (o.empty() ? "" : "  ") + std::string(i->ifa_name[0] == 'e' ? tr("Cable") : "Wi-Fi") + " " + ip;
+		}
+		freeifaddrs(all);
+	}
+#endif
+	if (o.empty()) o = tr("No network");
+	static struct battery_data_t bat;
+	static bool has = false;
+	static unsigned long timer = 0;
+	if (!timer || CheckTimer(timer)) { timer = GetTimer(5000); has = getBattery(0, &bat); }
+	if (has && bat.capacity >= 0) o += "  " + std::string(tr("Battery")) + " " + std::to_string(bat.capacity) + "%";
+	return o;
+}
+
+// The right half of the main menu while the cursor is on Settings, or in them
+static void fill_settings()
+{
+	FeState &s = cur.st;
+	static const struct { const char *head, *name; int kind; const char *note; } rows[SETS] =
+	{
+		{ "", "Global volume", FE_ROW_LEVEL, "Left and right. OK: mute" },
+		{ "", "Core volume", FE_ROW_LEVEL, "Of this menu. Each core keeps its own, in its menu during the game" },
+		{ "MiSTer Hi", "Language", FE_ROW_VALUE, "Of these screens. The menus of the cores stay in English" },
+		{ "", "Start in", FE_ROW_VALUE, "The main menu, or the list with the game you played last" },
+		{ "", "Download pictures", FE_ROW_VALUE, "From the libretro project, when the cursor stops on a game without one" },
+		{ "", "Show the IP address", FE_ROW_VALUE, "The address in your network, at the top of the menu" },
+		{ "", "Show icons", FE_ROW_VALUE, "Beside the entries of the main menu" },
+		{ "", "Opacity of the menu", FE_ROW_VALUE, "Less shows more of the wallpaper. More is easier to read" },
+		{ "", "Width of the menu", FE_ROW_VALUE, "Less shows more of the wallpaper. The least still has room for all" },
+		{ "Controllers", "Joypad buttons", FE_ROW_OPENS, "Tell the MiSTer which button is which" },
+		{ "", "Keyboard", FE_ROW_OPENS, "Give a key the place of another one" },
+		{ "", "Mouse buttons", FE_ROW_OPENS, "Tell the MiSTer which button is which" },
+		{ "", "Forget the buttons", FE_ROW_OPENS, "Joypad and mouse as they were at first" },
+		{ "System", "SD card", FE_ROW_SPACE, "" },
+		{ "", "MiSTer.ini", FE_ROW_VALUE, "Left and right to choose, if you have more than one" },
+		{ "", "Games are on", FE_ROW_VALUE, "The MiSTer starts again after the change" },
+		{ "", "Information", FE_ROW_VALUE, "" },
+		{ "", "Restart", FE_ROW_VALUE, "" },
+	};
+	const bool here = panel == OPTIONS_PANEL;
+	double room = 0; // GB
+	static_assert(SETS <= FE_ROWS, "rows");
+	if (!here || ini_at < 0) ini_at = altcfg();
+	s.rows = SETS;
+	s.row_at = here ? panel_at : -1;
+	memset(s.row, 0, sizeof(s.row));
+	for (int n = 0; n < SETS; n++)
+	{
+		auto &r = s.row[n];
+		setstr(r.head, tr(rows[n].head), sizeof(r.head));
+		setstr(r.name, tr(rows[n].name), sizeof(r.name));
+		r.kind = rows[n].kind;
+		const char *v = "";
+		switch (n)
+		{
+		case SET_VOLUME:
+			if (get_volume() & 0x10) { r.kind = FE_ROW_VALUE; v = tr("Mute"); }
+			else r.value[0] = (char)(8 - (get_volume() & 7));
+			break;
+		case SET_SPACE:
+			if (getStorage(0)) setstr(r.name, tr("USB disk"), sizeof(r.name));
+			setstr(r.value, space_text(&room).c_str(), sizeof(r.value));
+			break;
+		case SET_CORE_VOLUME:
+		{
+			const int c = get_core_volume();
+			r.value[0] = (char)(8 - (c & 7));
+			r.value[1] = (char)(c & 0x40 ? 2 : c & 0x20 ? 1 : 0); // louder than the core
+			break;
+		}
+		case SET_INI:      { static std::string name; name = ini_name(ini_at); v = name.c_str(); break; }
+		case SET_INFO:     { static std::string mode; mode = output_text(); v = mode.c_str(); break; }
+		case SET_LANGUAGE: v = fe_language_name(options.language); break;
+		case SET_IP:       v = tr(options.ip ? "On" : "Off"); break;
+		case SET_LOOK:     v = tr(options.icons ? "On" : "Off"); break;
+		case SET_CLEAR:    { static const char *steps[FE_CLEARS] = { "95%", "85%", "75%", "65%", "50%" }; v = steps[options.clear]; break; }
+		case SET_WIDTH:    { static const char *steps[FE_WIDTHS] = { "100%", "95%", "90%", "85%", "80%" }; v = steps[options.narrow]; break; }
+		case SET_START:    v = tr(options.last_list ? "Last list" : "Main menu"); break;
+		case SET_COVERS:   v = tr(options.covers == FE_GET_COVERS ? "Cover" : options.covers == FE_GET_SCREENS ? "Game screen" : "Off"); break;
+		case SET_STORAGE:  v = getStorage(0) ? "USB" : tr("SD card"); break;
+		case SET_RESTART:  v = tr(restart_asked ? "OK again: yes" : cold ? "Everything" : "Only the menu"); break;
+		}
+		if (r.kind == FE_ROW_VALUE) setstr(r.value, v, sizeof(r.value));
+	}
+	std::string note;
+	if (here) note = tr(rows[panel_at].note);
+	if (here && panel_at == SET_COVERS && !covers_text().empty()) note = covers_text();
+	for (size_t p; (p = note.find("\n\n")) != std::string::npos;) note.replace(p, 2, p ? ". " : "");
+	if (here && panel_at == SET_STORAGE && !getStorage(1) && !isUSBMounted()) note = tr("No USB disk is connected");
+	if (here && panel_at == SET_RESTART) note = tr(cold ? "The whole system, as when the power comes on. Left and right to choose" : "Quick, the system stays on. Left and right to choose");
+	if (here && panel_at == SET_INFO) note = network_text() + ram_text();
+	if (here && panel_at == SET_SPACE) { char b[64]; snprintf(b, sizeof(b), tr("%.1f GB free"), room); note = b; }
+	if (here && panel_at == SET_INI && ini_at != altcfg()) note = tr(ini_has_us(ini_at) ? "OK to use it. The menu starts again" : "OK to use it. It opens the official menu of the MiSTer until it is turned off");
+	if (note.empty()) { static const std::string about = about_system(); note = about; }
+	setstr(s.note, note.c_str(), sizeof(s.note));
+	touched = true;
+}
+
+static void change_setting(int n, int by)
 {
 	switch (n)
 	{
-	case OPT_LANGUAGE:
+	case SET_VOLUME: set_volume(by); return;
+	case SET_CORE_VOLUME: set_core_volume(by); return;
+	case SET_INI: next_ini(by); return;
+	case SET_LANGUAGE:
 		options.language = (options.language + by + FE_LANGUAGES) % FE_LANGUAGES;
 		fe_language_set(options.language);
 		{ std::lock_guard<std::mutex> l(cmtx); ready.clear(); } // some facts hold words
 		break;
-	case OPT_IP:
+	case SET_IP:
 		options.ip = !options.ip;
 		cur.st.no_ip = !options.ip;
 		break;
-	case OPT_START: options.last_list = !options.last_list; break;
-	case OPT_COVERS:
-		options.covers = !options.covers;
-		fe_covers_set(options.covers);
+	case SET_LOOK:
+		options.icons = !options.icons;
+		cur.st.no_icons = !options.icons;
 		break;
+	case SET_CLEAR: // right: more
+		options.clear = (options.clear - by + FE_CLEARS) % FE_CLEARS;
+		cur.st.clear = options.clear;
+		break;
+	case SET_WIDTH: // right: more
+		options.narrow = (options.narrow - by + FE_WIDTHS) % FE_WIDTHS;
+		cur.st.narrow = options.narrow;
+		break;
+	case SET_RESTART: cold = !cold; return;
+	case SET_START: options.last_list = !options.last_list; break;
+	case SET_COVERS:
+		options.covers = (options.covers + by + 3) % 3;
+		cover_kind = options.covers;
+		fe_covers_set(options.covers);
+		{ std::lock_guard<std::mutex> l(cmtx); ready.clear(); } // the other picture may be there
+		break;
+	default: return;
 	}
 	fe_options_save(options);
 }
@@ -1313,13 +1626,27 @@ static void change_option(int n, int by)
 static void fill_panel()
 {
 	FeState &s = cur.st;
+	in_root = false;
+	if (panel == OPTIONS_PANEL)
+	{
+		// a part of the main menu
+		s.is_list = s.home = 1;
+		s.games = s.page = s.search = s.shots = s.full = s.asking = 0;
+		memset(s.hint, 0, sizeof(s.hint));
+		s.path[0] = 0;
+		s.total = 0;
+		if (!s.root_count) scan_root(s);
+		extra = FE_SETTINGS;
+		set_card();
+		return;
+	}
 	const bool games = of_games(panel);
 	std::string help, message;
 	s.is_list = s.games = 1;
 	s.home = is_menu();
 	s.place[0] = 0;
 	s.search = panel == SEARCH_PANEL ? FE_SEARCHING : panel == FILTER_PANEL ? FE_FILTERING : panel == NAME_PANEL ? FE_NAMING : FE_NOTHING;
-	s.page = panel == LISTS_PANEL || panel == OPTIONS_PANEL || panel == COLLECT_PANEL;
+	s.page = panel == LISTS_PANEL || panel == COLLECT_PANEL;
 	s.shots = panel == SHOTS_PANEL;
 	s.full = s.shots && full;
 	s.kb = s.search ? kb : -1;
@@ -1334,9 +1661,12 @@ static void fill_panel()
 	case GAMES_PANEL:   title = list_name.empty() ? "Most played" : list_name.c_str(); break;
 	case LISTS_PANEL:   title = "My lists"; break;
 	case SHOTS_PANEL:   title = "Screenshots"; break;
-	case OPTIONS_PANEL: title = "MiSTer Hi"; break;
 	default:            title = "Collections"; break;
 	}
+	const bool filtered = memcmp(filter.v, FeFilter().v, sizeof(filter.v)) != 0;
+	setstr(s.hint, panel == FILTER_PANEL && kb >= 0 && filtered ? tr("X: clear  Y: this row") :
+		panel == SHOTS_PANEL && found.size() ? tr(doomed.empty() ? "X: delete" : "Delete? X: yes  B: no") : "", sizeof(s.hint));
+	s.asking = panel == SHOTS_PANEL && !doomed.empty();
 	setstr(s.path, panel == GAMES_PANEL && !list_name.empty() ? title : tr(title), sizeof(s.path));
 	memset(&s.card, 0, sizeof(s.card));
 	if (panel == COLLECT_PANEL || panel == NAME_PANEL) show_game(s.card, subject);
@@ -1381,9 +1711,6 @@ static void fill_panel()
 				if (lib) snprintf(e.tag, sizeof(e.tag), "%d", lib->count[n]);
 			}
 			snprintf(e.key, sizeof(e.key), "!%s", fe_sys_folder(n == NO_GAME ? core.systems[0] : n));
-			break;
-		case OPTIONS_PANEL:
-			fill_option(e, n, here ? &help : nullptr);
 			break;
 		case SHOTS_PANEL:
 			e.game = 1;
@@ -1452,7 +1779,6 @@ static void look_up()
 		break;
 	case LISTS_PANEL: collections = fe_collections(); rows(1 + (int)collections.size()); break;
 	case COLLECT_PANEL: collections = fe_collections(); rows((int)collections.size() + 1); break;
-	case OPTIONS_PANEL: rows(OPTS); break;
 	case SHOTS_PANEL: rows((int)shots.size()); break;
 	case SYSTEMS_PANEL:
 		found.push_back(NO_GAME);
@@ -1461,11 +1787,14 @@ static void look_up()
 	}
 }
 
+static bool open_settings = false;
+
 static void open_panel(int kind)
 {
+	restart_asked = cold = false;
 	if (panel) below.push_back({ panel, panel_at, kb });
 	panel = kind;
-	panel_at = 0;
+	panel_at = kind == OPTIONS_PANEL ? settings_at : 0;
 	kb = kind == SEARCH_PANEL || kind == NAME_PANEL || kind == FILTER_PANEL ? 0 : -1;
 	full = false;
 	doomed.clear();
@@ -1507,22 +1836,30 @@ static bool open_last()
 {
 	FeGame g;
 	if (!fe_game_from(getRootDir(), fe_last_load(), g)) return false;
-	if (g.sys < 0) { folder = "_Arcade"; return !g.path.compare(0, 8, "_Arcade/"); }
+	if (g.sys < 0) { folder = g.path.substr(0, g.path.find_last_of('/')); return folder[0] == '_'; }
 	const std::string kept = fe_last_core(), usual = std::string("_Console/") + fe_systems[g.sys].rbf;
 	std::string r = fe_core_resolve(getRootDir(), kept.empty() ? usual : kept);
 	if (r.empty()) r = fe_core_resolve(getRootDir(), usual);
 	const FeCore c = r.empty() ? FeCore() : fe_core(getRootDir(), r + ".rbf");
-	if (c.rbf.empty() || g.path.compare(0, 6, "games/")) return false;
+	if (c.rbf.empty()) return false;
 	core = c;
-	folder = std::string("games/") + fe_sys_folder(g.sys);
+	folder = fe_home_in(g.path);
 	return true;
 }
 
 static bool flip_favorite(const FeGame &g)
 {
 	const bool on = !fe_is_favorite(getRootDir(), g.path);
-	const std::string m = on && g.sys >= 0 ? mgl_of(g) : "";
-	return !(on && g.sys >= 0 && m.empty()) && fe_favorite_set(getRootDir(), g, m, on);
+	std::string m;
+	if (on)
+	{
+		const std::string file = file_of_game(g);
+		if (file.empty()) return false;
+		if (g.sys >= 0) m = fe_mgl(g, core_path(g, file));
+	}
+	if (fe_favorite_set(getRootDir(), g, m, on)) return true;
+	tell("This could not be saved on the card");
+	return false;
 }
 
 static char typed(unsigned int key)
@@ -1596,6 +1933,13 @@ static void above_key(unsigned int key)
 			panel_at = 0;
 			look_up();
 		}
+		else if (key == KEY_F5 || key == KEY_TAB)
+		{
+			if (key == KEY_TAB) filter = FeFilter();
+			else filter.v[kb] = FeFilter().v[kb];
+			panel_at = 0;
+			look_up();
+		}
 		fill_panel();
 		return;
 	}
@@ -1628,22 +1972,150 @@ static void above_key(unsigned int key)
 	fill_panel();
 }
 
+int fe_pdf = 0;
+
+// Held keys repeat in the lists: good for moving, not for what starts, saves or deletes something
+int fe_once(unsigned int key)
+{
+	if (fe_state <= 0 || !cur.st.visible || !cur.st.is_list) return 0;
+	const bool writing = (panel == SEARCH_PANEL || panel == NAME_PANEL) && kb >= 0; // Y takes letters away
+	const bool setting = panel == OPTIONS_PANEL && panel_at != SET_VOLUME && panel_at != SET_CORE_VOLUME;
+	const bool root = is_menu() && !panel && cur.st.home && !cur.st.path[0]; // the tabs turn once
+	if ((root || (is_menu() && !panel && cur.st.home && !cur.st.games) || (is_menu() && panel == OPTIONS_PANEL)) && (key == KEY_MINUS || key == KEY_EQUAL)) return 1;
+	if (root && extra != FE_RANDOM && (key == KEY_LEFT || key == KEY_RIGHT)) return 1;
+	return is_ok(key) || key == KEY_TAB || (key == KEY_F5 && !writing) || (setting && (key == KEY_LEFT || key == KEY_RIGHT));
+}
+
+static void delete_shot()
+{
+	const std::string &file = shots[found[panel_at]].file;
+	if (unlink(file.c_str()) && !access(file.c_str(), F_OK)) { tell("This could not be deleted"); return; }
+	shots.erase(shots.begin() + found[panel_at]);
+	look_up();
+	if (found.empty()) full = false;
+}
+
+static int settings_key(unsigned int key)
+{
+	const bool was = restart_asked;
+	int r = 4;
+	if (key == KEY_F12) return close_panel(); // its release does nothing
+	if (key == (KEY_BACK | UPSTROKE) || key == (KEY_ESC | UPSTROKE) || key == KEY_TAB) { restart_asked = false; return close_panel(); }
+	if (key & UPSTROKE) return 4;
+	restart_asked = false;
+	switch (key)
+	{
+	case KEY_F6: open_panel(SEARCH_PANEL); return 4;
+	case KEY_MINUS: case KEY_EQUAL:
+		settings_at = panel_at;
+		leave_panels();
+		turn_tab(key == KEY_EQUAL ? 1 : -1);
+		return 8;
+	case KEY_UP: panel_at = (panel_at + SETS - 1) % SETS; break;
+	case KEY_DOWN: panel_at = (panel_at + 1) % SETS; break;
+	case KEY_LEFT: case KEY_RIGHT: change_setting(panel_at, key == KEY_RIGHT ? 1 : -1); break;
+	default:
+		if (!is_ok(key)) break;
+		switch (panel_at)
+		{
+		case SET_VOLUME: set_volume(0); break;
+		case SET_PAD:    r = 11; break;
+		case SET_MOUSE:  r = 12; break;
+		case SET_KEYS:   r = 13; break;
+		case SET_FORGET: r = 14; break;
+		case SET_INI:    if (ini_at != altcfg()) user_io_set_ini(ini_at); break;
+		case SET_CORE_VOLUME: case SET_SPACE: case SET_INFO: break;
+		case SET_STORAGE: if (getStorage(1) || isUSBMounted()) setStorage(!getStorage(1)); break;
+		case SET_RESTART:
+			if (was && cold) reboot(1);
+			else if (was) fpga_load_rbf(0);
+			restart_asked = true;
+			break;
+		default: change_setting(panel_at, 1); break;
+		}
+	}
+	settings_at = panel_at;
+	if (r != 4) { leave_panels(); return r; }
+	fill_panel();
+	return r;
+}
+
+int fe_stays() { return fe_state > 0 && is_menu() && panel; }
+
+// Keys taken here are not for the menu any more. list: one of its lists is open
+int fe_menu_button(uint32_t *key, unsigned char *menu, bool list)
+{
+	static bool hidden = false, down = false;
+	static uint32_t release = 0; // of the key that hid or showed it
+	const uint32_t c = *key;
+	bool button = *menu;
+	if (c == KEY_F12)
+	{
+		if (down) { *key = 0; return 0; } // it repeats while it is held
+		down = button = true;
+	}
+	else if (c == (KEY_F12 | UPSTROKE))
+	{
+		if (!down) button = true; // the button of the board has no press
+		down = false;
+	}
+	if (c && c == release) { release = 0; *key = 0; return 0; }
+	const uint32_t next = c && !(c & UPSTROKE) ? c | UPSTROKE : 0;
+	if (hidden)
+	{
+		const bool show = button || next || !list;
+		if (show) { hidden = false; release = next; }
+		*menu = false;
+		*key = 0;
+		return show;
+	}
+	if (!button || !list || fe_state <= 0 || !cur.st.visible) return 0; // idle: it only wakes
+	hidden = true;
+	release = next;
+	restart_asked = false;
+	if (panel) leave_panels();
+	*menu = false;
+	*key = 0;
+	return -1;
+}
+
+int fe_settings()
+{
+	if (fe_state <= 0 || !is_menu()) return 0;
+	leave_panels();
+	if (came_from) { extra = came_from; came_from = 0; return 1; }
+	open_settings = true; // once the list of cores is there
+	return 1;
+}
+
 static int panel_key(unsigned int key)
 {
 	if (!key) return 4;
+	if (panel == OPTIONS_PANEL) return settings_key(key);
 	if ((key & ~UPSTROKE) == KEY_F12) { leave_panels(); return 0; } // the menu button closes everything
 	const int n = (int)found.size();
 	const bool on_game = of_games(panel) && kb < 0 && n;
-	const bool back = key == (KEY_BACK | UPSTROKE) || key == (KEY_ESC | UPSTROKE) || (key == KEY_TAB && !on_game && !(panel == LISTS_PANEL && panel_at));
+	const bool x_here = on_game || (panel == LISTS_PANEL && panel_at) || (panel == SHOTS_PANEL && n) || (panel == FILTER_PANEL && kb >= 0);
+	const bool back = key == (KEY_BACK | UPSTROKE) || key == (KEY_ESC | UPSTROKE) || (key == KEY_TAB && !x_here);
 	if ((key & UPSTROKE) && !back) return 4;
 	const bool ok = is_ok(key);
 
+	if (panel == SHOTS_PANEL && back && !doomed.empty()) { doomed.clear(); fill_panel(); return 4; }
 	if (full && (back || ok)) { full = false; fill_panel(); return 4; }
 	if ((panel == SEARCH_PANEL || panel == NAME_PANEL) && write_key(key, back)) return 4;
 	if (panel == FILTER_PANEL && back && kb < 0) { kb = 0; fill_panel(); return 4; }
 	if (back) return close_panel();
 	if (key == KEY_F6 && panel != SEARCH_PANEL && panel != COLLECT_PANEL) { open_panel(SEARCH_PANEL); return 4; }
-	if (key == KEY_TAB)
+	if (key == KEY_BACK || key == KEY_ESC) return 4; // its release counts
+	if (key == KEY_TAB && panel == SHOTS_PANEL)
+	{
+		const std::string file = shots[found[panel_at]].file;
+		if (doomed == file) { doomed.clear(); delete_shot(); }
+		else doomed = file;
+		fill_panel();
+		return 4;
+	}
+	if (key == KEY_TAB && !(panel == FILTER_PANEL && kb >= 0))
 	{
 		if (on_game) { subject = lib->games[found[panel_at]]; open_panel(COLLECT_PANEL); return 4; }
 		const std::string name = collections[found[panel_at] - 1].name; // LISTS_PANEL
@@ -1667,7 +2139,6 @@ static int panel_key(unsigned int key)
 		break;
 	case KEY_DOWN: panel_at = panel_at + 1 < n ? panel_at + 1 : 0; break;
 	case KEY_LEFT: case KEY_RIGHT:
-		if (panel == OPTIONS_PANEL) { change_option(found[panel_at], key == KEY_RIGHT ? 1 : -1); break; }
 		if (full) { panel_at = (panel_at + (key == KEY_RIGHT ? 1 : n - 1)) % n; break; }
 		panel_at = key == KEY_LEFT ? std::max(0, panel_at - page) : std::min(n - 1, panel_at + page);
 		break;
@@ -1679,7 +2150,6 @@ static int panel_key(unsigned int key)
 		if (on_game) { start_game(lib->games[found[panel_at]]); return 4; }
 		switch (panel)
 		{
-		case OPTIONS_PANEL: change_option(found[panel_at], 1); break;
 		case SHOTS_PANEL: full = true; break;
 		case LISTS_PANEL:
 			list_name = found[panel_at] ? collections[found[panel_at] - 1].name : "";
@@ -1698,7 +2168,7 @@ static int panel_key(unsigned int key)
 			const int choice = found[panel_at];
 			leave_panels();
 			if (choice == NO_GAME) return 10;
-			folder = std::string("games/") + fe_sys_folder(choice);
+			folder = fe_home_best(getRootDir(), choice);
 			return 7;
 		}
 		}
@@ -1734,6 +2204,8 @@ static void library_poll()
 {
 	static std::shared_ptr<const FeLibrary> seen;
 	static unsigned long timer = 0;
+	static unsigned known = 0;
+	if (known != counted) { known = counted; show_numbers(); }
 	auto l = fe_library();
 	if (l == seen)
 	{
@@ -1751,14 +2223,21 @@ static void library_poll()
 		if (has_last) for (auto &g : l->games) if (g.path == last_game.path) last_game.name = g.name;
 		set_card();
 	}
-	else if (cur.st.is_list && cur.st.home && cur.st.path[0] && !foreign) fe_dirlist(SCANO_CORES, "", 0); // how many games each core has
+	else if (cur.st.is_list && cur.st.home && cur.st.path[0] && !foreign && !cur.st.tool) fe_dirlist(SCANO_CORES, "", 0); // how many games each core has
 }
 
 void fe_dirlist(int options, const char *ext, int row)
 {
 	FeState &s = cur.st;
+	if (open_settings && is_menu() && (options & SCANO_CORES))
+	{
+		open_settings = false;
+		open_panel(OPTIONS_PANEL);
+		return;
+	}
 	if (panel) { fill_panel(); return; }
-	s.search = s.page = s.shots = s.full = 0;
+	s.search = s.page = s.shots = s.full = s.asking = 0;
+	memset(s.hint, 0, sizeof(s.hint)); // of a panel that was open before
 	s.lead = flist_nDirEntries() && !strcmp(flist_DirItem(0)->de.d_name, "..") ? 1 : 0;
 	if (s.lead && flist_nDirEntries() > 1 && !strcmp(flist_DirItem(1)->de.d_name, FE_NO_GAME)) s.lead = 2;
 	s.message[0] = 0;
@@ -1768,7 +2247,8 @@ void fe_dirlist(int options, const char *ext, int row)
 	else for (int i = 0; i < flist_nDirEntries() && !s.games; i++) s.games = is_mra(flist_DirItem(i)) || favorite_at(flist_DirItem(i));
 	if (inside_game) s.games = 1;
 	s.is_list = 1;
-	s.home = (cores || console) && is_menu();
+	s.tool = !is_menu() || cores || console ? 0 : !strncasecmp(ext, "PDF", 3) ? FE_DOCS : !strcasecmp(ext, "SH") ? FE_SCRIPTS : 0;
+	s.home = (cores || console || s.tool) && is_menu();
 	s.total = flist_nDirEntries();
 	s.selected = s.total ? flist_iSelectedEntry() : 0;
 	s.first = std::max(0, std::min(s.selected - FE_ENTRIES / 2, s.total - FE_ENTRIES));
@@ -1809,6 +2289,12 @@ void fe_dirlist(int options, const char *ext, int row)
 		const char *dot = strrchr(e.name, '.');
 		size_t len = dot ? strlen(dot) : 0;
 		if (!e.is_dir && len >= 2 && len <= 5 && dot != e.name && !strchr(dot, ' ')) memset(e.name + strlen(e.name) - len, 0, len);
+		if (s.tool == FE_DOCS && !e.is_dir && len >= 2 && len <= 5)
+		{
+			setstr(e.tag, d->altname + strlen(d->altname) - len + 1, sizeof(e.tag));
+			for (char *t = e.tag; *t; t++) *t = toupper((unsigned char)*t);
+			continue;
+		}
 		const char *c = d->datecode;
 		if (!e.is_dir && !cfg.rbf_hide_datecode && strlen(c) >= 6) snprintf(e.tag, sizeof(e.tag), "%.2s.%.2s.%.2s", c, c + 2, c + 4);
 		if (cores && is_menu() && s.path[0] && !e.is_dir && !fav && !is_mra(d) && fe_library())
@@ -1835,19 +2321,39 @@ void fe_dirlist(int options, const char *ext, int row)
 			const char *n = flist_DirItem(i)->altname;
 			setstr(s.root[s.root_count++], n + (n[0] == '_'), sizeof(s.root[0]));
 		}
+		if (!in_root)
+		{
+			in_root = true;
+			count_folders();
+			s.extra_num[FE_LISTS] = (int)fe_collections().size();
+		}
+		show_numbers();
 		static bool first = true;
 		if (first)
 		{
 			first = false;
 			has_last = fe_game_from(getRootDir(), fe_last_load(), last_game);
 			last_game.rbf = fe_last_core();
-			extra = has_last ? FE_CONTINUE : FE_SEARCH;
+			const std::vector<int> systems = tab_entries(FE_TAB_SYSTEMS);
+			if (systems.empty()) extra = FE_SEARCH;
+			else { flist_select(systems[0]); s.selected = systems[0]; }
+			std::string place;
+			if (FILE *f = fopen(FE_PLACE, "r")) { char b[256]; if (fgets(b, sizeof(b), f)) place = b; fclose(f); }
+			for (int t = 0; t < FE_TABS; t++) for (int i : tab_entries(t)) if (place_name(i) == place) { go_to(i); s.selected = flist_iSelectedEntry(); }
+		}
+		if (turning)
+		{
+			for (int t = 0; t < FE_TABS; t++) for (int i : tab_entries(t)) if (place_name(i) == turn_from) go_to(i);
+			turn_tab(turning);
+			turning = 0;
+			s.selected = flist_iSelectedEntry();
 		}
 		set_card();
 	}
 	else
 	{
 		extra = -1;
+		in_root = false;
 		if (s.home && !s.root_count) scan_root(s); // opened in a subfolder
 	}
 	s.extra = extra;
@@ -1878,6 +2384,33 @@ static int letter_of(int item)
 	if (n[0] == '_' && n[1]) n++;
 	if (!strcmp(d->de.d_name, FE_NO_GAME)) return '#'; // with ".."
 	return (isalpha(n[0]) ? toupper(n[0]) : '#') + (d->de.d_type == DT_DIR && !(d->flags & DT_EXT_ZIP) ? 0 : 256);
+}
+
+int fe_slot(const char *entry, const char *path)
+{
+	const char *dot = strrchr(path, '.');
+	if (!entry || (*entry != 'F' && *entry != 'S') || !dot || !dot[1] || strlen(dot + 1) > 3) return 0;
+	if (*entry == 'S' && strcasecmp(dot, ".cue") && strcasecmp(dot, ".chd")) return 0; // the disks of a computer: not into another drive
+	entry++;
+	if (*entry == 'S') entry++;
+	if (*entry == 'C') entry++;
+	if (*entry >= '0' && *entry <= '9') entry++;
+	if (*entry++ != ',') return 0;
+
+	char x[4];
+	snprintf(x, sizeof(x), "%-3s", dot + 1);
+	const size_t len = strcspn(entry, ",;");
+	for (size_t i = 0; i < len; i += 3) // three letters each, the last may be shorter
+	{
+		int same = 0;
+		for (; same < 3; same++)
+		{
+			const char c = i + same < len ? entry[i + same] : ' ';
+			if (c != '?' && toupper((unsigned char)c) != toupper((unsigned char)x[same])) break;
+		}
+		if (same == 3) return 1;
+	}
+	return 0;
 }
 
 int fe_letter(unsigned int key, int hold)
@@ -1937,6 +2470,22 @@ int fe_home(unsigned int key, bool up, bool down, bool select)
 		if (root && s.card.key[0]) { subject = extra == FE_RANDOM ? drawn : last_game; open_panel(COLLECT_PANEL); return 4; }
 	}
 	if (is_menu() && foreign && (key == (KEY_BACK | UPSTROKE) || key == (KEY_ESC | UPSTROKE))) return 9;
+	if (fe_turn(key)) return 18;
+	if (s.tool)
+	{
+		// its own folder is the top: one step more is the main menu
+		const char *n = strrchr(s.path, '/');
+		const bool top = !strcasecmp(n ? n + 1 : s.path, s.tool == FE_DOCS ? "docs" : "Scripts");
+		const bool above = flist_nDirEntries() && !strcmp(flist_SelectedItem()->de.d_name, "..");
+		const bool back = key == (KEY_BACK | UPSTROKE) || key == (KEY_ESC | UPSTROKE);
+		if (back || (above && (select || key == KEY_TAB)))
+		{
+			if (!top) return 9;
+			came_from = s.tool;
+			return 17;
+		}
+		return 0;
+	}
 	if (select && is_menu() && flist_nDirEntries())
 	{
 		const direntext_t *d = flist_SelectedItem();
@@ -1949,58 +2498,54 @@ int fe_home(unsigned int key, bool up, bool down, bool select)
 			if (y.empty()) return 0;
 			core = c;
 			if (y.size() > 1) { open_systems(y[0]); return 4; }
-			folder = std::string("games/") + fe_sys_folder(y[0]);
+			folder = fe_home_best(getRootDir(), y[0]);
 			return 7;
 		}
 	}
+	// one step back, with the cursor on the folder; the stock menu opens the settings here
+	if (is_menu() && s.home && (key == (KEY_BACK | UPSTROKE) || key == (KEY_ESC | UPSTROKE))) return root ? 4 : 9;
 	if (!root) return 0;
 
-	// Continue, Search...; the folders; Recent, Scripts...
-	const int was = extra, top = has_last ? FE_CONTINUE : FE_SEARCH, folders = flist_nDirEntries();
-	int action = 4;
-	if (select)
+	came_from = 0;
+	// L and R turn the tabs, and so do left and right where they do nothing else
+	if (key == KEY_MINUS || key == KEY_EQUAL) return turn_tab(key == KEY_EQUAL ? 1 : -1);
+	if ((key == KEY_LEFT || key == KEY_RIGHT) && extra != FE_RANDOM && !(extra == FE_SETTINGS && key == KEY_RIGHT)) return turn_tab(key == KEY_RIGHT ? 1 : -1);
+	if (key == KEY_HOME || key == KEY_END || key == KEY_PAGEUP || key == KEY_PAGEDOWN) return 4;
+	if (select && extra < 0) return 0;
+	if (select || (extra == FE_SETTINGS && key == KEY_RIGHT))
 	{
 		switch (extra)
 		{
-		case -1: return 0;
 		case FE_CONTINUE: start_game(last_game); return 4;
 		case FE_RANDOM: if (has_drawn) start_game(drawn); return 4;
 		case FE_SEARCH: open_panel(SEARCH_PANEL); return 4;
 		case FE_FILTER: open_panel(FILTER_PANEL); return 4;
 		case FE_LISTS: open_panel(LISTS_PANEL); return 4;
 		case FE_SHOTS: open_panel(SHOTS_PANEL); return 4;
-		case FE_OPTIONS: open_panel(OPTIONS_PANEL); return 4;
+		case FE_SETTINGS: open_panel(OPTIONS_PANEL); return 4;
 		case FE_RECENT: return 1;
-		case FE_SCRIPTS: return 2;
-		default: return 3;
+		case FE_DOCS: came_from = FE_DOCS; return 16;
+		default: came_from = FE_SCRIPTS; return 2;
 		}
 	}
-	if (down)
+	if (up || down)
 	{
-		if (extra < 0 && flist_iSelectedEntry() < folders - 1) return 0; // still in the folders
-		if (extra < 0) extra = FE_RECENT;
-		else if (++extra == FE_TOP && folders) { extra = -1; action = 6; }
-		else if (extra == FE_EXTRAS) extra = top;
+		const std::vector<int> l = tab_entries(tab_here());
+		const int n = (int)l.size();
+		if (!n) return 4;
+		const int i = (int)(std::find(l.begin(), l.end(), place_here()) - l.begin());
+		return go_to(l[(i + (down ? 1 : n - 1)) % n]);
 	}
-	else if (up)
-	{
-		if (extra < 0 && flist_iSelectedEntry() > 0) return 0;
-		if (extra < 0) extra = FE_TOP - 1;
-		else if (extra == top) extra = FE_EXTRAS - 1;
-		else if (--extra == FE_TOP - 1 && folders) { extra = -1; action = 5; }
-	}
-	else if (key & UPSTROKE) return 0;
-	else if (extra == FE_RANDOM && (key == KEY_LEFT || key == KEY_RIGHT)) { draw_game(); set_card(); return 4; }
-	else if (key == KEY_F5)
+	if ((key & UPSTROKE) || extra < 0) return 0;
+	if (extra == FE_RANDOM && (key == KEY_LEFT || key == KEY_RIGHT)) { draw_game(); set_card(); return 4; }
+	if (key == KEY_F5)
 	{
 		if (s.card.key[0]) { flip_favorite(extra == FE_RANDOM ? drawn : last_game); set_card(); }
 		return 4;
 	}
-	else { extra = -1; action = 0; } // paging, typing
-	if (extra == was) return 0;
-	if (extra == FE_RANDOM) draw_game();
+	extra = -1; // paging, typing
 	set_card();
-	return action;
+	return 0;
 }
 
 int fe_menu_bg(int n, int idle)
@@ -2112,14 +2657,23 @@ static void count_time()
 	fe_time_save(++played < 300 ? 60 : 300);
 }
 
-// The covers of what is on screen are downloaded first
-static void show_near()
+// Tells the download what the cursor is on
+static void want_cover()
 {
-	if (!options.covers || !is_menu()) return;
+	if (!options.covers) return;
 	const std::string k = side_key(cur);
 	const size_t a = strlen(FE_COVERS), b = k.find('/', a), e = k.find('\n');
-	if (k.compare(0, a, FE_COVERS) || b == std::string::npos || e == std::string::npos || b > e) return;
-	fe_covers_near(k.substr(a, b - a), k.substr(b + 1, e - b - 1));
+	const bool game = !k.compare(0, a, FE_COVERS) && b != std::string::npos && e != std::string::npos && b < e;
+	if (game) fe_covers_want(k.substr(a, b - a), k.substr(b + 1, e - b - 1));
+	else fe_covers_want("", "");
+}
+
+static void show_getting()
+{
+	const int now = options.covers && fe_covers_status().state == FE_COVERS_LOADING;
+	if (now == cur.st.getting) return;
+	cur.st.getting = now;
+	touched = true;
 }
 
 void fe_poll()
@@ -2133,6 +2687,7 @@ void fe_poll()
 
 	FeState &s = cur.st;
 	const bool want = want_ours();
+	if (!is_menu()) fe_covers_pause(!want); // only while the list hides the game
 	if (is_menu() && s.visible) find_ip();
 	if (want && !own)
 	{
@@ -2149,7 +2704,9 @@ void fe_poll()
 	}
 	preview_poll();
 	library_poll();
+	show_getting();
 	if (s.letter && CheckTimer(letter_shown)) { s.letter = 0; touched = true; }
+	if (s.notice[0] && (CheckTimer(notice_shown) || !s.visible)) { memset(s.notice, 0, sizeof(s.notice)); touched = true; }
 
 	if (live && s.visible)
 	{
@@ -2174,7 +2731,7 @@ void fe_poll()
 		if (memcmp(&cur, &sent, sizeof(cur)))
 		{
 			memcpy(&sent, &cur, sizeof(cur));
-			show_near();
+			want_cover();
 			std::lock_guard<std::mutex> l(mtx);
 			memcpy(&job, &cur, sizeof(cur));
 			job_new = true;

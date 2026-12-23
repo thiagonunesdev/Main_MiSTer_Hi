@@ -35,8 +35,8 @@ int main(int, char **v)
 	static FeOsdText osd, blank;
 	auto line = [&](int r, const char *t, bool inv) { for (int i = 0; t[i] && i < 32; i++) for (int b = 0; b < 8; b++) osd[r][i * 8 + b] = charfont[(unsigned char)t[i]][b] ^ (inv ? 255 : 0); };
 	line(2, "      Storage: SD card", 0); line(5, "  Remap keyboard            \x16", 1); line(6, "  Define joystick buttons   \x16", 0); line(7, "  Scripts                   \x16", 0);
-	const int modes[][4] = { {1920,1080,1920,1080}, {1280,720,1280,720}, {1280,720,2560,1440}, {720,480,720,480}, {640,240,1280,240} };
-	const char *names[] = { "root", "extra", "console", "arcade", "settings", "ingame", "idle", "hidden", "up", "folder", "letter", "continue", "random", "search", "searchgame", "consoles", "favorites", "noart", "options", "lists", "collect", "name", "filter", "shots", "whole", "playcollect", "playname" };
+	const int modes[][4] = { {1920,1080,1920,1080}, {1280,720,1280,720}, {1280,720,2560,1440}, {720,480,720,480}, {640,240,1280,240}, {2560,810,2560,810} };
+	const char *names[] = { "root", "extra", "console", "arcade", "settings", "ingame", "idle", "hidden", "up", "folder", "letter", "continue", "random", "search", "searchgame", "consoles", "favorites", "noart", "options", "lists", "collect", "name", "filter", "shots", "whole", "playcollect", "playname", "docs", "window" };
 	const int screens = sizeof(names) / sizeof(*names);
 	const bool pt = getenv("VT_PT");
 	fe_language_set(pt ? FE_PORTUGUESE : FE_ENGLISH);
@@ -48,12 +48,16 @@ int main(int, char **v)
 		{
 			const int scr = step < 100 ? rand() % screens : step - 100; const bool shot = step >= 100;
 			static FeState s; memset(&s, 0, sizeof(s));
-			const bool play = scr == 5 || (scr > 7 && scr < 11) || scr == 14 || scr > 24;
+			const bool play = scr == 5 || (scr > 7 && scr < 11) || scr == 14 || scr == 25 || scr == 26;
 			s.visible = scr != 7; s.menu_core = !play; s.size = 16; s.idle = scr == 6 ? 3 : 0; s.wallpaper = 1;
 			set(s.core, play ? "SNES" : "MENU", 64); set(s.status, step & 1 ? " MiSTer \x1c\x04\x94  Dec 22 Tu 21:47:05" : " MiSTer \x1c    Dec 22 Tu 21:47:05", 64);
 			if (rand() % 4 || shot) set(s.ip, "192.168.0.10", 24);
-			for (auto r : roots) set(s.root[s.root_count++], r, 48);
-			s.home = !play && scr != 4 && scr != 6 && scr != 7; FeSide side; side.pending = !shot && rand() % 3 == 0;
+			for (auto r : roots) { s.root_num[s.root_count] = shot ? 1204 >> s.root_count : rand() % 3 * 40; set(s.root[s.root_count++], r, 48); }
+			s.no_icons = shot ? scr == 1 : rand() % 4 == 0;
+			s.narrow = shot ? getenv("VT_NARROW") ? FE_WIDTHS - 1 : 2 : rand() % 8 ? s.narrow : rand() % FE_WIDTHS;
+			s.clear = shot ? scr == 1 ? 2 : scr == 11 ? 1 : scr == 0 ? 3 : 0 : rand() % 8 ? s.clear : rand() % FE_CLEARS;
+			s.extra_num[FE_LISTS] = 3; s.extra_num[FE_SHOTS] = 27;
+			s.home = !play && scr != 4 && scr != 28 && scr != 6 && scr != 7; FeSide side; side.pending = !shot && rand() % 3 == 0;
 			const int r = shot ? 2 : rand() % 9;
 			if (scr < 2) { fill(s, roots, 10, 10, r, 0); for (int i = 0; i < 10; i++) s.entry[i].is_dir = 1; side.key = "?" + std::to_string(r); side.data = &dir; if (scr == 1) { s.extra = FE_RECENT + r % 3; side.data = nullptr; side.key = ""; side.pending = false; } }
 			else if (scr == 2) { set(s.path, "_Console", 256); fill(s, cores, 13, 30, r * 3, 0); for (int i = 0; i < s.count; i++) if (!s.entry[i].is_dir) set(s.entry[i].tag, i % 3 ? i % 2 ? "1012  25.03.14" : "81  25.03.14" : i % 4 ? "25.03.14" : "726          ", 24); }
@@ -69,9 +73,17 @@ int main(int, char **v)
 				const char *n = games[r % 9]; set(s.card.name, n, 256); set(s.card.tag, "SNES", 12); s.card.game = 1; s.card.fav = r & 1;
 				side.key = std::string("c") + n; cov.info = fe_game_info(n, v[4], ""); side.data = &cov;
 			}
+			else if (scr == 27)
+			{
+				static const char *docs[] = { "..", "3DO", "Amiga", "Game Boy manual", "gamers_78", "Readme" };
+				fill(s, docs, 6, 6, r % 6, 0); set(s.path, "docs", 256); s.tool = FE_DOCS;
+				for (int i = 0; i < 6; i++) { s.entry[i].is_dir = i < 3; s.entry[i].up = !i; set(s.entry[i].tag, i < 3 ? "" : i == 5 ? "TXT" : "PDF", 24); }
+				side.data = nullptr; side.key = "";
+			}
+			else if (scr == 28 || scr == 4) { s.extra = scr == 4 ? FE_SETTINGS : FE_RECENT; s.row_at = 5; set(s.title, scr == 4 ? "Define buttons" : "Recent Cores", 32); side.data = nullptr; side.key = ""; }
 			else if (scr > 17)
 			{
-				static const char *opt[][2] = { { "Language", "English" }, { "Show the IP address", "On" }, { "Start in", "Main menu" }, { "Download covers", "On" } };
+				static const char *opt[][2] = { { "Language", "English" }, { "Show the IP address", "On" }, { "Start in", "Main menu" }, { "Download pictures", "Game screen" } };
 				static const char *own[] = { "Most played", "RPG", "PARA TERMINAR", "COM AMIGOS" };
 				static const char *field[][2] = { { "Console", "Super Nintendo" }, { "Genre", "Role-playing" }, { "Year", "1990 to 1999" }, { "Players", "2 or more" }, { "Order", "Name" } };
 				s.games = s.is_list = 1;
@@ -88,12 +100,15 @@ int main(int, char **v)
 					if (scr == 19) { if (!i) set(e.name, tr(own[0]), 256); set(e.tag, i ? "12" : "37", 24); }
 					if (scr == 20 || scr == 25) { if (i == 3) { set(e.name, tr("New collection..."), 256); e.tag[0] = 0; } else { set(e.name, own[i + 1], 256); set(e.tag, i ? "[ ]" : "[X]", 24); } }
 				}
-				if (scr == 18) set(s.help, (std::string(tr("Gets missing covers from the libretro project, as RetroArch does. Yours are never replaced. About 0.4 MB each. It stops during games.")) + "\n\nSuper Nintendo: 120 to go\n35 downloaded").c_str(), sizeof(s.help));
+				if (scr == 18) set(s.help, (std::string(tr("The cover or the screen of the game, from the libretro project as in RetroArch. It is fetched when the cursor stops on a game without a picture. Yours are never replaced. Never while you play.")) + (fe_language() ? "\n\n35 baixadas" : "\n\n35 downloaded")).c_str(), sizeof(s.help));
 				if (scr == 19) set(s.help, (std::string("\tChrono Trigger (USA)\n\tFinal Fantasy III (USA) (Rev 1)\n\tSecret of Mana (USA)\n\n") + tr("X: delete the collection")).c_str(), sizeof(s.help));
 				if (s.search == FE_NAMING) set(s.query, "COM AMIGOS", 28);
 				if (scr == 22) for (int i = 0; i < 5; i++) { set(s.field[i].name, i ? tr(field[i][0]) : "Console", 16); set(s.field[i].value, tr(field[i][1]), 32); }
 				if (scr == 20 || scr == 21 || scr > 24) { set(s.card.name, games[1], 256); s.card.game = 1; }
 				s.shots = scr == 23 || scr == 24; s.full = scr == 24;
+				if (scr == 22) set(s.hint, tr("X: clear  Y: this row"), 40);
+				s.asking = s.shots && s.full;
+				if (s.shots) set(s.hint, tr(s.asking ? "Delete? X: yes  B: no" : "X: delete"), 40);
 				side.key = scr < 20 ? "" : "z" + std::to_string(r); cov.info = fe_game_info(games[1], v[4], ""); cov.info.push_back("Played  12 h 5 min"); cov.info.push_back("Last    21 " + std::string(tr("Dec")) + " 2026");
 				static FeCover pic; if (!pic.img.ok()) pic.img = game; pic.info = { "System  SNES", "Date    2026-12-21 18:07" };
 				side.data = scr < 20 ? nullptr : s.shots ? &pic : &cov;
@@ -124,6 +139,18 @@ int main(int, char **v)
 				if (scr == 10) s.letter = shot ? 'D' : r & 1 ? '#' : 0;
 				if (scr == 8) { set(s.entry[0].name, "..", 256); s.entry[0].is_dir = s.entry[0].up = 1; s.entry[0].game = 0; set(s.entry[1].name, "Open without a game", 256); s.entry[1].game = 0; s.lead = 2; side.key = "!SNES"; side.data = rand() % 3 || shot ? &con : nullptr; if (side.data) side.key += "+"; }
 			}
+			if (scr == 18)
+			{
+				static const struct { const char *head, *name, *value; int kind; } rows[] = {
+					{ "", "Global volume", "\6", FE_ROW_LEVEL }, { "", "Core volume", "\10\2", FE_ROW_LEVEL }, { "MiSTer Hi", "Language", "English", 0 }, { "", "Start in", "Main menu", 0 }, { "", "Download pictures", "Cover", 0 }, { "", "Show the IP address", "On", 0 }, { "", "Show icons", "Off", 0 }, { "", "Opacity of the menu", "85%", 0 }, { "", "Width of the menu", "100%", 0 },
+					{ "Controllers", "Joypad buttons", "", 1 }, { "", "Keyboard", "", 1 }, { "", "Mouse buttons", "", 1 }, { "", "Forget the buttons", "", 1 },
+					{ "System", "SD card", "\142116 de 119 GB", FE_ROW_SPACE }, { "", "MiSTer.ini", "240p", 0 }, { "", "Games are on", "SD card", 0 }, { "", "Information", "1920x1080 60 Hz", 0 }, { "", "Restart", "Only the menu", 0 } };
+				fill(s, roots, 10, 10, 0, 0);
+				s.page = s.games = s.search = 0; s.path[0] = 0; s.extra = FE_SETTINGS; s.row_at = shot ? 3 : rand() % 19 - 1;
+				for (auto &r : rows) { auto &o = s.row[s.rows++]; set(o.head, tr(r.head), 24); set(o.name, tr(r.name), 32); set(o.value, r.kind ? r.value : tr(r.value), 24); o.kind = r.kind; }
+				set(s.note, s.row_at < 0 ? "MiSTer 261222  OS 250402  2.6 GB" : tr("From the libretro project, when the cursor stops on a game without one"), 128);
+				side.data = nullptr; side.key = ""; side.pending = false;
+			}
 			if (side.pending) side.data = nullptr;
 			if (play != (was == 1) || was < 0)
 			{
@@ -131,8 +158,8 @@ int main(int, char **v)
 				id++; was = play;
 			}
 			std::vector<uint32_t> before = a.img.px;
-			a.render(s, scr == 4 ? osd : blank, bg, id, m[2], m[3], side);
-			FeView f(charfont); f.render(s, scr == 4 ? osd : blank, bg, id, m[2], m[3], side);
+			a.render(s, scr == 4 || scr == 28 ? osd : blank, bg, id, m[2], m[3], side);
+			FeView f(charfont); f.render(s, scr == 4 || scr == 28 ? osd : blank, bg, id, m[2], m[3], side);
 			// scroll position and the previous folder are kept on purpose while moving
 			if (!side.pending && scr != 2 && scr != 3 && scr < 11 && !play && a.img.px != f.img.px) { bad++; printf("differs: %s %dx%d\n", names[scr], m[2], m[3]); }
 			if (before.size() == a.img.px.size())

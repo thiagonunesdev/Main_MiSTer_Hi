@@ -27,9 +27,9 @@ extern char **environ;
 #include <chrono>
 #include <condition_variable>
 #include <mutex>
+#include <set>
 #include <thread>
 
-#include "fe_filter.h"
 #include "fe_info.h"
 #include "fe_library.h"
 
@@ -40,18 +40,14 @@ extern char **environ;
 #ifndef FE_COVER_TMP
 #define FE_COVER_TMP  "/tmp/frontend_covers/"
 #endif
-#ifndef FE_COVER_WAIT
-#define FE_COVER_WAIT 1000 // between two batches, ms
-#endif
 #ifndef FE_COVER_RETRY
-#define FE_COVER_RETRY 30000
+#define FE_COVER_RETRY 20 // seconds without asking after a failure
 #endif
-#define FE_COVER_BATCH 4
+#define FE_COVER_REST  400 // the cursor stays this long on a game, ms
 #ifndef FE_COVER_FREE
 #define FE_COVER_FREE  (1000LL << 20) // stays free on the card
 #endif
-#define FE_COVER_DAYS  14             // before asking again for what was not there
-#define FE_COVER_DONE  FE_DATA "covers_checked.txt"
+#define FE_COVER_LOG   FE_DATA "covers_downloaded.txt" // size and file, for the uninstaller
 
 static const struct { const char *folder, *sources[3]; } places[] =
 {
@@ -230,8 +226,9 @@ std::vector<std::string> fe_cover_names(const std::string &j)
 static std::mutex lock;
 static std::condition_variable wake;
 static std::atomic<bool> on{false}, halted{false}, leave{true}; // leave: drop what you are doing
-static std::string near_folder, near_game;
-static unsigned near_count = 0;
+static std::atomic<int> kind{FE_GET_COVERS};
+static std::string want_folder, want_game;
+static unsigned want_count = 0;
 static FeCoverStatus status;
 static void (*report)(const std::string&, const std::string&, const std::string&);
 
@@ -244,13 +241,6 @@ FeCoverStatus fe_covers_status()
 	if (!on) s.state = FE_COVERS_OFF;
 	else if (halted) s.state = FE_COVERS_PAUSED;
 	return s;
-}
-
-// False: it is time to leave
-static bool rest(int ms)
-{
-	std::unique_lock<std::mutex> l(lock);
-	return !wake.wait_for(l, std::chrono::milliseconds(ms), [] { return leave.load(); });
 }
 
 struct Get { std::string url, file; int code; };
@@ -270,8 +260,13 @@ static bool fetch(std::vector<Get> &all)
 	posix_spawn_file_actions_addopen(&a, 0, "/dev/null", O_RDONLY, 0);
 	posix_spawn_file_actions_addopen(&a, 1, FE_COVER_TMP "codes", O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	posix_spawn_file_actions_addopen(&a, 2, "/dev/null", O_WRONLY, 0);
+	// Name servers of some providers drop a question now and then: ask again after 1 second, not 5
+	static char quick[] = "RES_OPTIONS=timeout:1 attempts:5";
+	std::vector<char*> env(1, quick);
+	for (char **e = environ; *e; e++) if (strncmp(*e, "RES_OPTIONS=", 12)) env.push_back(*e);
+	env.push_back(nullptr);
 	pid_t pid = 0;
-	const int bad = posix_spawnp(&pid, arg[0], &a, nullptr, (char**)arg, environ);
+	const int bad = posix_spawnp(&pid, arg[0], &a, nullptr, (char**)arg, env.data());
 	posix_spawn_file_actions_destroy(&a);
 	if (bad) return false;
 	setpriority(PRIO_PROCESS, pid, 15);
@@ -336,29 +331,17 @@ static void make_dir(const std::string &d)
 #endif
 }
 
-struct Want { std::string game, save; const FeCoverList::Item *item; };
-struct Console
-{
-	int sys = 0;
-	std::string folder;          // in covers/
-	const char *const *sources = nullptr;
-	FeCoverList list;
-	std::vector<Want> todo;
-	bool known = false;
-	std::string mark;            // what is missing, when it was last asked for
-};
-
 // 0 ok, or the state that tells what is wrong
-static int read_list(Console &c)
+static int read_list(const char *const *sources, const char *type, FeCoverList &list)
 {
-	for (int s = 0; s < 3 && c.sources[s]; s++)
+	for (int s = 0; s < 3 && sources[s]; s++)
 	{
-		const std::string kept = std::string(FE_COVER_TMP) + c.sources[s] + ".txt"; // until the power goes off
+		const std::string kept = std::string(FE_COVER_TMP) + sources[s] + type + ".txt"; // in memory, until the power goes off
 		std::string t = fe_read_file(kept);
 		if (t.empty())
 		{
 			std::vector<Get> g(1);
-			g[0].url = std::string(FE_COVER_API) + c.sources[s] + "/git/trees/master:Named_Boxarts";
+			g[0].url = std::string(FE_COVER_API) + sources[s] + "/git/trees/master:" + type;
 			g[0].file = FE_COVER_TMP "list";
 			if (!fetch(g)) return leave ? -1 : FE_COVERS_OFFLINE;
 			if (g[0].code == 403 || g[0].code == 429 || g[0].code >= 500) return FE_COVERS_BUSY;
@@ -372,144 +355,100 @@ static int read_list(Console &c)
 			unlink(g[0].file.c_str());
 			fe_write_file(kept, t.empty() ? "\n" : t);
 		}
-		for (size_t p = 0, e; (e = t.find('\n', p)) != std::string::npos; p = e + 1) if (e > p) c.list.add(t.substr(p, e - p), s);
+		for (size_t p = 0, e; (e = t.find('\n', p)) != std::string::npos; p = e + 1) if (e > p) list.add(t.substr(p, e - p), s);
 	}
-	return 0;
-}
-
-static std::map<std::string, std::string> marks()
-{
-	std::map<std::string, std::string> m;
-	const std::string t = fe_read_file(FE_COVER_DONE);
-	for (size_t p = 0, e; (e = t.find('\n', p)) != std::string::npos; p = e + 1)
-	{
-		const std::string l = t.substr(p, e - p);
-		const size_t a = l.find('\t');
-		if (a != std::string::npos) m[l.substr(0, a)] = l.substr(a + 1);
-	}
-	return m;
-}
-
-static void set_mark(const Console &c)
-{
-	auto m = marks();
-	m[c.folder] = c.mark + "\t" + std::to_string((long long)time(0));
-	std::string t;
-	for (auto &i : m) t += i.first + "\t" + i.second + "\n";
-	fe_write_file(FE_COVER_DONE, t);
-}
-
-static bool asked_lately(const Console &c)
-{
-	const auto m = marks();
-	const auto i = m.find(c.folder);
-	if (i == m.end()) return false;
-	const size_t a = i->second.find('\t');
-	if (a == std::string::npos || i->second.substr(0, a) != c.mark) return false;
-	const long long then = atoll(i->second.c_str() + a + 1), now = (long long)time(0);
-	return now < then + FE_COVER_DAYS * 86400LL; // also while the clock is not set
-}
-
-// What the card lacks and the server has. 0 ok, or what is wrong
-static int look(Console &c, const std::string &root, const FeLibrary &lib)
-{
-	FeCoverDir have;
-	have.read(FE_COVERS + c.folder);
-	std::map<std::string, FeRaw> arcade;
-	if (c.sys < 0) arcade = fe_arcade_info(root, lib, &leave, nullptr);
-	if (leave) return -1;
-	struct Missing { std::string game, save, name; };
-	std::vector<Missing> missing;
-	uint32_t hash = 2166136261u;
-	for (auto &g : lib.games)
-	{
-		if (g.sys != c.sys || !have.find(g.base).empty()) continue;
-		std::string save = g.base;
-		if (c.sys < 0)
-		{
-			auto a = arcade.find(g.path);
-			if (a != arcade.end() && !a->second.set.empty()) save = a->second.set; // how arcade covers are named
-			if (!have.find(save).empty()) continue;
-		}
-		missing.push_back({ g.base, save, g.name });
-		for (unsigned char ch : g.base + "\n") hash = (hash ^ ch) * 16777619u;
-	}
-	c.mark = std::to_string(hash);
-	c.known = true;
-	if (missing.empty() || asked_lately(c)) return 0;
-	const int bad = read_list(c);
-	if (bad) { c.known = false; c.list = FeCoverList(); return bad; }
-	std::map<const FeCoverList::Item*, std::string> taken;
-	for (auto &m : missing)
-	{
-		const FeCoverList::Item *i = c.list.find(m.name);
-		if (!i && m.name != m.game) i = c.list.find(m.game);
-		if (!i) continue;
-		const std::string title = fe_title_of(m.save);
-		auto t = taken.insert({ i, title });
-		if (!t.second && t.first->second == title) continue; // another version of this game will show the same file
-		c.todo.push_back({ m.game, m.save, i });
-	}
-	if (c.todo.empty()) set_mark(c);
 	return 0;
 }
 
 static bool whole_png(const std::string &d) { return d.size() > 64 && !d.compare(0, 4, "\x89PNG") && d.find("IEND", d.size() - 32) != std::string::npos; }
 
-// 0 ok, or what is wrong
-static int load_some(Console &c)
+// 0 done, or what is wrong
+static int get_cover(const std::string &root, const std::string &folder, const std::string &game)
 {
+	static FeCoverDir have, screens;
+	static std::set<std::string> ours; // downloaded, not put there by the player
+	static bool ours_known = false;
+	static FeCoverList list;
+	static std::string listed;
+	const char *const *sources = nullptr;
+	const std::string system = folder == "Mame" ? "Arcade" : folder;
+	for (auto &p : places) if (!strcasecmp(p.folder, system.c_str())) sources = p.sources;
+	if (!sources) return 0;
+	const bool screen = kind == FE_GET_SCREENS;
+	const char *type = screen ? "Named_Snaps" : "Named_Boxarts";
+	const std::string dir = FE_COVERS + folder, screen_dir = FE_SCREENS + folder;
+	if (have.dir != dir) have.read(dir);
+	if (screens.dir != screen_dir) screens.read(screen_dir);
+	if (!ours_known)
 	{
-		std::lock_guard<std::mutex> l(lock);
-		// on from the game on screen, as this is where the player is looking
-		if (near_folder == c.folder && !near_game.empty())
-			for (size_t i = 1; i < c.todo.size(); i++) if (!strcasecmp(c.todo[i].game.c_str(), near_game.c_str())) { std::rotate(c.todo.begin(), c.todo.begin() + i, c.todo.end()); break; }
+		const std::string t = fe_read_file(FE_COVER_LOG);
+		for (size_t p = 0, e; (e = t.find('\n', p)) != std::string::npos; p = e + 1)
+		{
+			const size_t b = t.find(' ', p);
+			if (b < e) ours.insert(t.substr(b + 1, e - b - 1));
+		}
+		ours_known = true;
 	}
-	const std::string dir = FE_COVERS + c.folder + "/";
+	// A picture of the player is enough; a downloaded cover is not when the game itself is wanted
+	const auto there = [&](const std::string &n)
+	{
+		const std::string f = have.find(n);
+		return screen ? !screens.find(n).empty() || (!f.empty() && !ours.count(folder + "/" + f)) : !f.empty();
+	};
+	if (there(game)) return 0;
+
+	// The full name of a Neo Geo set, the short one of an arcade game
+	std::string name = game, save = game;
+	if (auto lib = fe_library()) for (auto &g : lib->games)
+	{
+		if (g.base != game || strcasecmp(fe_sys_folder(g.sys), system.c_str())) continue;
+		name = g.name;
+		const std::string set = g.sys < 0 ? fe_mra_setname(root + "/" + g.path) : "";
+		if (!set.empty()) save = set; // how arcade covers are named
+		break;
+	}
+	if (there(save)) return 0;
+	if (!room_left()) return FE_COVERS_FULL;
+	if (listed != type + folder)
+	{
+		list = FeCoverList();
+		listed.clear();
+		const int bad = read_list(sources, type, list);
+		if (bad) return bad;
+		listed = type + folder;
+	}
+	const FeCoverList::Item *item = list.find(name);
+	if (!item && name != game) item = list.find(game);
+	if (!item) return 0;
+
+	std::vector<Get> g(1);
+	g[0].file = FE_COVER_TMP "picture";
+	std::string file = item->file, data;
+	for (int turn = 0; turn < 3; turn++) // some are links: they hold the name of another one
+	{
+		g[0].url = std::string(FE_COVER_FILE) + sources[item->source] + "/master/" + type + "/" + escaped(file);
+		if (!fetch(g)) return leave ? -1 : FE_COVERS_OFFLINE;
+		if (g[0].code == 403 || g[0].code == 429 || g[0].code >= 500) return FE_COVERS_BUSY;
+		if (!g[0].code) return FE_COVERS_OFFLINE;
+		if (g[0].code != 200) return 0;
+		data = fe_read_file(g[0].file);
+		unlink(g[0].file.c_str());
+		if (data.size() > 512 || data.size() < 5 || !is_picture(data)) break;
+		file = data.substr(data.find_last_of('/') == std::string::npos ? 0 : data.find_last_of('/') + 1);
+	}
+	if (!whole_png(data)) return FE_COVERS_OFFLINE;
 	make_dir(FE_COVERS);
-	make_dir(dir);
-	std::vector<Want> now(c.todo.begin(), c.todo.begin() + std::min(c.todo.size(), (size_t)FE_COVER_BATCH));
-	std::vector<Get> g(now.size());
-	const auto address = [&](const std::string &file, int source) { return std::string(FE_COVER_FILE) + c.sources[source] + "/master/Named_Boxarts/" + escaped(file); };
-	for (size_t i = 0; i < now.size(); i++) g[i] = { address(now[i].item->file, now[i].item->source), dir + ".new" + std::to_string(i), 0 };
-	int bad = 0;
-	bool ok = fetch(g);
-	for (int turn = 0; turn < 2 && ok; turn++) // some are links: they hold the name of another one
-	{
-		std::vector<Get> more;
-		for (size_t i = 0; i < g.size(); i++)
-		{
-			if (g[i].code != 200) continue;
-			std::string t = fe_read_file(g[i].file, 1024);
-			if (t.size() > 512 || t.size() < 5 || !is_picture(t)) continue;
-			t.erase(0, t.find_last_of('/') == std::string::npos ? 0 : t.find_last_of('/') + 1);
-			more.push_back({ address(t, now[i].item->source), g[i].file, 0 });
-		}
-		if (more.empty()) break;
-		ok = fetch(more);
-		for (auto &m : more) for (auto &o : g) if (o.file == m.file) o.code = m.code;
-	}
-	size_t handled = 0;
-	for (size_t i = 0; i < g.size() && !bad; i++)
-	{
-		if (g[i].code == 403 || g[i].code == 429 || g[i].code >= 500) bad = FE_COVERS_BUSY;
-		else if (!g[i].code) bad = leave ? -1 : FE_COVERS_OFFLINE;
-		else if (g[i].code == 200 && whole_png(fe_read_file(g[i].file)))
-		{
-			const std::string to = dir + now[i].save + ".png";
-			if (access(to.c_str(), F_OK) && !rename(g[i].file.c_str(), to.c_str()))
-			{
-				{ std::lock_guard<std::mutex> l(lock); status.got++; }
-				if (report) report(c.folder, now[i].game, now[i].save + ".png");
-			}
-		}
-		else if (g[i].code == 200 && fe_read_file(g[i].file, 1024).empty()) bad = FE_COVERS_OFFLINE;
-		if (!bad) handled = i + 1; // one try each
-	}
-	for (auto &i : g) unlink(i.file.c_str());
-	c.todo.erase(c.todo.begin(), c.todo.begin() + handled);
-	if (!bad && c.todo.empty()) c.known = false; // look again: other versions may be content with these, then note what is left
-	return bad;
+	if (screen) make_dir(FE_SCREENS);
+	const std::string under = (screen ? "screens/" : "") + folder;
+	make_dir(FE_COVERS + under);
+	const std::string to = FE_COVERS + under + "/" + save + ".png";
+	if (!access(to.c_str(), F_OK) || !fe_write_file(to, data)) return 0;
+	if (FILE *f = fopen(FE_COVER_LOG, "ab")) { fprintf(f, "%d %s/%s.png\n", (int)data.size(), under.c_str(), save.c_str()); fclose(f); }
+	ours.insert(under + "/" + save + ".png");
+	(screen ? screens : have).add(save + ".png");
+	{ std::lock_guard<std::mutex> l(lock); status.got++; }
+	if (report) report(under, game, save + ".png");
+	return 0;
 }
 
 static void covers_thread(std::string root)
@@ -519,70 +458,42 @@ static void covers_thread(std::string root)
 #ifdef __linux__
 	setpriority(PRIO_PROCESS, syscall(SYS_gettid), 15);
 #endif
-	std::shared_ptr<const FeLibrary> lib;
-	std::vector<Console> all;
-	std::map<int, int> rounds;
+	unsigned done = 0;
+	auto closed = std::chrono::steady_clock::now(); // no questions before this
+	set_state(FE_COVERS_READY);
 	while (true)
 	{
-		{ std::unique_lock<std::mutex> l(lock); wake.wait(l, [] { return on && !halted; }); leave = false; }
-		if (lib != fe_library())
-		{
-			lib = fe_library();
-			all.clear();
-			rounds.clear();
-			for (auto &p : places)
-			{
-				int sys = -2;
-				if (!strcmp(p.folder, "Arcade")) sys = -1;
-				else for (int i = 0; i < (int)(sizeof(fe_systems) / sizeof(*fe_systems)); i++) if (!strcmp(fe_systems[i].folder, p.folder)) sys = i;
-				if (sys < -1 || !(sys < 0 ? lib->count.back() : lib->count[sys])) continue;
-				Console c;
-				c.sys = sys;
-				c.folder = sys < 0 ? "Mame" : p.folder;
-				c.sources = p.sources;
-				all.push_back(std::move(c));
-			}
-		}
-		if (!lib) { set_state(FE_COVERS_LOOKING); rest(1000); continue; }
-		std::string first;
+		std::string folder, game;
 		unsigned count;
-		{ std::lock_guard<std::mutex> l(lock); first = near_folder; count = near_count; }
-		Console *c = nullptr;
-		for (auto &i : all) if ((!i.known || !i.todo.empty()) && (!c || i.folder == first)) c = &i;
-		if (!c)
 		{
-			set_state(FE_COVERS_DONE);
 			std::unique_lock<std::mutex> l(lock);
-			wake.wait_for(l, std::chrono::seconds(10), [] { return leave.load(); });
-			continue;
+			wake.wait(l, [&] { return on && !halted && want_count != done; });
+			leave = false;
+			count = want_count;
+			if (wake.wait_for(l, std::chrono::milliseconds(FE_COVER_REST), [&] { return leave || want_count != count; })) continue; // still moving
+			folder = want_folder;
+			game = want_game;
 		}
-		int bad = 0;
-		if (!room_left()) bad = FE_COVERS_FULL;
-		else if (!c->known)
+		if (!game.empty())
 		{
-			{ std::lock_guard<std::mutex> l(lock); status.sys = c->sys; status.left = 0; status.state = FE_COVERS_LOOKING; }
-			c->todo.clear();
-			c->list = FeCoverList();
-			if (rounds[c->sys]++ > 3) c->known = true; // files that cannot be saved
-			else bad = look(*c, root, *lib);
-			rest(200);
-		}
-		else
-		{
-			{ std::lock_guard<std::mutex> l(lock); status.sys = c->sys; status.left = (int)c->todo.size(); status.state = FE_COVERS_LOADING; }
-			bad = load_some(*c);
-			{ std::lock_guard<std::mutex> l(lock); status.left = (int)c->todo.size(); }
-			if (!bad)
+			const auto wait = closed - std::chrono::steady_clock::now();
+			if (wait.count() > 0)
 			{
 				std::unique_lock<std::mutex> l(lock);
-				wake.wait_for(l, std::chrono::milliseconds(FE_COVER_WAIT), [&] { return leave || near_count != count; });
+				wake.wait_for(l, wait, [&] { return leave || want_count != count; });
+				continue;
+			}
+			set_state(FE_COVERS_LOADING);
+			const int bad = get_cover(root, folder, game);
+			if (bad < 0) { set_state(FE_COVERS_READY); continue; }
+			set_state(bad ? bad : (int)FE_COVERS_READY);
+			if (bad)
+			{
+				closed = std::chrono::steady_clock::now() + std::chrono::seconds(bad == FE_COVERS_BUSY ? 15 * 60 : FE_COVER_RETRY);
+				continue; // the same one again, if the cursor is still there
 			}
 		}
-		if (bad > 0)
-		{
-			set_state(bad);
-			rest(bad == FE_COVERS_BUSY ? 15 * 60000 : FE_COVER_RETRY);
-		}
+		done = count;
 	}
 }
 
@@ -604,17 +515,26 @@ static void changed(std::atomic<bool> &what, bool v)
 	wake.notify_all();
 }
 
-void fe_covers_set(bool v) { changed(on, v); }
+void fe_covers_set(int what)
+{
+	if (what && kind != what)
+	{
+		std::lock_guard<std::mutex> l(lock);
+		kind = what;
+		want_count++; // the game under the cursor may lack this one
+	}
+	changed(on, what != FE_GET_NOTHING);
+}
 void fe_covers_pause(bool v) { changed(halted, v); }
 
-void fe_covers_near(const std::string &folder, const std::string &game)
+void fe_covers_want(const std::string &folder, const std::string &game)
 {
 	{
 		std::lock_guard<std::mutex> l(lock);
-		if (near_folder == folder && near_game == game) return;
-		near_folder = folder;
-		near_game = game;
-		near_count++;
+		if (want_folder == folder && want_game == game) return;
+		want_folder = folder;
+		want_game = game;
+		want_count++;
 	}
 	wake.notify_all();
 }

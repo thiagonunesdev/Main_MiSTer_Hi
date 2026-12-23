@@ -15,6 +15,7 @@
 int  fe_active();
 
 void fe_osd_line(int n, const char *s);
+void fe_osd_title(const char *s);
 void fe_osd_clear();
 int  fe_osd_enable(int mode); // nonzero: handled
 int  fe_osd_hold();     // nonzero: keep what the stock OSD shows until our screen replaces it
@@ -31,15 +32,23 @@ void fe_browse(char *path, char *ext, unsigned int *options); // the folder has 
 int  fe_single(unsigned int flags);  // nonzero: open this folder or zip at once if it holds a single game
 int  fe_launch(const char *path);    // nonzero: another core is being loaded
 
+// Nonzero: this entry of the menu of a core ("FS1,NESFDS,Load;", "S0,CUECHD;") takes this file.
+// For games started by an .mgl file whose slot the core does not have
+int  fe_slot(const char *entry, const char *path);
+
 void fe_played(const char *path);     // a file was loaded into a core: from recent_update(), or by an .mgl file
 
 // Keys of the file browser, for what the stock menu does not have: entries around the folders of
 // the main menu, consoles, search, favorites. Zero: not handled.
 // 1 open Recent, 2 Scripts, 3 Settings, 4 nothing left to do, 5 go to the last folder, 6 to the
 // first, 7 open fe_folder(), 8 show the list again, 9 leave the folder, 10 start the core itself:
-// leave the games of a console, then choose the entry under the cursor
+// leave the games of a console, then choose the entry under the cursor. From 11 on, of the settings:
+// 11 buttons of the joypad, 12 of the mouse, 13 keyboard, 14 forget the buttons, 16 documents,
+// 17 leave the documents or the scripts
 const char *fe_folder();
 int  fe_home(unsigned int key, bool up, bool down, bool select);
+// A menu of the system is about to open in the main menu. Nonzero: ours take its place, show the list of cores
+int  fe_settings();
 
 // From ScanDirectory(): the line this list has below "..", or null
 #define FE_NO_GAME ":no game"
@@ -48,6 +57,11 @@ const char *fe_extra_line(const char *path);
 // Left and right held in a list of games jump from letter to letter. hold: how often this press
 // has repeated, 1 the first time. 0 not handled, 1 the cursor has moved, 2 nothing to do
 int  fe_letter(unsigned int key, int hold);
+extern int fe_pdf;                       // the PDF viewer is open: Start and Select zoom
+int  fe_turn(unsigned int key);          // L and R with the tabs in sight, outside of their lists. Nonzero: open the list of cores
+int  fe_stays();                        // settings, search, lists: not hidden after osd_timeout, like the settings of the menu
+int  fe_menu_button(uint32_t *key, unsigned char *menu, bool list); // main menu. Below zero: hide it, above: show it again
+int  fe_once(unsigned int key);           // nonzero: this key does not repeat while it is held
 
 int  fe_menu_bg(int n, int idle);         // nonzero: handled, skip the stock wallpaper
 void fe_switch(unsigned flags);           // sends the framebuffer flags in the gap between two frames

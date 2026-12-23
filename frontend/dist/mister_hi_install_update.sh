@@ -17,7 +17,7 @@ done
 get() { curl -fsSL "${CERT[@]}" --retry 3 --connect-timeout 20 -o "$2" "$URL/$1"; }
 
 [ -d "$FAT" ] || { echo "ERROR: $FAT not found. Run this on the MiSTer."; exit 1; }
-echo "MiSTer Hi"
+echo "MiSTer Hi: install or update"
 echo
 FREE=$(df -Pk "$FAT" | awk 'END { print $4 }')
 [ "${FREE:-0}" -gt 51200 ] || { echo "ERROR: 50 MB of free space are needed."; exit 1; }
@@ -73,6 +73,7 @@ fi
 # Later updates come with the Downloader and update_all
 grep -qsF "[$ID]" "$FAT/downloader.ini" ||
 	printf '[%s]\ndb_url = %s/db.json\n' "$ID" "$URL" > "$FAT/downloader_mister_hi.ini"
+rm -f "$FAT/Scripts/mister_hi_install.sh" # its first name
 rm -rf "$NEW"; sync
 
 echo; echo

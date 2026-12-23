@@ -12,8 +12,11 @@ struct FeOptions
 {
 	int  language = 0;
 	bool ip = true;          // show the address in the main menu
+	bool icons = false;      // in the main menu
+	int  narrow = 2;         // width of the main menu: FeState::narrow. A new installation has 90%
+	int  clear = 0;          // how much of the wallpaper shows behind it: FeState::clear
 	bool last_list = false;  // open the list of the last game first
-	bool covers = false;     // download missing covers: only when the player asks for it
+	int  covers = 0;         // download missing pictures, FE_GET_...: only when the player asks for it
 };
 FeOptions fe_options_load();
 void fe_options_save(const FeOptions &o);

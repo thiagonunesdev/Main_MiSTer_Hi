@@ -1,0 +1,22 @@
+<!doctype html><style>body{margin:0;background:#fff}svg{position:absolute;top:0;width:128px;height:128px;fill:none;stroke:#000;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.f{fill:#000;stroke:none}</style>
+<script>
+const I=[
+'<path class="f" d="M6.5 3.6v16.8a.9.9 0 0 0 1.4.75l12.6-8.4a.9.9 0 0 0 0-1.5L7.9 2.85a.9.9 0 0 0-1.4.75z"/>', // continue
+'<circle cx="10.2" cy="10.2" r="7"/><path d="M15.4 15.4 21.4 21.4" stroke-width="3.2"/>', // search
+'<path d="M2.6 4h18.8l-7.3 8.7v7.7l-4.2-2.3v-5.4z"/>', // filter
+'<rect x="2.8" y="2.8" width="18.4" height="18.4" rx="4"/><g class="f"><circle cx="8" cy="8" r="1.9"/><circle cx="16" cy="8" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="8" cy="16" r="1.9"/><circle cx="16" cy="16" r="1.9"/></g>', // random
+'<path d="M9 5h12M9 12h12M9 19h12"/><g class="f"><circle cx="3.8" cy="5" r="2"/><circle cx="3.8" cy="12" r="2"/><circle cx="3.8" cy="19" r="2"/></g>', // lists
+'<circle cx="12" cy="12" r="9.4"/><path d="M12 6.4V12l4 2.6"/>', // recent
+'<path d="M2.4 8a2 2 0 0 1 2-2h3l1.8-2.8h5.6L16.600 6h3a2 2 0 0 1 2 2v10.400a2 2 0 0 1-2 2h-15.200a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.900"/>', // screenshots
+'<rect x="2.2" y="3.4" width="19.600" height="17.200" rx="2.500"/><path d="m6.500 8.500 3.700 3.500-3.700 3.500M12.800 16h4.700"/>', // scripts
+'<path d="M3 6.500h7.500M17.500 6.500H21M3 17.500h3.500M13.500 17.500H21"/><circle cx="14" cy="6.500" r="3.200"/><circle cx="10" cy="17.500" r="3.200"/>', // settings
+'<circle class="f" cx="12" cy="5.600" r="4"/><path d="M12 8v7"/><path d="M3.400 20.600v-3.200a2.400 2.400 0 0 1 2.400-2.400h12.400a2.400 2.400 0 0 1 2.400 2.400v3.200z"/>', // arcade
+'<rect x="2.400" y="3.400" width="19.200" height="13" rx="2"/><path d="M12 16.500v4M7 20.800h10"/>', // computer
+'<path d="M7.200 6h9.600a5 5 0 0 1 4.900 4.100l1 5.900a2.700 2.700 0 0 1-4.700 2.200L15.700 15.500H8.300L6 18.200A2.700 2.700 0 0 1 1.300 16l1-5.900A5 5 0 0 1 7.200 6z"/><path d="M8 8.900v4M6 10.900h4" stroke-width="1.900"/><circle class="f" cx="15.200" cy="12.100" r="1.250"/><circle class="f" cx="17.500" cy="9.800" r="1.250"/>', // console
+'<path class="f" d="m12 1.800 3.150 6.500 7.100 1-5.150 5 1.250 7.100L12 18l-6.350 3.400 1.250-7.100-5.150-5 7.100-1z"/>', // favorites
+'<path d="M2.600 18.500v-13a1.700 1.700 0 0 1 1.700-1.700h5l2.400 3h8a1.700 1.700 0 0 1 1.700 1.700v10a1.700 1.700 0 0 1-1.700 1.700H4.300a1.700 1.700 0 0 1-1.700-1.700z"/>', // folder
+'<path d="M20.800 6.200a5.500 5.500 0 0 1-7.300 7L7 19.700a2 2 0 0 1-2.800-2.800l6.500-6.500a5.500 5.500 0 0 1 7-7.300l-3.300 3.300.6 2.500 2.500.6z"/>', // utility
+'<path d="M12 6.300C10 4.400 6.500 3.900 2.600 4.100v14.600c3.900-.2 7.400.3 9.400 2.200 2-1.900 5.500-2.400 9.400-2.200V4.100C17.500 3.900 14 4.400 12 6.300zM12 6.300v14.600"/>', // manuals
+];
+I.forEach((s,i)=>document.write(`<svg viewBox="-.5 -.5 25 25" style="left:${i*128}px">${s}</svg>`));
+</script>

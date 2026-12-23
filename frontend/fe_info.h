@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+std::string fe_fold(const std::string &s); // without accents: "Pokémon" is "Pokemon"
 std::string fe_title_of(const std::string &name); // comparable title: no tags, case or punctuation
 
 // name: file name without extension. db: <core>.txt made by tools/make_info.js. mra: arcade file or "".

@@ -5,7 +5,7 @@ both in the main menu and during games. The official `MiSTer` binary is not modi
 
 ## Install
 
-Users: run `dist/mister_hi_install.sh` on the MiSTer, see [dist/README.md](dist/README.md).
+Users: run `dist/mister_hi_install_update.sh` on the MiSTer, see [dist/README.md](dist/README.md).
 
 By hand, with a build of this branch (`make`, output `bin/MiSTer`):
 
@@ -26,8 +26,9 @@ Remove the `main=` line, or create an empty file `/media/fat/frontend/disabled`,
 
 ## Main menu
 
-Folders on the left, contents of the highlighted one on the right. Below the folders: Recent,
-Scripts and Settings. Core names come from `names.txt`, the background from `menu.png`,
+Three tabs, turned with L and R: Systems (the folders of cores), Library (continue, search, filter,
+lists, recent, favorites) and MiSTer (screenshots, documents, scripts, settings). Entries on the left,
+contents of the highlighted one on the right. The menu button hides the menu. Core names come from `names.txt`, the background from `menu.png`,
 `menu.jpg` or a random file of `wallpapers/`. Lists of .mra files show artwork and information.
 
 ## During a game
@@ -59,7 +60,8 @@ Left and right turn the page. Held, they jump from letter to letter.
 ## Game information
 
 `/media/fat/frontend/info/<core>.txt`, made by `tools/make_info.js` from the libretro database
-(https://github.com/libretro/libretro-database, CC BY-SA 4.0). Region, version and languages
+(https://github.com/libretro/libretro-database, CC BY-SA 4.0). Games and fields it lacks come from
+Wikidata (CC0), fetched by `tools/wikidata.sh`: the same rule for every console. Region, version and languages
 come from the file name; arcade games use their .mra file.
 
 ## Main menu entries

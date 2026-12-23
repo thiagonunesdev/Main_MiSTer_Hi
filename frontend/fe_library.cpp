@@ -1,4 +1,5 @@
 #include "fe_library.h"
+#include "fe_info.h"
 
 #include <algorithm>
 #include <map>
@@ -31,7 +32,7 @@ static std::string file_of(const std::string &p) { return p.substr(p.find_last_o
 static std::string dir_of(const std::string &p) { size_t n = p.find_last_of('/'); return n == std::string::npos ? "" : p.substr(0, n); }
 static std::string stem_of(const std::string &f) { size_t n = f.find_last_of('.'); return n && n != std::string::npos ? f.substr(0, n) : f; }
 static bool ends(const std::string &s, const char *e) { size_t n = strlen(e); return s.size() > n && !strcasecmp(s.c_str() + s.size() - n, e); }
-static std::string plain_of(const std::string &s) { std::string o; for (unsigned char c : s) if (isalnum(c) || c > 127) o += (char)tolower(c); return o; }
+static std::string plain_of(const std::string &s) { std::string o; for (unsigned char c : fe_fold(s)) if (isalnum(c) || c > 127) o += (char)tolower(c); return o; }
 
 const char *fe_sys_folder(int sys) { return sys < 0 || sys >= SYSTEMS ? "Arcade" : fe_systems[sys].folder; }
 
@@ -54,14 +55,56 @@ const char *fe_sys_title(int sys)
 	return f;
 }
 
-int fe_sys_of(const std::string &path)
+// Where the folder of a system begins in a path, or npos
+static size_t folder_at(const std::string &path)
 {
 	const char *g = strcasestr(path.c_str(), "games/");
-	if (!g) return -1;
-	g += 6;
+	if (g) return g - path.c_str() + 6;
+	// the old layout has the systems at the top of a disk
+	size_t p = 0;
+	if (!strncasecmp(path.c_str(), "../usb", 6) || !strncasecmp(path.c_str(), "../network/", 11)) p = path.find('/', 3) + 1;
+	else if (!strncasecmp(path.c_str(), "cifs/", 5)) p = 5;
+	return p ? p : path[0] == '/' || path[0] == '.' ? std::string::npos : 0;
+}
+
+int fe_sys_of(const std::string &path)
+{
+	const size_t at = folder_at(path);
+	if (at == std::string::npos) return -1;
+	const char *g = path.c_str() + at;
 	const size_t n = strcspn(g, "/");
 	for (int i = 0; i < SYSTEMS; i++) if (strlen(fe_systems[i].folder) == n && !strncasecmp(fe_systems[i].folder, g, n)) return i;
 	return -1;
+}
+
+static bool is_dir(const std::string &p) { struct stat s; return !stat(p.c_str(), &s) && S_ISDIR(s.st_mode); }
+
+std::vector<std::string> fe_homes(const std::string &root, int sys)
+{
+	std::vector<std::string> o, disks;
+	const std::string self = "../" + file_of(root); // the MiSTer may run from a USB disk
+	for (int i = 0; i < 6; i++) disks.push_back("../usb" + std::to_string(i));
+	disks.push_back("../network");
+	disks.push_back("cifs");
+	for (auto &d : disks) if (d != self && is_dir(root + "/" + d))
+		for (auto *in : { "/", "/games/" }) if (is_dir(root + "/" + d + in + fe_systems[sys].folder)) o.push_back(d + in + fe_systems[sys].folder);
+	for (auto *in : { "", "games/" }) if (is_dir(root + "/" + in + fe_systems[sys].folder)) o.push_back(std::string(in) + fe_systems[sys].folder);
+	return o;
+}
+
+std::string fe_home_in(const std::string &path)
+{
+	return fe_sys_of(path) < 0 ? "" : path.substr(0, path.find('/', folder_at(path)));
+}
+
+std::string fe_home_best(const std::string &root, int sys)
+{
+	std::map<std::string, int> n;
+	if (auto l = fe_library()) for (auto &g : l->games) if (g.sys == sys) n[lower(fe_home_in(g.path))]++;
+	std::string best = std::string("games/") + fe_systems[sys].folder;
+	int most = -1;
+	for (auto &h : fe_homes(root, sys)) if (n[lower(h)] > most) { most = n[lower(h)]; best = h; }
+	return best;
 }
 
 bool fe_sys_loads(int sys, const std::string &file)
@@ -103,7 +146,22 @@ static std::map<std::string, std::string> neogeo_names(const std::string &dir)
 	return m;
 }
 
-static bool hidden(const std::string &n) { return n[0] == '.' || !strncasecmp(n.c_str(), "boot", 4) || !strncasecmp(n.c_str(), "bios", 4); }
+// Files of the system: boot.rom, boot1.rom, bios.bin; not "Boot Hill"
+static bool hidden(const std::string &n, int sys)
+{
+	if (n[0] == '.') return true;
+	const std::string s = lower(stem_of(n));
+	return sys >= 0 && (!s.compare(0, 4, "boot") || !s.compare(0, 4, "bios")) && s.find_first_not_of("0123456789", 4) == std::string::npos;
+}
+
+// Links, and disks that do not tell what an entry is
+static bool folder_entry(const std::string &path, const struct dirent *e)
+{
+	if (e->d_type == DT_DIR || e->d_type == DT_REG) return e->d_type == DT_DIR;
+	return is_dir(path);
+}
+
+static bool neogeo(int sys) { return sys >= 0 && !strcmp(fe_systems[sys].folder, "NEOGEO"); }
 
 static void scan_dir(const std::string &root, const std::string &dir, int sys, int depth, const std::map<std::string, std::string> &names, std::vector<FeGame> &out)
 {
@@ -114,12 +172,13 @@ static void scan_dir(const std::string &root, const std::string &dir, int sys, i
 	while (struct dirent *e = readdir(h))
 	{
 		const std::string n = e->d_name;
-		if (hidden(n)) continue;
-		if (e->d_type == DT_DIR) { sub.push_back(n); continue; }
-		if (!fe_sys_loads(sys, n) && (discs(sys) || sys < 0 || !ends(n, ".zip"))) continue;
+		if (hidden(n, sys)) continue;
+		const bool folder = folder_entry(root + "/" + dir + "/" + n, e), set = folder && neogeo(sys) && names.count(lower(n)); // the chips of a Neo Geo game
+		if (folder && !set) { sub.push_back(n); continue; }
+		if (!set && !fe_sys_loads(sys, n) && (discs(sys) || sys < 0 || !ends(n, ".zip"))) continue;
 		FeGame g;
 		g.path = dir + "/" + n;
-		g.base = g.name = stem_of(n);
+		g.base = g.name = set ? n : stem_of(n);
 		g.sys = sys;
 		auto a = names.find(lower(g.base));
 		if (a != names.end()) g.name = a->second;
@@ -136,8 +195,8 @@ FeLibrary fe_library_scan(const std::string &root)
 	scan_dir(root, "_Arcade", -1, 0, {}, l.games);
 	for (int i = 0; i < SYSTEMS; i++)
 	{
-		const std::string d = std::string("games/") + fe_systems[i].folder;
-		scan_dir(root, d, i, 0, strcmp(fe_systems[i].folder, "NEOGEO") ? std::map<std::string, std::string>() : neogeo_names(root + "/" + d), l.games);
+		for (auto &d : fe_homes(root, i))
+			scan_dir(root, d, i, 0, neogeo(i) ? neogeo_names(root + "/" + d) : std::map<std::string, std::string>(), l.games);
 	}
 	fe_library_index(l);
 	return l;
@@ -231,6 +290,18 @@ static bool parse(const std::string &t, FeLibrary &l)
 	return !l.games.empty();
 }
 
+// Which disks are there
+static std::string mounted(const std::string &root)
+{
+	std::string o;
+	for (auto *d : { "../usb0", "../usb1", "../usb2", "../usb3", "../usb4", "../usb5", "../network", "cifs" })
+	{
+		struct stat s;
+		o += (stat((root + "/" + d).c_str(), &s) ? "-" : std::to_string((long long)s.st_dev)) + " ";
+	}
+	return o;
+}
+
 static void library_thread(std::string root, bool look)
 {
 	cpu_set_t set; CPU_ZERO(&set); CPU_SET(0, &set); // the main loop has core 1
@@ -244,11 +315,20 @@ static void library_thread(std::string root, bool look)
 	if (known) { std::lock_guard<std::mutex> g(lib_lock); lib = l; }
 	if (known && !look) return;
 	if (known) sleep(8); // the start of the menu goes first
-	auto n = std::make_shared<FeLibrary>(fe_library_scan(root));
-	const std::string t = text_of(*n);
-	if (known && t == old) return;
-	{ std::lock_guard<std::mutex> g(lib_lock); lib = n; }
-	fe_write_file(FE_LIBRARY, t);
+	std::string was = old;
+	while (true)
+	{
+		const std::string disks = mounted(root);
+		auto n = std::make_shared<FeLibrary>(fe_library_scan(root));
+		const std::string t = text_of(*n);
+		if (t != was || !fe_library())
+		{
+			{ std::lock_guard<std::mutex> g(lib_lock); lib = n; }
+			fe_write_file(FE_LIBRARY, t);
+			was = t;
+		}
+		do sleep(5); while (mounted(root) == disks); // a USB disk may take longer than the menu to be ready
+	}
 }
 
 void fe_library_start(const std::string &root, bool look) { std::thread(library_thread, root, look).detach(); }
@@ -267,7 +347,6 @@ std::vector<int> fe_search(const FeLibrary &l, const std::string &query)
 }
 
 // --- One game -----------------------------------------------------------------
-static bool is_dir(const std::string &p) { struct stat s; return !stat(p.c_str(), &s) && S_ISDIR(s.st_mode); }
 static bool is_file(const std::string &p) { struct stat s; return !stat(p.c_str(), &s) && S_ISREG(s.st_mode); }
 
 // The only disc image in a folder
@@ -286,6 +365,8 @@ static std::string one_disc(const std::string &dir, int sys)
 static std::string relative(const std::string &root, std::string p)
 {
 	if (p.compare(0, root.size() + 1, root + "/") == 0) p.erase(0, root.size() + 1);
+	const std::string media = dir_of(root) + "/"; // a USB disk is next to it
+	if (media.size() > 1 && p.compare(0, media.size(), media) == 0) p = "../" + p.substr(media.size());
 	const size_t z = lower(p).find(".zip/"); // the zip stands for the game in it
 	if (z != std::string::npos) p.resize(z + 4);
 	return p;
@@ -298,6 +379,14 @@ bool fe_game_from(const std::string &root, const std::string &path, FeGame &g)
 	g.sys = arcade ? -1 : fe_sys_of(g.path);
 	if (!arcade && g.sys < 0) return false;
 	std::string full = g.path[0] == '/' ? g.path : root + "/" + g.path;
+	if (arcade && !strncasecmp(g.path.c_str(), FE_FAVORITES "/", sizeof(FE_FAVORITES)))
+	{
+		// a favorite is a copy, and may be taken away
+		const std::string own = "_Arcade/" + file_of(g.path), text = fe_read_file(root + "/" + own);
+		if (!text.empty() && text == fe_read_file(full)) { g.path = own; full = root + "/" + own; }
+	}
+	const std::string home = neogeo(g.sys) ? fe_home_in(g.path) : "";
+	const bool set = !home.empty() && home != g.path && is_dir(full) && neogeo_names(home[0] == '/' ? home : root + "/" + home).count(lower(file_of(g.path)));
 	if (discs(g.sys) && is_dir(full))
 	{
 		const std::string d = one_disc(full, g.sys);
@@ -305,10 +394,10 @@ bool fe_game_from(const std::string &root, const std::string &path, FeGame &g)
 		g.path += "/" + d;
 		full += "/" + d;
 	}
-	if (!is_file(full) || (!fe_sys_loads(g.sys, g.path) && !(ends(g.path, ".zip") && !discs(g.sys)))) return false;
-	g.base = stem_of(file_of(g.path));
+	if (!set && (!is_file(full) || (!fe_sys_loads(g.sys, g.path) && !(ends(g.path, ".zip") && !discs(g.sys))))) return false;
+	g.base = set ? file_of(g.path) : stem_of(file_of(g.path));
 	const std::string d = dir_of(g.path);
-	if (discs(g.sys) && lower(d) != lower(std::string("games/") + fe_systems[g.sys].folder) && !one_disc(dir_of(full), g.sys).empty()) g.base = file_of(d);
+	if (discs(g.sys) && lower(d) != lower(fe_home_in(g.path)) && !one_disc(dir_of(full), g.sys).empty()) g.base = file_of(d);
 	g.name = g.base;
 	if (auto l = fe_library()) for (auto &i : l->games) if (i.path == g.path) { g.name = i.name; break; }
 	return true;
@@ -456,7 +545,7 @@ std::vector<int> fe_core_games(const std::string &root, const FeCore &c)
 {
 	std::vector<int> o;
 	auto l = fe_library();
-	for (int i : c.systems) if (l ? l->count[i] > 0 : is_dir(root + "/games/" + fe_systems[i].folder)) o.push_back(i);
+	for (int i : c.systems) if (l ? l->count[i] > 0 : !fe_homes(root, i).empty()) o.push_back(i);
 	return o;
 }
 
@@ -492,10 +581,11 @@ static bool from_mgl(const std::string &root, const std::string &file, FeGame &g
 	const std::string t = fe_read_file(file, 65536);
 	std::string path = between(t, "path=\"", "\""), core = between(t, "<rbf>", "</rbf>"), rbf = file_of(core), set = between(t, "<setname>", "</setname>");
 	if (path.empty()) return false;
-	const size_t at = lower(path).find("/games/"); // "../../../../media/fat/games/..." is common
+	const std::string media = dir_of(root) + "/";
+	const size_t at = lower(path).find("/games/"), disk = path.find(media); // "../../../../media/fat/games/..." is common
 	if (at != std::string::npos)
 	{
-		if (!fe_game_from(root, path.substr(at + 1), g)) return false;
+		if (!(media.size() > 1 && disk != std::string::npos && fe_game_from(root, path.substr(disk), g)) && !fe_game_from(root, path.substr(at + 1), g)) return false;
 		g.rbf = fe_core_memo(root, g, core);
 		return true;
 	}
@@ -503,7 +593,10 @@ static bool from_mgl(const std::string &root, const std::string &file, FeGame &g
 	for (int i = 0; i < SYSTEMS; i++)
 	{
 		const FeSystem &y = fe_systems[i];
-		if (strcasecmp(y.rbf, rbf.c_str()) || strcasecmp(y.setname, set.c_str()) || !fe_game_from(root, std::string("games/") + y.folder + "/" + path, g)) continue;
+		if (strcasecmp(y.rbf, rbf.c_str()) || strcasecmp(y.setname, set.c_str())) continue;
+		bool found = false;
+		for (auto &h : fe_homes(root, i)) if (!found) found = fe_game_from(root, h + "/" + path, g);
+		if (!found) continue;
 		g.rbf = fe_core_memo(root, g, core);
 		return true;
 	}
@@ -526,7 +619,7 @@ static void find_favorites(const std::string &root, const std::string &dir, int 
 	{
 		const std::string n = e->d_name, p = dir + "/" + n;
 		if (n[0] == '.') continue;
-		if (e->d_type == DT_DIR) { if (depth < 4) find_favorites(root, p, depth + 1); continue; }
+		if (folder_entry(root + "/" + p, e)) { if (depth < 4) find_favorites(root, p, depth + 1); continue; }
 		FeGame g;
 		if (ends(n, ".mra")) { g.path = p; g.base = g.name = stem_of(n); if (!depth) add_favorite(p, g, true); }
 		else if (ends(n, ".mgl") && from_mgl(root, root + "/" + p, g)) add_favorite(p, g, !depth);

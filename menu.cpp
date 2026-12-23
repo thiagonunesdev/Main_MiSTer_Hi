@@ -731,7 +731,8 @@ static uint32_t menu_key_get(void)
 		else if (CheckTimer(repeat))
 		{
 			repeat = GetTimer(REPEATRATE);
-			if (GetASCIIKey(c1) || menustate == MENU_FILE_SELECT2 || ((menustate == MENU_COMMON2) && (menusub == 17)) || ((menustate == MENU_SYSTEM2) && (menusub == MENU_SYSTEM_SUB_REBOOT)))
+			if (menustate == MENU_FILE_SELECT2 && fe_once(c1)) {} // FRONTEND HOOK: once for each press
+			else if (GetASCIIKey(c1) || menustate == MENU_FILE_SELECT2 || ((menustate == MENU_COMMON2) && (menusub == 17)) || ((menustate == MENU_SYSTEM2) && (menusub == MENU_SYSTEM_SUB_REBOOT)))
 			{
 				c = c1;
 				hold_cnt++;
@@ -1359,7 +1360,8 @@ void HandleUI(void)
 	static int flash_state = 0;
 	static uint32_t dip_submenu;
 	static uint32_t manual_submenu;
-	static uint32_t shot_submenu; // FRONTEND HOOK
+	static uint32_t shot_submenu, leave_submenu; // FRONTEND HOOK
+	static bool leave_asked = false; // FRONTEND HOOK
 	static int need_reset = 0;
 	static int flat = 0;
 	static int menusub_parent = 0;
@@ -1507,6 +1509,20 @@ void HandleUI(void)
 
 	if (c && cfg.bootcore[0] != '\0') cfg.bootcore[0] = '\0';
 
+	// FRONTEND HOOK: the menu button hides the main menu, and any button brings it back where it was
+	bool fe_woke = false;
+	if (!select_ini && is_menu() && !video_fb_state())
+	{
+		const int show = fe_menu_button(&c, &menu, menustate == MENU_FILE_SELECT2);
+		if (show < 0) OsdMenuCtl(0);
+		if (show > 0)
+		{
+			fe_woke = true;
+			if (menustate == MENU_FILE_SELECT2) menustate = MENU_FILE_SELECT1; // a panel may have been closed
+			OsdMenuCtl(1);
+		}
+	}
+
 	if (!select_ini && is_menu() && cfg.osd_timeout >= 5)
 	{
 		static int menu_visible = 1;
@@ -1545,7 +1561,7 @@ void HandleUI(void)
 				if (cfg.video_off_logo) off_timeout = GetTimer(10000);
 			}
 
-			if (c || menustate != MENU_FILE_SELECT2)
+			if (c || fe_woke || fe_stays() || menustate != MENU_FILE_SELECT2)
 			{
 				timeout = 0;
 				if (menu_visible <= 0)
@@ -2222,6 +2238,7 @@ void HandleUI(void)
 			dip_submenu = -1;
 			manual_submenu = -1;
 			shot_submenu = -1;
+			leave_submenu = -1;
 
 			int last_space = 0;
 
@@ -2332,6 +2349,7 @@ void HandleUI(void)
 
 							int num = (p[idx] >= '0' && p[idx] <= '9') ? p[idx] - '0' : 0;
 							if (!mgl->done && num == mgl->item[mgl->current].index && (p[0] == mgl->item[mgl->current].type)) mgl->item[mgl->current].submenu = selentry;
+							else if (!mgl->done && !mgl->from_mra && mgl->item[mgl->current].submenu < 0 && fe_slot(p, mgl->item[mgl->current].path)) mgl->item[mgl->current].submenu = selentry; // FRONTEND HOOK: another slot in this core
 
 							if ((is_x86() || (is_pcat286() && p[0] == 'S')) &&
 								x86_get_image_name(num))
@@ -2509,12 +2527,19 @@ void HandleUI(void)
 
 			if (!entry) break;
 
-			// FRONTEND HOOK: screenshot, after everything of the core so that its entries keep their numbers
-			if (!page && !is_menu() && selentry < 62)
+			// FRONTEND HOOK: screenshot and the way out, after everything of the core so that its entries keep their numbers
+			if (!page && !is_menu() && selentry < 61)
 			{
-				for (; entry < OsdGetSize() - 2; entry++) MenuWrite(entry, "", 0, 0);
+				for (; entry < OsdGetSize() - 3; entry++) MenuWrite(entry, "", 0, 0);
 				shot_submenu = selentry;
 				MenuWrite(entry, " Screenshot", menusub == selentry, 0);
+				menumask = (menumask << 1) | 1;
+				entry++;
+				selentry++;
+
+				leave_submenu = selentry;
+				if (menusub != selentry) leave_asked = false; // the game would be lost: only with a second press
+				MenuWrite(entry, leave_asked ? " Main menu: OK again" : " Main menu", menusub == selentry, 0);
 				menumask = (menumask << 1) | 1;
 				entry++;
 				selentry++;
@@ -2613,6 +2638,7 @@ void HandleUI(void)
 		{
 			menustate = MENU_NONE1;
 			mgl->state = 3;
+			break; // FRONTEND HOOK: no entry is also "no manual", which would open the viewer without a file
 		}
 
 		if (menu)
@@ -2650,6 +2676,12 @@ void HandleUI(void)
 			{
 				request_screenshot(NULL, 1); // the size of the TV picture, like Win+PrtScr
 				menustate = MENU_NONE1;
+			}
+			else if (leave_submenu == menusub && select) // FRONTEND HOOK
+			{
+				if (leave_asked) fpga_load_rbf(0);
+				leave_asked = true;
+				menustate = MENU_GENERIC_MAIN1;
 			}
 			else if (dip_submenu == menusub && select)
 			{
@@ -3761,7 +3793,8 @@ void HandleUI(void)
 			printf("extension: [%s]\n",ext);
 			strcpy(binary,"/media/fat/linux/pdfviewer --cache_size=1");
 			if (!strcasecmp(ext,".pdf")) {
-				sprintf(binary,"/media/fat/linux/pdfviewer --zoom_to_fit --cache_size=1 \"%s\"",path);
+				sprintf(binary,"/media/fat/linux/pdfviewer --zoom_to_fit --cache_size=1 \"%s\" 2>/tmp/pdfviewer.log || { S=$?; tail -n 5 /tmp/pdfviewer.log; (exit $S); }",path); // FRONTEND HOOK: its warnings went over the page
+				fe_pdf = 1; // FRONTEND HOOK: buttons for the zoom
 			} else if (!strcasecmp(ext,".txt")) {
 				sprintf(binary,"less \"%s\"",path);
 			} else if (!strcasecmp(ext+1,".md")) {
@@ -3796,6 +3829,7 @@ void HandleUI(void)
 			if (waitpid(ttypid, &ttystatus, WNOHANG) > 0)
 			{
 				ttypid = 0;
+				fe_pdf = 0; // FRONTEND HOOK
 				user_io_osd_key_enable(1);
 			}
 		}
@@ -3809,6 +3843,7 @@ void HandleUI(void)
 				menusub = 3;
 				OsdClear();
 				OsdEnable(DISABLE_KEYBOARD);
+				if (is_menu()) SelectFile(Selected_tmp, "PDFTXTMD ", SCANO_DIR | SCANO_TXT, MENU_DOC_FILE_SELECTED, MENU_SYSTEM1); // FRONTEND HOOK: back to the list
 			}
 		}
 		break;
@@ -4533,6 +4568,12 @@ void HandleUI(void)
 		break;
 
 	case MENU_MISC1:
+		if (is_menu() && fe_settings()) // FRONTEND HOOK
+		{
+			SelectFile("", 0, SCANO_CORES, MENU_CORE_FILE_SELECTED1, MENU_SYSTEM1);
+			break;
+		}
+
 		OsdSetSize(16);
 		helptext_idx = 0;
 		menumask = 0xF;
@@ -6392,6 +6433,15 @@ void HandleUI(void)
 				menusub = 0;
 				menustate = MENU_SYSTEM1;
 			}
+			else if (item == 17) menustate = fs_MenuCancel;
+			else if (item == 18) SelectFile("", 0, SCANO_CORES, MENU_CORE_FILE_SELECTED1, MENU_SYSTEM1);
+			else if (item > 10)
+			{
+				static const int subs[] = { MENU_SYSTEM_SUB_JOYPAD_MAP, MENU_SYSTEM_SUB_MOUSE_MAP, MENU_SYSTEM_SUB_KBDMAP, MENU_SYSTEM_SUB_JOYPAD_RESET, 0, MENU_SYSTEM_SUB_HELP };
+				menusub = subs[item - 11];
+				menustate = MENU_SYSTEM2;
+				fe_press = true;
+			}
 			else if (item == 7 || item == 9) // open a folder, or leave it
 			{
 				if (item == 7)
@@ -6406,7 +6456,7 @@ void HandleUI(void)
 			else if (item == 8) menustate = MENU_FILE_SELECT1;
 			else if (item == 10) // start the core under the cursor of its folder
 			{
-				if (!strncasecmp(selPath, "games/", 6)) changeDir(NULL);
+				if (selPath[0] != '_') changeDir(NULL); // in the games, on whatever disk
 				fe_press = true;
 			}
 			else if (item >= 5)
@@ -6736,6 +6786,12 @@ void HandleUI(void)
 		{
 			menustate = fs_MenuCancel;
 			if (is_menu()) menustate = MENU_FILE_SELECT1;
+			break;
+		}
+
+		if (fe_turn(c)) // FRONTEND HOOK: to the next tab
+		{
+			SelectFile("", 0, SCANO_CORES, MENU_CORE_FILE_SELECTED1, MENU_SYSTEM1);
 			break;
 		}
 
@@ -8334,6 +8390,12 @@ void HandleUI(void)
 			break;
 		}
 
+		if (fe_settings()) // FRONTEND HOOK
+		{
+			SelectFile("", 0, SCANO_CORES, MENU_CORE_FILE_SELECTED1, MENU_SYSTEM1);
+			break;
+		}
+
 		OsdSetSize(16);
 		helptext_idx = 0;
 		parentstate = menustate;
@@ -8474,7 +8536,7 @@ void HandleUI(void)
 			case MENU_SYSTEM_SUB_HELP:
 				strcpy(Selected_tmp, DOCS_DIR);
 				FileCreatePath(Selected_tmp);
-				SelectFile(Selected_tmp, "PDFTXTMD ", SCANO_DIR | SCANO_TXT, MENU_DOC_FILE_SELECTED, MENU_NONE1);
+				SelectFile(Selected_tmp, "PDFTXTMD ", SCANO_DIR | SCANO_TXT, MENU_DOC_FILE_SELECTED, MENU_SYSTEM1); // FRONTEND HOOK: was MENU_NONE1
 				break;
 
 			case MENU_SYSTEM_SUB_REBOOT:

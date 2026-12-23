@@ -1,8 +1,10 @@
 // The covers on the card, and the download of missing ones, for players who have switched it on.
 //
-// They come from the repositories behind thumbnails.libretro.com, which RetroArch uses. RetroArch
-// asks for every file by name and gets many answers "not found"; here the list of a console is
-// fetched once and compared with the games, so that only files that exist are asked for.
+// As in RetroArch, the cover of a game is looked for when the cursor rests on it, never for the
+// whole collection at once: that would fill the card with pictures nobody looks at. They come from
+// the repositories behind thumbnails.libretro.com. The list of a console is fetched once, into
+// memory, so that only files that exist are asked for. A picture is written to the card once,
+// when it is complete.
 #ifndef FE_COVERS_H
 #define FE_COVERS_H
 
@@ -43,14 +45,18 @@ private:
 };
 std::vector<std::string> fe_cover_names(const std::string &json); // file names in an answer of the GitHub API
 
-enum { FE_COVERS_OFF, FE_COVERS_LOOKING, FE_COVERS_LOADING, FE_COVERS_DONE, FE_COVERS_OFFLINE, FE_COVERS_BUSY, FE_COVERS_FULL, FE_COVERS_PAUSED };
-struct FeCoverStatus { int state = FE_COVERS_OFF, sys = 0, left = 0, got = 0; };
+enum { FE_COVERS_OFF, FE_COVERS_READY, FE_COVERS_LOADING, FE_COVERS_OFFLINE, FE_COVERS_BUSY, FE_COVERS_FULL, FE_COVERS_PAUSED };
+struct FeCoverStatus { int state = FE_COVERS_OFF, got = 0; };
 
-// got: called on the thread of the downloads for each new cover: folder in covers/, name of the game, file
+// What to download. Pictures of the game itself go in covers/screens/, beside the covers
+enum { FE_GET_NOTHING, FE_GET_COVERS, FE_GET_SCREENS };
+#define FE_SCREENS FE_COVERS "screens/"
+
+// got: called on the thread of the downloads for each new one: folder in covers/, name of the game, file
 void fe_covers_start(const std::string &root, void (*got)(const std::string &folder, const std::string &game, const std::string &file));
-void fe_covers_set(bool on);
+void fe_covers_set(int what);
 void fe_covers_pause(bool paused);                                    // the network is needed for something else
-void fe_covers_near(const std::string &folder, const std::string &game); // what is on screen goes first
+void fe_covers_want(const std::string &folder, const std::string &game); // the cursor is on it; empty: on no game
 FeCoverStatus fe_covers_status();
 void fe_covers_stop_old(); // a game has started: ends a download the main menu has left behind
 

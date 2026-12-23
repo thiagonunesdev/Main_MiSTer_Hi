@@ -1,5 +1,5 @@
 // All games on the card, the favorites, and the game played last. Paths are relative to the
-// root of the card: "games/SNES/Name.zip", "_Arcade/Name.mra".
+// root of the card: "games/SNES/Name.zip", "_Arcade/Name.mra", "../usb0/games/SNES/Name.zip".
 #ifndef FE_LIBRARY_H
 #define FE_LIBRARY_H
 
@@ -34,6 +34,12 @@ struct FeLibrary
 const char *fe_sys_folder(int sys); // "SNES", "Arcade"
 const char *fe_sys_title(int sys);  // "Super Nintendo"
 int  fe_sys_of(const std::string &path);         // from games/<folder>/, -1 when unknown
+
+// The folders with the games of a system: on USB disks, the network and the card, in the order in
+// which the MiSTer looks for them. It uses the first one; here all of them count
+std::vector<std::string> fe_homes(const std::string &root, int sys);
+std::string fe_home_in(const std::string &path); // "../usb0/games/SNES" of a file in it, or empty
+std::string fe_home_best(const std::string &root, int sys); // the one with most games
 bool fe_sys_loads(int sys, const std::string &file); // by extension
 
 // Reads the list kept from last time, then, when look is set, the card. Runs on a thread of its own

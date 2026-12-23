@@ -6,11 +6,30 @@
 #include <strings.h>
 #include <map>
 
+std::string fe_fold(const std::string &s)
+{
+	static const char *latin = // U+00C0 to U+017F
+		"AAAAAAACEEEEIIIIDNOOOOO OUUUUYTsaaaaaaaceeeeiiiidnooooo ouuuuyty"
+		"AaAaAaCcCcCcCcDdDdEeEeEeEeEeGgGgGgGgHhHhIiIiIiIiIiIiJjKkkLlLlLlLlLl"
+		"NnNnNnnNnOoOoOoOoRrRrRrSsSsSsSsTtTtTtUuUuUuUuUuUuWwYyYZzZzZzs";
+	std::string o;
+	for (size_t i = 0; i < s.size(); i++)
+	{
+		const unsigned char c = s[i], d = i + 1 < s.size() ? s[i + 1] : 0;
+		if ((d & 0xC0) != 0x80 || c < 0xC3 || c > 0xCD) { o += (char)c; continue; }
+		const int u = (c & 31) << 6 | (d & 63);
+		if (u < 0x180) { if (latin[u - 0xC0] != ' ') o += latin[u - 0xC0]; }
+		else if (u < 0x300 || u > 0x36F) { o += (char)c; o += (char)d; } // an accent of its own, after the letter, goes
+		i++;
+	}
+	return o;
+}
+
 std::string fe_title_of(const std::string &s)
 {
 	std::string o;
 	int depth = 0;
-	for (unsigned char c : s)
+	for (unsigned char c : fe_fold(s))
 	{
 		if (c == '(' || c == '[') depth++;
 		else if (c == ')' || c == ']') depth--;
@@ -133,6 +152,7 @@ std::vector<std::string> fe_game_info(const std::string &name, const std::string
 	// Tags of the file name: No-Intro "(USA, Europe) (Rev 1) (En,Fr)", GoodTools "(U) [!]"
 	static const char *regions[] = { "USA", "Europe", "Japan", "World", "Brazil", "Korea", "Asia", "China", "Taiwan", "Australia", "Canada", "France", "Germany", "Spain", "Italy", "Netherlands", "Sweden", "UK", "Hong Kong", "Russia" };
 	static const struct { const char *code, *name; } codes[] = { {"U","USA"}, {"E","Europe"}, {"J","Japan"}, {"W","World"}, {"B","Brazil"}, {"K","Korea"}, {"UE","USA, Europe"}, {"JU","Japan, USA"}, {"JUE","World"}, {"JE","Japan, Europe"}, {"F","France"}, {"G","Germany"}, {"S","Spain"}, {"I","Italy"}, {"A","Australia"}, {"Ch","China"} };
+	static const char *tosec[][2] = { {"US","USA"}, {"EU","Europe"}, {"JP","Japan"}, {"EU-US","USA, Europe"}, {"JP-US","Japan, USA"}, {"CA-US","USA, Canada"} };
 	static const char *versions[] = { "Rev", "Beta", "Proto", "Demo", "Sample", "Hack", "Unl", "Pirate", "Aftermarket", "Translat", "v1", "v2", "v0", "Alt" };
 	for (size_t i = 0; i < name.size(); i++)
 	{
@@ -142,10 +162,22 @@ std::vector<std::string> fe_game_info(const std::string &name, const std::string
 		if (e == std::string::npos) break;
 		std::string t = name.substr(i + 1, e - i - 1), first = t.substr(0, t.find(','));
 		i = e;
+		if (close == ')' && t.size() >= 4 && (t.size() == 4 || t[4] == '-') && isdigit((unsigned char)t[2]) && isdigit((unsigned char)t[3]) && (!t.compare(0, 2, "19") || !t.compare(0, 2, "20")))
+		{
+			v.f[YEAR] = t.substr(0, 4); // TOSEC: "Title (1994)(Publisher)(EU-US)", of this very release
+			if (e + 1 < name.size() && name[e + 1] == '(')
+			{
+				const size_t to = name.find(')', e + 1);
+				const std::string p = to == std::string::npos ? "" : name.substr(e + 2, to - e - 2);
+				if (p.size() > 1 && p != "-") { v.f[PUBLISHER] = p; i = to; }
+			}
+			continue;
+		}
 		if (region.empty())
 		{
 			for (auto *r : regions) if (first == r) region = t;
 			for (auto &c : codes) if (t == c.code) region = c.name;
+			for (auto &c : tosec) if (t == c[0]) region = c[1];
 			if (!region.empty()) continue;
 		}
 		if (langs.empty() && t.size() >= 2 && isupper((unsigned char)t[0]) && islower((unsigned char)t[1]) && (t.size() == 2 || t[2] == ',' || t[2] == '-') && t != "Ch") { langs = t; continue; }

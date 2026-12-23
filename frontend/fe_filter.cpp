@@ -65,9 +65,9 @@ FeFact fe_fact_of(const FeRaw &r)
 	return f;
 }
 
-std::map<std::string, FeRaw> fe_arcade_info(const std::string &root, const FeLibrary &l, const std::atomic<bool> *stop, std::atomic<int> *percent)
+std::map<std::string, FeRaw> fe_arcade_info(const std::string &root, const FeLibrary &l, std::atomic<int> &percent)
 {
-	static std::mutex one; // two threads may want it
+	static std::mutex one; // the library may change meanwhile
 	std::lock_guard<std::mutex> lock(one);
 	std::map<std::string, FeRaw> known, o;
 	const std::string t = fe_read_file(FE_ARCADE);
@@ -87,7 +87,7 @@ std::map<std::string, FeRaw> fe_arcade_info(const std::string &root, const FeLib
 		fe_write_file(FE_ARCADE, s);
 	};
 	int fresh = 0;
-	for (size_t i = 0; i < all.size() && !(stop && *stop); i++)
+	for (size_t i = 0; i < all.size(); i++)
 	{
 		const std::string &p = all[i]->path;
 		auto k = known.find(p);
@@ -99,7 +99,7 @@ std::map<std::string, FeRaw> fe_arcade_info(const std::string &root, const FeLib
 			if (++fresh % 200 == 0) save(); // a game may start at any moment
 		}
 		o[p] = k->second;
-		if (percent) *percent = (int)(i * 100 / all.size());
+		percent = (int)(i * 100 / all.size());
 	}
 	if (fresh) save();
 	return o;
@@ -123,7 +123,7 @@ static void facts_thread(std::string root, std::shared_ptr<const FeLibrary> lib)
 	auto f = std::make_shared<FeFacts>();
 	f->lib = lib;
 	f->of.resize(lib->games.size());
-	const auto arcade = fe_arcade_info(root, *lib, nullptr, &percent);
+	const auto arcade = fe_arcade_info(root, *lib, percent);
 	std::vector<int> order; // one console after the other: their files are large
 	for (int i = 0; i < (int)lib->games.size(); i++) order.push_back(i);
 	std::stable_sort(order.begin(), order.end(), [&](int a, int b) { return lib->games[a].sys < lib->games[b].sys; });

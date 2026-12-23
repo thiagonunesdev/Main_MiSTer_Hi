@@ -24,8 +24,7 @@ FeFact fe_fact_of(const FeRaw &r);
 const char *fe_genre_name(int genre);
 
 // The .mra files take half a minute to read. What is needed of them is kept, by path.
-// stop: may be null; the result is not complete then
-std::map<std::string, FeRaw> fe_arcade_info(const std::string &root, const FeLibrary &l, const std::atomic<bool> *stop, std::atomic<int> *percent);
+std::map<std::string, FeRaw> fe_arcade_info(const std::string &root, const FeLibrary &l, std::atomic<int> &percent);
 
 enum { FE_BY_SYSTEM, FE_BY_GENRE, FE_BY_YEAR, FE_BY_PLAYERS, FE_BY_ORDER, FE_FILTERS };
 enum { FE_ANY = -1000 };

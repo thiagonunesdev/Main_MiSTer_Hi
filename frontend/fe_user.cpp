@@ -1,4 +1,5 @@
 #include "fe_user.h"
+#include "fe_state.h"
 
 #include <dirent.h>
 #include <pthread.h>
@@ -51,16 +52,19 @@ FeOptions fe_options_load()
 		const std::string k = l.substr(0, e), v = l.substr(e + 1);
 		if (k == "language") { for (int i = 0; i < (int)(sizeof(codes) / sizeof(*codes)); i++) if (v == codes[i]) o.language = i; }
 		else if (k == "show_ip") o.ip = v != "0";
+		else if (k == "show_icons") o.icons = v != "0";
+		else if (k == "clear_menu") o.clear = v.size() == 1 && v[0] > '0' && v[0] < '0' + FE_CLEARS ? v[0] - '0' : 0;
+		else if (k == "narrow_menu") o.narrow = v.size() == 1 && v[0] > '0' && v[0] < '0' + FE_WIDTHS ? v[0] - '0' : 0;
 		else if (k == "start_in_last_list") o.last_list = v == "1";
-		else if (k == "download_covers") o.covers = v == "1";
+		else if (k == "download_covers") o.covers = v == "1" ? 1 : v == "2" ? 2 : 0;
 	}
 	return o;
 }
 
 void fe_options_save(const FeOptions &o)
 {
-	fe_write_file(FE_OPTIONS_FILE, std::string("language=") + codes[o.language] + "\nshow_ip=" + (o.ip ? "1" : "0") +
-		"\nstart_in_last_list=" + (o.last_list ? "1" : "0") + "\ndownload_covers=" + (o.covers ? "1" : "0") + "\n");
+	fe_write_file(FE_OPTIONS_FILE, std::string("language=") + codes[o.language] + "\nshow_ip=" + (o.ip ? "1" : "0") + "\nshow_icons=" + (o.icons ? "1" : "0") + "\nclear_menu=" + std::to_string(o.clear) + "\nnarrow_menu=" + std::to_string(o.narrow) +
+		"\nstart_in_last_list=" + (o.last_list ? "1" : "0") + "\ndownload_covers=" + std::to_string(o.covers) + "\n");
 }
 
 // --- Time ----------------------------------------------------------------------------
@@ -116,20 +120,23 @@ void fe_time_add(uint32_t seconds)
 
 void fe_time_save(uint32_t least)
 {
-	std::string text;
 	{
 		std::lock_guard<std::mutex> l(time_lock);
 		if (!unsaved || unsaved < least) return;
 		unsaved = 0;
-		for (auto &i : times) if (i.second.seconds)
-			text += i.first + "\t" + std::to_string(i.second.seconds) + "\t" + std::to_string(i.second.starts) + "\t" + std::to_string(i.second.last) + "\t" + i.second.path + "\n";
 	}
 	// the card may take its time, the core must not wait for it
-	std::thread([text]
+	std::thread([]
 	{
 		cpu_set_t set; CPU_ZERO(&set); CPU_SET(0, &set); // the main loop has core 1
 		pthread_setaffinity_np(pthread_self(), sizeof(set), &set);
 		std::lock_guard<std::mutex> l(time_file);
+		std::string text; // as it is now: two of these may come in any order
+		{
+			std::lock_guard<std::mutex> l(time_lock);
+			for (auto &i : times) if (i.second.seconds)
+				text += i.first + "\t" + std::to_string(i.second.seconds) + "\t" + std::to_string(i.second.starts) + "\t" + std::to_string(i.second.last) + "\t" + i.second.path + "\n";
+		}
 		fe_write_file(FE_TIME_FILE, text);
 	}).detach();
 }
@@ -231,7 +238,6 @@ bool fe_collection_set(const std::string &name, const std::string &path, bool on
 	FeCollection now = l ? *l : FeCollection{ name, {} };
 	if (on) now.paths.push_back(path);
 	else now.paths.erase(now.paths.begin() + at);
-	if (now.paths.empty()) return fe_collection_delete(name);
 	std::string text;
 	for (auto &p : now.paths) text += p + "\n";
 	make_dir(FE_COLLECTIONS);

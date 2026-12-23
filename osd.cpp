@@ -155,6 +155,7 @@ static void rotatechar(unsigned char *in, unsigned char *out)
 
 void OsdSetTitle(const char *s, int a)
 {
+	fe_osd_title(s); // FRONTEND HOOK
 	// Compose the title, condensing character gaps
 	arrow = a;
 	int zeros = 0;

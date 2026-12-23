@@ -16,8 +16,9 @@ put('files/frontend/MiSTer_Frontend', fs.readFileSync(program));
 for (const d of ['info', 'systems'])
 	for (const f of fs.readdirSync(path.join(assets, d)))
 		put(`files/frontend/${d}/${f}`, f.endsWith('.txt') ? text(path.join(assets, d, f)) : fs.readFileSync(path.join(assets, d, f)));
-for (const f of ['mister_hi_install.sh', 'mister_hi_uninstall.sh']) put('files/Scripts/' + f, text(path.join(dist, f)));
-put('mister_hi_install.sh', text(path.join(dist, 'mister_hi_install.sh')));
+for (const f of ['mister_hi_install_update.sh', 'mister_hi_uninstall.sh']) put('files/Scripts/' + f, text(path.join(dist, f)));
+// also under its first name, for links that are already out there
+for (const n of ['mister_hi_install_update.sh', 'mister_hi_install.sh']) put(n, text(path.join(dist, 'mister_hi_install_update.sh')));
 put('README.md', text(path.join(dist, 'README.md')));
 
 const list = fs.readdirSync(root, { recursive: true, withFileTypes: true }).filter(e => e.isFile())
