@@ -51,39 +51,46 @@ static void scale_axis(int src, int dst, std::vector<int> &first, std::vector<st
 	}
 }
 
+// The weights of a point add up to 256, so a sum of bytes always fits in 16 bits: two channels
+// go into one word, and the compiler can take eight at a time
 void fe_scale(const FeImage &src, FeImage &dst, int w, int h)
 {
 	if (!src.ok() || w <= 0 || h <= 0) { dst = FeImage(); return; }
 	std::vector<int> fx, fy; std::vector<std::vector<int>> wx, wy;
 	scale_axis(src.w, w, fx, wx);
 	scale_axis(src.h, h, fy, wy);
+	std::vector<int> flat; // the weights of the row, one after the other
+	for (auto &v : wx) flat.insert(flat.end(), v.begin(), v.end());
 
 	FeImage tmp; tmp.resize(w, src.h);
 	for (int y = 0; y < src.h; y++)
 	{
 		const uint32_t *s = &src.px[(size_t)y * src.w];
 		uint32_t *d = &tmp.px[(size_t)y * w];
+		const int *k = flat.data();
 		for (int x = 0; x < w; x++)
 		{
-			uint32_t a = 0, r = 0, g = 0, b = 0;
+			uint32_t ag = 0, rb = 0;
 			const uint32_t *p = s + fx[x];
-			for (int k : wx[x]) { uint32_t c = *p++; a += (c >> 24) * k; r += ((c >> 16) & 255) * k; g += ((c >> 8) & 255) * k; b += (c & 255) * k; }
-			d[x] = ((a >> 8) << 24) | ((r >> 8) << 16) | ((g >> 8) << 8) | (b >> 8);
+			for (size_t n = wx[x].size(); n; n--) { const uint32_t c = *p++, m = *k++; ag += ((c >> 8) & 0xFF00FF) * m; rb += (c & 0xFF00FF) * m; }
+			d[x] = (ag & 0xFF00FF00) | ((rb >> 8) & 0xFF00FF);
 		}
 	}
 	FeImage out; out.resize(w, h);
-	std::vector<uint32_t> acc((size_t)w * 4);
+	const size_t bytes = (size_t)w * 4;
+	std::vector<uint16_t> acc(bytes);
 	for (int y = 0; y < h; y++)
 	{
 		std::fill(acc.begin(), acc.end(), 0);
+		uint16_t *__restrict o = acc.data();
 		for (size_t k = 0; k < wy[y].size(); k++)
 		{
-			const uint32_t *s = &tmp.px[(size_t)(fy[y] + k) * w];
-			uint32_t m = wy[y][k];
-			for (int x = 0; x < w; x++) { uint32_t c = s[x], *o = &acc[x * 4]; o[0] += (c >> 24) * m; o[1] += ((c >> 16) & 255) * m; o[2] += ((c >> 8) & 255) * m; o[3] += (c & 255) * m; }
+			const uint8_t *__restrict s = (const uint8_t*)&tmp.px[(size_t)(fy[y] + k) * w];
+			const uint16_t m = wy[y][k];
+			for (size_t i = 0; i < bytes; i++) o[i] += s[i] * m;
 		}
-		uint32_t *d = &out.px[(size_t)y * w];
-		for (int x = 0; x < w; x++) d[x] = ((acc[x * 4] >> 8) << 24) | ((acc[x * 4 + 1] >> 8) << 16) | ((acc[x * 4 + 2] >> 8) << 8) | (acc[x * 4 + 3] >> 8);
+		uint8_t *__restrict d = (uint8_t*)&out.px[(size_t)y * w];
+		for (size_t i = 0; i < bytes; i++) d[i] = o[i] >> 8;
 	}
 	dst = std::move(out);
 }
@@ -99,6 +106,8 @@ bool fe_load_image(const char *path, FeImage &out)
 	{
 		const unsigned char *p = d + i * 4;
 		const uint32_t a = p[3];
+		if (a == 255) { out.px[i] = 0xFF000000 | (p[0] << 16) | (p[1] << 8) | p[2]; continue; }
+		if (!a) { out.px[i] = 0; continue; }
 		out.px[i] = (a << 24) | ((p[0] * a / 255) << 16) | ((p[1] * a / 255) << 8) | (p[2] * a / 255);
 	}
 	stbi_image_free(d);

@@ -156,7 +156,21 @@ static std::vector<std::pair<std::string, std::string>> cover_added; // folder a
 
 static std::atomic<int> cover_kind{FE_GET_NOTHING}; // the option, for the artwork thread
 
-static std::shared_ptr<FeCover> load_cover(const std::string &base)
+// The card starts to read the file, and nobody waits for it
+static void read_ahead(const std::string &file)
+{
+#ifdef __linux__
+	const int fd = open(file.c_str(), O_RDONLY | O_CLOEXEC);
+	if (fd < 0) return;
+	posix_fadvise(fd, 0, 0, POSIX_FADV_WILLNEED);
+	close(fd);
+#else
+	(void)file;
+#endif
+}
+
+// With soon the file is only read ahead: true when there is one
+static std::shared_ptr<FeCover> load_cover(const std::string &base, bool *soon = nullptr)
 {
 	const size_t sl = base.find_last_of('/');
 	const std::string d = base.substr(0, sl);
@@ -174,6 +188,13 @@ static std::shared_ptr<FeCover> load_cover(const std::string &base)
 	{
 		const FeCoverDir &in = screen ? screen_dir : cover_dir;
 		const std::string f = in.find(base.substr(sl + 1));
+		if (soon)
+		{
+			if (f.empty()) continue;
+			read_ahead(in.dir + "/" + f);
+			*soon = true;
+			return nullptr;
+		}
 		auto c = std::make_shared<FeCover>();
 		if (f.empty() || !fe_load_image((in.dir + "/" + f).c_str(), c->img)) continue;
 		if (!screen) fe_trim(c->img);
@@ -388,15 +409,18 @@ static void cover_thread(bool menu)
 			}
 			add_times(facts->info, base.substr(d + 1));
 			if (menu && cover_dir.dir == base.substr(0, n) && cover_dir.empty()) facts->stand = console_photo(base.substr(d + 1, n - d - 1)); // no need to wait
+			const std::string set = mra.empty() ? "" : fe_mra_setname(mra);
 			if (!ahead)
 			{
 				{ std::lock_guard<std::mutex> l(cmtx); if (want != cover_want) continue; cover_have = want; cover_img = facts; cover_partial = true; }
 				{ std::lock_guard<std::mutex> l(mtx); cover_new = true; }
 				cv.notify_one();
+				bool soon = false;
+				if (!set.empty()) load_cover(base.substr(0, n + 1) + set, &soon);
+				if (!soon) load_cover(base, &soon);
 				usleep(40000); // no pictures while the list is scrolling
 				{ std::lock_guard<std::mutex> l(cmtx); if (want != cover_want) continue; }
 			}
-			const std::string set = mra.empty() ? "" : fe_mra_setname(mra);
 			if (!set.empty()) c = load_cover(base.substr(0, n + 1) + set);
 			if (!c) c = load_cover(base);
 			if (!c) c = std::make_shared<FeCover>();
