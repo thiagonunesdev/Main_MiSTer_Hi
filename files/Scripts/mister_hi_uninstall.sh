@@ -36,7 +36,8 @@ if [ -e "$INI" ]; then
 		{ line = $0; sub(/\r$/, "", line); low = tolower(line) }
 		low ~ /^[ \t]*main[ \t]*=[ \t]*frontend\/mister_frontend[ \t]*(;.*)?$/ { next }
 		{ sub(/^;before_mister_hi /, ""); print }
-	' "$INI" > "$INI.new" && { [ -s "$INI.new" ] || [ ! -s "$INI" ]; } && mv -f "$INI.new" "$INI" || {
+	' "$INI" > "$INI.new" && { [ -s "$INI.new" ] || [ ! -s "$INI" ]; } &&
+		[ "$(grep -c '' "$INI.new")" -ge "$(($(grep -c '' "$INI") - $(grep -ciE '^[[:space:]]*main[[:space:]]*=[[:space:]]*frontend/mister_frontend' "$INI")))" ] && mv -f "$INI.new" "$INI" || {
 		echo "ERROR: cannot change MiSTer.ini. Nothing was removed."; rm -f "$INI.new"; exit 1; }
 fi
 rm -f "$FAT/downloader_mister_hi.ini"
@@ -66,8 +67,19 @@ if [ -e "$DIR/files.txt" ]; then
 		[ "$(md5sum "$FAT/$FILE" 2>/dev/null | cut -d' ' -f1)" = "$MD5" ] && rm -f "$FAT/$FILE"
 	done < "$DIR/files.txt"
 fi
-rm -f "$DIR"/MiSTer_Frontend* "$DIR/files.txt" "$DIR/library.txt" "$DIR/last.txt" "$DIR/arcade.txt" "$DIR/options.txt" "$DIR/crash.txt" "$DIR/disabled"
-rmdir "$DIR/info" "$DIR/systems" "$DIR" 2>/dev/null
+rm -f "$DIR"/MiSTer_Frontend* "$DIR"/*.new "$DIR/tint.bin" "$DIR/files.txt" "$DIR/library.txt" "$DIR/day_seen.txt" "$DIR/last.txt" "$DIR/arcade.txt" "$DIR/options.txt" "$DIR/crash.txt" "$DIR/disabled"
+rm -f "$DIR/core_colour.dat" "$DIR/licences.txt"
+# The diagnostic log, where it was set up: its two lines in the startup file, the others stay
+UP=$FAT/linux/user-startup.sh
+if grep -qs 'frontend/fe_log\.sh' "$UP"; then
+	awk '/frontend\/fe_log\.sh/ || /^# MiSTer Frontend log/ { next } { print }' "$UP" > "$UP.new" &&
+		[ "$(grep -c '' "$UP.new")" -ge "$(($(grep -c '' "$UP") - 2))" ] && cat "$UP.new" > "$UP" # keeps its permissions
+	rm -f "$UP.new"
+fi
+rm -f "$DIR/fe_log.sh" "$DIR"/logs/system*.txt; rmdir "$DIR/logs" 2>/dev/null
+rm -f "$DIR/info/day_more.txt" "$DIR"/stories/*.txt "$DIR"/art/*/*.jpg
+rmdir "$DIR"/art/* "$DIR/art" 2>/dev/null
+rmdir "$DIR/stories" "$DIR/info" "$DIR/systems" "$DIR" 2>/dev/null
 rm -f "$FAT/Scripts/mister_hi_install_update.sh" "$FAT/Scripts/mister_hi_install.sh" "$FAT/Scripts/mister_hi_uninstall.sh"
 sync
 

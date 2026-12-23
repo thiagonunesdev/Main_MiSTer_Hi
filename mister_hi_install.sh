@@ -60,6 +60,14 @@ awk '
 ' "$SRC" > "$NEW/MiSTer.ini" || fail "cannot prepare MiSTer.ini"
 [ "$(grep -c '^main=frontend/MiSTer_Frontend' "$NEW/MiSTer.ini")" = 1 ] || fail "cannot prepare MiSTer.ini"
 
+# Nothing of it may be missing: every line of the old one, and what was written is what is on the card
+OLD=$(grep -c '' "$SRC"); [ "$(grep -c '' "$NEW/MiSTer.ini")" -ge "${OLD:-0}" ] || fail "cannot prepare MiSTer.ini"
+if [ -e "$INI" ] && [ ! -e "$FAT/MiSTer.ini.before_mister_hi" ] && ! cmp -s "$NEW/MiSTer.ini" "$INI"; then
+	cp "$INI" "$NEW/before" && cmp -s "$INI" "$NEW/before" || fail "cannot keep a copy of MiSTer.ini. Is the card full?"
+	mv -f "$NEW/before" "$FAT/MiSTer.ini.before_mister_hi" || fail "cannot keep a copy of MiSTer.ini"
+fi
+sync
+
 for FILE in ${TODO[@]+"${TODO[@]}"}; do
 	mkdir -p "$FAT/$(dirname "$FILE")"
 	mv -f "$NEW/$FILE" "$FAT/$FILE" || { echo; echo "ERROR: cannot write $FILE. Run the installer again."; exit 1; }
@@ -67,8 +75,8 @@ done
 mv -f "$NEW/files.txt" "$FAT/frontend/files.txt"
 chmod +x "$FAT/frontend/MiSTer_Frontend" "$FAT"/Scripts/mister_hi_*.sh 2>/dev/null
 if ! cmp -s "$NEW/MiSTer.ini" "$INI"; then
-	[ -e "$INI" ] && [ ! -e "$FAT/MiSTer.ini.before_mister_hi" ] && cp "$INI" "$FAT/MiSTer.ini.before_mister_hi"
-	mv -f "$NEW/MiSTer.ini" "$INI"
+	sync # the program is complete before the MiSTer is told to start it
+	mv -f "$NEW/MiSTer.ini" "$INI" || { echo; echo "ERROR: cannot change MiSTer.ini. The official menu stays."; exit 1; }
 fi
 # Later updates come with the Downloader and update_all
 grep -qsF "[$ID]" "$FAT/downloader.ini" ||

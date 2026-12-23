@@ -1,25 +1,29 @@
 {
  "v": 1,
  "db_id": "thiagonunesdev/Main_MiSTer_Hi",
- "timestamp": 1797999247,
+ "timestamp": 1798055879,
  "base_files_url": "https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/files/",
  "files": {
   "Scripts/mister_hi_install_update.sh": {
-   "hash": "369ff212fdecc86d34c90365b98717d1",
-   "size": 3787
+   "hash": "5b537a93f060bd988a28be9e8b65ecf6",
+   "size": 4386
   },
   "Scripts/mister_hi_uninstall.sh": {
-   "hash": "f01e6b8968c9ca4efe314a75d981f020",
-   "size": 3552
+   "hash": "404b458d97e56a893fe57c0b893f1da9",
+   "size": 4419
   },
   "frontend/MiSTer_Frontend": {
-   "hash": "2f8257681a570a1f3a5eb4abc67327dd",
-   "size": 2074396,
+   "hash": "f1b334d3e91856b723825ec1ca3d57c7",
+   "size": 2390564,
    "reboot": true
   },
+  "frontend/core_colour.dat": {
+   "hash": "09d479b52083f1c013d2a5366126805f",
+   "size": 1209356
+  },
   "frontend/files.txt": {
-   "hash": "5419c2ffb1b2bf1dc469cae71fe9daa7",
-   "size": 5469
+   "hash": "2ac5b58a8b57a2443c32ffbbc83a99f0",
+   "size": 5640
   },
   "frontend/info/3DO.txt": {
    "hash": "6bd24d6eea4d2f78ece65053d03d14c2",
@@ -200,6 +204,14 @@
   "frontend/info/WonderSwanColor.txt": {
    "hash": "e8b9994871bb800e41f2d67d1c63f7bb",
    "size": 13069
+  },
+  "frontend/info/day.txt": {
+   "hash": "9cd67ed8c01c6f057507b639c6141ad6",
+   "size": 64235
+  },
+  "frontend/licences.txt": {
+   "hash": "fae3f76732b56335d8531356457b7c87",
+   "size": 3137
   },
   "frontend/systems/3DO.png": {
    "hash": "210cc936a2c66fb308999faaf9079c8e",
