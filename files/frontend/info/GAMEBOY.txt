@@ -278,7 +278,7 @@ Bakusou Senki Metal Walker GB - Koutetsu no Yuujou (Japan) (Rev 1) (Proto) (GB C
 Bakuten Shoot Beyblade (Japan)|2001|Broccoli|Rokumendo||
 Ballistic (USA) (GB Compatible)|1999|Infogrames|Mitchell Corporation|Strategy|2
 Balloon Fight GB (Japan) (SGB Enhanced, GB Compatible) (NP)|2000|Nintendo|Pax Softonica|Platform|2
-Balloon Kid (USA, Europe)||Nintendo|Nintendo ???|Platform|2
+Balloon Kid (USA, Europe)||Nintendo|Nintendo|Platform|2
 Balloon Kid|1990||||
 Bamse (Sweden)||Laser Beam Entertainment|Beam Software|Platform|2
 Banishing Racer (Japan)|1991|Jaleco|Jaleco|Platform|1
@@ -301,7 +301,7 @@ Barcode Taisen Bardigun (Japan) (SGB Enhanced) (GB Compatible)|1998|Tam|Graphic 
 Bart Simpson's Escape from Camp Deadly (USA, Europe)||Acclaim|Imagineering|Platform|1
 Bart Simpson's Escape from Camp Deadly|1991||||
 Bart no Survival Camp (Japan)|1993|Acclaim|Imagineering|Platform|1
-Baseball (World)||Nintendo|Nintendo ???|Sports|2
+Baseball (World)||Nintendo|Nintendo|Sports|2
 Baseball Kids (Japan)|1990|Jaleco|Tose|Sports|2
 Baseball|1989||||
 Bases Loaded (USA)|1990|Jaleco|Tose|Sports|2
@@ -867,8 +867,8 @@ Donald Duck - Quack Attack (Europe) (En,Fr,De,Es,It)||Disney Interactive|Ubisoft
 Donald Duck: Goin' Quackers|2000||||
 Donald Duck: Qu@ck Att@ck?*!|2000|Ubisoft|Ubisoft Montreal|Platform|
 Donald in Maui Mallard|1995|Tectoy|Disney Interactive Studios|Platform|
-Donkey Kong (Japan, USA) (En) (SGB Enhanced)|1994|Nintendo|Nintendo ???|Platform|1
-Donkey Kong (World) (Rev 1) (SGB Enhanced)||Nintendo|Nintendo ???|Platform|1
+Donkey Kong (Japan, USA) (En) (SGB Enhanced)|1994|Nintendo|Nintendo|Platform|1
+Donkey Kong (World) (Rev 1) (SGB Enhanced)||Nintendo|Nintendo|Platform|1
 Donkey Kong 2001 (Japan)|2001|Nintendo|Rareware|Platform|2
 Donkey Kong Country (USA) (En,Fr,De,Es,It) (Demo) (Kiosk)||Nintendo|Rareware|Platform|2
 Donkey Kong Country (USA, Europe) (En,Fr,De,Es,It)||Nintendo|Rareware|Platform|2
@@ -929,9 +929,9 @@ Dr. Franken (Europe) (En,Fr,De,Es,It,Nl,Sv)|1992|Kemco|MotiveTime|Platform|1
 Dr. Franken (Japan)|1992|Kemco|MotiveTime|Platform|1
 Dr. Franken (USA)||Kemco|MotiveTime|Platform|1
 Dr. Franken II (USA, Europe) (En,Fr,De,Es,It,Nl,Sv)||Elite Systems|MotiveTime|Platform|1
-Dr. Mario (World) (Beta)||Nintendo|Nintendo ???|Puzzle|2
-Dr. Mario (World) (Rev 1)||Nintendo|Nintendo ???|Puzzle|2
-Dr. Mario (World)||Nintendo|Nintendo ???|Puzzle|2
+Dr. Mario (World) (Beta)||Nintendo|Nintendo|Puzzle|2
+Dr. Mario (World) (Rev 1)||Nintendo|Nintendo|Puzzle|2
+Dr. Mario (World)||Nintendo|Nintendo|Puzzle|2
 Dr. Mario|1990||||
 Dr. Rin ni Kiitemite! - Koi no Rin Fuusui (Japan)|2002|Hudson|Will|Adventure|
 Dracula - Crazy Vampire (Europe) (En,Fr,De,Es,It)|2001|Dreamcatcher|Planet Interactive|Adventure|1
@@ -1069,8 +1069,8 @@ Extreme Ghostbusters|2001||||
 Extreme Sports with the Berenstain Bears (USA, Europe) (En,Fr,De,Es,It)||Sound Source|Ed Magnin and Associates|Sports|
 Extreme Sports with the Berenstain Bears|2000||||
 F-1 Hero MD|1992|Varie|Aisystem Tokyo|Racing|
-F-1 Race (World) (Rev 1)||Nintendo|Nintendo ???|Racing|4
-F-1 Race (World)||Nintendo|Nintendo ???|Racing|4
+F-1 Race (World) (Rev 1)||Nintendo|Nintendo|Racing|4
+F-1 Race (World)||Nintendo|Nintendo|Racing|4
 F-1 Race|1990||||
 F-1 Spirit (Japan)|1991|Konami|Konami|Racing|4
 F-1 World Grand Prix (Europe) (Beta)|2000|Video System|Video System|Racing|1
@@ -1226,9 +1226,9 @@ Galaga - Destination Earth (USA)|2000|Majesco|Pipedream Interactive, Inc.|Shoot'
 Galaxian||Namco|Namco|Shooter|
 Gambler Densetsu Tetsuya - Shinjuku Tenun Hen (Japan) (Rev 1)||Athena||Puzzle|2
 Gambler Densetsu Tetsuya - Shinjuku Tenun Hen (Japan)|2001|Athena||Puzzle|2
-Game & Watch Gallery (Europe) (SGB Enhanced)|1997|Nintendo|Nintendo ???|Compilation|1
-Game & Watch Gallery (USA) (Rev 1) (SGB Enhanced)|1997|Nintendo|Nintendo ???|Compilation|1
-Game & Watch Gallery (USA) (SGB Enhanced)|1997|Nintendo|Nintendo ???|Compilation|1
+Game & Watch Gallery (Europe) (SGB Enhanced)|1997|Nintendo|Nintendo|Compilation|1
+Game & Watch Gallery (USA) (Rev 1) (SGB Enhanced)|1997|Nintendo|Nintendo|Compilation|1
+Game & Watch Gallery (USA) (SGB Enhanced)|1997|Nintendo|Nintendo|Compilation|1
 Game & Watch Gallery 2 (USA, Europe) (SGB Enhanced) (GB Compatible)||Nintendo|Nintendo|Compilation|1
 Game & Watch Gallery 2|1997||||
 Game & Watch Gallery 3 (USA, Europe) (SGB Enhanced) (GB Compatible)||Nintendo|TOSE|Compilation|2
@@ -1242,10 +1242,10 @@ Game Boy Color Grand Theft Auto|1999|Take-Two Interactive|Rockstar Lincoln|Adven
 Game Boy Controller Kensa Cartridge (Japan)||||Strategy|
 Game Boy Elite Soccer|1994|||Sports|
 Game Boy F-1 Race|1990||||
-Game Boy Gallery (Japan) (SGB Enhanced)|1997|Nintendo|Nintendo ???|Compilation|1
-Game Boy Gallery - 5 Games in 1 (Europe) (SGB Enhanced)||Nintendo|Nintendo ???|Compilation|1
-Game Boy Gallery 2 (Australia) (SGB Enhanced)||Nintendo|Nintendo ???|Compilation|1
-Game Boy Gallery 2 (Japan) (SGB Enhanced)|1999|Nintendo|Nintendo ???|Compilation|1
+Game Boy Gallery (Japan) (SGB Enhanced)|1997|Nintendo|Nintendo|Compilation|1
+Game Boy Gallery - 5 Games in 1 (Europe) (SGB Enhanced)||Nintendo|Nintendo|Compilation|1
+Game Boy Gallery 2 (Australia) (SGB Enhanced)||Nintendo|Nintendo|Compilation|1
+Game Boy Gallery 2 (Japan) (SGB Enhanced)|1999|Nintendo|Nintendo|Compilation|1
 Game Boy Gallery 2 (Japan) (SGB Enhanced, GB Compatible) (NP)||||Compilation|
 Game Boy Gallery 3 (Australia) (SGB Enhanced) (GB Compatible)||Nintendo|Nintendo|Compilation|1
 Game Boy Gallery 3 (Japan) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Nintendo|Compilation|1
@@ -1263,7 +1263,7 @@ Game Boy Terminator 2: Judgment Day|1991||Bits Studios||
 Game Boy Tetris|1989|Nintendo|Nintendo Research & Development 1|Puzzle|
 Game Boy The Legend of Zelda: Link's Awakening|1993|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
 Game Boy Tom & Jerry|1992||||
-Game Boy Wars (Japan)|1991|Nintendo|Nintendo ???|Strategy|2
+Game Boy Wars (Japan)|1991|Nintendo|Nintendo|Strategy|2
 Game Boy Wars 2 (Japan) (SGB Enhanced) (GB Compatible)||Hudson|Hudson|Strategy|
 Game Boy Wars 2|1998||||
 Game Boy Wars 3 (Japan)|2001|Hudson|Hudson|Strategy|
@@ -1628,9 +1628,9 @@ Jim Henson's Bear in the Big Blue House (USA) (En,Fr,De,Es,It,Nl)|2002|Ubisoft|D
 Jim Henson's Muppets (Europe) (En,Fr,De,Es,It,Nl,Sv) (GB Compatible)|2000|Take 2 Interactive|Tarantula Studios|Platform|1
 Jim Henson's Muppets (Europe) (En,Fr,De,Es,It,Nl,Sv)|2000|Take 2 Interactive|Tarantula Studios|Platform|1
 Jim Henson's Muppets (USA)|2000|Take 2 Interactive|Tarantula Studios|Platform|1
-Jimmy Connors Tennis (USA, Europe) (Beta)||Ubisoft|Ubi Soft ???|Sports|2
-Jimmy Connors Tennis (USA, Europe)||Ubisoft|Ubi Soft ???|Sports|2
-Jimmy Connors no Pro Tennis Tour (Japan)|1993|Ubisoft|Ubi Soft ???|Sports|2
+Jimmy Connors Tennis (USA, Europe) (Beta)||Ubisoft|Ubi Soft|Sports|2
+Jimmy Connors Tennis (USA, Europe)||Ubisoft|Ubi Soft|Sports|2
+Jimmy Connors no Pro Tennis Tour (Japan)|1993|Ubisoft|Ubi Soft|Sports|2
 Jimmy White's Cueball (Europe)|2000|Virgin|Vicarious Vision|Sports|
 Jimmy White's Cueball (USA) (Proto)||Virgin|Vicarious Vision|Sports|
 Jinsei Game - Tomodachi Takusan Tsukurou yo! (Japan) (SGB Enhanced) (GB Compatible)|1999|Takara|Alpha Unit|Board|1
@@ -1681,7 +1681,7 @@ Kaijuu Ou Gojira (Japan)|1993|Bandai||Action|1
 Kaijū-ō Godzilla|1993|Bandai||Action|
 Kaisen Game - Navyblue (Japan)|1989|Mindscape|Pack In Video|Strategy|2
 Kaisen Game - Navyblue 90 (Japan)|1990|Use Corporation|Use Corporation|Strategy|
-Kaisen Game - Radarmission (Japan)|1990|Nintendo|Nintendo ???|Strategy|1
+Kaisen Game - Radarmission (Japan)|1990|Nintendo|Nintendo|Strategy|1
 Kaitei Densetsu!! Treasure World (Japan) (GB Compatible)|2000|Dazz|Nexus Interact|Strategy|1
 Kakomunja (Japan)|1990|Taxan USA Corp.|Naxat Soft|Action|2
 Kakurenbo Battle - Monster Tactics (Japan)|2000|Nintendo||Role-playing (RPG)|
@@ -1737,7 +1737,7 @@ Kick Boxing, The (Japan)|1993|Electro Brain Corp.|Loriciels|Sports|1
 Kick Off|1989|||Sports|
 Kid Dracula (USA, Europe)||Konami|Konami|Adventure|1
 Kid Dracula|1993||||
-Kid Icarus - Of Myths and Monsters (USA, Europe)||Nintendo|Nintendo ???|Action|1
+Kid Icarus - Of Myths and Monsters (USA, Europe)||Nintendo|Nintendo|Action|1
 Kid Icarus 2|1991|Nintendo|Nintendo|Adventure|
 Kid Icarus: Of Myths and Monsters|1991||||
 Kid Icarus||Nintendo||Platform|
@@ -1874,12 +1874,12 @@ Lazlos' Leap (USA)|1992|DTMC|HectorSoft|Puzzle|1
 Le Mans 24 Hours (Europe) (En,Fr,De,Es,It)||Infogrames|Infogrames|Racing|
 Legend - Ashita e no Tsubasa (Japan)|1991|Funsoft|Toka|Action|
 Legend of Prince Valiant, The (Europe) (En,Fr,De)|1992|Ocean|Sculptured Software|Strategy|2
-Legend of Zelda, The - Link's Awakening (Canada) (Fr)||Nintendo|Nintendo ???|Role-playing (RPG)|1
-Legend of Zelda, The - Link's Awakening (France)|1993|Nintendo|Nintendo ???|Role-playing (RPG)|1
-Legend of Zelda, The - Link's Awakening (Germany)||Nintendo|Nintendo ???|Role-playing (RPG)|1
-Legend of Zelda, The - Link's Awakening (USA, Europe) (Rev 1)||Nintendo|Nintendo ???|Role-playing (RPG)|1
-Legend of Zelda, The - Link's Awakening (USA, Europe) (Rev 2)|1993|Nintendo|Nintendo ???|Role-playing (RPG)|1
-Legend of Zelda, The - Link's Awakening (USA, Europe)||Nintendo|Nintendo ???|Role-playing (RPG)|1
+Legend of Zelda, The - Link's Awakening (Canada) (Fr)||Nintendo|Nintendo|Role-playing (RPG)|1
+Legend of Zelda, The - Link's Awakening (France)|1993|Nintendo|Nintendo|Role-playing (RPG)|1
+Legend of Zelda, The - Link's Awakening (Germany)||Nintendo|Nintendo|Role-playing (RPG)|1
+Legend of Zelda, The - Link's Awakening (USA, Europe) (Rev 1)||Nintendo|Nintendo|Role-playing (RPG)|1
+Legend of Zelda, The - Link's Awakening (USA, Europe) (Rev 2)|1993|Nintendo|Nintendo|Role-playing (RPG)|1
+Legend of Zelda, The - Link's Awakening (USA, Europe)||Nintendo|Nintendo|Role-playing (RPG)|1
 Legend of Zelda, The - Link's Awakening DX (Europe) (Rev 2) (Beta) (1999-09-19) (SGB Enhanced) (GB Compatible)||Nintendo|Nintendo EAD|Role-playing (RPG)|1
 Legend of Zelda, The - Link's Awakening DX (France) (Rev 1) (Beta) (1999-08-19) (SGB Enhanced) (GB Compatible)||Nintendo|Nintendo EAD|Role-playing (RPG)|1
 Legend of Zelda, The - Link's Awakening DX (France) (Rev 1) (Beta) (1999-09-04) (SGB Enhanced) (GB Compatible)||Nintendo|Nintendo EAD|Role-playing (RPG)|1
@@ -2047,7 +2047,7 @@ Magical Taruruuto-kun 2 - Raibaa Zone Panic!! (Japan)|1992|Bandai|Tom Create||
 Magical Tetris Challenge (Europe) (En,Fr,De,Es,It,Nl,Sv) (Rev 1)||Capcom|Capcom|Puzzle|2
 Magical Tetris Challenge (Europe) (En,Fr,De,Es,It,Nl,Sv)||Capcom|Capcom|Puzzle|2
 Magical Tetris Challenge (USA)|2000|Capcom|Capcom|Puzzle|2
-Magnetic Soccer (Europe)||Nintendo|Nintendo ???|Sports|2
+Magnetic Soccer (Europe)||Nintendo|Nintendo|Sports|2
 Magnetic Soccer|1992||||
 Mahjong Joou (Japan) (SGB Enhanced) (GB Compatible)|2000|Warashi||Board|
 Mahjong Quest (Japan) (SGB Enhanced) (GB Compatible)|1998|J-Wing||Board|
@@ -2074,7 +2074,7 @@ Mario Land|1989|Nintendo|Nintendo Entertainment Analysis & Development|Platform|
 Mario Tennis (Europe)|2001|Nintendo|Camelot Software|Sports|2
 Mario Tennis (USA)|2000|Nintendo|Camelot Software|Sports|2
 Mario Tennis GB (Japan)|2000|Nintendo|Camelot Software|Sports|2
-Mario's Picross (USA, Europe) (SGB Enhanced)||Nintendo|Nintendo ???|Puzzle|1
+Mario's Picross (USA, Europe) (SGB Enhanced)||Nintendo|Nintendo|Puzzle|1
 Mario's Picross|1995||||
 Mario||Nintendo|Nintendo|Puzzle|
 Maru's Mission (USA)||Jaleco|Jaleco|Platform|1
@@ -2105,7 +2105,7 @@ Maya the Bee & Her Friends (Europe) (En,Fr,De) (GB Compatible)|2000|Acclaim|Craw
 Maya the Bee - Garden Adventures (Europe) (En,Fr,De,Es)|2000|Acclaim|NEON Software|Puzzle|1
 Maya the Bee and Her Friends||||Platform|
 McDonald's Monogatari - Honobono Tenchou Ikusei Game (Japan)|2001|TDK Core||Adventure|
-McDonaldland (Europe)||Virgin|Nintendo ???|Platform|2
+McDonaldland (Europe)||Virgin|Nintendo|Platform|2
 Medarot - Kabuto Version (Japan) (Rev 1) (SGB Enhanced)||||Role-playing (RPG)|
 Medarot - Kabuto Version (Japan) (SGB Enhanced)||Imagineer|Natsume|Role-playing (RPG)|
 Medarot - Kuwagata Version (Japan) (Rev 1) (SGB Enhanced)||Imagineer|Natsume|Role-playing (RPG)|1
@@ -2176,7 +2176,7 @@ Metal Walker (USA) (GB Compatible)|2001|Capcom|Capcom|Role-playing (RPG)|2
 Metamode (Japan)|2000|Koei||Role-playing (RPG)|
 Metroid 2: Return of Samus|1991|Nintendo|Nintendo Research & Development 1||
 Metroid 2|1991|Nintendo|Nintendo Research & Development 1||
-Metroid II - Return of Samus (World)|1991|Nintendo|Nintendo ???|Platform|1
+Metroid II - Return of Samus (World)|1991|Nintendo|Nintendo|Platform|1
 Metroid II|1991|Nintendo|Nintendo Research & Development 1||
 Metroid||Nintendo||Adventure|
 Mia Hamm Soccer Shootout (USA)|2000|SouthPeak Games|Aqua Pacific|Sports|
@@ -2649,9 +2649,9 @@ Phantom Zona (Japan) (SGB Enhanced) (GB Compatible)|2000|Nintendo|Vistec|Strateg
 Pia Carrot e Youkoso!! 2.2 (Japan)|2000|NEC Interchannel|TOSE|Adventure|
 Picross 2 (Japan) (SGB Enhanced)|1996|Nintendo|Creatures|Puzzle|1
 Pierre le Chef is... Out to Lunch (Europe)|||Mindscape|Platform|1
-Pinball - 66hiki no Wani Daikoushin! (Japan)|1989|Nintendo|Nintendo ???|Pinball|2
-Pinball - Revenge of the 'Gator (USA, Europe) (Beta)||Nintendo|Nintendo ???|Pinball|2
-Pinball - Revenge of the 'Gator (USA, Europe)||Nintendo|Nintendo ???|Pinball|2
+Pinball - 66hiki no Wani Daikoushin! (Japan)|1989|Nintendo|Nintendo|Pinball|2
+Pinball - Revenge of the 'Gator (USA, Europe) (Beta)||Nintendo|Nintendo|Pinball|2
+Pinball - Revenge of the 'Gator (USA, Europe)||Nintendo|Nintendo|Pinball|2
 Pinball Deluxe (Europe)||GameTek|Spidersoft|Compilation|1
 Pinball Dreams (USA, Europe)||GameTek|Digital Illusions|Pinball|1
 Pinball Dreams|1992||||
@@ -2712,10 +2712,10 @@ Pocket Monsters - Crystal Version (Japan)|2000|Nintendo|Game Freak|Role-playing 
 Pocket Monsters - Crystal Version (Taiwan) (Unl)||Nintendo|Game Freak|Role-playing (RPG)|1
 Pocket Monsters - Midori (Japan) (Rev 1) (SGB Enhanced)|1996|Nintendo|Game Freak|Role-playing (RPG)|1
 Pocket Monsters - Midori (Japan) (SGB Enhanced)|1996|Nintendo|Game Freak|Role-playing (RPG)|1
-Pocket Monsters - Pikachu (Japan) (Rev 1) (SGB Enhanced)|1998|Game Freak|Nintendo ???|Role-playing (RPG)|2
-Pocket Monsters - Pikachu (Japan) (Rev 2) (SGB Enhanced)|1998|Game Freak|Nintendo ???|Role-playing (RPG)|2
-Pocket Monsters - Pikachu (Japan) (Rev 3) (SGB Enhanced)|1998|Game Freak|Nintendo ???|Role-playing (RPG)|2
-Pocket Monsters - Pikachu (Japan) (SGB Enhanced)|1998|Game Freak|Nintendo ???|Role-playing (RPG)|2
+Pocket Monsters - Pikachu (Japan) (Rev 1) (SGB Enhanced)|1998|Game Freak|Nintendo|Role-playing (RPG)|2
+Pocket Monsters - Pikachu (Japan) (Rev 2) (SGB Enhanced)|1998|Game Freak|Nintendo|Role-playing (RPG)|2
+Pocket Monsters - Pikachu (Japan) (Rev 3) (SGB Enhanced)|1998|Game Freak|Nintendo|Role-playing (RPG)|2
+Pocket Monsters - Pikachu (Japan) (SGB Enhanced)|1998|Game Freak|Nintendo|Role-playing (RPG)|2
 Pocket Monsters Blue|1996|Nintendo|Game Freak|Role-playing|
 Pocket Monsters Diamond (Taiwan) (En) (Unl)|||Smilesoft|Role-playing (RPG)|1
 Pocket Monsters Eun (Korea)||Nintendo|Game Freak|Role-playing (RPG)|1
@@ -2725,7 +2725,7 @@ Pocket Monsters Gin (Japan) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Game Fr
 Pocket Monsters Kin (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Game Freak|Role-playing (RPG)|1
 Pocket Monsters Kin (Japan) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Game Freak|Role-playing (RPG)|1
 Pocket Monsters Red and Pocket Monsters Green|1996|Nintendo|Game Freak|Role-playing|
-Pocket Monsters Yellow (Hong Kong) (SGB Enhanced) (Pirate)||Game Freak|Nintendo ???|Role-playing (RPG)|2
+Pocket Monsters Yellow (Hong Kong) (SGB Enhanced) (Pirate)||Game Freak|Nintendo|Role-playing (RPG)|2
 Pocket Monsters||Nintendo||Puzzle|
 Pocket Music (Europe) (En,Fr,De,Es,It)|2002|Rage Software|Jester Interactive|Music / Dancing|
 Pocket Music (USA) (En,Fr,De,Es,It) (Proto)||Rage Software|Jester Interactive|Music / Dancing|
@@ -2749,13 +2749,13 @@ Pokemon - Blue Version (USA, Europe) (SGB Enhanced)|1998|Nintendo|Game Freak|Rol
 Pokemon - Crystal Version (Australia)||Nintendo|Game Freak|Role-playing (RPG)|1
 Pokemon - Crystal Version (USA)|2001|Nintendo|Game Freak|Role-playing (RPG)|1
 Pokemon - Crystal Version (USA, Europe) (Rev 1)||Nintendo|Game Freak|Role-playing (RPG)|1
-Pokemon - Edicion Amarilla - Edicion Especial Pikachu (Spain) (CGB+SGB Enhanced)||Game Freak|Nintendo ???|Role-playing (RPG)|2
+Pokemon - Edicion Amarilla - Edicion Especial Pikachu (Spain) (CGB+SGB Enhanced)||Game Freak|Nintendo|Role-playing (RPG)|2
 Pokemon - Edicion Azul (Spain) (SGB Enhanced)||Nintendo|Game Freak|Role-playing (RPG)|2
 Pokemon - Edicion Cristal (Spain)||Nintendo|Game Freak|Role-playing (RPG)|1
 Pokemon - Edicion Oro (Spain) (SGB Enhanced) (GB Compatible)||Nintendo|Game Freak|Role-playing (RPG)|1
 Pokemon - Edicion Plata (Spain) (SGB Enhanced) (GB Compatible)||Nintendo|Game Freak|Role-playing (RPG)|1
 Pokemon - Edicion Roja (Spain) (SGB Enhanced)||Nintendo|Game Freak|Role-playing (RPG)|2
-Pokemon - Gelbe Edition - Special Pikachu Edition (Germany) (CGB+SGB Enhanced)||Game Freak|Nintendo ???|Role-playing (RPG)|2
+Pokemon - Gelbe Edition - Special Pikachu Edition (Germany) (CGB+SGB Enhanced)||Game Freak|Nintendo|Role-playing (RPG)|2
 Pokemon - Gold Version (USA, Europe) (SGB Enhanced) (GB Compatible)|2000|Nintendo|Game Freak|Role-playing (RPG)|1
 Pokemon - Goldene Edition (Germany) (SGB Enhanced) (GB Compatible)||Nintendo|Game Freak|Role-playing (RPG)|1
 Pokemon - Kristall-Edition (Germany)||Nintendo|Game Freak|Role-playing (RPG)|1
@@ -2768,16 +2768,16 @@ Pokemon - Silver Version (USA, Europe) (SGB Enhanced) (GB Compatible)|2000|Ninte
 Pokemon - Version Argent (France) (SGB Enhanced) (GB Compatible)||Nintendo|Game Freak|Role-playing (RPG)|1
 Pokemon - Version Bleue (France) (SGB Enhanced)|1999|Nintendo|Game Freak|Role-playing (RPG)|2
 Pokemon - Version Cristal (France)||Nintendo|Game Freak|Role-playing (RPG)|1
-Pokemon - Version Jaune - Edition Speciale Pikachu (France) (CGB+SGB Enhanced)||Game Freak|Nintendo ???|Role-playing (RPG)|2
+Pokemon - Version Jaune - Edition Speciale Pikachu (France) (CGB+SGB Enhanced)||Game Freak|Nintendo|Role-playing (RPG)|2
 Pokemon - Version Or (France) (SGB Enhanced) (GB Compatible)||Nintendo|Game Freak|Role-playing (RPG)|1
 Pokemon - Version Rouge (France) (SGB Enhanced)|1999|Nintendo|Game Freak|Role-playing (RPG)|2
 Pokemon - Versione Argento (Italy) (SGB Enhanced) (GB Compatible)||Nintendo|Game Freak|Role-playing (RPG)|1
 Pokemon - Versione Blu (Italy) (SGB Enhanced)||Nintendo|Game Freak|Role-playing (RPG)|2
 Pokemon - Versione Cristallo (Italy)||Nintendo|Game Freak|Role-playing (RPG)|1
-Pokemon - Versione Gialla - Speciale Edizione Pikachu (Italy) (CGB+SGB Enhanced)||Game Freak|Nintendo ???|Role-playing (RPG)|2
+Pokemon - Versione Gialla - Speciale Edizione Pikachu (Italy) (CGB+SGB Enhanced)||Game Freak|Nintendo|Role-playing (RPG)|2
 Pokemon - Versione Oro (Italy) (SGB Enhanced) (GB Compatible)||Nintendo|Game Freak|Role-playing (RPG)|1
 Pokemon - Versione Rossa (Italy) (SGB Enhanced)||Nintendo|Game Freak|Role-playing (RPG)|2
-Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced)|1999|Game Freak|Nintendo ???|Role-playing (RPG)|2
+Pokemon - Yellow Version - Special Pikachu Edition (USA, Europe) (CGB+SGB Enhanced)|1999|Game Freak|Nintendo|Role-playing (RPG)|2
 Pokemon Card GB (Japan) (SGB Enhanced) (GB Compatible)|1998|Nintendo|Hudson|Card|1
 Pokemon Card GB 2 - GR Dan Sanjou! (Japan)|2001|The Pokémon Company|Hudson|Card|2
 Pokemon Diamond (Taiwan) (En) (Unl)|||Smilesoft|Role-playing (RPG)|1
@@ -2982,7 +2982,7 @@ Race Drivin' (USA, Europe)||THQ|Argonaut Software|Racing|1
 Race Time (Europe) (Unl)|2001|Rocket Games|DAG|Racing|
 Racin' Ratz (USA)|2000|Mattel Interactive|KnowWonder|Racing|
 Racing Damashii (Japan)|1991|Irem|Irem|Racing|
-Radar Mission (USA, Europe)||Nintendo|Nintendo ???|Strategy|1
+Radar Mission (USA, Europe)||Nintendo|Nintendo|Strategy|1
 Radical Rescue|1993|Konami|Konami||
 Radikal Bikers (Europe) (En,Fr,De,Es) (Proto)||Infogrames|Bit Managers|Racing|
 Raging Fighter (USA, Europe)||Konami|Konami|Action|2
@@ -3541,14 +3541,14 @@ Super Mario Bros. Deluxe (Japan) (En) (Rev 1) (NP)||Nintendo|Nintendo|Platform|2
 Super Mario Bros. Deluxe (Japan) (NP)|2000|Nintendo|Nintendo|Platform|2
 Super Mario Bros. Deluxe (USA, Europe) (Rev 1)||Nintendo|Nintendo|Platform|2
 Super Mario Bros. Deluxe (USA, Europe)||Nintendo|Nintendo|Platform|2
-Super Mario Land (World) (Rev 1)|1989|Nintendo|Nintendo ???|Platform|1
-Super Mario Land (World)||Nintendo|Nintendo ???|Platform|1
-Super Mario Land 2 - 6 Golden Coins (USA, Europe) (Rev 1)||Nintendo|Nintendo ???|Platform|1
-Super Mario Land 2 - 6 Golden Coins (USA, Europe) (Rev 2)|1992|Nintendo|Nintendo ???|Platform|1
-Super Mario Land 2 - 6 Golden Coins (USA, Europe)||Nintendo|Nintendo ???|Platform|1
-Super Mario Land 2 - 6-tsu no Kinka (Japan) (Rev 1)|1992|Nintendo|Nintendo ???|Platform|1
-Super Mario Land 2 - 6-tsu no Kinka (Japan) (Rev 2)|1992|Nintendo|Nintendo ???|Platform|1
-Super Mario Land 2 - 6-tsu no Kinka (Japan)|1992|Nintendo|Nintendo ???|Platform|1
+Super Mario Land (World) (Rev 1)|1989|Nintendo|Nintendo|Platform|1
+Super Mario Land (World)||Nintendo|Nintendo|Platform|1
+Super Mario Land 2 - 6 Golden Coins (USA, Europe) (Rev 1)||Nintendo|Nintendo|Platform|1
+Super Mario Land 2 - 6 Golden Coins (USA, Europe) (Rev 2)|1992|Nintendo|Nintendo|Platform|1
+Super Mario Land 2 - 6 Golden Coins (USA, Europe)||Nintendo|Nintendo|Platform|1
+Super Mario Land 2 - 6-tsu no Kinka (Japan) (Rev 1)|1992|Nintendo|Nintendo|Platform|1
+Super Mario Land 2 - 6-tsu no Kinka (Japan) (Rev 2)|1992|Nintendo|Nintendo|Platform|1
+Super Mario Land 2 - 6-tsu no Kinka (Japan)|1992|Nintendo|Nintendo|Platform|1
 Super Mario Land 2|1992|Nintendo|Nintendo Research & Development 1|Platform|
 Super Mario Land 3: Wario Land|1994|Nintendo|Nintendo Research & Development 1|Platform|
 Super Mario Land 3|1994|Nintendo|Nintendo Research & Development 1|Platform|
@@ -3716,7 +3716,7 @@ Tekkyu Fight! - The Great Battle Gaiden (Japan)|1993|Banpresto|Sun L|Action|
 Telefang|2000|Smilesoft|Winning Entertainment Group|Role-playing|
 Tenchi o Kurau (Japan)|1994|Capcom|Sun L|Role-playing (RPG)|1
 Tenjin Kaisen (Japan)|1990|Meldac|Lenar|Shoot'em Up|1
-Tennis (World)||Nintendo|Nintendo ???|Sports|2
+Tennis (World)||Nintendo|Nintendo|Sports|2
 Terminator 2 - Judgment Day (USA, Europe)||LJN|Bits Studios|Platform|1
 Terminator 2: Judgment Day|1991||||
 Terminator 2|1991||Bits Studios||
@@ -3733,11 +3733,11 @@ Test Drive 6 (USA) (Rev 1) (Proto)||Infogrames|Xantera|Racing|1
 Test Drive Cycles (USA)|2000|Infogrames|Xantera|Racing|
 Test Drive Le Mans (USA) (En,Fr,Es)|2000|Infogrames|Velez & Dubail|Racing|
 Test Drive Off-Road 3 (USA) (Rumble Version) (SGB Enhanced) (GB Compatible)|1999|Infogrames|Infogrames|Racing|2
-Tetris (Japan) (En)||Nintendo|Nintendo ???|Puzzle|2
-Tetris (World) (Rev 1)|1989|Nintendo|Nintendo ???|Puzzle|2
-Tetris 2 (USA)|1993|Nintendo|Nintendo ???|Action|2
-Tetris 2 (USA, Europe) (Rev 1) (SGB Enhanced)||Nintendo|Nintendo ???|Action|2
-Tetris 2 (USA, Europe) (SGB Enhanced)||Nintendo|Nintendo ???|Action|2
+Tetris (Japan) (En)||Nintendo|Nintendo|Puzzle|2
+Tetris (World) (Rev 1)|1989|Nintendo|Nintendo|Puzzle|2
+Tetris 2 (USA)|1993|Nintendo|Nintendo|Action|2
+Tetris 2 (USA, Europe) (Rev 1) (SGB Enhanced)||Nintendo|Nintendo|Action|2
+Tetris 2 (USA, Europe) (SGB Enhanced)||Nintendo|Nintendo|Action|2
 Tetris Adventure - Susume Mickey to Nakama-tachi (Japan) (Rev 1)||Capcom|Capcom|Puzzle|2
 Tetris Adventure - Susume Mickey to Nakama-tachi (Japan)|1999|Capcom|Capcom|Puzzle|2
 Tetris Attack (USA, Europe) (Rev 1) (SGB Enhanced)||Nintendo|Intelligent Systems|Action|2
@@ -3747,7 +3747,7 @@ Tetris Blast (USA, Europe) (SGB Enhanced)||Nintendo|Bullet Proof Software|Puzzle
 Tetris Blast|1996||||
 Tetris DX (World) (SGB Enhanced) (GB Compatible)||Nintendo|Nintendo|Puzzle|2
 Tetris DX|1998||||
-Tetris Flash (Japan) (SGB Enhanced)|1994|Nintendo|Nintendo ???|Action|2
+Tetris Flash (Japan) (SGB Enhanced)|1994|Nintendo|Nintendo|Action|2
 Tetris Plus (Japan) (SGB Enhanced)|1996|Jaleco|Jaleco|Action|2
 Tetris Plus (USA, Europe) (SGB Enhanced)||Jaleco|Jaleco|Action|2
 Tezhong Budui (Taiwan) (Unl) (Alt)||||Platform|1
@@ -4085,12 +4085,12 @@ Wanpaku Duck Yume Bōken|1989|Capcom|Capcom|Platform|
 Warau Inu no Bouken - Silly Go Lucky! (Japan)|2001|Capcom|Capcom||
 Wario Blast Featuring Bomberman! (USA, Europe) (SGB Enhanced)||Nintendo|Hudson Soft|Action|1
 Wario Blast|1994|Nintendo|Hudson Soft|Action|
-Wario Land - Super Mario Land 3 (World)||Nintendo|Nintendo ???|Platform|1
+Wario Land - Super Mario Land 3 (World)||Nintendo|Nintendo|Platform|1
 Wario Land 1|1994|Nintendo|Nintendo Research & Development 1|Platform|
 Wario Land 2 (Japan) (SGB Enhanced) (GB Compatible)|1998|Nintendo|Nintendo|Platform|1
 Wario Land 3 (World) (En,Ja)|2000|Nintendo|Nintendo|Platform|1
 Wario Land II (USA, Europe) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Nintendo|Platform|1
-Wario Land II (USA, Europe) (SGB Enhanced)||Nintendo|Nintendo ???|Platform|1
+Wario Land II (USA, Europe) (SGB Enhanced)||Nintendo|Nintendo|Platform|1
 Wario Land: Super Mario Land 3|1994||||
 Wario Land|1994|Nintendo|Nintendo Research & Development 1|Platform|
 Warlocked (USA)|2000|Nintendo|Bits Studios|Strategy|2
@@ -4205,7 +4205,7 @@ Yakuman (Japan) (Rev 1)||Nintendo|Intelligent Systems|Board|2
 Yakuman (Japan)||Nintendo|Intelligent Systems|Board|2
 Yakuman|1989||||
 Yakōchū|1999||Athena|Adventure|
-Yannick Noah Tennis (France) (En)||Ubisoft|Ubi Soft ???|Sports|2
+Yannick Noah Tennis (France) (En)||Ubisoft|Ubi Soft|Sports|2
 Yars' Revenge (USA, Europe) (GB Compatible)||Telegames|Atari|Shoot'em Up|1
 Yie Ar Kung-Fu||Imagine Software|Konami|Fighting|
 Yogi Bear - Great Balloon Blast (USA)|2000|Bam Entertainment|Taito|Puzzle|2
@@ -4248,8 +4248,8 @@ ZAS (Europe) (Proto)||T&E Soft|T&E Soft|Shoot'em Up|1
 Zebco Fishing! (USA) (Rumble Version)|1999|Vatical Entertainment|Vicarious Vision|Hunting and Fishing|1
 Zelda no Densetsu - Fushigi no Kinomi - Daichi no Shou (Japan)|2001|Nintendo|Flagship Studios|Role-playing (RPG)|1
 Zelda no Densetsu - Fushigi no Kinomi - Jikuu no Shou (Japan)|2001|Nintendo|Flagship Studios|Role-playing (RPG)|1
-Zelda no Densetsu - Yume o Miru Shima (Japan) (Rev 1)|1993|Nintendo|Nintendo ???|Role-playing (RPG)|1
-Zelda no Densetsu - Yume o Miru Shima (Japan)|1993|Nintendo|Nintendo ???|Role-playing (RPG)|1
+Zelda no Densetsu - Yume o Miru Shima (Japan) (Rev 1)|1993|Nintendo|Nintendo|Role-playing (RPG)|1
+Zelda no Densetsu - Yume o Miru Shima (Japan)|1993|Nintendo|Nintendo|Role-playing (RPG)|1
 Zelda no Densetsu - Yume o Miru Shima DX (Japan) (Beta) (1998-06-30) (GB Compatible)||Nintendo|Nintendo EAD|Role-playing (RPG)|1
 Zelda no Densetsu - Yume o Miru Shima DX (Japan) (Beta) (1998-07-05 18.00.56) (GB Compatible)||Nintendo|Nintendo EAD|Role-playing (RPG)|1
 Zelda no Densetsu - Yume o Miru Shima DX (Japan) (Beta) (1998-07-05 21.55.32) (GB Compatible)||Nintendo|Nintendo EAD|Role-playing (RPG)|1

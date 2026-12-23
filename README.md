@@ -28,7 +28,7 @@ O MiSTer precisa estar na internet.
 
 ### Atualizar
 
-As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. Nos dois casos, desligue e ligue o MiSTer depois.
+As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. Nos dois casos, desligue e ligue o MiSTer depois. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta3**.
 
 ### Desempenho
 
@@ -51,20 +51,26 @@ Para usar as suas, coloque em:
 
 `.jpg` também serve. Sem capa, aparece a foto do console.
 
+### Manuais
+
+Coloque o PDF com o nome do jogo em `docs/<console>/Manuals`, por exemplo `docs/SNES/Manuals/Super Metroid.pdf`. Região e versão não precisam estar no nome. Uma faixa amarela no box do jogo avisa que há um manual: aperte X. Durante o jogo ele aparece no menu como **Manual**. Os manuais não vêm na instalação.
+
+Prefira PDF com as páginas em JPEG comum. Muitos manuais digitalizados usam **JPEG 2000**, que o MiSTer lê bem mais devagar: no nosso teste, uns 4 segundos por página, contra menos de 1 no mesmo manual em JPEG comum. Se um PDF demorar, procure outra versão dele ou converta as páginas para JPEG no computador.
+
 ### Botões na lista de jogos
 
 | Botão | Faz |
 |---|---|
 | A / B | abrir / voltar |
 | Y | marcar ou desmarcar favorito |
-| X | pôr em uma coleção ou tirar dela |
+| X | opções do jogo: ler o manual, coleções, favorito |
 | Start | buscar |
 | Select | jogos recentes |
 | Esquerda / direita | virar a página; segurando, pular de letra em letra |
 | L / R | trocar de aba no menu principal: Sistemas, Biblioteca, MiSTer |
 | Menu | no menu principal, esconder o menu para ver o papel de parede |
 
-Durante o jogo, **Main menu** (no menu do core) volta ao menu principal. Aperte OK duas vezes.
+Durante o jogo, **Main menu** (no menu do core) volta ao menu principal. Aperte OK duas vezes. Em **Core**, escolha outro console: os jogos dele aparecem antes, como no menu principal, e **Abrir sem jogo** abre só o console.
 
 No **Filtrar**, X limpa tudo e Y limpa só a linha do cursor. Nas **Capturas de tela**, X apaga a imagem, depois de confirmar.
 
@@ -75,6 +81,8 @@ Funcionam como no menu oficial: discos USB (`games/<console>` no disco), rede em
 ### Opções
 
 Em **Configurações**, no menu principal: volume geral e do core, idioma, começar no menu ou na última lista, baixar imagens, mostrar o endereço IP, mostrar ícones, opacidade e largura do menu, botões dos controles, teclado e mouse, espaço do cartão, arquivo `MiSTer.ini`, jogos no cartão ou USB, informações, e reiniciar. Esquerda e direita mudam o valor.
+
+**Reiniciar**, logo abaixo, reinicia só o menu ou o sistema todo: esquerda e direita escolhem, A duas vezes confirma.
 
 **Manuais e PDF** abre os arquivos PDF, TXT e MD da pasta `docs` do cartão. No PDF, L e R trocam de página, Start aproxima e Select afasta.
 
@@ -91,7 +99,7 @@ Em **Scripts**, escolha **mister_hi_uninstall**. Ele pergunta se você quer apag
 - Feito para TV por HDMI. Monitores CRT ainda não têm suporte.
 - Só o `MiSTer.ini` é configurado. Quem usa outros arquivos `MiSTer_*.ini` precisa repetir neles a linha `main=`.
 - O filtro só encontra jogos com informações. Os menus dos cores e as configurações do sistema continuam em inglês.
-- As informações dos jogos cobrem arcade, SNES, Mega Drive, NES, N64, PlayStation, Master System, Game Gear, PC Engine, Game Boy, Game Boy Advance, Atari, Neo Geo e outros. Saturn, Mega-CD, 3DO e a maioria dos jogos em CD do PC Engine ainda não têm.
+- As informações dos jogos cobrem arcade, SNES, Mega Drive, NES, N64, PlayStation, Master System, Game Gear, PC Engine, Game Boy, Game Boy Advance, Atari, Neo Geo e outros. Também Saturn, Mega-CD e 3DO. Nem todo jogo tem todas.
 
 Achou um problema? Abra uma [issue](https://github.com/thiagonunesdev/Main_MiSTer_Hi/issues) com o modelo do controle, o core e o que você fez.
 
@@ -121,7 +129,7 @@ The MiSTer must be online.
 
 ### Update
 
-Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. Either way, turn the MiSTer off and on afterwards.
+Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. Either way, turn the MiSTer off and on afterwards. **Settings** shows your version, such as **MiSTer Hi 1.0-beta3**.
 
 ### Performance
 
@@ -144,20 +152,26 @@ To use your own, put them in:
 
 `.jpg` works too. Games without artwork show a photo of the console.
 
+### Manuals
+
+Put the PDF with the name of the game in `docs/<console>/Manuals`, such as `docs/SNES/Manuals/Super Metroid.pdf`. Region and version need not be in the name. A yellow bar in the box of the game tells that there is a manual: press X. During the game it is in the menu as **Manual**. Manuals are not part of the installation.
+
+Prefer PDFs with pages in ordinary JPEG. Many scanned manuals use **JPEG 2000**, which the MiSTer reads much more slowly: in our test about 4 seconds for each page, against less than 1 for the same manual in ordinary JPEG. If a PDF is slow, look for another version of it or convert its pages to JPEG on a computer.
+
 ### Buttons in the list of games
 
 | Button | Action |
 |---|---|
 | A / B | open / back |
 | Y | add or remove a favorite |
-| X | put in a collection or take out |
+| X | options of the game: read the manual, collections, favorite |
 | Start | search |
 | Select | recent games |
 | Left / right | turn the page; hold to jump by letter |
 | L / R | change the tab of the main menu: Systems, Library, MiSTer |
 | Menu | in the main menu, hide it to see the wallpaper |
 
-During a game, **Main menu** (in the menu of the core) goes back to the main menu. Press OK twice.
+During a game, **Main menu** (in the menu of the core) goes back to the main menu. Press OK twice. In **Core**, choose another console: its games come first, as in the main menu, and **Open without a game** starts only the console.
 
 In **Filter**, X clears everything and Y only the row of the cursor. In **Screenshots**, X deletes the picture, after asking.
 
@@ -168,6 +182,8 @@ They work as in the official menu: USB disks (`games/<console>` on the disk), th
 ### Options
 
 In **Settings**, in the main menu: global and core volume, language, start in the main menu or in the last list, download pictures, show the IP address, show icons, opacity and width of the menu, buttons of the controllers, keyboard and mouse, space on the card, `MiSTer.ini` file, games on the card or USB, information, and restart. Left and right change the value.
+
+**Restart**, right below, starts only the menu or the whole system again: left and right choose, A twice confirms.
 
 **Manuals and PDF** opens the PDF, TXT and MD files of the `docs` folder of the card. In a PDF, L and R turn the page, Start zooms in and Select zooms out.
 
@@ -184,7 +200,7 @@ In **Scripts**, choose **mister_hi_uninstall**. It asks whether to delete the do
 - Made for TVs over HDMI. CRTs are not supported yet.
 - Only `MiSTer.ini` is set up. If you use other `MiSTer_*.ini` files, add the same `main=` line to them.
 - The filter only finds games with information. The menus of the cores and the system settings stay in English.
-- Game information covers arcade, SNES, Mega Drive, NES, N64, PlayStation, Master System, Game Gear, PC Engine, Game Boy, Game Boy Advance, Atari, Neo Geo and others. Saturn, Mega-CD, 3DO and most PC Engine CD games have none yet.
+- Game information covers arcade, SNES, Mega Drive, NES, N64, PlayStation, Master System, Game Gear, PC Engine, Game Boy, Game Boy Advance, Atari, Neo Geo and others. Also Saturn, Mega-CD and 3DO. Not every game has all of it.
 
 Found a problem? Open an [issue](https://github.com/thiagonunesdev/Main_MiSTer_Hi/issues) with your controller, the core and what you did.
 

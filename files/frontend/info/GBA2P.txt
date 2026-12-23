@@ -360,8 +360,8 @@ Animal Snap: Rescue Them 2 by 2 (USA)|||Awesome Developments||
 Animal Snap|2002||||
 Animal Yokochou - Doki Doki Kyuushutsu Daisakusen! no Maki (Japan)|2005|Konami||Platform|1
 Animal Yokochou - Doki Doki Shinkyuu Shiken! no Maki (Japan)|2006|Konami||Puzzle|2
-Animal Yokochou: Doki Doki Kyuushutsu Daisakusen! no Maki (Japan)|||Konami Computer Entertainment ???||
-Animal Yokochou: Doki Doki Shinkyuu Shiken! no Maki (Japan)|||Konami Computer Entertainment ???||
+Animal Yokochou: Doki Doki Kyuushutsu Daisakusen! no Maki (Japan)|||Konami Computer Entertainment||
+Animal Yokochou: Doki Doki Shinkyuu Shiken! no Maki (Japan)|||Konami Computer Entertainment||
 Animaniacs - Lights, Camera, Action! (Europe) (En,Fr,De,Es,It)|2005|Ignition Entertainment||Platform|2
 Animaniacs: Lights, Camera, Action! (Europe) (En,Fr,De,Es,It)|||Warthog Games||
 Another World (Europe) (En,Fr) (v2.1) (Unl)||Foxysofts|Magic Productions|Action|1
@@ -802,7 +802,7 @@ Capcom Classics Collection|2005|Capcom|Digital Eclipse||
 Capcom Classics Mini Mix (USA)|2006|Capcom|Sensory Sweep Studios|Compilation|1
 Captain Tsubasa - Eikou no Kiseki (Japan)|2002|Konami||Sports|1
 Captain Tsubasa: Eiko no Kiseki|2002|Konami|Konami||
-Captain Tsubasa: Eikou no Kiseki (Japan)|||Konami Computer Entertainment ???||
+Captain Tsubasa: Eikou no Kiseki (Japan)|||Konami Computer Entertainment||
 Car Battler Joe (USA)|2002|Natsume|Ancient|Racing|4
 Carbon|2006|Electronic Arts|EA Vancouver|Racing|
 Card Party (Japan)|2002|Media Kite|NDcube|Card|4
@@ -895,10 +895,10 @@ Charlie and the Chocolate Factory (USA) (En,Fr,Es,Nl)||Global Star Software|Digi
 Charlotte's Web (Europe) (En,Fr,De,Es,It)|2007|SEGA|Backbone Entertainment|Platform|1
 Charlotte's Web (USA) (En,Fr,De,Es,It)|2006|SEGA|Backbone Entertainment|Platform|1
 Cheetah Girls, The (USA)|2006|Buena Vista Games|Gorilla Systems|Music / Dancing|1
-Chessmaster (Europe)||Ubisoft|Ubisoft ???|Board|2
-Chessmaster (France)|2002|Ubisoft|Ubisoft ???|Board|2
-Chessmaster (Germany)||Ubisoft|Ubisoft ???|Board|2
-Chessmaster (USA)|2002|Ubisoft|Ubisoft ???|Board|2
+Chessmaster (Europe)||Ubisoft|Ubisoft|Board|2
+Chessmaster (France)|2002|Ubisoft|Ubisoft|Board|2
+Chessmaster (Germany)||Ubisoft|Ubisoft|Board|2
+Chessmaster (USA)|2002|Ubisoft|Ubisoft|Board|2
 Chi Vuol Essere Milionario (Italy)||Zoo Digital Publishing|Hothouse Creations|Quiz|1
 Chicken Little (Japan)|2005|Buena Vista Games|Avalanche Software|Platform|2
 Chicken Little (USA, Europe) (En,Fr,De,Es,It,Nl)||Buena Vista Games|Avalanche Software|Platform|2
@@ -972,8 +972,8 @@ Codename - Kids Next Door - Operation S.O.D.A. (USA)|2004|Global Star Software||
 Codename: Kids Next Door - Operation: S.O.D.A. (USA)|||Vicarious Visions||
 Codename: Kids Next Door – Operation: S.O.D.A.|2004|Global Star Software|Blizzard Albany|Platform|
 Colin McRae Dirt||Codemasters|Codemasters|Racing|
-Colin McRae Rally 2.0 (Europe) (En,Fr,De)||Ubisoft|Ubisoft ???|Sports|2
-Colin McRae Rally 2.0 (USA) (En,Fr,De)|2002|Ubisoft|Ubisoft ???|Sports|2
+Colin McRae Rally 2.0 (Europe) (En,Fr,De)||Ubisoft|Ubisoft|Sports|2
+Colin McRae Rally 2.0 (USA) (En,Fr,De)|2002|Ubisoft|Ubisoft|Sports|2
 Colin McRae Rally 2||Codemasters|Codemasters|Racing|
 Colin McRae Rally and Dirt||Codemasters|Codemasters|Racing|
 Colin McRae Rally||Codemasters|Codemasters|Racing|
@@ -1165,7 +1165,7 @@ Densetsu no Sutafī 2|2003|Nintendo|Tose Co.|Platform|
 Densetsu no Sutafī 3|2004|Nintendo|Tose Co.|Platform|
 Densetsu no Sutafī|2002|Nintendo|Tose Co.|Platform|
 Derby Stallion Advance (Japan)|2002|Enterbrain|ParityBit|Sports with Animals|1
-Desert Strike Advance (USA)|2002|Electronic Arts|EA ???|Shooter|1
+Desert Strike Advance (USA)|2002|Electronic Arts|EA|Shooter|1
 Desert Strike: Return to the Gulf||Electronic Arts|Electronic Arts|Shooter|
 Desert Strike||Electronic Arts|Electronic Arts|Shooter|
 Detective Conan: The Dawn Monument|2005|Banpresto|Bandai Namco Forge Digitals|Adventure|
@@ -1275,7 +1275,7 @@ Disney's Lilo & Stitch 2|2004|Disney Interactive Studios|Climax Studios|Puzzle|
 Disney's Lilo & Stitch|2002|Disney Interactive Studios|Backbone Entertainment|Platform|
 Disney's Magical Quest||Capcom|Capcom|Platform|
 Disney's Meet the Robinsons|2007|Disney Interactive Studios|Climax Studios|Adventure|
-Disney's Party (USA, Europe) (En,Fr,De,Es,It)||Disney Interactive|EA ???|Board|4
+Disney's Party (USA, Europe) (En,Fr,De,Es,It)||Disney Interactive|EA|Board|4
 Disney's Party|2002||||
 Disney's Tarzan: Return to the Jungle|2002|Activision|Backbone Entertainment|Platform|
 Disney's That's SO Raven 2: Supernatural Style|2005|Disney Interactive Studios|Behaviour Interactive||
@@ -1296,8 +1296,8 @@ Dogz 2 (Europe) (En,Fr,De,It)||Ubisoft|M2TO|Action|2
 Dogz 2 (Europe)||Ubisoft|M2TO|Action|2
 Dogz 2 (USA) (Rev 1)|2007|Ubisoft|M2TO|Action|2
 Dogz 2 (USA)|2007|Ubisoft|M2TO|Action|2
-Dogz: Fashion (Europe)|||Ubisoft ???||
-Dogz: Fashion (USA)|||Ubisoft ???||
+Dogz: Fashion (Europe)|||Ubisoft||
+Dogz: Fashion (USA)|||Ubisoft||
 Dokapon - Monster Hunter (USA)||AIA||Role-playing (RPG)|2
 Dokapon - Monster Hunter! (Europe) (En,Fr,De)||AIA||Role-playing (RPG)|2
 Dokapon Q - Monster Hunter! (Japan)|2001|AIA||Role-playing (RPG)|2
@@ -1314,9 +1314,9 @@ Dokodemo Taikyoku: Yakuman Advance (Japan) (Rev 1)|||NDcube||
 Dokodemo Taikyoku: Yakuman Advance (Japan)|||NDcube||
 Domo-kun no Fushigi Television (Japan)|2002|Nintendo|Suzak|Role-playing (RPG)|1
 Domo-kun no Fushigi Terebi|2002|Nintendo|Suzak Inc.||
-Donald Duck Advance (Europe) (En,Fr,De,Es,It)||Ubisoft|Ubisoft ???|Platform|1
-Donald Duck Advance (Japan)|2001|Ubisoft|Ubisoft ???|Platform|1
-Donald Duck Advance (USA)||Ubisoft|Ubisoft ???|Platform|1
+Donald Duck Advance (Europe) (En,Fr,De,Es,It)||Ubisoft|Ubisoft|Platform|1
+Donald Duck Advance (Japan)|2001|Ubisoft|Ubisoft|Platform|1
+Donald Duck Advance (USA)||Ubisoft|Ubisoft|Platform|1
 Donald Duck: Goin' Quackers||Ubisoft|Ubisoft Montreal|Platform|
 Donald Duck: Qu@ck Att@ck?*!||Ubisoft|Ubisoft Montreal|Platform|
 Donald Duck: Quack Attack||Ubisoft|Ubisoft Montreal|Platform|
@@ -1652,11 +1652,11 @@ FIFA Football 2003|2002|EA Sports|EA Vancouver|Sports|
 FIFA Football 2004|2003|EA Sports|EA Vancouver|Sports|
 FIFA Football 2005|2004|EA Sports|EA Vancouver|Sports|
 FIFA Football||Electronic Arts|EA Sports|Sports|
-FIFA Soccer 06 (USA, Europe) (En,Fr,De,Es,It,Nl)||EA Sports|EA ???|Sports|2
-FIFA Soccer 07 (USA, Europe) (En,Fr,De,Es)||EA Sports|EA ???|Sports|2
-FIFA Soccer 2003 (USA, Europe) (En,Fr,De,Es,It)||EA Sports|EA ???|Sports|2
-FIFA Soccer 2004 (USA, Europe) (En,Fr,De,Es,It)||EA Sports|EA ???|Sports|2
-FIFA Soccer 2005 (USA, Europe) (En,Fr,De,Es,It,Nl)||EA Sports|EA ???|Sports|2
+FIFA Soccer 06 (USA, Europe) (En,Fr,De,Es,It,Nl)||EA Sports|EA|Sports|2
+FIFA Soccer 07 (USA, Europe) (En,Fr,De,Es)||EA Sports|EA|Sports|2
+FIFA Soccer 2003 (USA, Europe) (En,Fr,De,Es,It)||EA Sports|EA|Sports|2
+FIFA Soccer 2004 (USA, Europe) (En,Fr,De,Es,It)||EA Sports|EA|Sports|2
+FIFA Soccer 2005 (USA, Europe) (En,Fr,De,Es,It,Nl)||EA Sports|EA|Sports|2
 FIFA Soccer|2004|EA Sports|EA Vancouver|Sports|
 FIFA World Cup: Germany 2006|2006|EA Sports|EA Vancouver|Sports|
 FIFA||Electronic Arts|EA Sports|Sports|
@@ -1910,20 +1910,20 @@ Frogger - Kodaibunmei no Nazo (Japan)|2005|Konami||Platform|1
 Frogger - Mahou no Kuni no Daibouken (Japan)|2003|Konami||Platform|4
 Frogger Advance - The Great Quest (Europe) (En,Fr,De,Es,It)||Konami||Puzzle|1
 Frogger Advance - The Great Quest (USA)|2002|Konami||Puzzle|1
-Frogger Advance: The Great Quest (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Frogger Advance: The Great Quest (USA)|||Konami Computer Entertainment ???||
+Frogger Advance: The Great Quest (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
+Frogger Advance: The Great Quest (USA)|||Konami Computer Entertainment||
 Frogger's Adventures - Temple of the Frog (Europe) (En,Fr,De,Es,It)||Konami||Racing|1
 Frogger's Adventures - Temple of the Frog (USA) (En,Fr,De,Es,It)|2001|Konami||Racing|1
 Frogger's Adventures 2 - The Lost Wand (Europe) (En,Fr,De,Es,It)||Konami||Platform|4
 Frogger's Adventures 2 - The Lost Wand (USA) (En,Es)|2002|Konami||Platform|4
-Frogger's Adventures 2: The Lost Wand (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Frogger's Adventures 2: The Lost Wand (USA) (En,Es)|||Konami Computer Entertainment ???||
-Frogger's Adventures: Temple of the Frog (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Frogger's Adventures: Temple of the Frog (USA) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
+Frogger's Adventures 2: The Lost Wand (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
+Frogger's Adventures 2: The Lost Wand (USA) (En,Es)|||Konami Computer Entertainment||
+Frogger's Adventures: Temple of the Frog (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
+Frogger's Adventures: Temple of the Frog (USA) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
 Frogger's Journey - The Forgotten Relic (USA)|2003|Konami||Platform|1
-Frogger's Journey: The Forgotten Relic (USA)|||Konami Computer Entertainment ???||
-Frogger: Kodaibunmei no Nazo (Japan)|||Konami Computer Entertainment ???||
-Frogger: Mahou no Kuni no Daibouken (Japan)|||Konami Computer Entertainment ???||
+Frogger's Journey: The Forgotten Relic (USA)|||Konami Computer Entertainment||
+Frogger: Kodaibunmei no Nazo (Japan)|||Konami Computer Entertainment||
+Frogger: Mahou no Kuni no Daibouken (Japan)|||Konami Computer Entertainment||
 Frogger|2003|Konami|Konami|Adventure|
 From TV Animation One Piece - Mezase! King of Berry (Japan) (Beta)|2003|Banpresto|||4
 From TV Animation One Piece - Mezase! King of Berry (Japan)|2003|Banpresto|||4
@@ -2020,7 +2020,7 @@ Gauntlet - Dark Legacy (USA)|2002|Midway|||4
 Gauntlet Dark Legacy||||Role-playing|
 Gauntlet: Dark Legacy (USA)|||Pocket Studios||
 Gegege no Kitarou - Kikiippatsu! Youkai Rettou (Japan)|2003|Konami||Role-playing (RPG)|1
-Gegege no Kitarou: Kikiippatsu! Youkai Rettou (Japan)|||Konami Computer Entertainment ???||
+Gegege no Kitarou: Kikiippatsu! Youkai Rettou (Japan)|||Konami Computer Entertainment||
 Gekido Advance - Kintaro's Revenge (Europe) (En,Fr,De,Es,It)|2002|Zoo Digital Publishing||Beat'em Up|1
 Gekido Advance - Kintaro's Revenge (USA)|2003|Zoo Digital Publishing||Beat'em Up|1
 Gekido Advance: Kintaro's Revenge (Europe) (En,Fr,De,Es,It)|||NAPS Team||
@@ -2062,7 +2062,7 @@ Godzilla - Domination! (USA)|2002|Atari SA||Fighting|1
 Godzilla: Domination! (Europe) (En,Fr,De,Es,It)|||WayForward Technologies||
 Godzilla: Domination! (USA)|||WayForward Technologies||
 Goemon - New Age Shutsudou! (Japan)|2002|Konami|||1
-Goemon: New Age Shutsudou! (Japan)|||Konami Computer Entertainment ???||
+Goemon: New Age Shutsudou! (Japan)|||Konami Computer Entertainment||
 Gojira - Kaijuu Dairantou Advance (Japan)|2003|Atari SA||Fighting|1
 Gojira: Kaijuu Dairantou Advance (Japan)|||WayForward Technologies||
 Golden Nugget Casino (USA, Europe)||Majesco|Pipe Dream Interactive|Shooter|1
@@ -2108,7 +2108,7 @@ Gremlins: Stripe vs Gizmo (USA)|||Magic Pockets||
 Grim Adventures of Billy & Mandy, The (USA)|2006|Midway|Full Fat|Beat'em Up|1
 Groove Adventure Rave - Hikari to Yami no Daikessen (Japan)|2002|Konami|||
 Groove Adventure Rave - Hikari to Yami no Daikessen 2 (Japan)|2002|Konami||Fighting|4
-Groove Adventure Rave: Hikari to Yami no Daikessen 2 (Japan)|||Konami Computer Entertainment ???||
+Groove Adventure Rave: Hikari to Yami no Daikessen 2 (Japan)|||Konami Computer Entertainment||
 Gryzor||Konami|Konami|Shooter|
 Guardian Heroes 2|2004|Ubisoft|Treasure|Beat'em up|
 Guilty Gear X - Advance Edition (Europe)||Sammy Studios||Fighting|2
@@ -2186,11 +2186,11 @@ Harobots: Robo Hero Battling!! (Japan)|||Sunrise Interactive||
 Harry Potter & the Prisoner of Azkaban|2004|Electronic Arts|KnowWonder|Adventure|
 Harry Potter - Quidditch World Cup (Japan)|2003|EA Games||Sports|2
 Harry Potter - Quidditch World Cup (USA, Europe) (En,Fr,De,Es,It,Nl,Da)|2003|EA Games||Sports|2
-Harry Potter Collection (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da)|2007|Electronic Arts|EA ???|Compilation|1
+Harry Potter Collection (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da)|2007|Electronic Arts|EA|Compilation|1
 Harry Potter and the Chamber of Secrets (USA, Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da)|2002|EA Games||Platform|1
 Harry Potter and the Chamber of Secrets|||Eurocom||
 Harry Potter and the Goblet of Fire (USA, Europe) (En,Fr,De,Es,It,Nl,Da)|2005|EA Games|Magic Pockets|Adventure|2
-Harry Potter and the Order of the Phoenix (USA, Europe) (En,Fr,De,Es,It,Nl,Da)|2007|EA Games|EA ???|Adventure|1
+Harry Potter and the Order of the Phoenix (USA, Europe) (En,Fr,De,Es,It,Nl,Da)|2007|EA Games|EA|Adventure|1
 Harry Potter and the Philosopher's Stone|2001|Electronic Arts|||
 Harry Potter and the Prisoner of Azkaban (USA, Europe) (En,Fr,De,Es,It,Nl,Da)|2004|EA Games|Griptonite Games|Adventure|1
 Harry Potter and the Sorcerer's Stone (USA, Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da)|2001|EA Games|Griptonite Games|Adventure|1
@@ -2331,8 +2331,8 @@ Hugo: The Evil Mirror (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da,Fi,Pl)|||ITE Media
 Hugo: The Evil Mirror (USA) (En,Fr,Es)|||ITE Media||
 Hunter X Hunter - Minna Tomodachi Daisakusen!! (Japan) (Rev 1)|2003|Konami||Role-playing (RPG)|1
 Hunter X Hunter - Minna Tomodachi Daisakusen!! (Japan)|2003|Konami||Role-playing (RPG)|1
-Hunter X Hunter: Minna Tomodachi Daisakusen!! (Japan) (Rev 1)|||Konami Computer Entertainment ???||
-Hunter X Hunter: Minna Tomodachi Daisakusen!! (Japan)|||Konami Computer Entertainment ???||
+Hunter X Hunter: Minna Tomodachi Daisakusen!! (Japan) (Rev 1)|||Konami Computer Entertainment||
+Hunter X Hunter: Minna Tomodachi Daisakusen!! (Japan)|||Konami Computer Entertainment||
 Huo-Wen Zhanji - Fengyin Zhi Jian (China) (Proto)||Nintendo||Strategy|1
 Huo-Wen Zhanji: Fengyin Zhi Jian (China) (Proto)|||Intelligent Systems||
 Hyper Sports 2002 Winter (Japan)|2002|Konami|Konami Computer Entertainment Osaka|Sports|1
@@ -2380,8 +2380,8 @@ Inspector Gadget: Advance Mission (Europe) (En,Fr,De,Es,It,Nl)|||Magic Pockets||
 Inspector Gadget: Advance Mission (USA)|||Magic Pockets||
 International Karate +||System 3|System 3|Fighting|
 International Karate Advanced (Europe)|2001|Studio 3|Studio 3|Action|2
-International Superstar Soccer (Europe)||Konami|Konami Computer Entertainment ???|Sports|2
-International Superstar Soccer Advance (Europe)|2001|Konami|Konami Computer Entertainment ???|Sports|2
+International Superstar Soccer (Europe)||Konami|Konami Computer Entertainment|Sports|2
+International Superstar Soccer Advance (Europe)|2001|Konami|Konami Computer Entertainment|Sports|2
 Intersect|2009|Nintendo|Q-Games|Puzzle|
 Inukko Club (Japan)|2002|Jorudan|Jorudan|Adventure|1
 Inuyasha - Naraku no Wana! Mayoi no Mori no Shoutaijou (Japan)|2003|Takara||Board|1
@@ -2399,7 +2399,7 @@ Iron Kid (Korea)|2007|Daiwon C&A|Daiwon C&A|Platform|
 Island Xtreme Stunts (USA, Europe) (En,Fr,De,Es,It,Nl,Sv,Da)||Electronic Arts|Silicon Dreams Studio|Action|2
 Island Xtreme Stunts|2002||||
 Isseki Hatchou - Kore 1ppon de 8shurui! (Japan)|2002|Konami||Board|4
-Isseki Hatchou: Kore 1ppon de 8shurui! (Japan)|||Konami Computer Entertainment ???||
+Isseki Hatchou: Kore 1ppon de 8shurui! (Japan)|||Konami Computer Entertainment||
 It's Mr. Pants (USA, Europe)||THQ|Rare|Puzzle|1
 It's Mr. Pants|2004||||
 J.League Pocket (Japan) (Rev 1)|2001|Konami|Konami Computer Entertainment Osaka|Sports|2
@@ -2435,8 +2435,8 @@ Jet Grind Radio Advance|2003|Sega|Blizzard Albany|Action|
 Jet Set Radio (Europe)||SEGA|Vicarious Visions|Sports|4
 Jet Set Radio Advance|2003|Sega|Blizzard Albany|Action|
 Jet Set Radio|2003||||
-Jikkyou World Soccer Pocket (Japan)|2001|Konami|Konami Computer Entertainment ???|Sports|2
-Jikkyou World Soccer Pocket 2 (Japan)|2002|Konami|Konami Computer Entertainment ???|Sports|2
+Jikkyou World Soccer Pocket (Japan)|2001|Konami|Konami Computer Entertainment|Sports|2
+Jikkyou World Soccer Pocket 2 (Japan)|2002|Konami|Konami Computer Entertainment|Sports|2
 Jim Henson's Muppets: On With The Show!|2003|Take-Two Licensing|||
 Jimmy Neutron - Boy Genius (Europe) (En,Fr,De,Es)||THQ||Platform|4
 Jimmy Neutron - Boy Genius (USA)|2001|THQ||Platform|4
@@ -2464,15 +2464,15 @@ Jurassic Park III - Park Builder (USA)|2001|Konami||Simulation|2
 Jurassic Park III - The DNA Factor (Europe) (En,Fr,De,Es,It)|2001|Konami||Platform|1
 Jurassic Park III - The DNA Factor (USA)|2001|Konami||Platform|1
 Jurassic Park III - Ushinawareta Idenshi (Japan)|2001|Konami||Platform|1
-Jurassic Park III: Advanced Action (Japan)|||Konami Computer Entertainment ???||
-Jurassic Park III: Dino Attack (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Jurassic Park III: Island Attack (USA)|||Konami Computer Entertainment ???||
-Jurassic Park III: Kyouryuu ni Ainiikou! (Japan)|||Konami Computer Entertainment ???||
-Jurassic Park III: Park Builder (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Jurassic Park III: Park Builder (USA)|||Konami Computer Entertainment ???||
-Jurassic Park III: The DNA Factor (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Jurassic Park III: The DNA Factor (USA)|||Konami Computer Entertainment ???||
-Jurassic Park III: Ushinawareta Idenshi (Japan)|||Konami Computer Entertainment ???||
+Jurassic Park III: Advanced Action (Japan)|||Konami Computer Entertainment||
+Jurassic Park III: Dino Attack (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
+Jurassic Park III: Island Attack (USA)|||Konami Computer Entertainment||
+Jurassic Park III: Kyouryuu ni Ainiikou! (Japan)|||Konami Computer Entertainment||
+Jurassic Park III: Park Builder (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
+Jurassic Park III: Park Builder (USA)|||Konami Computer Entertainment||
+Jurassic Park III: The DNA Factor (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
+Jurassic Park III: The DNA Factor (USA)|||Konami Computer Entertainment||
+Jurassic Park III: Ushinawareta Idenshi (Japan)|||Konami Computer Entertainment||
 Jurassic Park Institute Tour - Dinosaur Rescue (Japan)|2003|Rocket Company||Action|1
 Jurassic Park Institute Tour: Dinosaur Rescue (Japan)|||KAZe||
 Justice League - Chronicles (USA)|2003|Midway||Beat'em Up|2
@@ -2578,8 +2578,8 @@ Kim Possible 3: Team Possible (USA) (En,Fr)|||Artificial Mind & Movement||
 Kim Possible: Revenge of Monkey Fist (USA)|||Digital Eclipse||
 King Kong - The Official Game of the Movie (Europe) (En,Fr,De,Es,It,Nl)||Ubisoft||Action|1
 King Kong - The Official Game of the Movie (Europe) (En,Sv,No,Da,Fi)||Ubisoft||Action|1
-King Kong: The Official Game of the Movie (Europe) (En,Fr,De,Es,It,Nl)|||Ubisoft ???||
-King Kong: The Official Game of the Movie (Europe) (En,Sv,No,Da,Fi)|||Ubisoft ???||
+King Kong: The Official Game of the Movie (Europe) (En,Fr,De,Es,It,Nl)|||Ubisoft||
+King Kong: The Official Game of the Movie (Europe) (En,Sv,No,Da,Fi)|||Ubisoft||
 King of Fighters EX 2, The - Howling Blood (Europe)||Acclaim||Fighting|2
 King of Fighters EX 2, The - Howling Blood (Japan) (Rev 1)|2003|Acclaim||Fighting|2
 King of Fighters EX 2, The - Howling Blood (USA) (Beta) (2003-04-03)|2003|Acclaim||Fighting|2
@@ -2655,18 +2655,18 @@ Koinu to Issho - Aijou Monogatari (Japan)|2003|Culture Brain||Adventure|1
 Koinu to Issho 2 (Japan)|2004|Culture Brain||Strategy|1
 Koinu to Issho: Aijou Monogatari (Japan)|||Culture Brain||
 Koinu-chan no Hajimete no Osanpo - Koinu no Kokoro Ikusei Game (Japan)|2003|TDK Mediactive||Simulation|1
-Konami Arcade Game Collection (Japan)|2002|Konami|Konami Computer Entertainment ???|Compilation|2
+Konami Arcade Game Collection (Japan)|2002|Konami|Konami Computer Entertainment|Compilation|2
 Konami Collector's Series - Arcade Advanced (USA)|2002|Konami||Compilation|2
 Konami Collector's Series - Arcade Classics (Europe) (En,Fr,De,Es,It)|2002|Konami||Compilation|2
-Konami Collector's Series: Arcade Advanced (USA)|||Konami Computer Entertainment ???||
-Konami Collector's Series: Arcade Classics (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Konami Krazy Racers (Europe) (Virtual Console)||Konami|Konami Computer Entertainment ???|Racing|2
-Konami Krazy Racers (Europe)||Konami|Konami Computer Entertainment ???|Racing|2
-Konami Krazy Racers (USA) (Beta)|2001|Konami|Konami Computer Entertainment ???|Racing|2
-Konami Krazy Racers (USA) (Virtual Console)|2001|Konami|Konami Computer Entertainment ???|Racing|2
-Konami Krazy Racers (USA)|2001|Konami|Konami Computer Entertainment ???|Racing|2
-Konami Wai Wai Racing Advance (Japan) (Virtual Console)|2001|Konami|Konami Computer Entertainment ???|Racing|2
-Konami Wai Wai Racing Advance (Japan)|2001|Konami|Konami Computer Entertainment ???|Racing|2
+Konami Collector's Series: Arcade Advanced (USA)|||Konami Computer Entertainment||
+Konami Collector's Series: Arcade Classics (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
+Konami Krazy Racers (Europe) (Virtual Console)||Konami|Konami Computer Entertainment|Racing|2
+Konami Krazy Racers (Europe)||Konami|Konami Computer Entertainment|Racing|2
+Konami Krazy Racers (USA) (Beta)|2001|Konami|Konami Computer Entertainment|Racing|2
+Konami Krazy Racers (USA) (Virtual Console)|2001|Konami|Konami Computer Entertainment|Racing|2
+Konami Krazy Racers (USA)|2001|Konami|Konami Computer Entertainment|Racing|2
+Konami Wai Wai Racing Advance (Japan) (Virtual Console)|2001|Konami|Konami Computer Entertainment|Racing|2
+Konami Wai Wai Racing Advance (Japan)|2001|Konami|Konami Computer Entertainment|Racing|2
 Konchuu Monster - Battle Master (Japan)|2005|Culture Brain|||1
 Konchuu Monster - Battle Stadium (Japan)|2005|Culture Brain|||1
 Konchuu Monster: Battle Master (Japan)|||Culture Brain||
@@ -2680,7 +2680,7 @@ Kong - The Animated Series (Europe) (En,Fr,De,Es,It,Nl)||Bam Entertainment||Plat
 Kong - The Animated Series (USA) (En,Fr,De,Es,It,Nl)|2002|Bam Entertainment||Platform|1
 Kong: King of Atlantis (Europe)|||Skyworks Technologies||
 Kong: King of Atlantis (USA)|||Skyworks Technologies||
-Kong: The 8th Wonder of the World (USA) (En,Fr,Es)|||Ubisoft ???||
+Kong: The 8th Wonder of the World (USA) (En,Fr,Es)|||Ubisoft||
 Kong: The Animated Series (Europe) (En,Fr,De,Es,It,Nl)|||Planet Interactive||
 Kong: The Animated Series (USA) (En,Fr,De,Es,It,Nl)|||Planet Interactive||
 Konjiki no Gashbell!! - Makai no Bookmark (Japan)|2004|Banpresto||Role-playing (RPG)|2
@@ -2744,9 +2744,9 @@ Lara Croft Tomb Raider - The Prophecy (Japan)||Ubisoft||Action|1
 Lara Croft Tomb Raider - The Prophecy (USA) (En,Fr,De,Es,It)|2002|Ubisoft||Action|1
 Lara Croft Tomb Raider: Legend (Europe) (En,Fr,De,Es,It)|||Human Soft||
 Lara Croft Tomb Raider: Legend (USA) (En,Fr,De,Es,It)|||Human Soft||
-Lara Croft Tomb Raider: The Prophecy (Europe) (En,Fr,De,Es,It)|||Ubisoft ???||
-Lara Croft Tomb Raider: The Prophecy (Japan)|||Ubisoft ???||
-Lara Croft Tomb Raider: The Prophecy (USA) (En,Fr,De,Es,It)|||Ubisoft ???||
+Lara Croft Tomb Raider: The Prophecy (Europe) (En,Fr,De,Es,It)|||Ubisoft||
+Lara Croft Tomb Raider: The Prophecy (Japan)|||Ubisoft||
+Lara Croft Tomb Raider: The Prophecy (USA) (En,Fr,De,Es,It)|||Ubisoft||
 Lea - Passion Veterinaire (France) (En,Fr)|2006|Ubisoft||Various|1
 Lea: Passion Veterinaire (France) (En,Fr)|||Independent Arts||
 LeafGreen Version|2004|Nintendo|Game Freak|Role-playing|
@@ -2956,7 +2956,7 @@ Maliou Yu Luyiji RPG (China) (Proto)||Nintendo|AlphaDream|Role-playing (RPG)|4
 Mana|||Square Enix|Role-playing|
 Manga-ka Debut Monogatari - Akogare! Manga Ka Ikusei Game! (Japan) (Rev 1)|2002|TDK Core||Strategy|1
 Manga-ka Debut Monogatari - Akogare! Manga Ka Ikusei Game! (Japan)|2002|TDK Core||Strategy|1
-Maniac Racers Advance (Europe) (En,Fr,De,Es,It)||Konami|Konami Computer Entertainment ???|Racing|4
+Maniac Racers Advance (Europe) (En,Fr,De,Es,It)||Konami|Konami Computer Entertainment|Racing|4
 Manic Miner (Europe) (Beta)||Jester Interactive|Jester Interactive|Action|1
 Manic Miner (Europe) (En,Fr,De,Es,It)|2002|Jester Interactive|Jester Interactive|Action|1
 Mappy||Namco|Namco|Platform|
@@ -3350,7 +3350,7 @@ Mini Moni. - Mika no Happy Morning Chatty (Japan)|2002|Shogakukan||Adventure|1
 Mini Moni. - Onegai Ohoshi-sama! (Japan)|2002|Konami||Strategy|2
 Minish Cap|2004|Nintendo|Capcom|Role-playing|
 Minna de Puyo Puyo (Japan) (En,Ja)|2001|SEGA|Sonic Team|Puzzle|4
-Minna no Ouji-sama (Japan)|2003|Konami|Konami Computer Entertainment ???|Board|1
+Minna no Ouji-sama (Japan)|2003|Konami|Konami Computer Entertainment|Board|1
 Minna no Shiiku Series - Boku no Kabuto, Kuwagata (Japan)|2003|MTO||Adventure|1
 Minna no Shiiku Series 1 - Boku no Kabutomushi (Japan)|2001|MTO||Adventure|1
 Minna no Shiiku Series 2 - Boku no Kuwagata (Japan)|2001|MTO||Adventure|1
@@ -3406,8 +3406,8 @@ Monster Farm Advance (Japan)|2002|Tecmo|Tecmo|Simulation|4
 Monster Farm Advance 2 (Japan)|2002|Tecmo|Tecmo|Simulation|4
 Monster Force (Europe) (En,Fr,De,Es,It)||Universal Interactive|Digital Eclipse|Shooter|2
 Monster Force (USA)|2002|Universal Interactive|Digital Eclipse|Shooter|2
-Monster Gate (Japan) (Rev 1)|2002|Konami|Konami Computer Entertainment ???|Role-playing (RPG)|
-Monster Gate (Japan)|2002|Konami|Konami Computer Entertainment ???|Role-playing (RPG)|
+Monster Gate (Japan) (Rev 1)|2002|Konami|Konami Computer Entertainment|Role-playing (RPG)|
+Monster Gate (Japan)|2002|Konami|Konami Computer Entertainment|Role-playing (RPG)|
 Monster Gate - Ooinaru Dungeon - Fuuin no Orb (Japan)|2003|Konami||Role-playing (RPG)|1
 Monster Gate: Ooinaru Dungeon: Fuuin no Orb (Japan)|||KCE Studios||
 Monster Guardians (Japan)|2001|Konami|Mobile21|Role-playing (RPG)|1
@@ -3470,8 +3470,8 @@ MotoGP (Japan) (En)|2002|THQ|Visual Impact|Sports|4
 MotoGP (USA) (En,Fr,De,Es,It)|2002|THQ|Visual Impact|Sports|4
 MotoGP: Ultimate Racing Technology|2002|||Racing|
 Motocross Challenge (USA) (Proto)||DHG games|DHG games|Racing|1
-Motocross Maniacs Advance (Japan)|2002|Konami|Konami Computer Entertainment ???|Racing|4
-Motocross Maniacs Advance (USA) (En,Es)|2002|Konami|Konami Computer Entertainment ???|Racing|4
+Motocross Maniacs Advance (Japan)|2002|Konami|Konami Computer Entertainment|Racing|4
+Motocross Maniacs Advance (USA) (En,Es)|2002|Konami|Konami Computer Entertainment|Racing|4
 Motoracer Advance (Europe) (En,Fr,De,Es,It)||Ubisoft|Adeline Software|Racing|4
 Motoracer Advance (USA) (En,Fr,De,Es,It)|2002|Ubisoft|Adeline Software|Racing|4
 Mr Nutz (Europe) (En,Fr,De,Es,It)||Infogrames|Dreamon|Platform|2
@@ -3497,8 +3497,8 @@ Ms. Pac-Man: Maze Madness (USA)|||Full Fat||
 Mucha Lucha! - Mascaritas of the Lost Code (USA) (En,Fr,Es)|2003|Ubisoft||Beat'em Up|1
 Mucha Lucha! Mascaritas of the Lost Code (USA) (En,Fr,Es)|||Digital Eclipse||
 Mugenborg (Japan)|2003|Konami|Konami Computer Entertainment Tokyo||2
-Mummy, The (Europe) (En,Fr,De,Es,It)|2002|Ubisoft|Ubisoft ???|Action|1
-Mummy, The (USA) (En,Fr,De,Es,It)|2002|Ubisoft|Ubisoft ???|Action|1
+Mummy, The (Europe) (En,Fr,De,Es,It)|2002|Ubisoft|Ubisoft|Action|1
+Mummy, The (USA) (En,Fr,De,Es,It)|2002|Ubisoft|Ubisoft|Action|1
 Muppet Pinball Mayhem (Europe)|2002|Ubisoft|Digital Eclipse|Pinball|1
 Muppet Pinball Mayhem (USA)|2002|Ubisoft|Digital Eclipse|Pinball|1
 Muppets, The - On with the Show! (USA, Europe) (En,Fr,De,Es,It,Nl)||TDK||Casual Game|1
@@ -3519,7 +3519,7 @@ NBA Jam 2002 (USA, Europe)||Acclaim|Digital Creations|Sports|1
 NBA Jam 2002|2002||||
 NBA Live||Electronic Arts|EA Vancouver|Sports|
 NES Classics - Castlevania (Europe)|2005|Nintendo||Action|1
-NES Classics: Castlevania (Europe)|||Konami Computer Entertainment ???||
+NES Classics: Castlevania (Europe)|||Konami Computer Entertainment||
 NES Classics|2004|Nintendo|||
 NFL Blitz 2002 (USA)|2001|Midway|OutLook Entertainment|Sports|1
 NFL Blitz 2003 (USA)|2002|Midway|OutLook Entertainment|Sports|1
@@ -3590,7 +3590,7 @@ Need for Speed - Underground (USA, Europe) (En,Fr,De,It)||EA Games||Racing|4
 Need for Speed - Underground 2 (USA, Europe) (En,Fr,De,It)||EA Games||Racing|2
 Need for Speed: Carbon: Own the City (USA, Europe) (En,Fr,De,Es,It)|||EA Canada||
 Need for Speed: Carbon|2006|Electronic Arts|EA Vancouver|Racing|
-Need for Speed: Most Wanted (USA, Europe) (En,Fr,De,It)|||EA ???||
+Need for Speed: Most Wanted (USA, Europe) (En,Fr,De,It)|||EA||
 Need for Speed: Most Wanted 2005|2005|Electronic Arts|EA Jawbreaker|Racing|
 Need for Speed: Most Wanted 5-1-0|2005|Electronic Arts|EA Jawbreaker|Racing|
 Need for Speed: Most Wanted|2005||||
@@ -3675,9 +3675,9 @@ Onimusha Tactics (USA)|2003|Capcom|Capcom|Strategy|1
 Onimusha|2001|Electronic Arts|Capcom|Adventure|
 Onmyou Taisenki - Zeroshiki (Japan)|2004|Bandai||Role-playing (RPG)|1
 Onmyou Taisenki: Zeroshiki (Japan)|||Kamui||
-Open Season (Europe) (En,Fr,De,Es,It,Sv,No,Da,Fi)||Ubisoft|Ubisoft ???|Platform|1
+Open Season (Europe) (En,Fr,De,Es,It,Sv,No,Da,Fi)||Ubisoft|Ubisoft|Platform|1
 Open Season (Europe) (En,Fr,Es,Nl)||Ubisoft|Ubisoft Montreal|Platform|1
-Open Season (USA) (En,Fr,Es)|2006|Ubisoft|Ubisoft ???|Platform|1
+Open Season (USA) (En,Fr,Es)|2006|Ubisoft|Ubisoft|Platform|1
 Operation Armored Liberty (USA)|2003|Majesco||Simulation|1
 Orbient|2006|Nintendo|skip Ltd.|Puzzle|
 Orbital|2006|Nintendo|skip Ltd.|Puzzle|
@@ -3688,7 +3688,7 @@ Oshare Princess (Japan)|2002|Culture Brain||Action|1
 Oshare Princess 2 + Doubutsu Kyaranabi Uranai (Japan)|2002|Culture Brain||Compilation|4
 Oshare Princess 3 (Japan)|2003|Culture Brain||Adventure|4
 Oshare Princess 5 (Japan)|2005|Culture Brain|Culture Brain|Adventure|2
-Oshare Wanko (Japan)||Ubisoft|Ubisoft ???|Simulation|1
+Oshare Wanko (Japan)||Ubisoft|Ubisoft|Simulation|1
 Ottifanten Pinball (Germany)||||Pinball|
 Ougon no Taiyou - Hirakareshi Fuuin (Japan)|2001|Nintendo||Role-playing (RPG)|2
 Ougon no Taiyou - Ushinawareshi Toki (Japan) (Virtual Console)|2002|Nintendo||Role-playing (RPG)|2
@@ -4131,26 +4131,26 @@ Ratatouille (Europe) (Fr,De,Nl)|2007|THQ|Helixe|Platform|1
 Ratatouille (Greece) (En)||THQ|Helixe|Platform|1
 Ratatouille (USA)|2007|THQ|Helixe|Platform|1
 Rave Master - Special Attack Force! (USA)|2005|Konami||Fighting|4
-Rave Master: Special Attack Force! (USA)|||Konami Computer Entertainment ???||
+Rave Master: Special Attack Force! (USA)|||Konami Computer Entertainment||
 Rayman - 10th Anniversary (Europe) (En,Fr,De,Es,It,Nl,Sv,No,Da,Fi)||Ubisoft||Compilation|1
 Rayman - 10th Anniversary (USA) (En,Fr,De,Es,It)|2006|Ubisoft||Compilation|1
 Rayman - Hoodlum's Revenge (USA) (En,Fr,Es)|2003|Ubisoft||Platform|2
 Rayman - Hoodlums' Revenge (Europe) (En,Fr,De,Es,It,Nl)|2005|Ubisoft||Platform|2
 Rayman - Raving Rabbids (Europe) (En,Fr,De,Es,It,Nl)||Ubisoft||Platform|1
 Rayman - Raving Rabbids (USA) (En,Fr,Es)|2006|Ubisoft||Platform|1
-Rayman 3 (Europe) (En,Fr,De,Es,It,Nl,Sv,No,Da,Fi) (Beta)||Ubisoft|Ubisoft ???|Platform|4
-Rayman 3 (Europe) (En,Fr,De,Es,It,Nl,Sv,No,Da,Fi)||Ubisoft|Ubisoft ???|Platform|4
-Rayman 3 (USA) (Beta)|2003|Ubisoft|Ubisoft ???|Platform|4
-Rayman 3 (USA) (En,Fr,Es)|2003|Ubisoft|Ubisoft ???|Platform|4
+Rayman 3 (Europe) (En,Fr,De,Es,It,Nl,Sv,No,Da,Fi) (Beta)||Ubisoft|Ubisoft|Platform|4
+Rayman 3 (Europe) (En,Fr,De,Es,It,Nl,Sv,No,Da,Fi)||Ubisoft|Ubisoft|Platform|4
+Rayman 3 (USA) (Beta)|2003|Ubisoft|Ubisoft|Platform|4
+Rayman 3 (USA) (En,Fr,Es)|2003|Ubisoft|Ubisoft|Platform|4
 Rayman Advance (Europe) (En,Fr,De,Es,It) (Beta)||Ubisoft|Digital Eclipse|Platform|1
 Rayman Advance (Europe) (En,Fr,De,Es,It)||Ubisoft|Digital Eclipse|Platform|1
 Rayman Advance (USA) (En,Fr,De,Es,It)|2001|Ubisoft|Digital Eclipse|Platform|1
 Rayman Classic||Ubisoft|Ubisoft Montpellier|Platform|
 Rayman Ultimate||Ubisoft|Ubisoft Montpellier|Platform|
-Rayman: 10th Anniversary (Europe) (En,Fr,De,Es,It,Nl,Sv,No,Da,Fi)|||Ubisoft ???||
-Rayman: 10th Anniversary (USA) (En,Fr,De,Es,It)|||Ubisoft ???||
-Rayman: Hoodlum's Revenge (USA) (En,Fr,Es)|||Ubisoft ???||
-Rayman: Hoodlums' Revenge (Europe) (En,Fr,De,Es,It,Nl)|||Ubisoft ???||
+Rayman: 10th Anniversary (Europe) (En,Fr,De,Es,It,Nl,Sv,No,Da,Fi)|||Ubisoft||
+Rayman: 10th Anniversary (USA) (En,Fr,De,Es,It)|||Ubisoft||
+Rayman: Hoodlum's Revenge (USA) (En,Fr,Es)|||Ubisoft||
+Rayman: Hoodlums' Revenge (Europe) (En,Fr,De,Es,It,Nl)|||Ubisoft||
 Rayman: Raving Rabbids (Europe) (En,Fr,De,Es,It,Nl)|||Visual Impact||
 Rayman: Raving Rabbids (USA) (En,Fr,Es)|||Visual Impact||
 Rayman||Ubisoft|Ubisoft Montpellier|Platform|
@@ -4174,7 +4174,7 @@ Rebelstar: Tactical Command (USA)|||Codo Games||
 Rebelstar|||Julian Gollop|Strategy|
 Recca no Honoo - The Game (Japan)|2001|Konami|||2
 Recca no Honoo: Flame of Recca - The Game||Konami|Konami|Fighting|
-Recca no Honoo: The Game (Japan)|||Konami Computer Entertainment ???||
+Recca no Honoo: The Game (Japan)|||Konami Computer Entertainment||
 Reign of Fire (Europe) (En,Fr,De,Es,It)||Bam Entertainment|Crawfish Interactive|Adventure|1
 Reign of Fire (USA) (En,Fr,De,Es,It)|2002|Bam Entertainment|Crawfish Interactive|Adventure|1
 Relaxuma na Mainichi (Japan)|2005|Imagineer|Imagineer||1
@@ -4343,8 +4343,8 @@ Sabre Wulf (Europe) (En,Fr,De)|2004|THQ|Rare|Platform|1
 Sabre Wulf (USA)|2004|THQ|Rare|Platform|1
 Sabrina the Teenage Witch - Potion Commotion (Europe) (En,Fr,De,Es,It,Nl)|2002|Ubisoft||Platform|1
 Sabrina the Teenage Witch - Potion Commotion (USA) (En,Fr,Es)|2002|Ubisoft||Platform|1
-Sabrina the Teenage Witch: Potion Commotion (Europe) (En,Fr,De,Es,It,Nl)|||Ubisoft ???||
-Sabrina the Teenage Witch: Potion Commotion (USA) (En,Fr,Es)|||Ubisoft ???||
+Sabrina the Teenage Witch: Potion Commotion (Europe) (En,Fr,De,Es,It,Nl)|||Ubisoft||
+Sabrina the Teenage Witch: Potion Commotion (USA) (En,Fr,Es)|||Ubisoft||
 Saibara Rieko no Dendou Mahjong (Japan)|2001|Media Rings|Warashi|Board|4
 Sakura Momoko no UkiUki Carnival (Japan)|2002|Nintendo|Indieszero||1
 Sakura Momoko no Ukiuki Carnival||||Adventure|
@@ -4826,14 +4826,14 @@ Star Wars - The New Droid Army (USA)|2002|THQ||Adventure|1
 Star Wars Trilogy - Apprentice of the Force (Europe) (En,Fr,De,Es,It,Nl)||Ubisoft||Platform|2
 Star Wars Trilogy - Apprentice of the Force (USA) (Beta)|2004|Ubisoft||Platform|2
 Star Wars Trilogy - Apprentice of the Force (USA) (En,Fr,Es)|2004|Ubisoft||Platform|2
-Star Wars Trilogy: Apprentice of the Force (Europe) (En,Fr,De,Es,It,Nl)|||Ubisoft ???||
-Star Wars Trilogy: Apprentice of the Force (USA) (Beta)|||Ubisoft ???||
-Star Wars Trilogy: Apprentice of the Force (USA) (En,Fr,Es)|||Ubisoft ???||
+Star Wars Trilogy: Apprentice of the Force (Europe) (En,Fr,De,Es,It,Nl)|||Ubisoft||
+Star Wars Trilogy: Apprentice of the Force (USA) (Beta)|||Ubisoft||
+Star Wars Trilogy: Apprentice of the Force (USA) (En,Fr,Es)|||Ubisoft||
 Star Wars: Episode II - Attack of the Clones (Europe) (En,Fr,De,Es,It)|||David A. Palmer Productions||
 Star Wars: Episode II - Attack of the Clones (USA)|||David A. Palmer Productions||
 Star Wars: Episode II – Attack of the Clones|2002|THQ|Lucasfilm Games|Action|
-Star Wars: Episode III - Revenge of the Sith (Europe) (En,Fr,De,Es,It,Nl)|||Ubisoft ???||
-Star Wars: Episode III - Revenge of the Sith (USA) (En,Fr,Es)|||Ubisoft ???||
+Star Wars: Episode III - Revenge of the Sith (Europe) (En,Fr,De,Es,It,Nl)|||Ubisoft||
+Star Wars: Episode III - Revenge of the Sith (USA) (En,Fr,Es)|||Ubisoft||
 Star Wars: Episode III – Revenge of the Sith|2005|Lucasfilm Games|The Collective|Adventure|
 Star Wars: Flight of the Falcon (Europe) (En,Fr,De)|||Pocket Studios||
 Star Wars: Flight of the Falcon (USA)|||Pocket Studios||
@@ -5054,14 +5054,14 @@ SuperSponge|2001|THQ|Climax Studios|Platform|
 Superman - Countdown to Apokolips (Europe) (En,Fr,De,Es,It)|2003|Atari SA||Fighting|1
 Superman - Countdown to Apokolips (USA)|2003|Atari SA||Fighting|1
 Superman Returns - Fortress of Solitude (USA, Europe) (En,Fr,De,Es,It)||EA Games||Puzzle|1
-Superman Returns: Fortress of Solitude (USA, Europe) (En,Fr,De,Es,It)|||EA ???||
+Superman Returns: Fortress of Solitude (USA, Europe) (En,Fr,De,Es,It)|||EA||
 Superman Returns: Fortress of Solitude|2006||||
 Superman: Countdown to Apokolips (Europe) (En,Fr,De,Es,It)|||Mistic Software||
 Superman: Countdown to Apokolips (USA)|||Mistic Software||
 Superstar Saga|2003|Nintendo|AlphaDream|Role-playing|
-Surf's Up (Europe) (En,Fr,De,Es,It)||Ubisoft|Ubisoft ???|Sports|2
-Surf's Up (Europe) (En,Fr,Es)||Ubisoft|Ubisoft ???|Sports|2
-Surf's Up (USA) (En,Fr,Es)|2007|Ubisoft|Ubisoft ???|Sports|2
+Surf's Up (Europe) (En,Fr,De,Es,It)||Ubisoft|Ubisoft|Sports|2
+Surf's Up (Europe) (En,Fr,Es)||Ubisoft|Ubisoft|Sports|2
+Surf's Up (USA) (En,Fr,Es)|2007|Ubisoft|Ubisoft|Sports|2
 Sutakomi - Star Communicator (Japan)|2001|Konami|||1
 Sweet Cookie Pie (Japan)|2001|Culture Brain|Culture Brain|Action|
 Sword of Mana (Europe) (Es,It)||Nintendo|Brownie Brown|Role-playing (RPG)|2
@@ -5081,13 +5081,13 @@ THUG 2|2004|Activision|Beenox|Sports|
 THUG1|2003|Activision|Neversoft|Sports|
 THUG|2003|Activision|Neversoft|Sports|
 TLOZ||Nintendo|Nintendo|Adventure|
-TMNT (USA) (En,Fr,Es)|2007|Ubisoft|Ubisoft ???|Beat'em Up|1
+TMNT (USA) (En,Fr,Es)|2007|Ubisoft|Ubisoft|Beat'em Up|1
 TMNT - Teenage Mutant Ninja Turtles (Europe) (En,Fr,De,Es,It)||Ubisoft||Beat'em Up|1
 TMNT 2: Battle Nexus|2004|Konami Digital Entertainment, Inc.|Konami|Beat'em up|
 TMNT Double Pack|2006|Konami|Konami|Action|
 TMNT II: Battle Nexus|2004|Konami Digital Entertainment, Inc.|Konami|Beat'em up|
 TMNT: Battle Nexus|2004|Konami Digital Entertainment, Inc.|Konami|Beat'em up|
-TMNT: Teenage Mutant Ninja Turtles (Europe) (En,Fr,De,Es,It)|||Ubisoft ???||
+TMNT: Teenage Mutant Ninja Turtles (Europe) (En,Fr,De,Es,It)|||Ubisoft||
 TOCA World Touring Cars (Europe)|2003|Ubisoft|Codemasters|Racing|2
 TaJiIE|2003|NewKidCo|CinéGroupe|Platform|
 Tactics Ogre - The Knight of Lodis (USA)|2002|Atlus||Role-playing (RPG)|1
@@ -5145,15 +5145,15 @@ Teen Titans (USA) (En,Fr)|2005|Majesco||Platform|1
 Teen Titans 2 (USA) (En,Fr)|2006|Majesco|Artificial Mind & Movement|Action|1
 Teen Titans|||Behaviour Interactive||
 Teenage Muntant Ninja Turtles 2 Battle Nexus|2004|Konami Digital Entertainment, Inc.|Konami|Beat'em up|
-Teenage Mutant Ninja Turtles (Europe) (En,Fr,De,Es,It)||Konami|Konami Computer Entertainment ???|Beat'em Up|1
-Teenage Mutant Ninja Turtles (USA)|2003|Konami|Konami Computer Entertainment ???|Beat'em Up|1
-Teenage Mutant Ninja Turtles 2 (USA) (Unl)||Konami|Konami Computer Entertainment ???|Beat'em Up|4
+Teenage Mutant Ninja Turtles (Europe) (En,Fr,De,Es,It)||Konami|Konami Computer Entertainment|Beat'em Up|1
+Teenage Mutant Ninja Turtles (USA)|2003|Konami|Konami Computer Entertainment|Beat'em Up|1
+Teenage Mutant Ninja Turtles 2 (USA) (Unl)||Konami|Konami Computer Entertainment|Beat'em Up|4
 Teenage Mutant Ninja Turtles 2 - Battle Nexus (Europe) (En,Fr,De,Es,It)||Konami||Beat'em Up|4
 Teenage Mutant Ninja Turtles 2 - Battle Nexus (USA)|2004|Konami||Beat'em Up|4
-Teenage Mutant Ninja Turtles 2: Battle Nexus (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Teenage Mutant Ninja Turtles 2: Battle Nexus (USA)|||Konami Computer Entertainment ???||
-Teenage Mutant Ninja Turtles Double Pack (Europe) (En,Fr,De,Es,It)||Konami|Konami Computer Entertainment ???|Beat'em Up|4
-Teenage Mutant Ninja Turtles Double Pack (USA) (En,Fr,De,Es,It)||Konami|Konami Computer Entertainment ???|Beat'em Up|4
+Teenage Mutant Ninja Turtles 2: Battle Nexus (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
+Teenage Mutant Ninja Turtles 2: Battle Nexus (USA)|||Konami Computer Entertainment||
+Teenage Mutant Ninja Turtles Double Pack (Europe) (En,Fr,De,Es,It)||Konami|Konami Computer Entertainment|Beat'em Up|4
+Teenage Mutant Ninja Turtles Double Pack (USA) (En,Fr,De,Es,It)||Konami|Konami Computer Entertainment|Beat'em Up|4
 Teenage Mutant Ninja Turtles Double Pack|2006||||
 Teenage Mutant Ninja Turtles II: Battle Nexus|2004|Konami Digital Entertainment, Inc.|Konami|Beat'em up|
 Teenage Mutant Ninja Turtles: Battle Nexus|2004|Konami Digital Entertainment, Inc.|Konami|Beat'em up|
@@ -5281,15 +5281,15 @@ Tokyo Xtreme Racer Advance (USA)|2005|Liquid Games|David A. Palmer Productions|R
 Tom & Jerry in Infurnal Escape|2003|NewKidCo|CinéGroupe|Platform|
 Tom Clancy's Rainbow Six - Rogue Spear (Europe) (En,Fr,De,Es,It)||Ubisoft||Shooter|4
 Tom Clancy's Rainbow Six - Rogue Spear (USA) (En,Fr,De,Es,It)|2002|Ubisoft||Shooter|4
-Tom Clancy's Rainbow Six: Rogue Spear (Europe) (En,Fr,De,Es,It)|||Ubisoft ???||
-Tom Clancy's Rainbow Six: Rogue Spear (USA) (En,Fr,De,Es,It)|||Ubisoft ???||
-Tom Clancy's Splinter Cell (Europe) (En,Fr,De,Es,It,Nl) (Beta)||Ubisoft|Ubisoft ???|Action|1
-Tom Clancy's Splinter Cell (Europe) (En,Fr,De,Es,It,Nl)||Ubisoft|Ubisoft ???|Action|1
-Tom Clancy's Splinter Cell (USA) (En,Fr,Es)|2003|Ubisoft|Ubisoft ???|Action|1
+Tom Clancy's Rainbow Six: Rogue Spear (Europe) (En,Fr,De,Es,It)|||Ubisoft||
+Tom Clancy's Rainbow Six: Rogue Spear (USA) (En,Fr,De,Es,It)|||Ubisoft||
+Tom Clancy's Splinter Cell (Europe) (En,Fr,De,Es,It,Nl) (Beta)||Ubisoft|Ubisoft|Action|1
+Tom Clancy's Splinter Cell (Europe) (En,Fr,De,Es,It,Nl)||Ubisoft|Ubisoft|Action|1
+Tom Clancy's Splinter Cell (USA) (En,Fr,Es)|2003|Ubisoft|Ubisoft|Action|1
 Tom Clancy's Splinter Cell - Pandora Tomorrow (Europe) (En,Fr,De,Es,It,Nl)|2004|Ubisoft||Adventure|1
 Tom Clancy's Splinter Cell - Pandora Tomorrow (USA) (En,Fr,Es)|2004|Ubisoft||Adventure|1
-Tom Clancy's Splinter Cell: Pandora Tomorrow (Europe) (En,Fr,De,Es,It,Nl)|||Ubisoft ???||
-Tom Clancy's Splinter Cell: Pandora Tomorrow (USA) (En,Fr,Es)|||Ubisoft ???||
+Tom Clancy's Splinter Cell: Pandora Tomorrow (Europe) (En,Fr,De,Es,It,Nl)|||Ubisoft||
+Tom Clancy's Splinter Cell: Pandora Tomorrow (USA) (En,Fr,Es)|||Ubisoft||
 Tom Clancy's The Sum of All Fears|2002|Ubisoft|Red Storm Entertainment|Shooter|
 Tom Clancys Splinter Cell: Team Stealth Action|2003||||
 Tom and Jerry - The Magic Ring (Europe) (En,Fr,De,Es,It)|2002|Ubisoft||Beat'em Up|1
@@ -5678,47 +5678,47 @@ Yu-Gi-Oh! - World Championship Tournament 2004 (Europe) (En,Ja,Fr,De,Es,It)|2004
 Yu-Gi-Oh! - World Championship Tournament 2004 (USA) (En,Ja,Fr,De,Es,It)|2004|Konami||Card|2
 Yu-Gi-Oh! - Worldwide Edition - Stairway to the Destined Duel (Europe) (En,Ja,Fr,De,Es,It)|2003|Konami||Card|2
 Yu-Gi-Oh! - Worldwide Edition - Stairway to the Destined Duel (USA) (En,Ja,Fr,De,Es,It)|2003|Konami||Card|2
-Yu-Gi-Oh! 7 Trials to Glory: World Championship Tournament 2005 (USA) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Day of the Duelist: World Championship Tournament 2005 (Europe) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Destiny Board Traveler (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Destiny Board Traveler (USA)|||Konami Computer Entertainment ???||
+Yu-Gi-Oh! 7 Trials to Glory: World Championship Tournament 2005 (USA) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Day of the Duelist: World Championship Tournament 2005 (Europe) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Destiny Board Traveler (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Destiny Board Traveler (USA)|||Konami Computer Entertainment||
 Yu-Gi-Oh! Double Pack (Europe) (En,Fr,De,Es,It)|2006|Konami|||
 Yu-Gi-Oh! Double Pack (USA)|2006|Konami|||
 Yu-Gi-Oh! Double Pack 2 (USA) (En,Fr,De,Es,It)||Konami||Compilation|
 Yu-Gi-Oh! Duel Monsters 5 Expert 1 (Japan)|2001|Konami|Konami Computer Entertainment Japan|Card|2
 Yu-Gi-Oh! Duel Monsters 6 Expert 2 (Japan)|2001|Konami|Konami Computer Entertainment Japan|Strategy|2
 Yu-Gi-Oh! Duel Monsters 7 - Kettou Toshi Densetsu (Japan)|2002|Konami||Card|1
-Yu-Gi-Oh! Duel Monsters 7: Kettou Toshi Densetsu (Japan)|||Konami Computer Entertainment ???||
+Yu-Gi-Oh! Duel Monsters 7: Kettou Toshi Densetsu (Japan)|||Konami Computer Entertainment||
 Yu-Gi-Oh! Duel Monsters 8 - Hametsu no Daijashin (Japan)|2003|Konami||Card|2
-Yu-Gi-Oh! Duel Monsters 8: Hametsu no Daijashin (Japan)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Duel Monsters Expert 2006 (Japan) (En,Ja,Fr,De,Es,It)||Konami|Konami Computer Entertainment ???|Card|2
+Yu-Gi-Oh! Duel Monsters 8: Hametsu no Daijashin (Japan)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Duel Monsters Expert 2006 (Japan) (En,Ja,Fr,De,Es,It)||Konami|Konami Computer Entertainment|Card|2
 Yu-Gi-Oh! Duel Monsters Expert 3 (Japan) (En,Ja,Fr,De,Es,It)||Konami|Konami Computer Entertainment Japan|Card|2
 Yu-Gi-Oh! Duel Monsters GX - Mezase Duel King! (Japan)||Konami||Card|1
-Yu-Gi-Oh! Duel Monsters GX: Mezase Duel King! (Japan)|||Konami Computer Entertainment ???||
+Yu-Gi-Oh! Duel Monsters GX: Mezase Duel King! (Japan)|||Konami Computer Entertainment||
 Yu-Gi-Oh! Duel Monsters International - Worldwide Edition (Japan) (En,Ja,Fr,De,Es,It) (Rev 1)||Konami||Card|2
 Yu-Gi-Oh! Duel Monsters International - Worldwide Edition (Japan) (En,Ja,Fr,De,Es,It)||Konami||Card|2
-Yu-Gi-Oh! Duel Monsters International 2 (Japan) (En,Ja)||Konami|Konami Computer Entertainment ???|Card|2
-Yu-Gi-Oh! Duel Monsters International: Worldwide Edition (Japan) (En,Ja,Fr,De,Es,It) (Rev 1)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Duel Monsters International: Worldwide Edition (Japan) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Dungeon Dice Monsters (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Dungeon Dice Monsters (Japan)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Dungeon Dice Monsters (USA) (En,Es)|||Konami Computer Entertainment ???||
+Yu-Gi-Oh! Duel Monsters International 2 (Japan) (En,Ja)||Konami|Konami Computer Entertainment|Card|2
+Yu-Gi-Oh! Duel Monsters International: Worldwide Edition (Japan) (En,Ja,Fr,De,Es,It) (Rev 1)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Duel Monsters International: Worldwide Edition (Japan) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Dungeon Dice Monsters (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Dungeon Dice Monsters (Japan)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Dungeon Dice Monsters (USA) (En,Es)|||Konami Computer Entertainment||
 Yu-Gi-Oh! GX - Duel Academy (Europe)|2006|Konami||Card|1
 Yu-Gi-Oh! GX - Duel Academy (USA)|2006|Konami||Card|1
-Yu-Gi-Oh! GX: Duel Academy (Europe)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! GX: Duel Academy (USA)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Reshef of Destruction (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Reshef of Destruction (USA)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Sugoroku no Sugoroku (Japan)|||Konami Computer Entertainment ???||
+Yu-Gi-Oh! GX: Duel Academy (Europe)|||Konami Computer Entertainment||
+Yu-Gi-Oh! GX: Duel Academy (USA)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Reshef of Destruction (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Reshef of Destruction (USA)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Sugoroku no Sugoroku (Japan)|||Konami Computer Entertainment||
 Yu-Gi-Oh! The Eternal Duelist Soul (USA)|||Konami Computer Entertainment Japan||
-Yu-Gi-Oh! The Sacred Cards (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! The Sacred Cards (USA)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Ultimate Masters Edition: World Championship Tournament 2006 (Europe) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Ultimate Masters: World Championship Tournament 2006 (USA) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment ???||
+Yu-Gi-Oh! The Sacred Cards (Europe) (En,Fr,De,Es,It)|||Konami Computer Entertainment||
+Yu-Gi-Oh! The Sacred Cards (USA)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Ultimate Masters Edition: World Championship Tournament 2006 (Europe) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Ultimate Masters: World Championship Tournament 2006 (USA) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment||
 Yu-Gi-Oh! World Championship Tournament 2004 (Europe) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment Japan||
 Yu-Gi-Oh! World Championship Tournament 2004 (USA) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment Japan||
-Yu-Gi-Oh! Worldwide Edition: Stairway to the Destined Duel (Europe) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment ???||
-Yu-Gi-Oh! Worldwide Edition: Stairway to the Destined Duel (USA) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment ???||
+Yu-Gi-Oh! Worldwide Edition: Stairway to the Destined Duel (Europe) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment||
+Yu-Gi-Oh! Worldwide Edition: Stairway to the Destined Duel (USA) (En,Ja,Fr,De,Es,It)|||Konami Computer Entertainment||
 Yumemi-chan no Naritai Series 3 - Watashi no Makesalon (Japan)|2002|Ludic Studios||Strategy|1
 Yuujou no Victory Goal 4v4 Arashi - Get the Goal!! (Japan)|2001|Konami||Sports|
 Yuujou no Victory Goal 4v4 Arashi: Get the Goal!! (Japan)|||KCE Studios||

@@ -544,14 +544,14 @@ Jangou Simulation Mahjong Dou 64 (Japan)|1997|Video System|Art|Board|2
 Jangō Simulation Mahjong-dō 64|1997|Video System|Video System||
 Japan Pro Golf Tour 64|2000|SETA Corporation|Media Factory|Sports|
 Jeopardy! (USA)|1998|GameTek|GameTek|Quiz|4
-Jeremy McGrath Supercross 2000 (Europe)|2000|Acclaim|Acclaim Studios ???|Racing|2
-Jeremy McGrath Supercross 2000 (USA)|2000|Acclaim|Acclaim Studios ???|Racing|2
+Jeremy McGrath Supercross 2000 (Europe)|2000|Acclaim|Acclaim Studios|Racing|2
+Jeremy McGrath Supercross 2000 (USA)|2000|Acclaim|Acclaim Studios|Racing|2
 Jet Force Gemini (Europe) (En,Fr,De,Es)|1999|Rareware|Rare|Action|4
 Jet Force Gemini (USA) (Demo) (Kiosk)|1999|Rareware|Rare|Action|4
 Jet Force Gemini (USA)|1999|Rareware|Rare|Action|4
 Jikkyo J-League: Perfect Striker|1997|Konami|Konami Computer Entertainment Osaka|Sports|
-Jikkyou G1 Stable (Japan) (Rev 1)|1999|Konami|Konami Computer Entertainment ???|Sports with Animals|1
-Jikkyou G1 Stable (Japan)|1999|Konami|Konami Computer Entertainment ???|Sports with Animals|1
+Jikkyou G1 Stable (Japan) (Rev 1)|1999|Konami|Konami Computer Entertainment|Sports with Animals|1
+Jikkyou G1 Stable (Japan)|1999|Konami|Konami Computer Entertainment|Sports with Animals|1
 Jikkyou J-League Perfect Striker 3|2000|||Sports|
 Jikkyou J.League 1999 - Perfect Striker 2 (Japan) (Rev 1)|1999|Konami||Sports|4
 Jikkyou J.League 1999 - Perfect Striker 2 (Japan)|1999|Konami||Sports|4
@@ -687,26 +687,26 @@ MTM 64|1999|Rockstar Games|Edge of Reality|Racing|
 Mace - The Dark Age (Europe)|1997|GT Interactive||Fighting|2
 Mace - The Dark Age (USA) (Beta)|1997|GT Interactive||Fighting|2
 Mace - The Dark Age (USA)|1997|GT Interactive||Fighting|2
-Mace: The Dark Age (Europe)|||Midway ???||
-Mace: The Dark Age (USA) (Beta)|||Midway ???||
-Mace: The Dark Age (USA)|||Midway ???||
+Mace: The Dark Age (Europe)|||Midway||
+Mace: The Dark Age (USA) (Beta)|||Midway||
+Mace: The Dark Age (USA)|||Midway||
 Madden 2000|1999|EA Sports|EA Orlando|Sports|
 Madden 2001|2000|EA Sports|EA Orlando|Sports|
 Madden 2002|2001|EA Sports|EA Orlando|Sports|
 Madden 99|1998|EA Sports|EA Orlando|Sports|
-Madden Football 64 (Europe)|1997|Electronic Arts|EA ???|Sports|4
-Madden Football 64 (USA)|1997|Electronic Arts|EA ???|Sports|4
+Madden Football 64 (Europe)|1997|Electronic Arts|EA|Sports|4
+Madden Football 64 (USA)|1997|Electronic Arts|EA|Sports|4
 Madden NFL 00|1999|EA Sports|EA Orlando|Sports|
 Madden NFL 01|2000|EA Sports|EA Orlando|Sports|
 Madden NFL 02|2001|EA Sports|EA Orlando|Sports|
 Madden NFL 1999|1998|EA Sports|EA Orlando|Sports|
-Madden NFL 2000 (USA)|1999|Electronic Arts|EA ???|Sports|4
-Madden NFL 2001 (USA)|2000|Electronic Arts|EA ???|Sports|4
+Madden NFL 2000 (USA)|1999|Electronic Arts|EA|Sports|4
+Madden NFL 2001 (USA)|2000|Electronic Arts|EA|Sports|4
 Madden NFL 2002 (USA)|2001|Electronic Arts|Budcat|Sports|4
-Madden NFL 99 (Europe)|1999|EA Sports|EA ???|Sports|4
-Madden NFL 99 (USA) (1998-08-05) (Beta)|1998|EA Sports|EA ???|Sports|4
-Madden NFL 99 (USA) (Rev 1)|1998|EA Sports|EA ???|Sports|4
-Madden NFL 99 (USA)|1998|EA Sports|EA ???|Sports|4
+Madden NFL 99 (Europe)|1999|EA Sports|EA|Sports|4
+Madden NFL 99 (USA) (1998-08-05) (Beta)|1998|EA Sports|EA|Sports|4
+Madden NFL 99 (USA) (Rev 1)|1998|EA Sports|EA|Sports|4
+Madden NFL 99 (USA)|1998|EA Sports|EA|Sports|4
 Magical Tetris Challenge (Europe)|1999|Activision|Capcom|Puzzle|2
 Magical Tetris Challenge (Germany)||Activision|Capcom|Puzzle|2
 Magical Tetris Challenge (USA)|1999|Activision|Capcom|Puzzle|2
@@ -715,7 +715,7 @@ Mahjong 64 (Japan)|1997|Koei||Board|4
 Mahjong 64|||Chat Noir||
 Mahjong Hourouki Classic (Japan)|1997|Imagineer|Alpha Unit|Board|4
 Mahjong Hōrōki Classic|1997|Imagineer|Alpha-Unit||
-Mahjong Master (Japan)|1996|Konami|Konami Computer Entertainment ???|Board|4
+Mahjong Master (Japan)|1996|Konami|Konami Computer Entertainment|Board|4
 Major League Baseball Featuring Ken Griffey Jr. (Australia)|1998|Nintendo|Angel Studios|Sports|2
 Major League Baseball Featuring Ken Griffey Jr. (USA)|1998|Nintendo|Angel Studios|Sports|2
 Majora's Mask|2000|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
@@ -794,14 +794,14 @@ Mission - Impossible (Italy)||Ocean||Action|1
 Mission - Impossible (Spain) (Rev 1)||Ocean||Action|1
 Mission - Impossible (Spain)||Ocean||Action|1
 Mission - Impossible (USA)|1998|Ocean||Action|1
-Mission: Impossible (Europe) (Beta)|||Infogrames ???||
-Mission: Impossible (Europe)|||Infogrames ???||
-Mission: Impossible (France)|||Infogrames ???||
-Mission: Impossible (Germany)|||Infogrames ???||
-Mission: Impossible (Italy)|||Infogrames ???||
-Mission: Impossible (Spain) (Rev 1)|||Infogrames ???||
-Mission: Impossible (Spain)|||Infogrames ???||
-Mission: Impossible (USA)|||Infogrames ???||
+Mission: Impossible (Europe) (Beta)|||Infogrames||
+Mission: Impossible (Europe)|||Infogrames||
+Mission: Impossible (France)|||Infogrames||
+Mission: Impossible (Germany)|||Infogrames||
+Mission: Impossible (Italy)|||Infogrames||
+Mission: Impossible (Spain) (Rev 1)|||Infogrames||
+Mission: Impossible (Spain)|||Infogrames||
+Mission: Impossible (USA)|||Infogrames||
 Monaco Grand Prix (USA)|1999|Ubisoft|Ubi Soft Paris|Racing|2
 Monaco Grand Prix - Racing Simulation 2 (Europe) (En,Fr,Es,It)|1999|Ubisoft||Racing|2
 Monaco Grand Prix: Racing Simulation 2 (Europe) (En,Fr,Es,It)|||Ubi Soft Paris||
@@ -827,17 +827,17 @@ Ms. Pac-Man - Maze Madness (USA)|2000|Namco||Puzzle|4
 Ms. Pac-Man Maze Madness|||Namco||
 Mundial Ronaldinho Soccer 64|1998|||Sports|
 Mystery Dungeon|||Chunsoft|Adventure|
-Mystical Ninja 2 Starring Goemon (Europe) (En,Fr,De)|1999|Konami|Konami Computer Entertainment ???|Platform|2
-Mystical Ninja Starring Goemon (Europe)|1998|Konami|Konami Computer Entertainment ???|Action|1
-Mystical Ninja Starring Goemon (USA)|1998|Konami|Konami Computer Entertainment ???|Action|1
+Mystical Ninja 2 Starring Goemon (Europe) (En,Fr,De)|1999|Konami|Konami Computer Entertainment|Platform|2
+Mystical Ninja Starring Goemon (Europe)|1998|Konami|Konami Computer Entertainment|Action|1
+Mystical Ninja Starring Goemon (USA)|1998|Konami|Konami Computer Entertainment|Action|1
 NASCAR 2000 (USA)|1999|EA Sports|Stormfront Studios|Racing|2
 NASCAR 99 (Europe) (En,Fr,De)|1998|EA Sports|Stormfront Studios|Simulation|2
 NASCAR 99 (USA)|1998|EA Sports|Stormfront Studios|Simulation|2
 NBA Courtside 2 featuring Kobe Bryant (USA)|1999|Nintendo|Left Field Productions|Sports|4
 NBA Hangtime (Europe)|1997|GT Interactive|Funcom|Sports|4
 NBA Hangtime (USA)|1997|GT Interactive|Funcom|Sports|4
-NBA Jam 2000 (Europe)|2000|Acclaim|Acclaim Studios ???|Sports|4
-NBA Jam 2000 (USA)|1999|Acclaim|Acclaim Studios ???|Sports|4
+NBA Jam 2000 (Europe)|2000|Acclaim|Acclaim Studios|Sports|4
+NBA Jam 2000 (USA)|1999|Acclaim|Acclaim Studios|Sports|4
 NBA Jam 99 (Europe)|1998|Acclaim|Iguana West|Sports|4
 NBA Jam 99 (USA)|1998|Acclaim|Iguana West|Sports|4
 NBA Live 2000 (Europe) (En,Fr,De,Es)|1999|EA Sports|NuFX|Sports|4
@@ -845,21 +845,21 @@ NBA Live 2000 (USA) (En,Fr,De,Es)|1999|EA Sports|NuFX|Sports|4
 NBA Live 99 (Europe) (En,Fr,De,Es,It)|1998|EA Sports|NuFX|Sports|4
 NBA Live 99 (USA) (En,Fr,De,Es,It)|1998|EA Sports|NuFX|Sports|4
 NBA Live||Electronic Arts|EA Vancouver|Sports|
-NBA Pro 98 (Europe)|1998|Konami|Konami Computer Entertainment ???|Sports|4
-NBA Pro 99 (Europe)|1999|Konami|Konami Computer Entertainment ???|Sports|4
+NBA Pro 98 (Europe)|1998|Konami|Konami Computer Entertainment|Sports|4
+NBA Pro 99 (Europe)|1999|Konami|Konami Computer Entertainment|Sports|4
 NBA Showtime - NBA on NBC (USA)|1999|Midway||Sports|4
 NBA Showtime: NBA on NBC (USA)|||Eurocom Entertainment Software||
-NBA in the Zone '98 (Japan)|1998|Konami|Konami Computer Entertainment ???|Sports|4
-NBA in the Zone '98 (USA)|1998|Konami|Konami Computer Entertainment ???|Sports|4
-NBA in the Zone '99 (USA)|1999|Konami|Konami Computer Entertainment ???|Sports|4
-NBA in the Zone 2 (Japan)|1999|Konami|Konami Computer Entertainment ???|Sports|4
-NBA in the Zone 2000 (Europe)|2000|Konami|Konami Computer Entertainment ???|Sports|4
-NBA in the Zone 2000 (USA)|2000|Konami|Konami Computer Entertainment ???|Sports|4
-NFL Blitz (USA)|1997|Midway|Midway ???|Sports|2
+NBA in the Zone '98 (Japan)|1998|Konami|Konami Computer Entertainment|Sports|4
+NBA in the Zone '98 (USA)|1998|Konami|Konami Computer Entertainment|Sports|4
+NBA in the Zone '99 (USA)|1999|Konami|Konami Computer Entertainment|Sports|4
+NBA in the Zone 2 (Japan)|1999|Konami|Konami Computer Entertainment|Sports|4
+NBA in the Zone 2000 (Europe)|2000|Konami|Konami Computer Entertainment|Sports|4
+NBA in the Zone 2000 (USA)|2000|Konami|Konami Computer Entertainment|Sports|4
+NFL Blitz (USA)|1997|Midway|Midway|Sports|2
 NFL Blitz - Special Edition (USA)|2001|Midway||Sports|4
-NFL Blitz 2000 (USA) (Rev 1)|1999|Midway|Midway ???|Sports|4
-NFL Blitz 2000 (USA)|1999|Midway|Midway ???|Sports|4
-NFL Blitz 2001 (USA)|2000|Midway|Midway ???|Sports|4
+NFL Blitz 2000 (USA) (Rev 1)|1999|Midway|Midway|Sports|4
+NFL Blitz 2000 (USA)|1999|Midway|Midway|Sports|4
+NFL Blitz 2001 (USA)|2000|Midway|Midway|Sports|4
 NFL Blitz: Special Edition (USA)|||Point of View||
 NFL QB Club 2001 (USA)|2000|Acclaim|High Voltage Software|Sports|4
 NFL Quarterback Club 2000 (Europe)|1999|Acclaim|Acclaim Studios Austin|Sports|4
@@ -871,14 +871,14 @@ NFL Quarterback Club 99 (Europe)|1998|Acclaim|Iguana Entertainment|Sports|4
 NFL Quarterback Club 99 (USA)|1998|Acclaim|Iguana Entertainment|Sports|4
 NHL 99 (Europe) (En,De,Sv,Fi)|1998|EA Sports|MBL Research|Sports|4
 NHL 99 (USA)|1998|EA Sports|MBL Research|Sports|4
-NHL Blades of Steel '99 (USA)|1999|Konami|Konami Computer Entertainment ???|Sports|4
+NHL Blades of Steel '99 (USA)|1999|Konami|Konami Computer Entertainment|Sports|4
 NHL Breakaway 98 (Europe)|1998|Acclaim|Sculptured Software|Sports|4
 NHL Breakaway 98 (USA)|1998|Acclaim|Sculptured Software|Sports|4
 NHL Breakaway 99 (Europe)|1998|Acclaim|Iguana West|Sports|2
 NHL Breakaway 99 (USA)|1998|Acclaim|Iguana West|Sports|2
-NHL Pro 99 (Europe)|1999|Konami|Konami Computer Entertainment ???|Sports|4
-Nagano Winter Olympics '98 (Europe)|1998|Konami|Konami Computer Entertainment ???|Sports|4
-Nagano Winter Olympics '98 (USA)|1998|Konami|Konami Computer Entertainment ???|Sports|4
+NHL Pro 99 (Europe)|1999|Konami|Konami Computer Entertainment|Sports|4
+Nagano Winter Olympics '98 (Europe)|1998|Konami|Konami Computer Entertainment|Sports|4
+Nagano Winter Olympics '98 (USA)|1998|Konami|Konami Computer Entertainment|Sports|4
 Namco Museum 64 (USA)|1999|Namco|Mass Media|Compilation|2
 Neon Genesis Evangelion (Japan)|1999|Bandai|BEC|Action|1
 Neon64|2001||||
@@ -929,8 +929,8 @@ Onegai Monster|1999|Bottom Up|Bottom Up|Strategy|
 OpenSpace|||Ubisoft Montpellier||
 Operation WinBack (Europe) (En,Fr,De,Es,It)|2000|Virgin Interactive|OMEGA Force|Shooter|4
 PD Ultraman Battle Collection 64 (Japan)|1999|Bandai|Bandai|Role-playing (RPG)|1
-PGA European Tour (USA)|2000|Infogrames|Infogrames ???|Sports|4
-PGA European Tour Golf (Europe) (En,Fr,De,Es,It)|2000|Infogrames|Infogrames ???|Sports|4
+PGA European Tour (USA)|2000|Infogrames|Infogrames|Sports|4
+PGA European Tour Golf (Europe) (En,Fr,De,Es,It)|2000|Infogrames|Infogrames|Sports|4
 Pachinko 365 Nichi (Japan)|1998|SETA Corporation|Seta|Gambling|1
 Paper Mario (Europe) (En,Fr,De,Es)|2001|Nintendo|Intelligent Systems|Role-playing (RPG)|1
 Paper Mario (USA)|2001|Nintendo|Intelligent Systems|Role-playing (RPG)|1
@@ -1023,8 +1023,8 @@ Puyo Puyo~n|1999|Sega|Compile|Puzzle|
 Puzzle Bobble 2|1996|Acclaim Entertainment|Taito|Puzzle|
 Puzzle Bobble 3|1998|Acclaim Entertainment|Taito|Puzzle|
 Puzzle Bobble 64 (Japan)|1999|Acclaim|Distinctive Developments|Strategy|4
-Quake (Europe)|1998|GT Interactive|Midway ???|Shooter|2
-Quake (USA)|1998|GT Interactive|Midway ???|Shooter|2
+Quake (Europe)|1998|GT Interactive|Midway|Shooter|2
+Quake (USA)|1998|GT Interactive|Midway|Shooter|2
 Quake 1|1998|Midway Games|id Software|Shooter|
 Quake 2|1999|Activision|id Software|Shooter|
 Quake 64|1998|Midway Games|id Software|Shooter|
@@ -1039,7 +1039,7 @@ RR64 - Ridge Racer 64 (USA)|2000|Nintendo||Racing|4
 RR64: Ridge Racer 64 (Europe)|||Nintendo Software Technology||
 RR64: Ridge Racer 64 (USA)|||Nintendo Software Technology||
 RTL World League Soccer 2000 (Germany)||Konami|Konami Computer Entertainment Osaka|Sports|4
-Racing Simulation 2 (Germany)||Ubisoft|Ubi Soft ???|Racing|2
+Racing Simulation 2 (Germany)||Ubisoft|Ubi Soft|Racing|2
 Racing Simulation: Monaco Grand Prix|1999|Ubisoft|Ubisoft|Racing|
 Rainbow Six|1999|Take-Two Interactive|Red Storm Entertainment|Shooter|
 Rakugakids (Europe)|1998|Konami|Konami Computer Entertainment Kobe|Fighting|2
@@ -1121,8 +1121,8 @@ Rugrats: Treasure Hunt (Europe)|||Realtime Associates||
 Rush 2 - Extreme Racing USA (Europe) (En,Fr,De,Es,It,Nl)|1999|Midway||Racing|2
 Rush 2 - Extreme Racing USA (USA)|1998|Midway||Racing|2
 Rush 2049|2000|Midway Games|Atari Games|Racing|
-Rush 2: Extreme Racing USA (Europe) (En,Fr,De,Es,It,Nl)|||Midway ???||
-Rush 2: Extreme Racing USA (USA)|||Midway ???||
+Rush 2: Extreme Racing USA (Europe) (En,Fr,De,Es,It,Nl)|||Midway||
+Rush 2: Extreme Racing USA (USA)|||Midway||
 Rush||Midway Home Entertainment||Racing|
 S.C.A.R.S. (Europe) (En,Fr,De)|1999|Ubisoft|Vivid Image|Racing|2
 S.C.A.R.S. (USA)|1998|Ubisoft|Vivid Image|Racing|2
@@ -1138,11 +1138,11 @@ Saikyō Habu Shōgi|1996|SETA Corporation|SETA Corporation||
 San Francisco Rush - Extreme Racing (Europe) (En,Fr,De)|1997|GT Interactive||Racing|2
 San Francisco Rush - Extreme Racing (USA) (En,Fr,De) (Rev 1)|1997|GT Interactive||Racing|2
 San Francisco Rush - Extreme Racing (USA) (En,Fr,De)|1997|GT Interactive||Racing|2
-San Francisco Rush 2049 (Europe) (En,Fr,De,Es,It,Nl)|2000|Midway|Midway ???|Racing|4
-San Francisco Rush 2049 (USA)|2000|Midway|Midway ???|Racing|4
-San Francisco Rush: Extreme Racing (Europe) (En,Fr,De)|||Midway ???||
-San Francisco Rush: Extreme Racing (USA) (En,Fr,De) (Rev 1)|||Midway ???||
-San Francisco Rush: Extreme Racing (USA) (En,Fr,De)|||Midway ???||
+San Francisco Rush 2049 (Europe) (En,Fr,De,Es,It,Nl)|2000|Midway|Midway|Racing|4
+San Francisco Rush 2049 (USA)|2000|Midway|Midway|Racing|4
+San Francisco Rush: Extreme Racing (Europe) (En,Fr,De)|||Midway||
+San Francisco Rush: Extreme Racing (USA) (En,Fr,De) (Rev 1)|||Midway||
+San Francisco Rush: Extreme Racing (USA) (En,Fr,De)|||Midway||
 Scooby-Doo! - Classic Creep Capers (Europe)|2001|THQ||Platform|1
 Scooby-Doo! - Classic Creep Capers (USA) (Rev 1)|2000|THQ||Platform|1
 Scooby-Doo! - Classic Creep Capers (USA)|2000|THQ||Platform|1
@@ -1269,8 +1269,8 @@ StarCraft|2000|Nintendo|Blizzard Entertainment|Strategy|
 StarCraft®|2000|Nintendo|Blizzard Entertainment|Strategy|
 Starshot - Space Circus Fever (Europe) (En,Fr,De)|1998|Infogrames||Platform|1
 Starshot - Space Circus Fever (USA) (En,Fr,Es)|1999|Infogrames||Platform|1
-Starshot: Space Circus Fever (Europe) (En,Fr,De)|||Infogrames ???||
-Starshot: Space Circus Fever (USA) (En,Fr,Es)|||Infogrames ???||
+Starshot: Space Circus Fever (Europe) (En,Fr,De)|||Infogrames||
+Starshot: Space Circus Fever (USA) (En,Fr,Es)|||Infogrames||
 Story of Seasons||Xseed Games||Simulation|
 Strike series|||Electronic Arts|Shooter|
 Strike|||Electronic Arts|Shooter|
@@ -1562,10 +1562,10 @@ Wave Race 64: Kawasaki Jet Ski (USA)|||Nintendo EAD||
 Wave Race 64|1996|Nintendo|Nintendo Entertainment Analysis & Development|Racing|
 Wayne Gretzky's 3D Hockey '98 (Europe) (En,Fr,De,Es)|1998|Midway|Software Creations|Sports|4
 Wayne Gretzky's 3D Hockey '98 (USA)|1997|Midway|Software Creations|Sports|4
-Wayne Gretzky's 3D Hockey (Europe) (En,Fr,De,Es)|1997|GT Interactive|Midway ???|Sports|4
-Wayne Gretzky's 3D Hockey (Japan)|1998|GT Interactive|Midway ???|Sports|4
-Wayne Gretzky's 3D Hockey (USA) (Rev 1)|1996|GT Interactive|Midway ???|Sports|4
-Wayne Gretzky's 3D Hockey (USA)|1996|GT Interactive|Midway ???|Sports|4
+Wayne Gretzky's 3D Hockey (Europe) (En,Fr,De,Es)|1997|GT Interactive|Midway|Sports|4
+Wayne Gretzky's 3D Hockey (Japan)|1998|GT Interactive|Midway|Sports|4
+Wayne Gretzky's 3D Hockey (USA) (Rev 1)|1996|GT Interactive|Midway|Sports|4
+Wayne Gretzky's 3D Hockey (USA)|1996|GT Interactive|Midway|Sports|4
 Wetrix (Europe) (En,Fr,De,Es,It,Nl)|1998|Ocean|Zed Two|Puzzle|2
 Wetrix (Japan)|1998|Ocean|Zed Two|Puzzle|2
 Wetrix (USA) (En,Fr,De,Es,It,Nl)|1998|Ocean|Zed Two|Puzzle|2
@@ -1583,13 +1583,13 @@ Wipeout 64 (USA)|1998|Midway|Psygnosis|Racing|4
 Wonder Project J2 - Koruro no Mori no Jozet (Japan)|1996|Enix||Simulation|1
 Wonder Project J2: Koruro no Mori no Jozet (Japan)|||Givro||
 Wonder Project J2|1996|Enix|Givro|Simulation|
-World Cup 98 (Europe) (En,Fr,De,Es,It,Nl,Sv,Da)|1998|EA Sports|EA ???|Sports|4
-World Cup 98 (USA) (En,Fr,De,Es,It,Nl,Sv,Da)|1998|EA Sports|EA ???|Sports|4
+World Cup 98 (Europe) (En,Fr,De,Es,It,Nl,Sv,Da)|1998|EA Sports|EA|Sports|4
+World Cup 98 (USA) (En,Fr,De,Es,It,Nl,Sv,Da)|1998|EA Sports|EA|Sports|4
 World Driver Championship (Europe) (En,Fr,De,Es,It)|1999|Midway|Boss Game Studios|Racing|2
 World Driver Championship (USA)|1999|Midway|Boss Game Studios|Racing|2
 World Grand Prix II|1999|Nintendo|Video System|Racing|
-Worms Armageddon (Europe) (En,Fr,De,Es,It,Nl)|2000|Infogrames|Infogrames ???|Strategy|4
-Worms Armageddon (USA) (En,Fr,Es)|2000|Infogrames|Infogrames ???|Strategy|4
+Worms Armageddon (Europe) (En,Fr,De,Es,It,Nl)|2000|Infogrames|Infogrames|Strategy|4
+Worms Armageddon (USA) (En,Fr,Es)|2000|Infogrames|Infogrames|Strategy|4
 Xena - Warrior Princess - The Talisman of Fate (Europe)|1999|Titus||Fighting|4
 Xena - Warrior Princess - The Talisman of Fate (USA)|1999|Titus||Fighting|4
 Xena: Warrior Princess: The Talisman of Fate (Europe)|||Saffire||

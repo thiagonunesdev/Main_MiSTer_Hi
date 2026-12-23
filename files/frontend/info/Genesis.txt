@@ -7,9 +7,9 @@
 16 Zhang Mahjong II (Taiwan) (Unl)|||Gamtec|Board|1
 16-Tile MahJongg|1992||||
 16Bit Rhythm Land (Japan) (En) (Aftermarket) (Unl)||Columbus Circle|Columbus Circle|Music / Dancing|1
-16t (Japan) (Game no Kanzume Otokuyou)|1991|Sega|Sega ???|Action|1
-16t (Japan) (Game no Kanzume Vol. 2)|1991|Sega|Sega ???|Action|1
-16t (Japan) (SegaNet)|1991|Sega|Sega ???|Action|1
+16t (Japan) (Game no Kanzume Otokuyou)|1991|Sega|Sega|Action|1
+16t (Japan) (Game no Kanzume Vol. 2)|1991|Sega|Sega|Action|1
+16t (Japan) (SegaNet)|1991|Sega|Sega|Action|1
 1981 Frogger||Konami|Konami|Action|
 1983 Dragon's Lair||Cinematronics|RDI Video Systems|Adventure|
 1984 Cobra Command|1992|Data East|Data East|Adventure|
@@ -36,8 +36,8 @@
 2020 Nen Super Baseball (Japan)|1994|Electronic Arts|SNK|Sports|2
 2020 Super Baseball|1993|SNK|SNK|Sports|
 3 Ninjas Kick Back (USA)|1994|Psygnosis|Malibu Games|Action|2
-6-Pak (USA)|1995|Sega|Sega ???|Compilation|2
-688 Attack Sub (USA, Europe)||Electronic Arts|Sega ???|Simulation|1
+6-Pak (USA)|1995|Sega|Sega|Compilation|2
+688 Attack Sub (USA, Europe)||Electronic Arts|Sega|Simulation|1
 688 Attack Sub|1989||||
 A Dinosaur's Tale|1993|Hi Tech Expressions|Funcom|Action|
 A Q Lian Huan Pao|1995|||Puzzle|
@@ -116,8 +116,8 @@ Aero the Acro-Bat 2 (USA)|1995|Sunsoft|Iguana Entertainment|Action|1
 Aero the Acro-Bat: Rascal Rival Revenge|1993|Sunsoft|Acclaim Studios Austin|Platform|
 Aerobiz (USA)|1992|Koei|Koei|Simulation|4
 Aerobiz Supersonic (USA)|1994|Koei|Koei|Simulation|4
-After Burner II (Japan)|1990|Sega|Sega ???|Shooter|1
-After Burner II (USA, Europe)||Sega|Sega ???|Shooter|1
+After Burner II (Japan)|1990|Sega|Sega|Shooter|1
+After Burner II (USA, Europe)||Sega|Sega|Shooter|1
 After Burner||Sega|Sega AM2|Action|
 Air Buster (USA)|1991|Kaneko|Kaneko|Shoot'em Up|2
 Air Diver (Japan)|1990|Seismic|Copya System|Action|1
@@ -143,10 +143,10 @@ Aladdin II (Taiwan) (En) (Unl)|1993|Homebrew||Platform|1
 Alex Kidd - Cheongong Maseong (Korea)||||Action|1
 Alex Kidd - Tenkuu Majou (Japan)|1989|||Action|1
 Alex Kidd Tenkū Majō|1989|Sega|Sega Wow|Platform|
-Alex Kidd in the Enchanted Castle (Europe)|1990|Sega|Sega ???|Action|1
-Alex Kidd in the Enchanted Castle (USA)|1989|Sega|Sega ???|Action|1
-Alex Kidd: Cheongong Maseong (Korea)||Sega|Sega ???||
-Alex Kidd: Tenkuu Majou (Japan)||Sega|Sega ???||
+Alex Kidd in the Enchanted Castle (Europe)|1990|Sega|Sega|Action|1
+Alex Kidd in the Enchanted Castle (USA)|1989|Sega|Sega|Action|1
+Alex Kidd: Cheongong Maseong (Korea)||Sega|Sega||
+Alex Kidd: Tenkuu Majou (Japan)||Sega|Sega||
 Alex Kidd||Sega|Sega|Platform|
 Alien 3 (USA, Europe) (Rev A)||Arena Entertainment|Probe Entertainment|Action|1
 Alien 3 (USA, Europe)||Arena Entertainment|Probe Entertainment|Action|1
@@ -155,15 +155,15 @@ Alien Soldier (Europe)|1995|Sega|Treasure|Shooter|1
 Alien Soldier (Japan)|1995|Sega|Treasure|Shooter|1
 Alien Soldier (USA) (Virtual Console)||Sega|Treasure|Shooter|1
 Alien Soldier (USA, Europe) (Switch Online)||Sega|Treasure|Shooter|1
-Alien Storm (World) (SEGA Classic Collection)|1991|Sega|Sega ???|Action|2
-Alien Storm (World)|1991|Sega|Sega ???|Action|2
+Alien Storm (World) (SEGA Classic Collection)|1991|Sega|Sega|Action|2
+Alien Storm (World)|1991|Sega|Sega|Action|2
 Alien³|1992||Bits Studios|Action|
 Alisia Dragoon (Europe)|1992|Sega|Game Arts|Action|1
 Alisia Dragoon (Japan) (Mega Drive Mini)|1992|Sega|Game Arts|Action|1
 Alisia Dragoon (Japan)|1992|Sega|Game Arts|Action|1
 Alisia Dragoon (USA) (Genesis Mini)|1992|Sega|Game Arts|Action|1
 Alisia Dragoon (USA)|1992|Sega|Game Arts|Action|1
-Altered Beast (USA, Europe)||Sega|Sega ???|Beat'em Up|2
+Altered Beast (USA, Europe)||Sega|Sega|Beat'em Up|2
 Altered Beast|1988||||
 American Gladiators (USA)|1993|GameTek|Imagitec Design|Simulation|2
 Andre Agassi Tennis (Europe)|1993|Tecmagik|Tecmagik|Sports|2
@@ -180,7 +180,7 @@ Aoki Ookami to Shiroki Mejika: Genchou Hishi (Japan)||Koei|Koei||
 Aoki Ōkami to Shiroki Mejika: Genchou Hishi|1992|Koei|Koei|Strategy|
 Aq Renkan Awa (Taiwan) (Unl)||C&E|C&E|Educational|1
 Aquatic Games Starring James Pond and the Aquabats, The (USA, Europe)||Millenium Interactive|Millennium Interactive|Sports|4
-Arcade Classics (USA, Europe)||Sega|Sega ???|Action|2
+Arcade Classics (USA, Europe)||Sega|Sega|Action|2
 Arcade Classics|1996||||
 Arcade Legends Street Fighter II' - Special Champion Edition ~ Mega Drive Play TV 3 (World)||||Compilation|2
 Arcade Terminator 2: Judgment Day|1991|Acclaim Entertainment|Midway Games|Shooter|
@@ -189,8 +189,8 @@ Arch Rivals: The Arcade Game (USA, Europe)||Acclaim Entertainment|Arc Developmen
 Arch Rivals|1989|Acclaim Entertainment|Midway Games|Sports|
 Arcus Odyssey (Japan)|1991|Renovation Products|Wolf Team|Action|2
 Arcus Odyssey (USA)|1991|Renovation Products|Wolf Team|Action|2
-Ariel the Little Mermaid (USA, Europe) (1992-10-10) (Sega Channel)||Sega|Sega ???|Platform|1
-Ariel the Little Mermaid (USA, Europe)||Sega|Sega ???|Platform|1
+Ariel the Little Mermaid (USA, Europe) (1992-10-10) (Sega Channel)||Sega|Sega|Platform|1
+Ariel the Little Mermaid (USA, Europe)||Sega|Sega|Platform|1
 Ariel the Little Mermaid|1992||||
 Arkagis Revolution (World) (En,Es) (Beta) (2019-07-29) (Aftermarket) (Homebrew)||Sik|Sik|Shooter|1
 Arkagis Revolution (World) (En,Es) (Beta) (2019-09-02) (Aftermarket) (Homebrew)||Sik|Sik|Shooter|1
@@ -199,8 +199,8 @@ Arkagis Revolution (World) (En,Fr,Es) (Aftermarket) (Unl)||Sik|Sik|Shooter|1
 Arkagis Revolution (World) (En,Fr,Es) (Beta) (2019-11-28) (Aftermarket) (Homebrew)||Sik|Sik|Shooter|1
 Arkagis Revolution (World) (En,Fr,Es) (Beta) (2020-02-21) (Aftermarket) (Homebrew)||Sik|Sik|Shooter|1
 Arkagis Revolution (World) (En,Fr,Es) (Beta) (2020-03-04) (Aftermarket) (Homebrew)||Sik|Sik|Shooter|1
-Arnold Palmer Tournament Golf (USA, Europe) (Rev A) (Beta) (1990-03-22) (Sega Channel)||Sega|Sega ???|Sports|2
-Arnold Palmer Tournament Golf (USA, Europe)||Sega|Sega ???|Sports|2
+Arnold Palmer Tournament Golf (USA, Europe) (Rev A) (Beta) (1990-03-22) (Sega Channel)||Sega|Sega|Sports|2
+Arnold Palmer Tournament Golf (USA, Europe)||Sega|Sega|Sports|2
 Arnold Palmer Tournament Golf|1989||||
 Arrow Flash (Japan, Europe) (En)||Renovation Products|Renovation Products|Action|1
 Arrow Flash (USA)||Renovation Products|Renovation Products|Action|1
@@ -229,10 +229,10 @@ Awesome Possum Kicks Dr Machino's Butt! (USA) (Beta 3)|1993|Tengen|Tengen|Action
 Awesome Possum... ...Kicks Dr. Machino's Butt (USA)|1993|Tengen|Tengen|Action|1
 Awogue: Hero in the Sky|1991|Sega|Sega|Action|
 Awogue|1991|Sega|Sega|Action|
-Aworg (Japan) (SegaNet)|1991|Sega|Sega ???|Platform|1
+Aworg (Japan) (SegaNet)|1991|Sega|Sega|Platform|1
 Aworg: Hero in the Sky|1991|Sega|Sega|Action|
-Ayrton Senna's Super Monaco GP II (Japan, Europe) (En,Ja)||Sega|Sega ???|Racing|1
-Ayrton Senna's Super Monaco GP II (USA) (En,Ja)|1992|Sega|Sega ???|Racing|1
+Ayrton Senna's Super Monaco GP II (Japan, Europe) (En,Ja)||Sega|Sega|Racing|1
+Ayrton Senna's Super Monaco GP II (USA) (En,Ja)|1992|Sega|Sega|Racing|1
 B.O.B. (USA, Europe) (Beta)|1993|Electronic Arts|Gray Matter|Platform|1
 B.O.B. (USA, Europe)||Electronic Arts|Gray Matter|Platform|1
 BC Racers|1994|Core Design|Core Design|Racing|2
@@ -245,8 +245,8 @@ Back to the Future III|1991|Image Works|Acclaim Studios London|Action|
 Back to the Future Part III (Europe)|1991|Image Works|Probe Software|Adventure|1
 Back to the Future Part III (USA)|1991|Image Works|Probe Software|Adventure|1
 Bad Omen (Japan, Korea) (En)||Genki|Genki|Action|2
-Bahamut Senki (Japan)|1991|Sega|Sega ???|Strategy|4
-Ball Jacks (Japan, Europe) (En)||Sega|Sega ???|Action|2
+Bahamut Senki (Japan)|1991|Sega|Sega|Strategy|4
+Ball Jacks (Japan, Europe) (En)||Sega|Sega|Action|2
 Ball Jacks|1993||||
 Ballz 3D - The Battle of the Ballz (USA, Europe) (Beta 1)||||Fighting|2
 Ballz 3D - The Battle of the Ballz (USA, Europe) (Beta 2)||||Fighting|2
@@ -261,10 +261,10 @@ Barbie Super Model (USA) (Beta) (1993-06-30)|1993|Hi Tech Expressions|Tahoe|Adve
 Barbie Super Model (USA)|1993|Hi Tech Expressions|Tahoe|Adventure|2
 Barbie Vacation Adventure (USA) (Proto)||Hi Tech Expressions|Software Creations|Adventure|2
 Barbie: Vacation Adventure|1994||||
-Bare Knuckle II (Japan) (Beta)|1993|Sega|Sega ???|Beat'em Up|2
+Bare Knuckle II (Japan) (Beta)|1993|Sega|Sega|Beat'em Up|2
 Bare Knuckle II: The Requiem of the Deadly Battle|1992|Sega|Sega|Beat'em up|
-Bare Knuckle III (Japan) (Beta)|1994|Sega|Sega ???|Beat'em Up|2
-Bare Knuckle III (Japan)|1994|Sega|Sega ???|Beat'em Up|2
+Bare Knuckle III (Japan) (Beta)|1994|Sega|Sega|Beat'em Up|2
+Bare Knuckle III (Japan)|1994|Sega|Sega|Beat'em Up|2
 Bare Knuckle: Ikari no Tekken|1991|Sega|Sega|Beat'em up|
 Bare Knuckle|1991|Sega|Sega|Beat'em up|
 Bari-Arm|1993|Human Entertainment|Human Entertainment|Shooter|
@@ -353,8 +353,8 @@ Best of the Best - Championship Karate (Europe) (Proto)||||Fighting|2
 Best of the Best - Championship Karate (USA)|1993|||Fighting|2
 Best of the Best: Championship Karate (Europe) (Proto)||Electro Brain Corp.|Loriciels||
 Best of the Best: Championship Karate (USA)||Electro Brain Corp.|Loriciels||
-Beyond Oasis (USA) (Beta) (1994-11-01)|1995|Sega|Sega ???|Role-playing (RPG)|1
-Beyond Oasis (USA)|1995|Sega|Sega ???|Role-playing (RPG)|1
+Beyond Oasis (USA) (Beta) (1994-11-01)|1995|Sega|Sega|Role-playing (RPG)|1
+Beyond Oasis (USA)|1995|Sega|Sega|Role-playing (RPG)|1
 Beyond Zero Tolerance (USA) (Proto) (1995-06-23)||Technopop|Technopop|Shooter|1
 Bible Adventures (USA) (Unl)|1995|Wisdom Tree|Color Dreams|Platform|1
 Bill Walsh College Football (USA, Europe)||Visual Concepts||Sports|4
@@ -363,9 +363,9 @@ Bill Walsh College Football|1993||Electronic Arts||
 Bill's Tomato Game (USA) (Proto)||Psygnosis|Tempest Software|Puzzle|1
 Bimini Run (USA)|1990|Nuvision Entertainment|Microsmiths|Racing|2
 Bio Evil (SEGA Mega Drive Tech Demo)|2017||||
-Bio Hazard Battle (USA, Europe) (Beta 1)||Sega|Sega ???|Shoot'em Up|2
-Bio Hazard Battle (USA, Europe) (Beta 2) (August, 1992)|1992|Sega|Sega ???|Shoot'em Up|2
-Bio Hazard Battle (USA, Europe)||Sega|Sega ???|Shoot'em Up|2
+Bio Hazard Battle (USA, Europe) (Beta 1)||Sega|Sega|Shoot'em Up|2
+Bio Hazard Battle (USA, Europe) (Beta 2) (August, 1992)|1992|Sega|Sega|Shoot'em Up|2
+Bio Hazard Battle (USA, Europe)||Sega|Sega|Shoot'em Up|2
 Bio-ship Paladin|1990|UPL|UPL|Shooter|
 Bishoujo Senshi Sailor Moon (Japan)|1994|Ma-Ba|Arc System Works|Beat'em Up|1
 Black Hole Assault|1992|Micronet||Fighting|
@@ -383,29 +383,29 @@ Blow'em Out (USA) (Aftermarket) (Unl)|2016|Second Dimension R&T|Retroscribe|Acti
 Blue Almanac (Japan)|1991|Hot-B|Hot-B|Role-playing (RPG)|1
 Blue Spheres|1994|Sega|Sega||
 Blue Sphere|1994|Sega|Sega||
-Body Count (Brazil) (En) (Beta) (1994-01-27)|1993|Sega|Sega ???|Action|2
-Body Count (Brazil) (En) (Beta) (1994-02-08)|1993|Sega|Sega ???|Action|2
-Body Count (Brazil) (En) (Beta) (1994-03-03)|1993|Sega|Sega ???|Action|2
-Body Count (Brazil) (En) (Beta) (1994-03-08)|1993|Sega|Sega ???|Action|2
-Body Count (Brazil) (En)|1993|Sega|Sega ???|Action|2
-Body Count (Europe) (En,Fr,De,Es,It) (Beta)|1994|Sega|Sega ???|Action|2
-Body Count (Europe) (En,Fr,De,Es,It)|1994|Sega|Sega ???|Action|2
+Body Count (Brazil) (En) (Beta) (1994-01-27)|1993|Sega|Sega|Action|2
+Body Count (Brazil) (En) (Beta) (1994-02-08)|1993|Sega|Sega|Action|2
+Body Count (Brazil) (En) (Beta) (1994-03-03)|1993|Sega|Sega|Action|2
+Body Count (Brazil) (En) (Beta) (1994-03-08)|1993|Sega|Sega|Action|2
+Body Count (Brazil) (En)|1993|Sega|Sega|Action|2
+Body Count (Europe) (En,Fr,De,Es,It) (Beta)|1994|Sega|Sega|Action|2
+Body Count (Europe) (En,Fr,De,Es,It)|1994|Sega|Sega|Action|2
 Bomb on Basic City - Special Edition + Papi Commando Tennis Demo (World) (En,Fr) (Aftermarket) (Homebrew)||||Shoot'em Up|2
 Bomb on Basic City: Special Edition + Papi Commando Tennis Demo (World) (En,Fr) (Aftermarket) (Homebrew)||Studio Vetea|Studio Vetea||
 Bomber (Brazil) (En) (Unl)|2005|Tec Toy|Tec Toy|Action|2
 Bomberman '94|1993|Hudson Soft|Hudson Soft|Action|
 Bomboy (Taiwan) (En) (Unl)|1993|Gamtec|Gamtec|Action|1
-Bonanza Bros. (Japan, Europe) (En) (Rev A)||Sega|Sega ???|Action|2
-Bonanza Bros. (Japan, Europe) (En)||Sega|Sega ???|Action|2
-Bonanza Bros. (USA, Europe, Korea) (En) (Rev B)||Sega|Sega ???|Action|2
+Bonanza Bros. (Japan, Europe) (En) (Rev A)||Sega|Sega|Action|2
+Bonanza Bros. (Japan, Europe) (En)||Sega|Sega|Action|2
+Bonanza Bros. (USA, Europe, Korea) (En) (Rev B)||Sega|Sega|Action|2
 Bonanza Bros.|1990||||
 Bonanza Brothers|1990|Sega|Sega|Action|
-Bonkers (USA, Europe) (Beta) (1994-03-28)||Sega|Sega ???|Racing|1
-Bonkers (USA, Europe) (Beta) (1994-05-03)||Sega|Sega ???|Racing|1
-Bonkers (USA, Europe) (Beta) (1994-08-04)||Sega|Sega ???|Racing|1
-Bonkers (USA, Europe) (Beta) (1994-08-25)||Sega|Sega ???|Racing|1
-Bonkers (USA, Europe) (Beta) (1994-08-29)||Sega|Sega ???|Racing|1
-Bonkers (USA, Europe)||Sega|Sega ???|Racing|1
+Bonkers (USA, Europe) (Beta) (1994-03-28)||Sega|Sega|Racing|1
+Bonkers (USA, Europe) (Beta) (1994-05-03)||Sega|Sega|Racing|1
+Bonkers (USA, Europe) (Beta) (1994-08-04)||Sega|Sega|Racing|1
+Bonkers (USA, Europe) (Beta) (1994-08-25)||Sega|Sega|Racing|1
+Bonkers (USA, Europe) (Beta) (1994-08-29)||Sega|Sega|Racing|1
+Bonkers (USA, Europe)||Sega|Sega|Racing|1
 Bonkers|1994||||
 Boogerman - A Pick and Flick Adventure (Europe)|1994|||Platform|1
 Boogerman - A Pick and Flick Adventure (USA)|1994|||Platform|1
@@ -448,8 +448,8 @@ Budokan: The Martial Spirit (Europe)||Electronic Arts|Electronic Arts||
 Budokan: The Martial Spirit (USA) (Rev 1) (Beta) (1990-09-25)||Electronic Arts|Electronic Arts||
 Budokan: The Martial Spirit (USA) (Unl)||Electronic Arts|Electronic Arts||
 Bug's Life, A (Taiwan) (En) (Unl)||Homebrew|X BOY|Platform|1
-Bugs Bunny in Double Trouble (Europe) (En,Fr,De,Es,It)|1996|Sega|Sega ???|Action|1
-Bugs Bunny in Double Trouble (USA)|1996|Sega|Sega ???|Action|1
+Bugs Bunny in Double Trouble (Europe) (En,Fr,De,Es,It)|1996|Sega|Sega|Action|1
+Bugs Bunny in Double Trouble (USA)|1996|Sega|Sega|Action|1
 Bulls versus Blazers and the NBA Playoffs (USA, Europe)||Electronic Arts||Sports|2
 Bulls versus Lakers and the NBA Playoffs|1993|Electronic Arts|Electronic Arts|Sports|
 Bulls vs Lakers and the NBA Playoffs (USA, Europe)||Electronic Arts|Capcom|Sports|2
@@ -479,11 +479,11 @@ Captain America and the Avengers (USA) (Beta)|1992|Data East|Data East|Action|2
 Captain America and the Avengers (USA)|1992|Data East|Data East|Action|2
 Captain Commando|1991|Capcom|Capcom|Beat'em up|
 Captain Lang (Japan) (En,Ja)|1994|Codemasters|Data East|Action|1
-Captain Planet and the Planeteers (Europe) (Beta)|1992|Novalogic|Sega ???|Action|1
-Captain Planet and the Planeteers (Europe)|1993|Novalogic|Sega ???|Action|1
+Captain Planet and the Planeteers (Europe) (Beta)|1992|Novalogic|Sega|Action|1
+Captain Planet and the Planeteers (Europe)|1993|Novalogic|Sega|Action|1
 Captain Planet|1991|Mindscape|Chris Gray Enterprises|Platform|
 Cascade (World) (Aftermarket) (Unl)|2015|Super Fighter Team|Epyx|Puzzle|2
-Castle of Illusion Starring Mickey Mouse (USA, Europe)|1990|Sega|Sega ???|Action|1
+Castle of Illusion Starring Mickey Mouse (USA, Europe)|1990|Sega|Sega|Action|1
 Castlevania - Bloodlines (USA) (Beta) (1993-08-04)|1994|||Platform|1
 Castlevania - Bloodlines (USA) (Beta) (1993-10-07)|1994|||Platform|1
 Castlevania - Bloodlines (USA) (Castlevania Anniversary Collection)|1994|||Platform|1
@@ -508,8 +508,8 @@ Centurion - Defender of Rome (USA, Europe)||||Strategy|1
 Centurion: Defender of Rome (USA, Europe) (Sega Channel)||Electronic Arts|Bits of Magic||
 Centurion: Defender of Rome (USA, Europe)||Electronic Arts|Bits of Magic||
 Centurion: Defender of Rome|1990||||
-Chakan (USA, Europe) (1992-10-06) (Sega Channel)||Sega|Sega ???|Platform|1
-Chakan (USA, Europe)||Sega|Sega ???|Platform|1
+Chakan (USA, Europe) (1992-10-06) (Sega Channel)||Sega|Sega|Platform|1
+Chakan (USA, Europe)||Sega|Sega|Platform|1
 Chakan: The Forever Man|1992|Sega|Sega|Action|
 Chameleon Kid (Japan) (En)|1992|Sega|Sega Technical Institute|Adventure|2
 Champions World Class Soccer (World) (Beta) (1994-03-18)||Flying Edge|Park Place Productions|Sports|2
@@ -526,7 +526,7 @@ Chaos Engine, The (Europe)|1994|MicroProse|The Bitmap Brothers|Shooter|2
 Chaotix|1995|Sega||Platform|
 Chase H.Q. II (USA)|1993|Taito|Taito|Racing|1
 Chavez II (Mexico)|1993|Electro Brain Corp.|Sculptured Software|Sports|2
-Cheese Cat-Astrophe Starring Speedy Gonzales (Europe) (En,Fr,De,Es)|1995|Time Warner Interactive|Sega ???|Action|1
+Cheese Cat-Astrophe Starring Speedy Gonzales (Europe) (En,Fr,De,Es)|1995|Time Warner Interactive|Sega|Action|1
 Chelnov (Japan)|1992|Data East|Data East|Platform|1
 Chess (Russia) (En) (Unl)||Grandstand|Grandstand|Board|2
 Chester Cheetah - Too Cool to Fool (USA)|1993|||Platform|1
@@ -538,7 +538,7 @@ Chibi Maruko-chan - Wakuwaku Shopping (Japan)|1992|||Strategy|4
 Chibi Maruko-chan: Wakuwaku Shopping (Japan)||Namco|Namco||
 Chiki Chiki Boys (Japan, Korea) (Ja)||Sega|Capcom|Adventure|1
 Chiki Chiki Boys (USA, Europe)||Sega|Capcom|Adventure|1
-Chou Kyuukai Miracle Nine (Japan)|1995|Sega|Sega ???|Sports|1
+Chou Kyuukai Miracle Nine (Japan)|1995|Sega|Sega|Sports|1
 Chou Touryuu Retsuden - Dino Land (Japan)|1991|||Pinball|2
 Chou Touryuu Retsuden: Dino Land (Japan)||Wolf Team|Wolf Team||
 Chuck Rock (Europe)|1992|Core Design||Platform|1
@@ -551,7 +551,7 @@ Chuck Rock II: Son of Chuck (Europe)||Core Design|||
 Chuck Rock II: Son of Chuck (USA) (Beta)||Core Design|||
 Chuck Rock II: Son of Chuck (USA)||Core Design|||
 Chō Kyūkai Miracle Nine|1995|Sega|Sega|Sports|
-Classic Collection (Europe)|1994|Sega|Sega ???|Action|2
+Classic Collection (Europe)|1994|Sega|Sega|Action|2
 ClayFighter (Europe)||Interplay|Visual Concepts|Action|2
 ClayFighter (USA)|1994|Interplay|Visual Concepts|Action|2
 Cliffhanger (Europe)|1993|Sony|Malibu Games|Action|1
@@ -589,10 +589,10 @@ College Football's National Championship (USA) (Beta) (1994-06-20)|1994|Sega|Blu
 College Football's National Championship (USA)|1994|Sega|BlueSky Software|Sports|4
 College Football's National Championship II (USA)|1995|Sega|BlueSky Software|Sports|4
 College Slam (USA)|1996|Acclaim Entertainment|Iguana Entertainment|Sports|4
-Columns (Japan) (En)||Sega|Sega ???|Puzzle|2
-Columns (USA, Europe) (1990-06-21) (Sega Channel)||Sega|Sega ???|Puzzle|2
-Columns (USA, Europe)||Sega|Sega ???|Puzzle|2
-Columns (World) (Sega Ages)||Sega|Sega ???|Puzzle|2
+Columns (Japan) (En)||Sega|Sega|Puzzle|2
+Columns (USA, Europe) (1990-06-21) (Sega Channel)||Sega|Sega|Puzzle|2
+Columns (USA, Europe)||Sega|Sega|Puzzle|2
+Columns (World) (Sega Ages)||Sega|Sega|Puzzle|2
 Columns 3|1993|Sega|Sega|Puzzle|
 Columns III (USA)|1993|Sega|Tokai Engineering|Puzzle|5
 Columns III - Taiketsu! Columns World (Japan, Korea) (Ja)||||Puzzle|5
@@ -648,9 +648,9 @@ Cosmic Spacehead (Europe) (En,Fr,De,Es) (Rev 1)|1993|Codemasters|Codemasters|Pla
 Cosmic Spacehead (USA, Europe) (En,Fr,De,Es)||Codemasters|Codemasters|Platform|1
 Cotton series||||Shooter|
 Cotton||||Shooter|
-Crack Down (Europe)||Sega|Sega ???|Shooter|2
-Crack Down (Japan) (En)||Sega|Sega ???|Shooter|2
-Crack Down (USA)||Sega|Sega ???|Shooter|2
+Crack Down (Europe)||Sega|Sega|Shooter|2
+Crack Down (Japan) (En)||Sega|Sega|Shooter|2
+Crack Down (USA)||Sega|Sega|Shooter|2
 Crack Down|1990||||
 Crayon Shin-chan - Arashi o Yobu Enji (Japan)|1994|||Platform|2
 Crayon Shin-chan: Arashi o Yobu Enji (Japan)||Ma-Ba|Ma-Ba||
@@ -663,25 +663,25 @@ Crude Buster (Japan)|1992|Data East|Data East|Action|2
 Crue Ball (Japan)|1993|Electronic Arts|Electronic Arts|Pinball|4
 Crue Ball - Heavy Metal Pinball (USA, Europe)||||Pinball|4
 Crue Ball: Heavy Metal Pinball (USA, Europe)||Electronic Arts|Electronic Arts||
-Crusader of Centy (USA)|1994|Atlus|Sega ???|Role-playing (RPG)|1
+Crusader of Centy (USA)|1994|Atlus|Sega|Role-playing (RPG)|1
 Crying - Aseimei Sensou (Japan)|1992|||Shoot'em Up|2
-Crying: Aseimei Sensou (Japan)||Sega|Sega ???||
-Crystal's Pony Tale (USA) (Beta) (1994-05-11)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-05-19)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-05-26)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-06-01)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-06-06)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-06-10)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-06-23)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-06-28)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-06-30)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-07-01)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-07-02)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-07-03)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-07-12) (Alt)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-07-12)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA) (Beta) (1994-07-13)|1994|Artech Studios|Sega ???|Adventure|1
-Crystal's Pony Tale (USA)|1994|Artech Studios|Sega ???|Adventure|1
+Crying: Aseimei Sensou (Japan)||Sega|Sega||
+Crystal's Pony Tale (USA) (Beta) (1994-05-11)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-05-19)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-05-26)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-06-01)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-06-06)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-06-10)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-06-23)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-06-28)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-06-30)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-07-01)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-07-02)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-07-03)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-07-12) (Alt)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-07-12)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA) (Beta) (1994-07-13)|1994|Artech Studios|Sega|Adventure|1
+Crystal's Pony Tale (USA)|1994|Artech Studios|Sega|Adventure|1
 Cue Brick|1990||Micronet|Puzzle|
 Cueb Runner|1990||Micronet|Puzzle|
 Curse (Japan)|1989|Micronet|Micronet|Shoot'em Up|1
@@ -705,7 +705,7 @@ Cutie Suzuki no Ringside Angel|1990||||
 Cutthroat Island Video Game|1995|Acclaim Entertainment|Software Creations|Platform|
 Cutthroat Island|1995||||
 Cyber Police - ESWAT (Japan)|1990|||Platform|1
-Cyber Police: ESWAT (Japan)||Sega|Sega ???||
+Cyber Police: ESWAT (Japan)||Sega|Sega||
 Cyber-Cop (USA)|1992|Core Design||Shooter|1
 Cyberball (World)|1990|Sega|Atari|Sports|2
 Cyberball: Football in the 21st Century|1988|Atari|Atari Games|Sports|
@@ -714,13 +714,13 @@ Cyborg Justice (USA, Europe) (Beta)||Capcom|Capcom|Action|2
 Cyborg Justice (USA, Europe)||Capcom|Capcom|Action|2
 Cyborg Justice|1993||||
 DEcapAttack (USA, Europe, Korea) (En)||Vic Tokai|Vic Tokai|Action|1
-DJ Boy (Europe)|1992|Sega|Sega ???|Action|1
-DJ Boy (Japan)|1990|Sega|Sega ???|Action|1
-DJ Boy (USA)|1990|Sega|Sega ???|Action|1
+DJ Boy (Europe)|1992|Sega|Sega|Action|1
+DJ Boy (Japan)|1990|Sega|Sega|Action|1
+DJ Boy (USA)|1990|Sega|Sega|Action|1
 DJ Kid|1989|Kaneko|Kaneko|Beat'em up|
 DOOM + DOOM II|1993||id Software|Shooter|1
-Daffy Duck in Hollywood (Europe) (Beta) (August, 1994)|1994|Probe Software|Sega ???|Action|1
-Daffy Duck in Hollywood (Europe) (En,Fr,De,Es,It)|1994|Probe Software|Sega ???|Action|1
+Daffy Duck in Hollywood (Europe) (Beta) (August, 1994)|1994|Probe Software|Sega|Action|1
+Daffy Duck in Hollywood (Europe) (En,Fr,De,Es,It)|1994|Probe Software|Sega|Action|1
 Dahna (Korea)||IGS|IGS|Beat'em Up|1
 Dahna - Megami Tanjou (Japan)|1991|||Beat'em Up|1
 Dahna: Megami Tanjou (Japan)||IGS|IGS||
@@ -756,7 +756,7 @@ Darxide|1995|Sega|Frontier Developments|Shooter|
 Dashin' Desperadoes (Europe) (Proto)|1993|Data East|Data East|Platform|2
 Dashin' Desperadoes (USA) (Beta)|1993|Data East|Data East|Platform|2
 Dashin' Desperadoes (USA)|1993|Data East|Data East|Platform|2
-David Crane's Amazing Tennis (USA)|1992|Sega|Sega ???|Sports|2
+David Crane's Amazing Tennis (USA)|1992|Sega|Sega|Sports|2
 David Robinson Basketball (Japan) (En) (Beta) (1992-04-15)|1992|Sega|Acme Animation|Sports|2
 David Robinson Basketball (Japan)|1992|Sega|Acme Animation|Sports|2
 David Robinson's Supreme Court (USA, Europe)||Sega|Acme Animation|Sports|2
@@ -818,8 +818,8 @@ Devwill Too (World) (Demo 1) (Aftermarket) (Unl)||Mega Cat Studios|Mangangá Tea
 Devwill Too (World) (Demo 2) (Aftermarket) (Unl)||Mega Cat Studios|Mangangá Team|Platform|1
 Devwill Too (World) (Pt-BR) (Aftermarket) (Unl) (Alt)||Mega Cat Studios|Mangangá Team|Platform|1
 Devwill Too (World) (Pt-BR) (Aftermarket) (Unl)||Mega Cat Studios|Mangangá Team|Platform|1
-Dexstar (USA, Europe) (Beta) (1994-08-12)||Sega|Sega ???|Action|1
-Dexstar (USA, Europe) (Beta) (1994-08-26)||Sega|Sega ???|Action|1
+Dexstar (USA, Europe) (Beta) (1994-08-12)||Sega|Sega|Action|1
+Dexstar (USA, Europe) (Beta) (1994-08-26)||Sega|Sega|Action|1
 Dial Q o Mawase! (Japan) (Unl)||Studio Fazzy|Studio Fazzy|Board|1
 Dick Tracy (World)||Sega|Sega Technical Institute|Action|1
 Dick Tracy|1990||||
@@ -831,7 +831,7 @@ Dino Land (USA)|1991|Wolf Team|Wolf Team|Pinball|2
 Dinosaur's Tale, A (USA)|1994|HiTech Software|Funcom|Action|1
 Dinosaurs for Hire|1993|Sega||Shooter|
 Disney Collection, The - QuackShot Starring Donald Duck + Castle of Illusion Starring Mickey Mouse (Europe)|1996|||Adventure|1
-Disney Collection, The: QuackShot Starring Donald Duck + Castle of Illusion Starring Mickey Mouse (Europe)||Sega|Sega ???||
+Disney Collection, The: QuackShot Starring Donald Duck + Castle of Illusion Starring Mickey Mouse (Europe)||Sega|Sega||
 Disney's Aladdin|1993|Virgin Interactive|Virgin Interactive|Platform|
 Disney's Beauty and the Beast: Belle's Quest|1993|Sunsoft|Software Creations|Platform|
 Disney's Pinocchio|1996|Nintendo|Bit Managers|Adventure|
@@ -855,8 +855,8 @@ Doom|1993||id Software|Shooter|1
 Doraemon - Yume Dorobou to 7 Nin no Gozans (Japan)|1993|||Platform|2
 Doraemon: Yume Dorobou to 7 Nin no Gozans (Japan)||Sega|G-Sat||
 Doraemon: Yume Dorobō to 7-nin no Gozansu|1993|Sega|Sega|Platform|
-Double Clutch (Europe) (Beta)|1993|Sega|Sega ???|Racing|2
-Double Clutch (Europe)|1993|Sega|Sega ???|Racing|2
+Double Clutch (Europe) (Beta)|1993|Sega|Sega|Racing|2
+Double Clutch (Europe)|1993|Sega|Sega|Racing|2
 Double Cooked|2018||||2
 Double Dragon (USA, Europe) (Unl)||Accolade|Tecmo|Action|2
 Double Dragon 2|1988|Technōs Japan|Technōs Japan|Beat'em up|
@@ -930,7 +930,7 @@ Dune|1992|Virgin Interactive|Cryo Interactive|Adventure|
 Dungeon Explorer|1989|Hudson Soft|Atlus|Role-playing|
 Dungeon Master II: The Legend of Skullkeep|1995|Interplay Entertainment|FTL Games|Role-playing|
 Dungeons & Dragons - Warriors of the Eternal Sun (USA, Europe)||||Role-playing (RPG)|1
-Dungeons & Dragons: Warriors of the Eternal Sun (USA, Europe)||Sega|Sega ???||
+Dungeons & Dragons: Warriors of the Eternal Sun (USA, Europe)||Sega|Sega||
 Dungeons & Dragons: Warriors of the Eternal Sun|1992||||
 Dyna Brothers (Japan)|1992|CRI|CRI|Strategy|1
 Dyna Brothers 2 (Japan)|1993|CRI|CSK Research Institute|Strategy|2
@@ -964,7 +964,7 @@ ESPN Sunday Night NFL (USA)|1994|Sony Electronic Publishing|Sony Imagesoft|Sport
 ESWAT - City under Siege (USA, Europe) (Rev A)||||Platform|1
 ESWAT Cyber Police — City Under Siege|1990|Sega|Sega|Action|
 ESWAT: City Under Siege|1990||||
-ESWAT: City under Siege (USA, Europe) (Rev A)||Sega|Sega ???||
+ESWAT: City under Siege (USA, Europe) (Rev A)||Sega|Sega||
 Earnest Evans (USA) (Beta)|1992|Renovation Products|Renovation Products|Action|1
 Earnest Evans (USA)|1992|Renovation Products|Renovation Products|Action|1
 Earth Defense ~ Earth Defend, The (USA, Taiwan) (En) (Unl)||Realtec|AV Artisan|Shoot'em Up|2
@@ -1014,22 +1014,22 @@ Escape 2042 - The Truth Defenders (Europe) (En,Ja,Fr,Es) (Aftermarket) (Unl)|201
 Escape 2042 - The Truth Defenders (World) (En,Ja,Fr,Es) (Aftermarket) (Homebrew)|2017|||Action|1
 Escape 2042: The Truth Defenders (Europe) (En,Ja,Fr,Es) (Aftermarket) (Unl)||OrionSoft|OrionSoft||
 Escape 2042: The Truth Defenders (World) (En,Ja,Fr,Es) (Aftermarket) (Homebrew)||OrionSoft|OrionSoft||
-Escape from Mars Starring Taz (USA) (Beta) (1994-03-09)||Sega|Sega ???|Platform|1
-Escape from Mars Starring Taz (USA) (Beta) (1994-04-18)||Sega|Sega ???|Platform|1
-Escape from Mars Starring Taz (USA) (Beta) (1994-05-09)||Sega|Sega ???|Platform|1
-Escape from Mars Starring Taz (USA) (Beta) (1994-05-18)||Sega|Sega ???|Platform|1
-Escape from Mars Starring Taz (USA) (Beta) (1994-05-23)||Sega|Sega ???|Platform|1
-Escape from Mars Starring Taz (USA) (Beta) (1994-06-02)||Sega|Sega ???|Platform|1
-Escape from Mars Starring Taz (USA) (Beta) (1994-06-07)|1994|Sega|Sega ???|Platform|1
-Escape from Mars Starring Taz (USA) (Beta) (1994-06-10)|1994|Sega|Sega ???|Platform|1
-Escape from Mars Starring Taz (USA) (Beta) (1994-06-14)|1994|Sega|Sega ???|Platform|1
-Escape from Mars Starring Taz (USA) (Beta) (1994-06-18)|1994|Sega|Sega ???|Platform|1
-Escape from Mars Starring Taz (USA) (Beta) (1994-06-20)|1994|Sega|Sega ???|Platform|1
-Eternal Champions (Europe) (Beta)|1994|Sega|Sega ???|Action|2
-Eternal Champions (Europe)|1994|Sega|Sega ???|Action|2
-Eternal Champions (Japan, Korea) (En) (Beta) (1993-11-17)||Sega|Sega ???|Action|2
-Eternal Champions (Japan, Korea) (En)||Sega|Sega ???|Action|2
-Eternal Champions (USA)|1993|Sega|Sega ???|Action|2
+Escape from Mars Starring Taz (USA) (Beta) (1994-03-09)||Sega|Sega|Platform|1
+Escape from Mars Starring Taz (USA) (Beta) (1994-04-18)||Sega|Sega|Platform|1
+Escape from Mars Starring Taz (USA) (Beta) (1994-05-09)||Sega|Sega|Platform|1
+Escape from Mars Starring Taz (USA) (Beta) (1994-05-18)||Sega|Sega|Platform|1
+Escape from Mars Starring Taz (USA) (Beta) (1994-05-23)||Sega|Sega|Platform|1
+Escape from Mars Starring Taz (USA) (Beta) (1994-06-02)||Sega|Sega|Platform|1
+Escape from Mars Starring Taz (USA) (Beta) (1994-06-07)|1994|Sega|Sega|Platform|1
+Escape from Mars Starring Taz (USA) (Beta) (1994-06-10)|1994|Sega|Sega|Platform|1
+Escape from Mars Starring Taz (USA) (Beta) (1994-06-14)|1994|Sega|Sega|Platform|1
+Escape from Mars Starring Taz (USA) (Beta) (1994-06-18)|1994|Sega|Sega|Platform|1
+Escape from Mars Starring Taz (USA) (Beta) (1994-06-20)|1994|Sega|Sega|Platform|1
+Eternal Champions (Europe) (Beta)|1994|Sega|Sega|Action|2
+Eternal Champions (Europe)|1994|Sega|Sega|Action|2
+Eternal Champions (Japan, Korea) (En) (Beta) (1993-11-17)||Sega|Sega|Action|2
+Eternal Champions (Japan, Korea) (En)||Sega|Sega|Action|2
+Eternal Champions (USA)|1993|Sega|Sega|Action|2
 Europa Sensen (Japan)|1993|Koei|Koei|Strategy|2
 European Club Soccer (Europe) (Beta) (1991-10-25)|1992|Krisalis Software|Krisalis Software|Sports|2
 European Club Soccer (Europe)|1992|Krisalis Software|Krisalis Software|Sports|2
@@ -1117,9 +1117,9 @@ FZ Senki Axis ~ Final Zone (Japan, USA) (En)||Wolf Team|Wolf Team|Shooter|1
 FZ Senki Axis|1990|Renovation Products|Namco Tales Studio|Shooter|
 Faery Tale Adventure, The (USA, Europe)||Electronic Arts|New World Computing|Various|1
 Family Feud (USA)|1993|GameTek|Eurocom Enterainment Software|Various|2
-Fantasia (USA, Europe)||Infogrames|Sega ???|Action|1
-Fantasia (World) (1991-06-17) (Sega Channel)|1991|Infogrames|Sega ???|Action|1
-Fantasia (World) (Rev A)||Infogrames|Sega ???|Action|1
+Fantasia (USA, Europe)||Infogrames|Sega|Action|1
+Fantasia (World) (1991-06-17) (Sega Channel)|1991|Infogrames|Sega|Action|1
+Fantasia (World) (Rev A)||Infogrames|Sega|Action|1
 Fantastic Adventures of Dizzy|1991|Codemasters|Oliver Twins|Adventure|
 Fantastic Dizzy (USA, Europe) (Beta)||Codemasters|Chameleon|Platform|1
 Fantastic Dizzy (USA, Europe) (En,Fr,De,Es,It)||Codemasters|Chameleon|Platform|1
@@ -1131,7 +1131,7 @@ Fatal Fury 2 (USA, Korea) (En)||Takara|SNK|Fighting|2
 Fatal Fury 2|1992||||
 Fatal Fury Special|1993|SNK|SNK|Fighting|
 Fatal Fury: King of Fighters|1991|SNK|SNK|Fighting|
-Fatal Labyrinth (USA, Europe)||Sega|Sega ???|Role-playing (RPG)|1
+Fatal Labyrinth (USA, Europe)||Sega|Sega|Role-playing (RPG)|1
 Fatal Labyrinth|1991||||
 Fatal Rewind (USA, Europe) (Rev 1)||Electronic Arts|Bizarre Creations|Action|2
 Fatal Rewind (USA, Europe)||Electronic Arts|Bizarre Creations|Action|2
@@ -1161,7 +1161,7 @@ Flashback (Europe) (En,Fr)|1993|Delphine Software International|U.S. Gold|Action
 Flashback (Japan)|1993|Delphine Software International|U.S. Gold|Action|1
 Flashback - The Quest for Identity (USA) (En,Fr)|1993|||Action|1
 Flashback: The Quest for Identity (USA) (En,Fr)||Delphine Software International|U.S. Gold||
-Flicky (USA, Europe)||Sega|Sega ???|Action|1
+Flicky (USA, Europe)||Sega|Sega|Action|1
 Flicky|1991||||
 Flink (Europe) (En,Fr,De) (Beta)|1994|Psygnosis|Sony|Adventure|1
 Flink (Europe) (En,Fr,De)|1994|Psygnosis|Sony|Adventure|1
@@ -1202,9 +1202,9 @@ Futbol Argentino 98: Pasion de Multitudes (Argentina) (Pirate)||EA Sports|Extend
 G-LOC - Air Battle (World) (1992-11-23) (Sega Channel)||||Simulation|1
 G-LOC - Air Battle (World) (Beta)||||Simulation|1
 G-LOC - Air Battle (World)||||Simulation|1
-G-LOC: Air Battle (World) (1992-11-23) (Sega Channel)||Sega|Sega ???||
-G-LOC: Air Battle (World) (Beta)||Sega|Sega ???||
-G-LOC: Air Battle (World)||Sega|Sega ???||
+G-LOC: Air Battle (World) (1992-11-23) (Sega Channel)||Sega|Sega||
+G-LOC: Air Battle (World) (Beta)||Sega|Sega||
+G-LOC: Air Battle (World)||Sega|Sega||
 G-LOC: Air Battle|1993||||
 G-LOC|1993|Sega|Sega AM2||
 G-Loc R360|1993|Sega|Sega AM2||
@@ -1223,12 +1223,12 @@ Galaxy Force II (USA, Europe) (PC Rerelease)||Sega|AM R&D Dept. #2|Shooter|1
 Galaxy Force II (World) (Rev B)||Sega|AM R&D Dept. #2|Shooter|1
 Gambler Jiko Chuushinha - Katayama Masayuki no Mahjong Doujou (Japan)|1990|||Board|1
 Gambler Jiko Chuushinha: Katayama Masayuki no Mahjong Doujou (Japan)||Game Arts|Game Arts||
-Game no Kanzume Otokuyou (Japan) (Sega Channel)||Sega|Sega ???|Compilation|2
+Game no Kanzume Otokuyou (Japan) (Sega Channel)||Sega|Sega|Compilation|2
 Game no Kanzume: Otokuyō|1995|Sega|Sega||
 Garfield - Caught in the Act (USA, Europe) (Beta) (1995-09-11)||||Platform|1
 Garfield - Caught in the Act (USA, Europe)||||Platform|1
-Garfield: Caught in the Act (USA, Europe) (Beta) (1995-09-11)||Sega|Sega ???||
-Garfield: Caught in the Act (USA, Europe)||Sega|Sega ???||
+Garfield: Caught in the Act (USA, Europe) (Beta) (1995-09-11)||Sega|Sega||
+Garfield: Caught in the Act (USA, Europe)||Sega|Sega||
 Garfield: Caught in the Act|1995||||
 Gargoyles (USA) (Beta) (1995-10-02)|1995|Disney Interactive|Buena Vista Interactive|Platform|1
 Gargoyles (USA)|1995|Disney Interactive|Buena Vista Interactive|Platform|1
@@ -1282,15 +1282,15 @@ Gods (Europe)|1993|Mindscape|Graftgold|Platform|1
 Gods (Japan)|1993|Mindscape|Graftgold|Platform|1
 Gods (USA) (Beta)|1992|Mindscape|Graftgold|Platform|1
 Gods (USA)|1992|Mindscape|Graftgold|Platform|1
-Golden Axe (World) (Beta) (1989-10-14)|1989|Sega|Sega ???|Action|2
-Golden Axe (World) (Beta) (1989-11-22)|1989|Sega|Sega ???|Action|2
-Golden Axe (World) (Rev A)|1989|Sega|Sega ???|Action|2
-Golden Axe (World) (Rev B) (Sega Smash Pack)|1989|Sega|Sega ???|Action|2
-Golden Axe (World)|1989|Sega|Sega ???|Action|2
-Golden Axe II (World) (Beta)||Sega|Sega ???|Action|2
-Golden Axe II (World)||Sega|Sega ???|Action|2
-Golden Axe III (Europe) (Virtual Console)||Sega|Sega ???|Action|2
-Golden Axe III (Japan) (En)|1993|Sega|Sega ???|Action|2
+Golden Axe (World) (Beta) (1989-10-14)|1989|Sega|Sega|Action|2
+Golden Axe (World) (Beta) (1989-11-22)|1989|Sega|Sega|Action|2
+Golden Axe (World) (Rev A)|1989|Sega|Sega|Action|2
+Golden Axe (World) (Rev B) (Sega Smash Pack)|1989|Sega|Sega|Action|2
+Golden Axe (World)|1989|Sega|Sega|Action|2
+Golden Axe II (World) (Beta)||Sega|Sega|Action|2
+Golden Axe II (World)||Sega|Sega|Action|2
+Golden Axe III (Europe) (Virtual Console)||Sega|Sega|Action|2
+Golden Axe III (Japan) (En)|1993|Sega|Sega|Action|2
 Golden Axe II|1991||||
 Golf Magazine: 36 Great Holes Starring Fred Couples|1994|Sega|Sega|Sports|
 Goofy's Hysterical History Tour (USA)|1993|Absolute Entertainment|Imagineer|Action|1
@@ -1362,7 +1362,7 @@ Hit the Ice: The Video Hockey League|1990|WMS Industries|Taito|Sports|
 Hit the Ice: VHL: The Official Video Hockey League (USA)||Taito|Taito||
 Hit the Ice|1990|WMS Industries|Taito|Sports|
 Hokuto no Ken - Shin Seikimatsu Kyuuseishu Densetsu (Japan)|1989|||Action|1
-Hokuto no Ken: Shin Seikimatsu Kyuuseishu Densetsu (Japan)||Sega|Sega ???||
+Hokuto no Ken: Shin Seikimatsu Kyuuseishu Densetsu (Japan)||Sega|Sega||
 Home Alone (USA, Europe) (Beta) (July, 1992)|1992|Sega|Brian A. Rice|Adventure|1
 Home Alone (USA, Europe)||Sega|Brian A. Rice|Adventure|1
 Home Alone 2 - Lost in New York (USA) (1993-09-29) (Sega Channel)|1993|||Platform|1
@@ -1370,7 +1370,7 @@ Home Alone 2 - Lost in New York (USA)|1993|||Platform|1
 Home Alone 2: Lost in New York (USA) (1993-09-29) (Sega Channel)||Sega|Interactive Designs||
 Home Alone 2: Lost in New York (USA)||Sega|Interactive Designs||
 Honoo no Toukyuuji - Dodge Danpei (Japan)|1992|||Sports|1
-Honoo no Toukyuuji: Dodge Danpei (Japan)||Sega|Sega ???||
+Honoo no Toukyuuji: Dodge Danpei (Japan)||Sega|Sega||
 Honō no Dōkyūji: Dodge Danpei|1992|Sega|Sega|Sports|
 Hook (Europe)|1993|Ukiyotei|Sony|Action|1
 Hook (USA)|1993|Ukiyotei|Sony|Action|1
@@ -1380,8 +1380,8 @@ Huan Le Tao Qi Shu - Smart Mouse (Taiwan) (Unl)||||Puzzle|
 Huan Le Tao Qi Shu: Smart Mouse (Taiwan) (Unl)||Ming Super Chip Electronic|Ming Super Chip Electronic||
 Humans, The (USA)|1992|Imagic|GameTek|Puzzle|1
 Hurricanes (Europe)|1994|U.S. Gold|Arc Developments|Platform|2
-Hybrid Front, The (Japan) (Beta)|1994|Sega|Sega ???|Strategy|1
-Hybrid Front, The (Japan)|1994|Sega|Sega ???|Strategy|1
+Hybrid Front, The (Japan) (Beta)|1994|Sega|Sega|Strategy|1
+Hybrid Front, The (Japan)|1994|Sega|Sega|Strategy|1
 Hydlide 3: The Space Memories||Namco|D Wonderland Inc.|Adventure|
 Hyokkori Hyoutan-jima - Daitouryou wo Mezase! (Japan)|1992|||Strategy|4
 Hyokkori Hyoutan-jima: Daitouryou wo Mezase! (Japan)||Sega|JSH||
@@ -1391,21 +1391,21 @@ Hyper Dunk - The Playoff Edition (Japan) (Beta) (February, 1994)|1994|||Action|8
 Hyper Dunk - The Playoff Edition (Japan)|1994|||Action|8
 Hyper Dunk: The Playoff Edition (Japan) (Beta) (February, 1994)||Konami|Konami||
 Hyper Dunk: The Playoff Edition (Japan)||Konami|Konami||
-Hyper Marbles (Japan) (Game no Kanzume Otokuyou)|1991|Sega|Sega ???|Action|2
-Hyper Marbles (Japan) (Game no Kanzume Vol. 1)|1991|Sega|Sega ???|Action|2
-Hyper Marbles (Japan) (SegaNet)|1991|Sega|Sega ???|Action|2
+Hyper Marbles (Japan) (Game no Kanzume Otokuyou)|1991|Sega|Sega|Action|2
+Hyper Marbles (Japan) (Game no Kanzume Vol. 1)|1991|Sega|Sega|Action|2
+Hyper Marbles (Japan) (SegaNet)|1991|Sega|Sega|Action|2
 Hyperstone Heist|1992|Konami|Konami|Beat'em up|
 I Love Donald Duck: Georgia Ou no Hihou|1991|Sega|Sonic Team||
 I Love Mickey Mouse - Fushigi no Oshiro Daibouken (Japan)|1990|||Action|1
-I Love Mickey Mouse: Fushigi no Oshiro Daibouken (Japan)||Sega|Sega ???||
+I Love Mickey Mouse: Fushigi no Oshiro Daibouken (Japan)||Sega|Sega||
 I Love Mickey and Donald - Fushigi na Magic Box (Japan) (Rev 1)|1992|||Action|2
 I Love Mickey and Donald - Fushigi na Magic Box (Japan)|1992|||Action|2
-I Love Mickey and Donald: Fushigi na Magic Box (Japan) (Rev 1)||Sega|Sega ???||
-I Love Mickey and Donald: Fushigi na Magic Box (Japan)||Sega|Sega ???||
+I Love Mickey and Donald: Fushigi na Magic Box (Japan) (Rev 1)||Sega|Sega||
+I Love Mickey and Donald: Fushigi na Magic Box (Japan)||Sega|Sega||
 IMG International Tour Tennis (USA, Europe)||Electronic Arts|High Score Productions|Sports|4
 IMG International Tour Tennis|1994||||
-Ikasuze! Koi no Doki Doki Penguin Land MD (Japan) (Game no Kanzume Otokuyou)||Sega|Sega ???|Puzzle|1
-Ikasuze! Koi no Doki Doki Penguin Land MD (Japan) (SegaNet)|1992|Sega|Sega ???|Puzzle|1
+Ikasuze! Koi no Doki Doki Penguin Land MD (Japan) (Game no Kanzume Otokuyou)||Sega|Sega|Puzzle|1
+Ikasuze! Koi no Doki Doki Penguin Land MD (Japan) (SegaNet)|1992|Sega|Sega|Puzzle|1
 Immortal, The (USA, Europe)||Electronic Arts|Sandcastle|Adventure|1
 Incredible Crash Dummies, The (USA, Europe) (Beta)|1993|Gray Matter|Flying Edge|Action|1
 Incredible Crash Dummies, The (USA, Europe)||Gray Matter|Flying Edge|Action|1
@@ -1439,10 +1439,10 @@ Ivan 'Ironman' Stewart's Super Off Road|1989|Virgin Interactive|Leland Corporati
 Izzy's Quest for the Olympic Rings (USA, Europe)||U.S. Gold|U.S. Gold|Action|1
 Izzy's Quest for the Olympic Rings|1995||||
 J. League Champion Soccer (Japan)|1993|Krisalis Software|Krisalis Software|Sports|2
-J. League Pro Striker (Japan) (Rev A)||Sega|Sega ???|Sports|4
-J. League Pro Striker (Japan)|1993|Sega|Sega ???|Sports|4
-J. League Pro Striker 2 (Japan)|1994|Sega|Sega ???|Sports|4
-J. League Pro Striker Perfect (Japan)|1993|Sega|Sega ???|Sports|4
+J. League Pro Striker (Japan) (Rev A)||Sega|Sega|Sports|4
+J. League Pro Striker (Japan)|1993|Sega|Sega|Sports|4
+J. League Pro Striker 2 (Japan)|1994|Sega|Sega|Sports|4
+J. League Pro Striker Perfect (Japan)|1993|Sega|Sega|Sports|4
 J.League Pro Striker: Kanzenban|1993|||Sports|
 Jack Nicklaus' Power Challenge Golf (USA, Europe)||Accolade|Accolade|Sports|4
 Jaguar XJ220|1993|Core Design|Core Design|Racing|
@@ -1481,8 +1481,8 @@ Jeopardy!: Sports Edition (USA)||GameTek|Slapdash Games||
 Jerry Glanville's Pigskin Footbrawl (USA)|1990|Midway|Developer Resources|Sports|2
 Jesse 'The Body' Ventura - Wrestling Superstars (USA) (Proto) (1992-03-02)||||Sports|2
 Jesse 'The Body' Ventura: Wrestling Superstars (USA) (Proto) (1992-03-02)|||Human||
-Jewel Master (Japan)|1991|Sega|Sega ???|Action|1
-Jewel Master (USA, Europe)||Sega|Sega ???|Action|1
+Jewel Master (Japan)|1991|Sega|Sega|Action|1
+Jewel Master (USA, Europe)||Sega|Sega|Action|1
 Jewels|1990|Sega|Sega|Puzzle|
 Jim Power - The Arcade Game (USA) (Proto)|1993|||Platform|1
 Jim Power - The Lost Dimension (World) (Aftermarket) (Unl)||||Action|1
@@ -1499,8 +1499,8 @@ Joe & Mac: Tatakae Genshijin|1991|Takara|Data East|Platform|
 Joe Montana Football (World)||Sega|Park Place Productions|Sports|2
 Joe Montana Football|1991||||
 Joe Montana II - Sports Talk Football (World) (Rev A)||||Sports|2
-Joe Montana II Sports Talk Football (World)||Sega|Sega ???|Sports|2
-Joe Montana II: Sports Talk Football (World) (Rev A)||Sega|Sega ???||
+Joe Montana II Sports Talk Football (World)||Sega|Sega|Sports|2
+Joe Montana II: Sports Talk Football (World) (Rev A)||Sega|Sega||
 Joe Montana II: Sports Talk Football|1991||||
 Joe and Mac: Tatakae Genshijin|1991|Takara|Data East|Platform|
 Joe and Mac|1991|Takara|Data East|Platform|
@@ -1567,8 +1567,8 @@ Jurassic Park: Rampage Edition (USA, Europe) (Beta) (1994-07-18)||Sega|BlueSky S
 Jurassic Park: Rampage Edition (USA, Europe)||Sega|BlueSky Software||
 Justice League Task Force (World)||Acclaim Entertainment|Blizzard Entertainment|Fighting|2
 Justice League Task Force|1995||||
-Juuouki (Japan) (Rev A)||Sega|Sega ???|Beat'em Up|2
-Juuouki (Japan)|1988|Sega|Sega ???|Beat'em Up|2
+Juuouki (Japan) (Rev A)||Sega|Sega|Beat'em Up|2
+Juuouki (Japan)|1988|Sega|Sega|Beat'em Up|2
 Juusou Kihei Leynos (Japan) (Switch Online)|1990|DreamWorks|NCS|Action|1
 Juusou Kihei Leynos (Japan) (Virtual Console)|1990|DreamWorks|NCS|Action|1
 Juusou Kihei Leynos (Japan)|1990|DreamWorks|NCS|Action|1
@@ -1608,7 +1608,7 @@ King's Bounty - The Conqueror's Quest (USA, Europe)||||Role-playing (RPG)|1
 King's Bounty: The Conqueror's Quest (USA, Europe)||Electronic Arts|New World Computing||
 King's Bounty|1991|Electronic Arts|New World Computing|Role-playing|
 Kishi Densetsu (Japan)|1993|Kodansha|Kodansha|Strategy|
-Kiss Shot (Japan) (SegaNet)|1992|Sega|Sega ???|Sports|4
+Kiss Shot (Japan) (SegaNet)|1992|Sega|Sega|Sports|4
 Kiwi Kraze|1988|Taito|Taito|Platform|
 Klax (Japan) (Namco)|1990|Tengen|Tengen|Strategy|1
 Klax (USA, Europe) (Tengen) (Beta) (1990-06-21)||Tengen|Tengen|Strategy|1
@@ -1624,7 +1624,7 @@ Krusty's Fun House|1992|Virgin Interactive|Audiogenic|Puzzle|
 Krusty's Super Fun House (USA, Europe) (Rev A)||Audiogenic Software|Acclaim|Fighting|1
 Krusty's Super Fun House (USA, Europe)||Audiogenic Software|Acclaim|Fighting|1
 Kujaku Ou 2 - Geneijou (Japan)|1989|||Action|1
-Kujaku Ou 2: Geneijou (Japan)||Sega|Sega ???||
+Kujaku Ou 2: Geneijou (Japan)||Sega|Sega||
 Kujakuō 2: Geneijō|1989|Sega|Sega|Platform|
 Kuuga - Operation Code 'Vapor Trail' (Japan)|1991|||Action|2
 Kuuga: Operation Code 'Vapor Trail' (Japan)||Data East|Data East||
@@ -1668,15 +1668,15 @@ Langrisser I|1991|Treco|Career Soft|Role-playing|
 Langrisser: The Descendants of Light|1991|Treco|Career Soft|Role-playing|
 Last Action Hero (USA)||Sony Imagesoft|Bits Studios|Beat'em Up|1
 Last Action Hero|1993||||
-Last Battle (USA, Europe, Korea) (En)||Sega|Sega ???|Action|1
+Last Battle (USA, Europe, Korea) (En)||Sega|Sega|Action|1
 Last Battle|1989||||
 Lawnmower Man, The (USA, Europe)||Time Warner Interactive|Sales Curve|Action|2
 Leander|1991|SCE Studio Liverpool|Traveller's Tales|Platform|
 Legend of Galahad, The ~ Galahad (USA, Europe)||Electronic Arts|Psygnosis|Platform|1
 Legend of Wukong (World) (Aftermarket) (Unl)||Gamtec|GameTek|Role-playing (RPG)|1
 Legend of Wukong|1996||||
-Legende de Thor, La (France) (Mega Drive Mini)|1995|Sega|Sega ???|Role-playing (RPG)|1
-Legende de Thor, La (France)|1995|Sega|Sega ???|Role-playing (RPG)|1
+Legende de Thor, La (France) (Mega Drive Mini)|1995|Sega|Sega|Role-playing (RPG)|1
+Legende de Thor, La (France)|1995|Sega|Sega|Role-playing (RPG)|1
 Lemmings (Europe)|1992|Psygnosis|DMA Design|Strategy|2
 Lemmings (Japan, Korea) (En)||Psygnosis|DMA Design|Strategy|2
 Lemmings (USA)||Psygnosis|DMA Design|Strategy|2
@@ -1740,7 +1740,7 @@ Lufia & the Fortress of Doom (USA) (Proto)||||Role-playing (RPG)|1
 Lunar: Eternal Blue|1994|Game Arts|Game Arts|Role-playing|
 Lunar: The Silver Star|1992|Working Designs|Game Arts|Role-playing|
 Lungrisser|1991|Treco|Career Soft|Role-playing|
-M-1 Abrams Battle Tank (USA, Europe)||Dynamix|Sega ???|Simulation|1
+M-1 Abrams Battle Tank (USA, Europe)||Dynamix|Sega|Simulation|1
 MK5 - Mortal Kombat Mythologies - Sub-Zero (Taiwan) (En) (Unl)||||Platform|1
 MKII|1993|Acclaim Entertainment|Midway Games|Fighting|
 MKM:S-Z|1997|Midway Games|Midway Games|Adventure|
@@ -1861,9 +1861,9 @@ McDonald's Treasure Land Adventure (Europe)|1994|Sega|Treasure|Platform|1
 McDonald's Treasure Land Adventure (Japan) (Beta)|1993|Sega|Treasure|Platform|1
 McDonald's Treasure Land Adventure (Japan)|1993|Sega|Treasure|Platform|1
 McDonald's Treasure Land Adventure (USA)|1993|Sega|Treasure|Platform|1
-Medal City (Japan) (SegaNet)|1991|Sega|Sega ???|Gambling|1
+Medal City (Japan) (SegaNet)|1991|Sega|Sega|Gambling|1
 Mega 3D Noah's Ark (USA) (Aftermarket) (Unl)||Piko Interactive|Wisdom Tree|Action|
-Mega 6 Vol. 3 (Europe)||Sega|Sega ???|Compilation|2
+Mega 6 Vol. 3 (Europe)||Sega|Sega|Compilation|2
 Mega Anser|||Sega||
 Mega Bomberman (Europe, Korea) (En)|1994|Sega|Westone|Action|4
 Mega Bomberman (USA)|1994|Sega|Westone|Action|4
@@ -1872,11 +1872,11 @@ Mega Bomberman: Special 8-Player-Demo (Europe) (Proto)|||Factor 5||
 Mega CD|1991||||
 Mega Cheril Perils (World) (En,Es) (Aftermarket) (Homebrew)||1985 Alternativo|The Mojon Twins|Platform|
 Mega Drive Ristar|1995|Sega|Sonic Team|Platform|
-Mega Games 2 (Europe)|1993|Sega|Sega ???|Compilation|2
-Mega Games 3 (Europe, Asia) (En)|1993|Sega|Sega ???|Racing|2
-Mega Games 6 (Europe)|1995|Sega|Sega ???|Compilation|2
-Mega Games 6 Vol. 2 (Europe)|1995|Sega|Sega ???|Compilation|2
-Mega Games I (Europe)|1992|Sega|Sega ???|Compilation|2
+Mega Games 2 (Europe)|1993|Sega|Sega|Compilation|2
+Mega Games 3 (Europe, Asia) (En)|1993|Sega|Sega|Racing|2
+Mega Games 6 (Europe)|1995|Sega|Sega|Compilation|2
+Mega Games 6 Vol. 2 (Europe)|1995|Sega|Sega|Compilation|2
+Mega Games I (Europe)|1992|Sega|Sega|Compilation|2
 Mega Man - The Wily Wars (Europe)|1994|||Platform|1
 Mega Man - The Wily Wars (USA) (Aftermarket) (Unl)|1994|||Platform|1
 Mega Man - The Wily Wars (USA) (Genesis Mini)|1994|||Platform|1
@@ -1897,7 +1897,7 @@ Mega lo Mania (Japan)|1993|Virgin|Sensible Software|Strategy|1
 Mega-lo-Mania (Europe) (Beta)|1993|Virgin|Sensible Software|Strategy|1
 Mega-lo-Mania (Europe)|1993|Virgin|Sensible Software|Strategy|1
 Mega-lo-Mania (France)|1993|Virgin|Sensible Software|Strategy|1
-MegaMind (Japan) (SegaNet)|1991|Sega|Sega ???|Action|1
+MegaMind (Japan) (SegaNet)|1991|Sega|Sega|Action|1
 MegaPanel (Japan)|1990|Namco|Namco|Puzzle|2
 MegaRace|1993|Mindscape|Cryo Interactive|Racing|1
 MegaTrax (Japan)|1991|Namco|Namco|Racing|2
@@ -2032,7 +2032,7 @@ Muhammad Ali Heavyweight Boxing (Europe)|1992|Virgin|Park Place Productions|Spor
 Muhammad Ali Heavyweight Boxing (USA) (Beta 1)|1992|Virgin|Park Place Productions|Sports|2
 Muhammad Ali Heavyweight Boxing (USA) (Beta 2)|1992|Virgin|Park Place Productions|Sports|2
 Muhammad Ali Heavyweight Boxing (USA)|1992|Virgin|Park Place Productions|Sports|2
-Mulan (Taiwan) (Unl)||Sega|Sega ???|Platform|
+Mulan (Taiwan) (Unl)||Sega|Sega|Platform|
 Muscle Bomber|1993|Capcom|Capcom|Fighting|
 Musha Aleste - Full Metal Fighter Ellinor (Japan) (Switch Online)|1990|||Shoot'em Up|1
 Musha Aleste - Full Metal Fighter Ellinor (Japan)|1990|||Shoot'em Up|1
@@ -2043,42 +2043,42 @@ Mutant League Football (USA, Europe)||Electronic Arts|Mutant Productions|Sports|
 Mutant League Hockey (USA, Europe)||Electronic Arts|Mutant Productions|Sports|4
 Mutant League Hockey|1994||||
 My Paint: The Animated Paint Program|1994||||
-Mystic Defender (USA, Europe) (Beta) (1989-09-14)||Sega|Sega ???|Action|1
-Mystic Defender (USA, Europe) (Rev A)||Sega|Sega ???|Action|1
-Mystic Defender (USA, Europe)||Sega|Sega ???|Action|1
+Mystic Defender (USA, Europe) (Beta) (1989-09-14)||Sega|Sega|Action|1
+Mystic Defender (USA, Europe) (Rev A)||Sega|Sega|Action|1
+Mystic Defender (USA, Europe)||Sega|Sega|Action|1
 Mystic Defender|1989||||
 Mystic Defense|1989|Sega|Sega|Platform|
 Mystical Fighter (USA)|1992|DreamWorks|Kindle Imagine Develop|Action|2
 Má Jiàng è Mó Tǎ|1994||||
-NBA Action '94 (USA) (Beta) (1994-01-04)|1994|Sega|Sega ???|Sports|5
-NBA Action '94 (USA) (Beta) (1994-01-16)|1994|Sega|Sega ???|Sports|5
-NBA Action '94 (USA)|1994|Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-11-18)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-11-23)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-02)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-09)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-15)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-22)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-24)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-29)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-30)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-31)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-03)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-08)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-12)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-15)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-18)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-21)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-22)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-24)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-27) (Alt)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-27)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-28) (Alt)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-28)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-30)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-02-01)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-02-02)||Sega|Sega ???|Sports|5
-NBA Action '95 Starring David Robinson (USA, Europe)||Sega|Sega ???|Sports|5
+NBA Action '94 (USA) (Beta) (1994-01-04)|1994|Sega|Sega|Sports|5
+NBA Action '94 (USA) (Beta) (1994-01-16)|1994|Sega|Sega|Sports|5
+NBA Action '94 (USA)|1994|Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-11-18)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-11-23)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-02)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-09)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-15)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-22)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-24)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-29)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-30)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1994-12-31)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-03)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-08)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-12)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-15)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-18)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-21)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-22)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-24)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-27) (Alt)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-27)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-28) (Alt)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-28)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-01-30)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-02-01)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe) (Beta) (1995-02-02)||Sega|Sega|Sports|5
+NBA Action '95 Starring David Robinson (USA, Europe)||Sega|Sega|Sports|5
 NBA Action '95 starring David Robinson|1995||||
 NBA Action '96|1996|Sega||Sports|
 NBA Action|1996|Sega||Sports|
@@ -2153,7 +2153,7 @@ NFL Sports Talk Football '93 Starring Joe Montana (USA, Europe) (Rev A)||Sega|Bl
 NFL Sports Talk Football '93 Starring Joe Montana (USA, Europe)||Sega|BlueSky Software|Sports|2
 NFL Sports Talk Football '93|1992|Sega|BlueSky Software|Sports|
 NHK Taiga Drama - Taiheiki (Japan)|1991|||Strategy|1
-NHK Taiga Drama: Taiheiki (Japan)||NHK|Sega ???||
+NHK Taiga Drama: Taiheiki (Japan)||NHK|Sega||
 NHL '94 (USA, Europe) (Re-release)||Electronic Arts|High Score Productions|Sports|4
 NHL '94 (USA, Europe)||Electronic Arts|High Score Productions|Sports|4
 NHL '94|1993||||
@@ -2231,11 +2231,11 @@ Nightmare Circus (Brazil) (En) (Beta 1)||Tec Toy|Funcom|Action|2
 Nightmare Circus (Brazil) (En) (Beta 2)||Tec Toy|Funcom|Action|2
 Nightmare Circus (Brazil) (En)||Tec Toy|Funcom|Action|2
 Nightmare Circus|1995||||
-Nikkan Sports Pro Yakyuu VAN (Japan)|1991|Sega|Sega ???|Sports|2
+Nikkan Sports Pro Yakyuu VAN (Japan)|1991|Sega|Sega|Sports|2
 Nikkan Sports Pro Yakyū VAN|1991|Sega|Sega||
-Ninja Burai Densetsu (Japan) (Beta) (1991-05-28)|1991|Sega|Sega ???|Strategy|1
-Ninja Burai Densetsu (Japan)|1991|Sega|Sega ???|Strategy|1
-Ninja Gaiden (Japan) (En) (Proto)||Sega|Sega ???|Beat'em Up|1
+Ninja Burai Densetsu (Japan) (Beta) (1991-05-28)|1991|Sega|Sega|Strategy|1
+Ninja Burai Densetsu (Japan)|1991|Sega|Sega|Strategy|1
+Ninja Gaiden (Japan) (En) (Proto)||Sega|Sega|Beat'em Up|1
 Nintendo World Cup|1990|Technōs Japan|Technōs Japan|Sports|
 No Escape (USA)|1994|Bits Studios|Bit|Action|1
 No Way! No Way! No Way! No Way?|1994|Sega|Sega||
@@ -2265,7 +2265,7 @@ Olympic Gold (Japan, USA, Korea) (En,Fr,De,Es,It,Nl,Pt,Sv) (Rev A)||U.S. Gold|U.
 Olympic Gold: Barcelona '92|1992|U.S. Gold|Tiertex Design Studios||
 Olympic Summer Games (Europe)|1996|THQ|U.S. Gold|Sports|8
 Olympic Summer Games (USA)||THQ|U.S. Gold|Sports|8
-On Dal Jang Goon (Korea)||Sega|Sega ???|Action|1
+On Dal Jang Goon (Korea)||Sega|Sega|Action|1
 Onslaught (USA, Europe) (Unl)||Ballistic|Ballistic|Action|1
 Onslaught|1989||||
 Ooze, The (Europe) (Beta) (1995-07-28)|1995|Sega|Sega Technical Institute|Action|1
@@ -2281,15 +2281,15 @@ Operation Europe - Path to Victory 1939-45 (USA)|1994|||Strategy|2
 Operation Europe: Path to Victory 1939-45 (USA)||Koei|Koei||
 Operation Europe: Path to Victory|1993|Koei|Koei|Strategy|
 Operation Starfi5h|1993|Electronic Arts||Platform|
-Osomatsu-kun Hachamecha Gekijou (Japan)|1988|Sega|Sega ???|Platform|1
+Osomatsu-kun Hachamecha Gekijou (Japan)|1988|Sega|Sega|Platform|1
 Osomatsu-kun: Hachamecha Gekijō|1988|Sega|Sega|Platform|
 Ottifants, The (Europe) (De) (Beta)||Sega|Graftgold|Platform|1
 Ottifants, The (Europe) (En,Fr,De,Es,It)|1993|Sega|Graftgold|Platform|1
 Out of This World (USA) (Beta)|1993|Delphine Software International|Delphine Software International|Action|1
 Out of This World (USA)|1993|Delphine Software International|Delphine Software International|Action|1
-OutRun (Japan)|1991|Sega|Sega ???|Racing|1
-OutRun (USA, Europe) (Sega Smash Pack)||Sega|Sega ???|Racing|1
-OutRun (USA, Europe)|1991|Sega|Sega ???|Racing|1
+OutRun (Japan)|1991|Sega|Sega|Racing|1
+OutRun (USA, Europe) (Sega Smash Pack)||Sega|Sega|Racing|1
+OutRun (USA, Europe)|1991|Sega|Sega|Racing|1
 OutRun 2019 (Europe)|1993|Sega|Sims|Racing|1
 OutRun 2019 (Japan)|1993|Sega|Sims|Racing|1
 OutRun 2019 (USA) (Beta)|1993|Sega|Sims|Racing|1
@@ -2299,7 +2299,7 @@ OutRunners (USA)|1994|Data East|Data East|Racing|2
 Outback Joey (USA)|1993|HeartBeat Corporation|Western Technologies|Action|
 Outlander (USA) (Beta)|1992|Mindscape|Mindscape|Racing|1
 Outlander (USA)||Mindscape|Mindscape|Racing|1
-Ozaki Naomichi no Super Masters (Japan)|1989|Sega|Sega ???|Sports|2
+Ozaki Naomichi no Super Masters (Japan)|1989|Sega|Sega|Sports|2
 P-47 II MD|2025|City Connection|Jaleco|Shooter|
 P-47 MD|2025|City Connection|Jaleco|Shooter|
 P-47II Freedom Star|2025|City Connection|Jaleco|Shooter|
@@ -2327,8 +2327,8 @@ Pac-Mania||Namco|||
 Pac-Panic (Europe)|1993|Namco|Namco|Puzzle|2
 Pachinko Kuunyan (Japan)|1992|Soft Vision|Soft Vision|Gambling|1
 Pachinko Kūnyan|1992||||
-Paddle Fighter (Japan) (Game no Kanzume Otokuyou)||Sega|Sega ???|Action|2
-Paddle Fighter (Japan) (SegaNet)|1991|Sega|Sega ???|Action|2
+Paddle Fighter (Japan) (Game no Kanzume Otokuyou)||Sega|Sega|Action|2
+Paddle Fighter (Japan) (SegaNet)|1991|Sega|Sega|Action|2
 Pagemaster, The (Europe)|1994|Fox Interactive|Probe Software|Action|1
 Pagemaster, The (USA) (Beta)|1994|Fox Interactive|Probe Software|Action|1
 Pagemaster, The (USA)|1994|Fox Interactive|Probe Software|Action|1
@@ -2351,8 +2351,8 @@ Papi Commando Remix Deluxe (World) (v1.1) (Aftermarket) (Homebrew)|2015|Studio V
 Paprium|2020||||
 Parasquad|1995|Sega|Sega|Action|
 Party Quiz Mega Q (Japan)|1993|Sega|Minato Giken|Quiz|4
-Pat Riley Basketball (USA) (Beta) (1990-06-14)|1990|Sega|Sega ???|Sports|2
-Pat Riley Basketball (USA)|1990|Sega|Sega ???|Sports|2
+Pat Riley Basketball (USA) (Beta) (1990-06-14)|1990|Sega|Sega|Sports|2
+Pat Riley Basketball (USA)|1990|Sega|Sega|Sports|2
 Pebble Beach Golf Links (Europe)|1994|Sega|T&E Soft|Sports|4
 Pebble Beach Golf Links (USA) (Rev A) (1994-02-14) (Sega Channel)|1994|Sega|T&E Soft|Sports|4
 Pebble Beach Golf Links (USA)|1994|Sega|T&E Soft|Sports|4
@@ -2374,13 +2374,13 @@ Phantasy Star - Sennenki no Owari ni (Japan) (Mega Drive Mini)|1994|||Role-playi
 Phantasy Star - Sennenki no Owari ni (Japan) (PC Rerelease)|1994|||Role-playing (RPG)|1
 Phantasy Star - Sennenki no Owari ni (Japan)|1994|||Role-playing (RPG)|1
 Phantasy Star 2 Text Adventures|1990|Sega|Sega|Role-playing|
-Phantasy Star Fukkokuban (Japan)|1994|Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star II (Brazil) (En)|1989|Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star II (USA, Europe) (Beta) (1989-07-28)||Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star II (USA, Europe) (Rev A) (PC Rerelease)||Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star II (USA, Europe) (Rev A) (Virtual Console)||Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star II (USA, Europe) (Rev A)||Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star II (USA, Europe)||Sega|Sega ???|Role-playing (RPG)|1
+Phantasy Star Fukkokuban (Japan)|1994|Sega|Sega|Role-playing (RPG)|1
+Phantasy Star II (Brazil) (En)|1989|Sega|Sega|Role-playing (RPG)|1
+Phantasy Star II (USA, Europe) (Beta) (1989-07-28)||Sega|Sega|Role-playing (RPG)|1
+Phantasy Star II (USA, Europe) (Rev A) (PC Rerelease)||Sega|Sega|Role-playing (RPG)|1
+Phantasy Star II (USA, Europe) (Rev A) (Virtual Console)||Sega|Sega|Role-playing (RPG)|1
+Phantasy Star II (USA, Europe) (Rev A)||Sega|Sega|Role-playing (RPG)|1
+Phantasy Star II (USA, Europe)||Sega|Sega|Role-playing (RPG)|1
 Phantasy Star II - Amia's Adventure (Japan) (Game no Kanzume Vol. 1)|1991|||Adventure|1
 Phantasy Star II - Amia's Adventure (Japan) (SegaNet)|1991|||Adventure|1
 Phantasy Star II - Anne's Adventure (Japan) (Game no Kanzume Vol. 2)|1991|||Adventure|1
@@ -2395,39 +2395,39 @@ Phantasy Star II - Rudger's Adventure (Japan) (SegaNet)|1989|||Role-playing (RPG
 Phantasy Star II - Shilka's Adventure (Japan) (SegaNet)|1991|||Adventure|1
 Phantasy Star II - Yushis's Adventure (Japan) (SegaNet)|1991|||Adventure|1
 Phantasy Star II Text Adventures|1990|Sega|Sega|Role-playing|
-Phantasy Star II: Amia's Adventure (Japan) (Game no Kanzume Vol. 1)||Sega|Sega ???||
-Phantasy Star II: Amia's Adventure (Japan) (SegaNet)||Sega|Sega ???||
-Phantasy Star II: Anne's Adventure (Japan) (Game no Kanzume Vol. 2)||Sega|Sega ???||
-Phantasy Star II: Anne's Adventure (Japan) (SegaNet)||Sega|Sega ???||
-Phantasy Star II: Huey's Adventure (Japan) (Game no Kanzume Vol. 1)||Sega|Sega ???||
-Phantasy Star II: Huey's Adventure (Japan) (SegaNet)||Sega|Sega ???||
-Phantasy Star II: Kaerazaru Toki no Owari ni (Japan)||Sega|Sega ???||
-Phantasy Star II: Kinds's Adventure (Japan) (Game no Kanzume Vol. 2)||Sega|Sega ???||
-Phantasy Star II: Kinds's Adventure (Japan) (SegaNet)||Sega|Sega ???||
-Phantasy Star II: Nei's Adventure (Japan) (SegaNet)||Sega|Sega ???||
-Phantasy Star II: Rudger's Adventure (Japan) (SegaNet)||Sega|Sega ???||
-Phantasy Star II: Shilka's Adventure (Japan) (SegaNet)||Sega|Sega ???||
+Phantasy Star II: Amia's Adventure (Japan) (Game no Kanzume Vol. 1)||Sega|Sega||
+Phantasy Star II: Amia's Adventure (Japan) (SegaNet)||Sega|Sega||
+Phantasy Star II: Anne's Adventure (Japan) (Game no Kanzume Vol. 2)||Sega|Sega||
+Phantasy Star II: Anne's Adventure (Japan) (SegaNet)||Sega|Sega||
+Phantasy Star II: Huey's Adventure (Japan) (Game no Kanzume Vol. 1)||Sega|Sega||
+Phantasy Star II: Huey's Adventure (Japan) (SegaNet)||Sega|Sega||
+Phantasy Star II: Kaerazaru Toki no Owari ni (Japan)||Sega|Sega||
+Phantasy Star II: Kinds's Adventure (Japan) (Game no Kanzume Vol. 2)||Sega|Sega||
+Phantasy Star II: Kinds's Adventure (Japan) (SegaNet)||Sega|Sega||
+Phantasy Star II: Nei's Adventure (Japan) (SegaNet)||Sega|Sega||
+Phantasy Star II: Rudger's Adventure (Japan) (SegaNet)||Sega|Sega||
+Phantasy Star II: Shilka's Adventure (Japan) (SegaNet)||Sega|Sega||
 Phantasy Star II: Text Adventure|1990|Sega|Sega|Role-playing|
-Phantasy Star II: Yushis's Adventure (Japan) (SegaNet)||Sega|Sega ???||
+Phantasy Star II: Yushis's Adventure (Japan) (SegaNet)||Sega|Sega||
 Phantasy Star III - Generations of Doom (Brazil) (En)|1991|||Role-playing (RPG)|1
 Phantasy Star III - Generations of Doom (USA, Europe) (PC Rerelease)||||Role-playing (RPG)|1
 Phantasy Star III - Generations of Doom (USA, Europe, Korea) (En)||||Role-playing (RPG)|1
-Phantasy Star III: Generations of Doom (Brazil) (En)||Sega|Sega ???||
-Phantasy Star III: Generations of Doom (USA, Europe) (PC Rerelease)||Sega|Sega ???||
-Phantasy Star III: Generations of Doom (USA, Europe, Korea) (En)||Sega|Sega ???||
+Phantasy Star III: Generations of Doom (Brazil) (En)||Sega|Sega||
+Phantasy Star III: Generations of Doom (USA, Europe) (PC Rerelease)||Sega|Sega||
+Phantasy Star III: Generations of Doom (USA, Europe, Korea) (En)||Sega|Sega||
 Phantasy Star III|1990|Sega|Sega|Role-playing|
-Phantasy Star IV (Europe)|1995|Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star IV (USA) (Beta) (1994-05-30)|1994|Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star IV (USA) (Beta) (1994-06-08)|1994|Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star IV (USA) (Beta) (1994-08-15)|1994|Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star IV (USA) (Beta) (1994-10-27)|1994|Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star IV (USA) (Beta) (1994-11-07)|1994|Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star IV (USA) (Genesis Mini)|1994|Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star IV (USA) (Sample)|1994|Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star IV (USA)|1994|Sega|Sega ???|Role-playing (RPG)|1
-Phantasy Star: Sennenki no Owari ni (Japan) (Mega Drive Mini)||Sega|Sega ???||
-Phantasy Star: Sennenki no Owari ni (Japan) (PC Rerelease)||Sega|Sega ???||
-Phantasy Star: Sennenki no Owari ni (Japan)||Sega|Sega ???||
+Phantasy Star IV (Europe)|1995|Sega|Sega|Role-playing (RPG)|1
+Phantasy Star IV (USA) (Beta) (1994-05-30)|1994|Sega|Sega|Role-playing (RPG)|1
+Phantasy Star IV (USA) (Beta) (1994-06-08)|1994|Sega|Sega|Role-playing (RPG)|1
+Phantasy Star IV (USA) (Beta) (1994-08-15)|1994|Sega|Sega|Role-playing (RPG)|1
+Phantasy Star IV (USA) (Beta) (1994-10-27)|1994|Sega|Sega|Role-playing (RPG)|1
+Phantasy Star IV (USA) (Beta) (1994-11-07)|1994|Sega|Sega|Role-playing (RPG)|1
+Phantasy Star IV (USA) (Genesis Mini)|1994|Sega|Sega|Role-playing (RPG)|1
+Phantasy Star IV (USA) (Sample)|1994|Sega|Sega|Role-playing (RPG)|1
+Phantasy Star IV (USA)|1994|Sega|Sega|Role-playing (RPG)|1
+Phantasy Star: Sennenki no Owari ni (Japan) (Mega Drive Mini)||Sega|Sega||
+Phantasy Star: Sennenki no Owari ni (Japan) (PC Rerelease)||Sega|Sega||
+Phantasy Star: Sennenki no Owari ni (Japan)||Sega|Sega||
 Phantasy Star||Sega|Sonic Team|Role-playing|
 Phantom 2040 (Europe) (En,Fr,De)|1995|Viacom New Media|Viacom New Media|Action|1
 Phantom 2040 (USA)|1995|Viacom New Media|Viacom New Media|Action|1
@@ -2506,8 +2506,8 @@ Prince of Persia 2: The Shadow and the Flame|1993|Broderbund|Broderbund|Platform
 Pro Moves Soccer (USA)|1993|ASCII Corporation|ASCII|Sports|2
 Pro Quarterback (USA)|1992|Tradewest|Leland Interactive Media|Sports|2
 Pro Striker - Final Stage (Japan)|1995|||Sports|4
-Pro Striker: Final Stage (Japan)||Sega|Sega ???||
-Pro Yakyuu Super League '91 (Japan)|1991|Sega|Sega ???|Action|
+Pro Striker: Final Stage (Japan)||Sega|Sega||
+Pro Yakyuu Super League '91 (Japan)|1991|Sega|Sega|Action|
 Probotector (Europe) (En,Fr,De) (Mega Drive Mini)|1994|Konami|Konami|Shoot'em Up|2
 Probotector (Europe) (En,Fr,De)|1994|Konami|Konami|Shoot'em Up|2
 Probotector (World) (En,Fr,De) (60 Hz) (Contra Anniversary Collection)||Konami|Konami|Shoot'em Up|2
@@ -2522,8 +2522,8 @@ Puggsy (USA)|1994|Psygnosis|Traveller's Tales|Action|1
 Pulseman (Japan)|1994|Sega|Game Freak|Action|1
 Punisher, The (Europe)|1995|Capcom|Capcom|Beat'em Up|2
 Punisher, The (USA)|1994|Capcom|Capcom|Beat'em Up|2
-Putter Golf (Japan) (Game no Kanzume Otokuyou)|1990|Sega|Sega ???|Sports|1
-Putter Golf (Japan) (SegaNet)|1990|Sega|Sega ???|Sports|1
+Putter Golf (Japan) (Game no Kanzume Otokuyou)|1990|Sega|Sega|Sports|1
+Putter Golf (Japan) (SegaNet)|1990|Sega|Sega|Sports|1
 Putty Squad (Europe) (Proto 1)||Ocean Software|System 3 Software|Action|1
 Putty Squad (Europe) (Proto 2)||Ocean Software|System 3 Software|Action|1
 Puyo Pop||Compile|Sega|Puzzle|
@@ -2539,18 +2539,18 @@ Puyo Puyo series||Compile|Sega|Puzzle|
 Puzzle & Action - Ichidanto-R (Japan)|1995|||Puzzle|2
 Puzzle & Action - Ichidanto-R (World) (Ja) (Sega Ages)|1995|||Action|
 Puzzle & Action - Tanto-R (Japan)|1994|||Puzzle|2
-Puzzle & Action: Ichidanto-R (Japan)||Sega|Sega ???||
-Puzzle & Action: Ichidanto-R (World) (Ja) (Sega Ages)||Sega|Sega ???||
-Puzzle & Action: Tanto-R (Japan)||Sega|Sega ???||
+Puzzle & Action: Ichidanto-R (Japan)||Sega|Sega||
+Puzzle & Action: Ichidanto-R (World) (Ja) (Sega Ages)||Sega|Sega||
+Puzzle & Action: Tanto-R (Japan)||Sega|Sega||
 Puzzle & Action||||Puzzle|
 Puzzle and Action||||Puzzle|
-Pyramid Magic (Japan) (Game no Kanzume Otokuyou)|1991|Sega|Sega ???|Strategy|1
-Pyramid Magic (Japan) (SegaNet)|1991|Sega|Sega ???|Strategy|1
+Pyramid Magic (Japan) (Game no Kanzume Otokuyou)|1991|Sega|Sega|Strategy|1
+Pyramid Magic (Japan) (SegaNet)|1991|Sega|Sega|Strategy|1
 Pyramid Magic 2|1991|||Puzzle|
 Pyramid Magic 3|1991|||Puzzle|
-Pyramid Magic II (Japan) (SegaNet)|1991|Sega|Sega ???|Simulation|1
-Pyramid Magic III (Japan) (SegaNet)|1991|Sega|Sega ???|Strategy|1
-Pyramid Magic Special (Japan) (SegaNet)|1991|Sega|Sega ???|Strategy|1
+Pyramid Magic II (Japan) (SegaNet)|1991|Sega|Sega|Simulation|1
+Pyramid Magic III (Japan) (SegaNet)|1991|Sega|Sega|Strategy|1
+Pyramid Magic Special (Japan) (SegaNet)|1991|Sega|Sega|Strategy|1
 QuackShot Starring Donald Duck (World) (Rev A) (Alt)|1991|Sega|Disney Interactive|Action|1
 QuackShot Starring Donald Duck (World) (Rev A)|1991|Sega|Disney Interactive|Action|1
 QuackShot Starring Donald Duck (World)|1991|Sega|Disney Interactive|Action|1
@@ -2581,8 +2581,8 @@ Raiden Densetsu ~ Raiden Trad (Japan, USA) (En)||Micronet|Micronet|Shoot'em Up|1
 Raiden|1991||Seibu Kaihatsu|Shooter|
 Rainbow Islands Extra (Japan)|1990|Taito|Taito|Action|1
 Raito Kuruseidā|1995|Sega|Treasure|Role-playing|
-Rambo III (Japan) (En)||Sega|Sega ???|Shooter|2
-Rambo III (USA, Europe, Korea) (En) (Rev A)|1989|Sega|Sega ???|Shooter|2
+Rambo III (Japan) (En)||Sega|Sega|Shooter|2
+Rambo III (USA, Europe, Korea) (En) (Rev A)|1989|Sega|Sega|Shooter|2
 Rampart (Japan, Korea) (Ja)||Atari|Tengen|Strategy|2
 Rampart (USA)|1991|Atari|Tengen|Strategy|2
 Ranger X (Europe)|1993|Sega|GAU Entertainment|Shoot'em Up|1
@@ -2601,13 +2601,13 @@ Ren & Stimpy Show Presents, The: Stimpy's Invention (Europe)||Sega|BlueSky Softw
 Ren & Stimpy Show Presents, The: Stimpy's Invention (USA) (Beta)||Sega|BlueSky Software||
 Ren & Stimpy Show Presents, The: Stimpy's Invention (USA)||Sega|BlueSky Software||
 Ren & Stimpy: Stimpy's Invention|1993|Sega|BlueSky Software|Action|
-Rent a Hero (Japan)|1991|Sega|Sega ???|Role-playing (RPG)|1
+Rent a Hero (Japan)|1991|Sega|Sega|Role-playing (RPG)|1
 Resq (Europe) (Proto)||Psygnosis|Tempest Software|Platform|
-Revenge of Shinobi, The (USA, Europe) (Rev A) (Beta) (1990-02-01)||Sega|Sega ???|Action|1
-Revenge of Shinobi, The (USA, Europe) (Rev A)||Sega|Sega ???|Action|1
-Revenge of Shinobi, The (USA, Europe) (Rev B)||Sega|Sega ???|Action|1
-Revenge of Shinobi, The (USA, Europe)||Sega|Sega ???|Action|1
-Revenge of Shinobi, The (World) (Rev B) (Virtual Console)||Sega|Sega ???|Action|1
+Revenge of Shinobi, The (USA, Europe) (Rev A) (Beta) (1990-02-01)||Sega|Sega|Action|1
+Revenge of Shinobi, The (USA, Europe) (Rev A)||Sega|Sega|Action|1
+Revenge of Shinobi, The (USA, Europe) (Rev B)||Sega|Sega|Action|1
+Revenge of Shinobi, The (USA, Europe)||Sega|Sega|Action|1
+Revenge of Shinobi, The (World) (Rev B) (Virtual Console)||Sega|Sega|Action|1
 Revolution X (USA, Europe)||Acclaim Entertainment||Action|2
 Revolution X|1994||Midway Games||
 Richard Scarry Busytown|1994|Sega|Appaloosa Interactive||
@@ -2620,7 +2620,7 @@ Richard Scarry's Busytown (USA) (Beta) (1994-08-26) (Alt)|1993|Sega|Novotrade|Ra
 Richard Scarry's Busytown (USA) (Beta) (1994-08-26)|1993|Sega|Novotrade|Racing|2
 Richard Scarry's Busytown (USA)|1993|Sega|Novotrade|Racing|2
 Rick Dangerous (World) (Aftermarket) (Homebrew)||||Platform|1
-Riddle Wired (Japan) (SegaNet)|1991|Sega|Sega ???|Action|2
+Riddle Wired (Japan) (SegaNet)|1991|Sega|Sega|Action|2
 Riddle Wired: Quiz Dokusen Kigyō no Hōkai|1991|Sega|Sega|Puzzle|
 Rings of Power (USA, Europe)||Electronic Arts|Naughty Dog|Role-playing (RPG)|1
 Rings of Power|1991||||
@@ -2629,14 +2629,14 @@ Rise of the Robots (Europe)|1995|Acclaim Entertainment|Time Warner Interactive|F
 Risk (USA)|1994|Parker Brothers|Parker Brothers|Board|6
 Risky Woods (USA, Europe)||Electronic Arts|Dinamic Software|Action|1
 Risky Woods|1992||||
-Ristar (USA, Europe) (Beta) (Later)||Sega|Sega ???|Action|1
-Ristar (USA, Europe)|1995|Sega|Sega ???|Action|1
+Ristar (USA, Europe) (Beta) (Later)||Sega|Sega|Action|1
+Ristar (USA, Europe)|1995|Sega|Sega|Action|1
 Ristar - The Shooting Star (Japan) (Beta) (1994-07-01)|1995|||Action|1
 Ristar - The Shooting Star (Japan) (Beta) (1994-07-18)|1995|||Action|1
 Ristar - The Shooting Star (Japan, Korea) (Ja)||||Action|1
-Ristar: The Shooting Star (Japan) (Beta) (1994-07-01)||Sega|Sega ???||
-Ristar: The Shooting Star (Japan) (Beta) (1994-07-18)||Sega|Sega ???||
-Ristar: The Shooting Star (Japan, Korea) (Ja)||Sega|Sega ???||
+Ristar: The Shooting Star (Japan) (Beta) (1994-07-01)||Sega|Sega||
+Ristar: The Shooting Star (Japan) (Beta) (1994-07-18)||Sega|Sega||
+Ristar: The Shooting Star (Japan, Korea) (Ja)||Sega|Sega||
 Road Blaster||Data East|Data East|Adventure|
 Road Rash (Japan)|1992|Electronic Arts|Electronic Arts|Fighting|2
 Road Rash (USA, Europe)||Electronic Arts|Electronic Arts|Fighting|2
@@ -2662,7 +2662,7 @@ RoboCop Versus The Terminator (Japan, Korea) (En)||Virgin||Shooter|1
 RoboCop Versus The Terminator (USA) (Beta) (1993-04-30)||Virgin||Shooter|1
 RoboCop Versus The Terminator (USA)|1993|Virgin||Shooter|1
 RoboCop Versus The Terminator|||Virgin Interactive||
-Robot Battler (Japan) (SegaNet)|1991|Sega|Sega ???|Beat'em Up|2
+Robot Battler (Japan) (SegaNet)|1991|Sega|Sega|Beat'em Up|2
 Robot Wreckage (USA) (Beta) (July, 1992)|1993|Capcom|Capcom|Action|2
 Rock 'n' Roll Racing (Europe)|1994|Interplay|Blizzard Entertainment|Racing|2
 Rock n' Roll Racing (USA)|1994|Interplay|Blizzard Entertainment|Racing|2
@@ -2722,7 +2722,7 @@ San Guo Zhi Lie Zhuan: Luan Shi Qun Ying (Hong Kong)||Koei|Koei||
 Sangokushi II (Japan)|1991|Koei|Koei|Action|8
 Sangokushi III (Japan)|1992|Koei|Koei|Strategy|8
 Sangokushi Retsuden - Ransei no Eiyuutachi (Japan)|1991|||Simulation|3
-Sangokushi Retsuden: Ransei no Eiyuutachi (Japan)||Sega|Sega ???||
+Sangokushi Retsuden: Ransei no Eiyuutachi (Japan)||Sega|Sega||
 Sangokushi V (Taiwan) (Unl)||SKOB|SKOB|Strategy|
 Sansan (Japan)|1994|Sansan|Sansan|Board|2
 Saturday Night Slammasters (Europe)|1994|Capcom|Capcom|Sports|2
@@ -2758,7 +2758,7 @@ Sega Mega Drive Stargate|1994|Acclaim Entertainment|Acclaim Studios London|Platf
 Sega Mega Drive Teenage Mutant Ninja Turtles: Tournament Fighters|1993|Konami|Konami|Fighting|
 Sega Mega Drive Tournament Fighters|1993|Konami|Konami|Fighting|
 Sega Meganet|||Sega||
-Sega Sports 1 (Europe)|1995|Sega|Sega ???|Compilation|8
+Sega Sports 1 (Europe)|1995|Sega|Sega|Compilation|8
 Sega Top Five (Brazil) (En)|1997|Tec Toy||Compilation|2
 Sekai Shokubo Sohansen: Kinkangun|1994||||
 Sengoku Denshou|1991|SNK|SNK|Beat'em up|
@@ -2775,9 +2775,9 @@ Shadow Blasters (USA)|1990|Sage's Creation|Sigma-team|Action|2
 Shadow Dancer - The Secret of Shinobi (USA, Europe) (PC Rerelease)||||Platform|1
 Shadow Dancer - The Secret of Shinobi (World) (Beta) (1990-10-02)|1991|||Platform|1
 Shadow Dancer - The Secret of Shinobi (World)|1991|||Platform|1
-Shadow Dancer: The Secret of Shinobi (USA, Europe) (PC Rerelease)||Sega|Sega ???||
-Shadow Dancer: The Secret of Shinobi (World) (Beta) (1990-10-02)||Sega|Sega ???||
-Shadow Dancer: The Secret of Shinobi (World)||Sega|Sega ???||
+Shadow Dancer: The Secret of Shinobi (USA, Europe) (PC Rerelease)||Sega|Sega||
+Shadow Dancer: The Secret of Shinobi (World) (Beta) (1990-10-02)||Sega|Sega||
+Shadow Dancer: The Secret of Shinobi (World)||Sega|Sega||
 Shadow Squadron|1995|Sega|Sega|Simulation|
 Shadow of the Beast (USA, Europe)||Electronic Arts|Reflections Interactive|Platform|1
 Shadow of the Beast - Mashou no Okite (Japan)|1992|||Platform|1
@@ -2805,17 +2805,17 @@ Shi Jie Zhi Bang Zheng Ba Zhan: World Pro Baseball 94 (Taiwan) (Unl)||C&E|C&E||
 Shi Kin Jo|1991|Sunsoft|Sunsoft|Puzzle|
 Shi no Meikyuu - Labyrinth of Death (Japan) (Game no Kanzume Otokuyou)|1990|||Role-playing (RPG)|1
 Shi no Meikyuu - Labyrinth of Death (Japan) (SegaNet)|1990|||Role-playing (RPG)|1
-Shi no Meikyuu: Labyrinth of Death (Japan) (Game no Kanzume Otokuyou)||Sega|Sega ???||
-Shi no Meikyuu: Labyrinth of Death (Japan) (SegaNet)||Sega|Sega ???||
+Shi no Meikyuu: Labyrinth of Death (Japan) (Game no Kanzume Otokuyou)||Sega|Sega||
+Shi no Meikyuu: Labyrinth of Death (Japan) (SegaNet)||Sega|Sega||
 Shijou Saidai no Soukoban (Japan)|1989||Masaya|Puzzle|1
 Shikinjoh|1991|Sunsoft|Sunsoft|Puzzle|
 Shikinjou (Japan)|1991|Sunsoft|Scap Trust|Board|1
 Shin Changsegi - Ragnacenty (Korea)|1995|||Role-playing (RPG)|1
-Shin Changsegi: Ragnacenty (Korea)||Atlus|Sega ???||
+Shin Changsegi: Ragnacenty (Korea)||Atlus|Sega||
 Shin Megami Tensei II|1994|Atlus|Atlus|Role-playing|
 Shin Megami Tensei|1992|Atlus|Atlus|Role-playing|
-Shin Souseiki Ragnacenty (Japan) (Beta)|1994|Atlus|Sega ???|Role-playing (RPG)|1
-Shin Souseiki Ragnacenty (Japan)|1994|Atlus|Sega ???|Role-playing (RPG)|1
+Shin Souseiki Ragnacenty (Japan) (Beta)|1994|Atlus|Sega|Role-playing (RPG)|1
+Shin Souseiki Ragnacenty (Japan)|1994|Atlus|Sega|Role-playing (RPG)|1
 Shin Sōseiki Ragnacënty|1994|Sega|Nex Entertainment|Adventure|
 Shining Force (Europe)|1993|Sega|Climax Entertainment / Sonic! Software Planning|Strategy|1
 Shining Force (USA) (Beta)|1993|Sega|Climax Entertainment / Sonic! Software Planning|Strategy|1
@@ -2912,10 +2912,10 @@ Sol-Deace (USA) (1992-02-03) (Sega Channel)|1992|Renovation Products|Wolf Team|S
 Sol-Deace (USA)|1992|Renovation Products|Wolf Team|Shoot'em Up|1
 Sol-Feace|1990|Telenet Japan|Namco Tales Studio|Shooter|
 Soldiers of Fortune (USA)|1993|MicroProse|The Bitmap Brothers|Shooter|2
-Soleil (Europe)|1994|Atlus|Sega ???|Role-playing (RPG)|1
-Soleil (France)|1994|Atlus|Sega ???|Role-playing (RPG)|1
-Soleil (Germany)|1994|Atlus|Sega ???|Role-playing (RPG)|1
-Soleil (Spain)|1994|Atlus|Sega ???|Role-playing (RPG)|1
+Soleil (Europe)|1994|Atlus|Sega|Role-playing (RPG)|1
+Soleil (France)|1994|Atlus|Sega|Role-playing (RPG)|1
+Soleil (Germany)|1994|Atlus|Sega|Role-playing (RPG)|1
+Soleil (Spain)|1994|Atlus|Sega|Role-playing (RPG)|1
 Sonic & Knuckles (World) (Beta) (1994-05-25)|1994|Sega|Sega Technical Institute|Platform|1
 Sonic & Knuckles (World) (Beta) (1994-06-06)|1994|Sega|Sega Technical Institute|Platform|1
 Sonic & Knuckles (World) (Beta) (1994-06-08)|1994|Sega|Sega Technical Institute|Platform|1
@@ -2955,9 +2955,9 @@ Sonic CD|1993|Sega|Sonic Team|Platform|
 Sonic Classics|1995|Sega|Sega||
 Sonic Compilation (Europe)|1995|Majesco|Compile|Compilation|2
 Sonic Compilation ~ Sonic Classics (USA, Europe, Korea) (En) (Rev A)||Majesco|Compile|Compilation|2
-Sonic Crackers (World) (Proto) (1994-07-xx)||Sega|Sega ???|Platform|1
+Sonic Crackers (World) (Proto) (1994-07-xx)||Sega|Sega|Platform|1
 Sonic Crackers|1994||||
-Sonic Eraser (Japan) (SegaNet)|1991|Sega|Sega ???|Puzzle|2
+Sonic Eraser (Japan) (SegaNet)|1991|Sega|Sega|Puzzle|2
 Sonic III|1994|Sega|Sonic Team|Platform|
 Sonic II|1992|Sega|Sonic Team|Platform|
 Sonic I|1991|Sega|Konami|Platform|
@@ -3021,8 +3021,8 @@ Soulstar|1994|Core Design|Core Design|Shooter|
 Space Ace||Cinematronics|RDI Video Systems|Adventure|
 Space Battleship Gomora|1990|UPL|UPL|Shooter|
 Space Funky B.O.B. (Japan)|1993|Electronic Arts|Gray Matter|Platform|1
-Space Harrier II (Japan) (Launch Cart)|1988|Sega|Sega ???|Shooter|1
-Space Harrier II (World)|1988|Sega|Sega ???|Shooter|1
+Space Harrier II (Japan) (Launch Cart)|1988|Sega|Sega|Shooter|1
+Space Harrier II (World)|1988|Sega|Sega|Shooter|1
 Space Invaders '91 (USA)|1991|Taito|Taito|Shooter|1
 Space Invaders 90 (Japan)|1990|Taito|Taito|Shooter|1
 Space Turtle Battleship|1992||Samsung|Shooter|
@@ -3064,7 +3064,7 @@ Splatterhouse Part 2 (Japan)|1992|Namco|Namco|Action|1
 Splatterhouse Part 3 (Japan, Korea) (Ja)||Namco|Now Production|Beat'em Up|1
 Splatterhouse||Namco||Adventure|
 Sport Games (Brazil) (En)|1998|Tec Toy|Tec Toy|Compilation|4
-Sports Talk Baseball (USA)|1992|Sega|Sega ???|Sports|2
+Sports Talk Baseball (USA)|1992|Sega|Sega|Sports|2
 Spot Goes To Hollywood|||Eurocom||
 Spot Goes to Hollywood (Europe)|1996|Acclaim Entertainment||Platform|1
 Spot Goes to Hollywood (USA)|1995|Acclaim Entertainment||Platform|1
@@ -3089,14 +3089,14 @@ Star Trek: Deep Space Nine: Crossroads of Time (Europe)||Playmates Interactive|N
 Star Trek: Deep Space Nine: Crossroads of Time (USA)||Playmates Interactive|Novotrade||
 Star Trek: Starfleet Academy - Starship Bridge Simulator|1994|Interplay Entertainment|High Voltage Software|Simulation|
 Star Trek: Starfleet Academy – Starship Bridge Simulator|1994|Interplay Entertainment|High Voltage Software|Simulation|
-Star Trek: The Next Generation (USA) (Beta) (1993-12-28)||Sega|Sega ???||
-Star Trek: The Next Generation (USA) (Beta) (1993-12-29)||Sega|Sega ???||
-Star Trek: The Next Generation (USA) (Beta) (1994-01-03)||Sega|Sega ???||
-Star Trek: The Next Generation (USA) (Beta) (1994-01-10)||Sega|Sega ???||
-Star Trek: The Next Generation (USA) (Beta) (1994-01-18)||Sega|Sega ???||
-Star Trek: The Next Generation (USA) (Beta) (1994-01-25)||Sega|Sega ???||
-Star Trek: The Next Generation: Echoes from the Past (USA) (Rev A)||Sega|Sega ???||
-Star Trek: The Next Generation: Echoes from the Past (USA)||Sega|Sega ???||
+Star Trek: The Next Generation (USA) (Beta) (1993-12-28)||Sega|Sega||
+Star Trek: The Next Generation (USA) (Beta) (1993-12-29)||Sega|Sega||
+Star Trek: The Next Generation (USA) (Beta) (1994-01-03)||Sega|Sega||
+Star Trek: The Next Generation (USA) (Beta) (1994-01-10)||Sega|Sega||
+Star Trek: The Next Generation (USA) (Beta) (1994-01-18)||Sega|Sega||
+Star Trek: The Next Generation (USA) (Beta) (1994-01-25)||Sega|Sega||
+Star Trek: The Next Generation: Echoes from the Past (USA) (Rev A)||Sega|Sega||
+Star Trek: The Next Generation: Echoes from the Past (USA)||Sega|Sega||
 Star Wars (USA) (Proto) (1993-01-25)|||||1
 Starblade|1991|Namco|Namco|Shooter|1
 Starfleet Academy Starship Bridge Simulator)|1994|Interplay Entertainment|High Voltage Software|Simulation|
@@ -3117,18 +3117,18 @@ Stone Protectors (USA) (Proto)||Kemco|Kemco|Beat'em Up|
 Stone Protectors (World) (Steam) (Aftermarket) (Unl)|2010|Kemco|Kemco|Beat'em Up|
 Stormlord (Japan)|1992|Hewson|Razorsoft|Action|1
 Stormlord (USA)|1990|Hewson|Razorsoft|Action|1
-Story of Thor, The (Europe) (Beta) (1994-10-04)||Sega|Sega ???|Role-playing (RPG)|1
-Story of Thor, The (Europe) (Beta) (1994-10-17)||Sega|Sega ???|Role-playing (RPG)|1
-Story of Thor, The (Europe) (Beta) (April, 1994)||Sega|Sega ???|Role-playing (RPG)|1
-Story of Thor, The (Europe) (Mega Drive Mini)||Sega|Sega ???|Role-playing (RPG)|1
-Story of Thor, The (Europe)||Sega|Sega ???|Role-playing (RPG)|1
-Story of Thor, The (Germany) (Mega Drive Mini)||Sega|Sega ???|Role-playing (RPG)|1
-Story of Thor, The (Germany)||Sega|Sega ???|Role-playing (RPG)|1
-Story of Thor, The (Korea)||Sega|Sega ???|Role-playing (RPG)|1
-Story of Thor, The (Spain) (Mega Drive Mini)||Sega|Sega ???|Role-playing (RPG)|1
-Story of Thor, The (Spain)||Sega|Sega ???|Role-playing (RPG)|1
+Story of Thor, The (Europe) (Beta) (1994-10-04)||Sega|Sega|Role-playing (RPG)|1
+Story of Thor, The (Europe) (Beta) (1994-10-17)||Sega|Sega|Role-playing (RPG)|1
+Story of Thor, The (Europe) (Beta) (April, 1994)||Sega|Sega|Role-playing (RPG)|1
+Story of Thor, The (Europe) (Mega Drive Mini)||Sega|Sega|Role-playing (RPG)|1
+Story of Thor, The (Europe)||Sega|Sega|Role-playing (RPG)|1
+Story of Thor, The (Germany) (Mega Drive Mini)||Sega|Sega|Role-playing (RPG)|1
+Story of Thor, The (Germany)||Sega|Sega|Role-playing (RPG)|1
+Story of Thor, The (Korea)||Sega|Sega|Role-playing (RPG)|1
+Story of Thor, The (Spain) (Mega Drive Mini)||Sega|Sega|Role-playing (RPG)|1
+Story of Thor, The (Spain)||Sega|Sega|Role-playing (RPG)|1
 Story of Thor, The - Hikari o Tsugumono (Japan)|1994|||Role-playing (RPG)|1
-Story of Thor, The: Hikari o Tsugumono (Japan)||Sega|Sega ???||
+Story of Thor, The: Hikari o Tsugumono (Japan)||Sega|Sega||
 Street Fighter 2|1991|Data East|Capcom|Fighting|
 Street Fighter II Dash Plus|1992|Capcom|Capcom|Fighting|
 Street Fighter II Turbo: Hyper Fighting|1992|Capcom|Capcom|Fighting|
@@ -3159,29 +3159,29 @@ Street Racer (Europe)|1995|Ubisoft|Vivid Image|Racing|4
 Street Smart (Japan, USA) (En) (Beta) (1990-06-29)||Treco|SNK|Action|2
 Street Smart (Japan, USA) (En)||Treco|SNK|Action|2
 Streets of Rage (World) (En,Ja) (Rev A)|1991||||
-Streets of Rage (World) (Rev A)||Sega|Sega ???|Beat'em Up|2
-Streets of Rage (World)||Sega|Sega ???|Beat'em Up|2
-Streets of Rage 2 (Japan) (En,Ja) (Mega Drive Mini)|1993|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 2 (USA)|1992|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (Asia) (En)||Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (Europe) (Beta) (1994-04-12)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (Europe) (Beta) (1994-04-13)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (Europe) (Beta) (1994-04-15)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (Europe) (Beta) (1994-04-20)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (Europe) (Beta) (1994-04-25)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (Europe)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (USA) (Beta) (1994-03-08)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (USA) (Beta) (1994-03-17)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (USA) (Beta) (1994-03-18)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (USA) (Rev A) (Beta) (1994-03-28)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (USA) (Rev A) (Beta) (1994-04-01)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (USA) (Rev A) (Beta) (1994-04-04)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (USA) (Rev A) (Beta) (1994-04-08)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (USA) (Rev A) (Beta) (1994-04-11)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (USA) (Rev A) (Beta) (1994-04-12)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (USA) (Rev A) (Beta) (1994-04-13)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage 3 (USA)|1994|Sega|Sega ???|Beat'em Up|2
-Streets of Rage II (Japan, Europe) (En,Ja)||Sega|Sega ???|Beat'em Up|2
+Streets of Rage (World) (Rev A)||Sega|Sega|Beat'em Up|2
+Streets of Rage (World)||Sega|Sega|Beat'em Up|2
+Streets of Rage 2 (Japan) (En,Ja) (Mega Drive Mini)|1993|Sega|Sega|Beat'em Up|2
+Streets of Rage 2 (USA)|1992|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (Asia) (En)||Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (Europe) (Beta) (1994-04-12)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (Europe) (Beta) (1994-04-13)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (Europe) (Beta) (1994-04-15)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (Europe) (Beta) (1994-04-20)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (Europe) (Beta) (1994-04-25)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (Europe)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (USA) (Beta) (1994-03-08)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (USA) (Beta) (1994-03-17)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (USA) (Beta) (1994-03-18)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (USA) (Rev A) (Beta) (1994-03-28)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (USA) (Rev A) (Beta) (1994-04-01)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (USA) (Rev A) (Beta) (1994-04-04)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (USA) (Rev A) (Beta) (1994-04-08)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (USA) (Rev A) (Beta) (1994-04-11)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (USA) (Rev A) (Beta) (1994-04-12)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (USA) (Rev A) (Beta) (1994-04-13)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage 3 (USA)|1994|Sega|Sega|Beat'em Up|2
+Streets of Rage II (Japan, Europe) (En,Ja)||Sega|Sega|Beat'em Up|2
 Strider (USA, Europe) (Virtual Console)||Capcom|Capcom|Action|1
 Strider (USA, Europe)||Capcom|Capcom|Action|1
 Strider Hiryuu (Japan) (Rev A) (Mega Drive Mini)|1990|Capcom|Capcom|Action|1
@@ -3191,8 +3191,8 @@ Strider Hiryu|1989|Capcom|Capcom|Action|
 Strider II (Europe)|1993|Capcom|Tiertex|Platform|1
 Strider|1989||||
 Strike series|||Electronic Arts|Shooter|
-Striker (Europe) (Beta)|1995|Sega|Sega ???|Sports|2
-Striker (Europe) (En,Fr,De,Es,It)|1995|Sega|Sega ???|Sports|2
+Striker (Europe) (Beta)|1995|Sega|Sega|Sports|2
+Striker (Europe) (En,Fr,De,Es,It)|1995|Sega|Sega|Sports|2
 Strike|||Electronic Arts|Shooter|
 Sub-Terrania (Asia) (En) (Beta 4) (1994-02-02)||Scavenger|Zyrinx|Action|1
 Sub-Terrania (Asia) (En)||Scavenger|Zyrinx|Action|1
@@ -3222,10 +3222,10 @@ Super Fantasy Zone (Japan)|1992|Sega|Sunsoft|Action|1
 Super Fantasy Zone (USA) (Ja) (Genesis Mini)||Sega|Sunsoft|Action|1
 Super Goal!|1993|Virgin Interactive|Dino Dini|Sports|
 Super H.Q. (Japan)||Taito|Taito|Racing|1
-Super Hang-On (Europe) (En,Ja) (Rev A)|1989|Sega|Sega ???|Racing|1
-Super Hang-On (Japan, USA) (En,Ja)|1989|Sega|Sega ???|Racing|1
-Super Hang-On (World) (En,Ja) (Beta) (1989-08-18) (Sega Channel)|1989|Sega|Sega ???|Racing|1
-Super Hang-On (World) (Sega Smash Pack 2)|1989|Sega|Sega ???|Racing|1
+Super Hang-On (Europe) (En,Ja) (Rev A)|1989|Sega|Sega|Racing|1
+Super Hang-On (Japan, USA) (En,Ja)|1989|Sega|Sega|Racing|1
+Super Hang-On (World) (En,Ja) (Beta) (1989-08-18) (Sega Channel)|1989|Sega|Sega|Racing|1
+Super Hang-On (World) (Sega Smash Pack 2)|1989|Sega|Sega|Racing|1
 Super High Impact (USA)||Arena Entertainment|Iguana Entertainment|Sports|2
 Super High Impact|1991||||
 Super Hydlide (Europe)|1991|Asmik|Seismic|Role-playing (RPG)|1
@@ -3237,27 +3237,27 @@ Super James Pond II|1991|||Platform|
 Super James Pond|1991|||Platform|
 Super Kick Off (Europe)|1993|Tiertex|U.S. Gold|Sports|2
 Super King Kong 99 (Taiwan) (En) (Unl)||Gamtec|Gamtec|Platform|1
-Super League (Europe)||Sega|Sega ???|Sports|2
-Super League (Japan)|1989|Sega|Sega ???|Sports|2
+Super League (Europe)||Sega|Sega|Sports|2
+Super League (Japan)|1989|Sega|Sega|Sports|2
 Super Mario 2 (Taiwan) (En) (Pirate)||Gamtec|Gamtec|Action|
 Super Mario Bros. (Taiwan) (En) (Unl)||Gamtec|||
 Super Mario World (Taiwan) (En) (Unl)||Jazz Dark|Chuanpu|Action|
 Super Mario World 64|1997||||
-Super Monaco GP (Japan, USA) (En,Ja)|1990|Sega|Sega ???|Racing|1
-Super Monaco GP (USA) (En,Ja)||Sega|Sega ???|Racing|1
-Super Monaco GP (World) (En,Ja) (Rev A)||Sega|Sega ???|Racing|1
-Super Monaco GP (World) (En,Ja)||Sega|Sega ???|Racing|1
+Super Monaco GP (Japan, USA) (En,Ja)|1990|Sega|Sega|Racing|1
+Super Monaco GP (USA) (En,Ja)||Sega|Sega|Racing|1
+Super Monaco GP (World) (En,Ja) (Rev A)||Sega|Sega|Racing|1
+Super Monaco GP (World) (En,Ja)||Sega|Sega|Racing|1
 Super NES Hook|1992|Sony Imagesoft|Core Design|Platform|
 Super NES Stargate|1994|Acclaim Entertainment|Acclaim Studios London|Platform|
 Super Off Road (USA, Europe) (Unl)||Software Creations|Software Creations|Racing|2
-Super Real Basketball (Europe)|1991|Sega|Sega ???|Sports|2
-Super Real Basketball (Japan, Korea) (Ja)||Sega|Sega ???|Sports|2
+Super Real Basketball (Europe)|1991|Sega|Sega|Sports|2
+Super Real Basketball (Japan, Korea) (Ja)||Sega|Sega|Sports|2
 Super Shinobi II, The (Japan) (Beta 1)|1993|Sega|Megasoft|Platform|1
 Super Shinobi II, The (Japan) (Beta 2)|1993|Sega|Megasoft|Platform|1
 Super Shinobi II, The (Japan, Korea) (Ja)||Sega|Megasoft|Platform|1
-Super Shinobi, The (Japan) (En) (Beta) (1989-08-21) (Sega Channel)|1989|Sega|Sega ???|Action|1
-Super Shinobi, The (Japan) (En) (Beta) (1989-xx-xx) (Sega Smash Pack)|1989|Sega|Sega ???|Action|1
-Super Shinobi, The (Japan)||Sega|Sega ???|Action|1
+Super Shinobi, The (Japan) (En) (Beta) (1989-08-21) (Sega Channel)|1989|Sega|Sega|Action|1
+Super Shinobi, The (Japan) (En) (Beta) (1989-xx-xx) (Sega Smash Pack)|1989|Sega|Sega|Action|1
+Super Shinobi, The (Japan)||Sega|Sega|Action|1
 Super Skidmarks (Europe) (Beta) (1995-09-22)|1995|Codemasters|Acid|Racing|4
 Super Skidmarks (Europe) (J-Cart)|1995|Codemasters|Acid|Racing|4
 Super Smash T.V. (USA, Europe)||Probe Entertainment|Probe Entertainment|Shoot'em Up|2
@@ -3271,8 +3271,8 @@ Super Street Fighter II - The New Challengers (Japan)|1994|||Fighting|2
 Super Street Fighter II: The New Challengers (Japan) (Virtual Console)||Capcom|Capcom||
 Super Street Fighter II: The New Challengers (Japan)||Capcom|Capcom||
 Super Tank War (Taiwan) (En) (Unl)|||Gamtec||
-Super Thunder Blade (Japan) (Launch Cart)||Sega|Sega ???|Shoot'em Up|1
-Super Thunder Blade (World)|1988|Sega|Sega ???|Shoot'em Up|1
+Super Thunder Blade (Japan) (Launch Cart)||Sega|Sega|Shoot'em Up|1
+Super Thunder Blade (World)|1988|Sega|Sega|Shoot'em Up|1
 Super Volley Ball (Japan)|1991|Video System|Microforum|Sports|2
 Super Volleyball (USA)|1991|Video System|Microforum|Sports|2
 Superman (USA) (Beta)|1992|Sunsoft|Sunsoft|Beat'em Up|1
@@ -3288,8 +3288,8 @@ Switchblade (World) (Demo) (Aftermarket) (Unl)|2019|Piko Interactive|Core Design
 Switch|1993|Sega|Sega|Puzzle|
 Sword of Sodan (Japan)|1991|Electronic Arts|Soren Gronbech|Beat'em Up|1
 Sword of Sodan (USA, Europe)||Electronic Arts|Soren Gronbech|Beat'em Up|1
-Sword of Vermilion (USA, Europe) (1993-11-18) (Sega Channel)||Sega|Sega ???|Role-playing (RPG)|1
-Sword of Vermilion (USA, Europe)||Sega|Sega ???|Role-playing (RPG)|1
+Sword of Vermilion (USA, Europe) (1993-11-18) (Sega Channel)||Sega|Sega|Role-playing (RPG)|1
+Sword of Vermilion (USA, Europe)||Sega|Sega|Role-playing (RPG)|1
 Sword of Vermilion|1989||||
 Syd of Valis (USA)|1992|Laser Soft|Renovation Products|Action|1
 Sylvester & Tweety in Cagey Capers (USA, Europe) (Beta 1)||Tecmagik|Time Warner Interactive|Platform|1
@@ -3308,7 +3308,7 @@ T2: Terminator 2: Judgment Day (USA, Europe)||Bits Studios|Flying Edge||
 T2: The Arcade Game (Japan)||Acclaim Entertainment|Arena Entertainment||
 T2: The Arcade Game (USA) (Beta) (August, 1992)||Acclaim Entertainment|Arena Entertainment||
 T2: The Arcade Game (USA, Europe)||Acclaim Entertainment|Arena Entertainment||
-TC 2000 (Argentina) (Pirate)||Sega|Sega ???|Racing|1
+TC 2000 (Argentina) (Pirate)||Sega|Sega|Racing|1
 TMNT: Hyperstone Heist|1992|Konami|Konami|Beat'em up|
 TMNT: The Hyperstone Heist|1992|Konami|Konami|Beat'em up|
 TMNT: Tournament Fighters|1993|Konami|Konami|Fighting|
@@ -3319,8 +3319,8 @@ Taiko Risshiden|1992|Koei|Koei|Strategy|
 Taikou Risshiden (Japan)|1993|Koei|Koei|Role-playing (RPG)|
 Taiwan Daheng (Taiwan) (Unl)||C&E|C&E||
 Take The A-Train|1992|Sega|Artdink|Simulation|
-TaleSpin (USA, Europe) (Beta)||Disney Interactive|Sega ???|Platform|2
-TaleSpin (USA, Europe)||Disney Interactive|Sega ???|Platform|2
+TaleSpin (USA, Europe) (Beta)||Disney Interactive|Sega|Platform|2
+TaleSpin (USA, Europe)||Disney Interactive|Sega|Platform|2
 TaleSpin|1991||||
 Talmit's Adventure (Europe)|1992|Namco|Namco|Platform|1
 Tanglewood (World) (Aftermarket) (Unl)|2018|Big Evil Corporation|Big Evil|Platform|1
@@ -3341,11 +3341,11 @@ Task Force Harrier EX (USA)|1991|UPL|UPL|Action|1
 Task Force Harrier|1989|UPL|NMK|Shooter|
 Tatsujin ~ Truxton (World)|1989|Sega|Toaplan|Action|1
 Tatsujin|1989|Sega|Toaplan|Shooter|
-Taz in Escape from Mars (Europe)|1994|Sega|Sega ???|Platform|1
-Taz in Escape from Mars (USA)|1994|Sega|Sega ???|Platform|1
-Taz-Mania (World) (Beta 1)|1992|Sega|Sega ???|Platform|1
-Taz-Mania (World) (Beta 2)|1992|Sega|Sega ???|Platform|1
-Taz-Mania (World)|1992|Sega|Sega ???|Platform|1
+Taz in Escape from Mars (Europe)|1994|Sega|Sega|Platform|1
+Taz in Escape from Mars (USA)|1994|Sega|Sega|Platform|1
+Taz-Mania (World) (Beta 1)|1992|Sega|Sega|Platform|1
+Taz-Mania (World) (Beta 2)|1992|Sega|Sega|Platform|1
+Taz-Mania (World)|1992|Sega|Sega|Platform|1
 Team USA Basketball (USA, Europe)||Electronic Arts|Electronic Arts|Sports|2
 Team USA Basketball|1992||||
 TechnoClash (USA, Europe)||Electronic Arts|BlueSky Software|Adventure|1
@@ -3371,7 +3371,7 @@ Tecmo Super NBA Basketball (USA)|1994|Tecmo|Tecmo|Sports|2
 Tecmo World Cup '92 (Japan)||Sega|Sims|Sports|2
 Tecmo World Cup '92|1993||||
 Tecmo World Cup (USA)|1993|Sega|Sims|Sports|2
-Teddy Boy Blues (Japan) (SegaNet)|1990|Sega|Sega ???|Action|1
+Teddy Boy Blues (Japan) (SegaNet)|1990|Sega|Sega|Action|1
 Teenage Mutant Hero Turtles - The Hyperstone Heist (Europe)|1993|||Beat'em Up|2
 Teenage Mutant Hero Turtles - Tournament Fighters (Europe)|1993|||Fighting|2
 Teenage Mutant Hero Turtles: The Hyperstone Heist (Europe)||Konami|Konami||
@@ -3404,9 +3404,9 @@ Test Drive 2|1989|Accolade|Distinctive Software|Racing|
 Test Drive II - The Duel (USA, Europe) (Unl)||||Racing|1
 Test Drive II: The Duel (USA, Europe) (Unl)||Accolade|Distinctive Software||
 Test Drive II|1989|Accolade|Distinctive Software|Racing|
-Tetris (Japan) (Mega Drive Mini)|1989|Sega|Sega ???|Puzzle|2
-Tetris (Japan)|1989|Sega|Sega ???|Puzzle|2
-Tetris (USA) (Genesis Mini)||Sega|Sega ???|Puzzle|2
+Tetris (Japan) (Mega Drive Mini)|1989|Sega|Sega|Puzzle|2
+Tetris (Japan)|1989|Sega|Sega|Puzzle|2
+Tetris (USA) (Genesis Mini)||Sega|Sega|Puzzle|2
 The Addams Family 16-bit version|1992|Ocean Software|Ocean Software|Platform|
 The Addams Family|1992||||
 The Adventures of Willy Beamish|1991|Sierra Entertainment|Dynamix|Adventure|
@@ -3493,25 +3493,25 @@ Tiny Toon Adventures: ACME All-Stars (USA, Korea) (En)||Konami|Konami||
 Tiny Toon Adventures: Buster's Hidden Treasure (Europe)||Konami|Konami||
 Tiny Toon Adventures: Buster's Hidden Treasure (USA)||Konami|Konami||
 Todd's Adventures in Slime World (USA)|1991|Renovation Products|Micro World|Action|2
-ToeJam & Earl (Japan, Europe) (En) (Rev A)||Sega|Sega ???|Action|2
-ToeJam & Earl (USA, Europe, Korea) (En)|1991|Sega|Sega ???|Action|2
-ToeJam & Earl in Panic on Funkotron (Asia) (En)|1993|Sega|Sega ???|Platform|2
-ToeJam & Earl in Panic on Funkotron (Europe)|1994|Sega|Sega ???|Platform|2
-ToeJam & Earl in Panic on Funkotron (USA) (1993-09-11) (Sega Channel)|1993|Sega|Sega ???|Platform|2
-ToeJam & Earl in Panic on Funkotron (USA) (Beta) (August, 1993)|1993|Sega|Sega ???|Platform|2
-ToeJam & Earl in Panic on Funkotron (USA)|1993|Sega|Sega ???|Platform|2
-ToeJam & Earl in Panik auf Funkotron (Germany)|1993|Sega|Sega ???|Platform|2
+ToeJam & Earl (Japan, Europe) (En) (Rev A)||Sega|Sega|Action|2
+ToeJam & Earl (USA, Europe, Korea) (En)|1991|Sega|Sega|Action|2
+ToeJam & Earl in Panic on Funkotron (Asia) (En)|1993|Sega|Sega|Platform|2
+ToeJam & Earl in Panic on Funkotron (Europe)|1994|Sega|Sega|Platform|2
+ToeJam & Earl in Panic on Funkotron (USA) (1993-09-11) (Sega Channel)|1993|Sega|Sega|Platform|2
+ToeJam & Earl in Panic on Funkotron (USA) (Beta) (August, 1993)|1993|Sega|Sega|Platform|2
+ToeJam & Earl in Panic on Funkotron (USA)|1993|Sega|Sega|Platform|2
+ToeJam & Earl in Panik auf Funkotron (Germany)|1993|Sega|Sega|Platform|2
 Toki - Going Ape Spit (USA, Europe)||||Action|2
 Toki no Keishousha - Phantasy Star III (Japan)|1990|||Role-playing (RPG)|1
-Toki no Keishousha: Phantasy Star III (Japan)||Sega|Sega ???||
+Toki no Keishousha: Phantasy Star III (Japan)||Sega|Sega||
 Toki: Going Ape Spit (USA, Europe)||Taito|Tad||
 Toki|1989|Fabtek|TAD Corporation|Platform|
 Tom Clown (Taiwan) (En) (Unl)||Realtec|AV Artisan||
-Tom Mason's Dinosaurs for Hire (USA) (Beta) (1993-04-26)||Sega|Sega ???|Platform|2
-Tom Mason's Dinosaurs for Hire (USA) (Beta) (1993-04-27)||Sega|Sega ???|Platform|2
-Tom Mason's Dinosaurs for Hire (USA) (Beta) (1993-05-02)||Sega|Sega ???|Platform|2
-Tom Mason's Dinosaurs for Hire (USA) (Beta) (March, 1993)|1993|Sega|Sega ???|Platform|2
-Tom Mason's Dinosaurs for Hire (USA)|1993|Sega|Sega ???|Platform|2
+Tom Mason's Dinosaurs for Hire (USA) (Beta) (1993-04-26)||Sega|Sega|Platform|2
+Tom Mason's Dinosaurs for Hire (USA) (Beta) (1993-04-27)||Sega|Sega|Platform|2
+Tom Mason's Dinosaurs for Hire (USA) (Beta) (1993-05-02)||Sega|Sega|Platform|2
+Tom Mason's Dinosaurs for Hire (USA) (Beta) (March, 1993)|1993|Sega|Sega|Platform|2
+Tom Mason's Dinosaurs for Hire (USA)|1993|Sega|Sega|Platform|2
 Tom and Jerry - Frantic Antics (Japan) (En)|1994|||Adventure|2
 Tom and Jerry - Frantic Antics! (USA) (Beta)|1993|||Adventure|2
 Tom and Jerry - Frantic Antics! (USA)|1993|||Adventure|2
@@ -3520,8 +3520,8 @@ Tom and Jerry: Frantic Antics (Japan) (En)||Hi Tech Expressions|Beam Software||
 Tom and Jerry: Frantic Antics! (USA) (Beta)||Hi Tech Expressions|Beam Software||
 Tom and Jerry: Frantic Antics! (USA)||Hi Tech Expressions|Beam Software||
 Tomcat Alley|1994|Sega|The Code Monkeys|Action|
-Tommy Lasorda Baseball (USA) (Rev A)|1989|Sega|Sega ???|Sports|2
-Tommy Lasorda Baseball (USA)|1989|Sega|Sega ???|Sports|2
+Tommy Lasorda Baseball (USA) (Rev A)|1989|Sega|Sega|Sports|2
+Tommy Lasorda Baseball (USA)|1989|Sega|Sega|Sports|2
 Tongue of the Fatman|1990|Sanritsu Corporation|Activision|Fighting|2
 Tony La Russa Baseball (USA, Australia)|1993|Strategic Simulations|Beyond Software|Sports|2
 Top Fighter 2000 MK VIII (Taiwan) (En) (Unl)||X BOY|X BOY|Action|
@@ -3532,7 +3532,7 @@ Top Pro Golf 2 (Japan)|1993|Virgin||Sports|4
 Total Football (Europe)|1995|Acclaim Entertainment|Domark|Sports|2
 Toughman Contest (USA, Europe)||Electronic Arts||Sports|2
 Toughman Contest|1995||Electronic Arts||
-Tougiou King Colossus (Japan)|1992|Sega|Sega ???|Role-playing (RPG)|1
+Tougiou King Colossus (Japan)|1992|Sega|Sega|Role-playing (RPG)|1
 Tournament Fighters|1993|Konami|Konami|Fighting|
 Toxic Crusaders (USA)|1992|Infogrames|Infogrames|Action|2
 Toy Story (Europe)|1996|Disney Interactive|Disney Interactive|Platform|1
@@ -3600,8 +3600,8 @@ Ultimate Mortal Kombat 3 (Europe)|1996|Acclaim Entertainment||Action|2
 Ultimate Mortal Kombat 3 (USA)|1996|Acclaim Entertainment||Action|2
 Ultimate Mortal Kombat 3|||Midway Games||
 Ultimate QIX (USA)|1991|Taito|Taito|Action|1
-Ultimate Soccer (Europe) (En,Fr,De,Es,It) (Beta)|1993|Sega|Sega ???|Sports|8
-Ultimate Soccer (Europe) (En,Fr,De,Es,It)|1993|Sega|Sega ???|Sports|8
+Ultimate Soccer (Europe) (En,Fr,De,Es,It) (Beta)|1993|Sega|Sega|Sports|8
+Ultimate Soccer (Europe) (En,Fr,De,Es,It)|1993|Sega|Sega|Sports|8
 Ultracore (Europe) (Aftermarket) (Unl)||Strictly Limited Games|Digital Illusions|Shooter|1
 Ultracore (Japan) (En) (Aftermarket) (Unl)||Strictly Limited Games|Digital Illusions|Shooter|1
 Ultracore (USA) (Aftermarket) (Unl)||Strictly Limited Games|Digital Illusions|Shooter|1
@@ -3653,30 +3653,30 @@ Vectorman 2 (USA)|1996|Sega|BlueSky Software|Action|1
 Venom . Spider-Man - Separation Anxiety (USA, Europe)||||Beat'em Up|2
 Venom . Spider-Man: Separation Anxiety (USA, Europe)||Acclaim Entertainment|Software Creations||
 Venom/Spider-Man: Separation Anxiety|1995||||
-Vermilion (Japan) (Mega Drive Mini)|1989|Sega|Sega ???|Role-playing (RPG)|1
-Vermilion (Japan)|1989|Sega|Sega ???|Role-playing (RPG)|1
+Vermilion (Japan) (Mega Drive Mini)|1989|Sega|Sega|Role-playing (RPG)|1
+Vermilion (Japan)|1989|Sega|Sega|Role-playing (RPG)|1
 Verytex (Japan)|1991|Asmik|Asmik|Action|1
 Viewpoint (USA) (Beta) (1994-07-22)|1994|Sega|Sammy Studios|Action|2
 Viewpoint (USA) (Beta) (August, 1994)|1994|Sega|Sammy Studios|Action|2
 Viewpoint (USA)|1994|Sega|Sammy Studios|Action|2
 Virgin Aladdin|1993|Virgin Interactive|Virgin Interactive|Platform|
 Virgins Aladdin|1993|Virgin Interactive|Virgin Interactive|Platform|
-Virtua Fighter 2 (Korea) (En)||Sega|Sega ???|Action|2
-Virtua Fighter 2 (USA, Europe) (Beta) (1996-08-19)||Sega|Sega ???|Action|2
-Virtua Fighter 2 (USA, Europe) (Beta) (1996-08-30)||Sega|Sega ???|Action|2
-Virtua Fighter 2 (USA, Europe) (Beta) (1996-09-13)||Sega|Sega ???|Action|2
-Virtua Fighter 2 (USA, Europe) (Beta) (1996-09-20)||Sega|Sega ???|Action|2
-Virtua Fighter 2 (USA, Europe) (Beta) (1996-09-27)||Sega|Sega ???|Action|2
-Virtua Fighter 2 (USA, Europe)||Sega|Sega ???|Action|2
+Virtua Fighter 2 (Korea) (En)||Sega|Sega|Action|2
+Virtua Fighter 2 (USA, Europe) (Beta) (1996-08-19)||Sega|Sega|Action|2
+Virtua Fighter 2 (USA, Europe) (Beta) (1996-08-30)||Sega|Sega|Action|2
+Virtua Fighter 2 (USA, Europe) (Beta) (1996-09-13)||Sega|Sega|Action|2
+Virtua Fighter 2 (USA, Europe) (Beta) (1996-09-20)||Sega|Sega|Action|2
+Virtua Fighter 2 (USA, Europe) (Beta) (1996-09-27)||Sega|Sega|Action|2
+Virtua Fighter 2 (USA, Europe)||Sega|Sega|Action|2
 Virtua Fighter 2 Genesis|1996||||
 Virtua Fighter 2 MD|1996||||
 Virtua Fighter 2 VS Tekken 2 (Taiwan) (En) (Unl)||||Fighting|
 Virtua Fighter 2|1996||||
 Virtua Fighter|1994|Sega|Sega AM2|Fighting|
-Virtua Racing (Europe) (Beta)|1994|Sega|Sega ???|Racing|2
-Virtua Racing (Europe)|1994|Sega|Sega ???|Racing|2
-Virtua Racing (Japan)|1994|Sega|Sega ???|Racing|2
-Virtua Racing (USA)|1994|Sega|Sega ???|Racing|2
+Virtua Racing (Europe) (Beta)|1994|Sega|Sega|Racing|2
+Virtua Racing (Europe)|1994|Sega|Sega|Racing|2
+Virtua Racing (Japan)|1994|Sega|Sega|Racing|2
+Virtua Racing (USA)|1994|Sega|Sega|Racing|2
 Virtual Bart (World)|1994|Acclaim Entertainment|Sculptured Software|Platform|1
 Virtual Pinball (USA, Europe)||Electronic Arts|Headgames|Simulation|4
 Virtual Pinball|1993||||
@@ -3736,10 +3736,10 @@ Who Shot Johnny Rock?|1991|Koninklijke Philips NV|American Laser Games|Adventure
 Wild Snake (USA) (Proto)|1994|Spectrum Holobyte|Leadfilm|Puzzle|
 Wild Woody|1995|Sega|Sega|Platform|
 Williams Arcade's Greatest Hits (USA)|1996|Williams|Williams|Compilation|2
-Wimbledon (Europe)|1993|Sega|Sega ???|Sports|4
-Wimbledon Championship Tennis (Japan)|1994|Sega|Sega ???|Sports|4
-Wimbledon Championship Tennis (USA) (Beta)|1993|Sega|Sega ???|Sports|4
-Wimbledon Championship Tennis (USA)|1993|Sega|Sega ???|Sports|4
+Wimbledon (Europe)|1993|Sega|Sega|Sports|4
+Wimbledon Championship Tennis (Japan)|1994|Sega|Sega|Sports|4
+Wimbledon Championship Tennis (USA) (Beta)|1993|Sega|Sega|Sports|4
+Wimbledon Championship Tennis (USA)|1993|Sega|Sega|Sports|4
 Wing Commander|1990|Origin Systems|Origin Systems|Simulation|
 Wings of Wor (USA)|1991|DreamWorks|Masaya|Action|1
 Winning Post|1993|Koei|Koei||
@@ -3774,35 +3774,35 @@ Wonder Boy in Monster World (USA, Europe)||Sega|Westone|Platform|1
 Wonder Boy in Monster World|1991||||
 Wonder Dog|1992|JVC|Core Design|Action|
 World Championship Soccer 2|1994|Sega|Sensible Software|Sports|
-World Championship Soccer II (Europe)||Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-02-22)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-02-23)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-02-28)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-03) (Alt)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-03)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-04)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-09) (Alt)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-09)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-14)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-18)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-23)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-24)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-25)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-26)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-27)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-29) (Alt)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-29)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (1994-03-30)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA) (Beta) (January, 1994)|1994|Sega|Sega ???|Sports|4
-World Championship Soccer II (USA)|1994|Sega|Sega ???|Sports|4
+World Championship Soccer II (Europe)||Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-02-22)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-02-23)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-02-28)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-03) (Alt)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-03)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-04)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-09) (Alt)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-09)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-14)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-18)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-23)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-24)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-25)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-26)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-27)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-29) (Alt)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-29)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (1994-03-30)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA) (Beta) (January, 1994)|1994|Sega|Sega|Sports|4
+World Championship Soccer II (USA)|1994|Sega|Sega|Sports|4
 World Championship Soccer|1989|Sega|Sega|Sports|
 World Class Leader Board (Europe)|1992|Access Games|U.S. Gold|Sports|4
 World Class Leaderboard Golf (USA)|1992|Access Games|U.S. Gold|Sports|4
-World Cup Italia '90 (Europe)|1990|Sega|Sega ???|Sports|2
-World Cup Soccer (Japan) (En)||Sega|Sega ???|Sports|2
-World Cup Soccer ~ World Championship Soccer (Japan, USA) (En) (Rev A)||Sega|Sega ???|Sports|2
-World Cup Soccer ~ World Championship Soccer (Japan, USA) (En) (Rev B)||Sega|Sega ???|Sports|2
-World Cup Soccer ~ World Championship Soccer (Japan, USA) (En)||Sega|Sega ???|Sports|2
+World Cup Italia '90 (Europe)|1990|Sega|Sega|Sports|2
+World Cup Soccer (Japan) (En)||Sega|Sega|Sports|2
+World Cup Soccer ~ World Championship Soccer (Japan, USA) (En) (Rev A)||Sega|Sega|Sports|2
+World Cup Soccer ~ World Championship Soccer (Japan, USA) (En) (Rev B)||Sega|Sega|Sports|2
+World Cup Soccer ~ World Championship Soccer (Japan, USA) (En)||Sega|Sega|Sports|2
 World Cup USA '94|1994||||
 World Cup USA 94 (USA, Europe, Korea) (En,Fr,De,Es,It,Nl,Pt,Sv)||Tiertex|U.S. Gold|Sports|4
 World Heroes (Asia) (En) (Beta) (1994-03-30)||Sega|ADK|Action|2
@@ -3850,28 +3850,28 @@ World Series Baseball '95 (USA) (Beta) (1995-02-13)|1995|Sega|BlueSky Software|S
 World Series Baseball '95 (USA) (Beta) (1995-02-14)|1995|Sega|BlueSky Software|Sports|2
 World Series Baseball '95 (USA)|1995|Sega|BlueSky Software|Sports|2
 World Series Baseball '96 (USA)|1996|Sega|BlueSky Software|Sports|2
-World Series Baseball (USA) (Beta) (1993-10-01)|1994|Sega|Sega ???|Sports|2
-World Series Baseball (USA) (Beta) (1993-12-22)|1994|Sega|Sega ???|Sports|2
-World Series Baseball (USA) (Beta) (1993-12-26)|1994|Sega|Sega ???|Sports|2
-World Series Baseball (USA) (Beta) (1993-12-29)|1994|Sega|Sega ???|Sports|2
-World Series Baseball (USA) (Beta) (1994-01-03)|1994|Sega|Sega ???|Sports|2
-World Series Baseball (USA) (Beta) (1994-01-06)|1994|Sega|Sega ???|Sports|2
-World Series Baseball (USA) (Beta) (1994-01-16)|1994|Sega|Sega ???|Sports|2
-World Series Baseball (USA) (Beta) (1994-02-18)|1994|Sega|Sega ???|Sports|2
-World Series Baseball (USA) (Beta) (1994-03-04)|1994|Sega|Sega ???|Sports|2
-World Series Baseball (USA) (Rev A) (Beta) (1994-05-27)|1994|Sega|Sega ???|Sports|2
-World Series Baseball (USA)|1994|Sega|Sega ???|Sports|2
+World Series Baseball (USA) (Beta) (1993-10-01)|1994|Sega|Sega|Sports|2
+World Series Baseball (USA) (Beta) (1993-12-22)|1994|Sega|Sega|Sports|2
+World Series Baseball (USA) (Beta) (1993-12-26)|1994|Sega|Sega|Sports|2
+World Series Baseball (USA) (Beta) (1993-12-29)|1994|Sega|Sega|Sports|2
+World Series Baseball (USA) (Beta) (1994-01-03)|1994|Sega|Sega|Sports|2
+World Series Baseball (USA) (Beta) (1994-01-06)|1994|Sega|Sega|Sports|2
+World Series Baseball (USA) (Beta) (1994-01-16)|1994|Sega|Sega|Sports|2
+World Series Baseball (USA) (Beta) (1994-02-18)|1994|Sega|Sega|Sports|2
+World Series Baseball (USA) (Beta) (1994-03-04)|1994|Sega|Sega|Sports|2
+World Series Baseball (USA) (Rev A) (Beta) (1994-05-27)|1994|Sega|Sega|Sports|2
+World Series Baseball (USA)|1994|Sega|Sega|Sports|2
 World Series Baseball 98 (USA)|1997|Sega|BlueSky Software|Sports|2
 World Trophy Soccer (USA)|1992|Krisalis Software|Krisalis Software|Sports|2
-World of Illusion Starring Mickey Mouse and Donald Duck (Europe)|1992|Sega|Sega ???|Action|2
-World of Illusion Starring Mickey Mouse and Donald Duck (USA, Korea) (En)|1993|Sega|Sega ???|Action|2
-World of Illusion starring Mickey Mouse & Donald Duck (USA, Korea) (En) (Beta 2)||Sega|Sega ???|Action|2
-World of Illusion starring Mickey Mouse & Donald Duck (USA, Korea) (Ja) (Beta 1)||Sega|Sega ???|Action|2
+World of Illusion Starring Mickey Mouse and Donald Duck (Europe)|1992|Sega|Sega|Action|2
+World of Illusion Starring Mickey Mouse and Donald Duck (USA, Korea) (En)|1993|Sega|Sega|Action|2
+World of Illusion starring Mickey Mouse & Donald Duck (USA, Korea) (En) (Beta 2)||Sega|Sega|Action|2
+World of Illusion starring Mickey Mouse & Donald Duck (USA, Korea) (Ja) (Beta 1)||Sega|Sega|Action|2
 Worms (Europe) (Beta)|1996|Team 17|Ocean Software|Strategy|4
 Worms (Europe)|1996|Team 17|Ocean Software|Strategy|4
 Worms (USA) (Proto) (June, 1995)|1996|Team 17|Ocean Software|Strategy|4
-Wrestle War (Japan, Europe) (En)||Sega|Sega ???|Sports|2
-Wrestle War (Japan, Europe) (Ja) (Beta) (September, 1990)||Sega|Sega ???|Sports|2
+Wrestle War (Japan, Europe) (En)||Sega|Sega|Sports|2
+Wrestle War (Japan, Europe) (Ja) (Beta) (September, 1990)||Sega|Sega|Sports|2
 Wrestle War|1989||||
 Wrestleball (Japan)|1991|Namco|Namco|Sports|2
 Wu Kong Wai Zhuan (Taiwan) (Unl) (Alt)||Gamtec|GameTek|Role-playing (RPG)|1
@@ -3959,7 +3959,7 @@ Ys III: Wanderers from Ys|1989|Alfa System|Nihon Falcom|Role-playing|
 Ys: Wanderers from Ys (Japan)||Nihon Falcom|Nihon Falcom||
 Yu Yu Hakusho - Makyou Toitsusen (Japan) (Beta) (June, 1994) (Sega Channel)|1994|||Fighting|4
 Yu Yu Hakusho - Makyou Toitsusen (Japan)|1994|||Fighting|4
-Yu Yu Hakusho Gaiden (Japan)|1994|Sega|Sega ???|Adventure|1
+Yu Yu Hakusho Gaiden (Japan)|1994|Sega|Sega|Adventure|1
 Yu Yu Hakusho: Makyou Toitsusen (Japan) (Beta) (June, 1994) (Sega Channel)||Sega|Treasure||
 Yu Yu Hakusho: Makyou Toitsusen (Japan)||Sega|Treasure||
 YuYu Hakusho - Sunset Fighters (Brazil)|1999|||Fighting|4
