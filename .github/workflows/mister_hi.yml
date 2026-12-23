@@ -1,0 +1,27 @@
+# Each day: is there a new release of the official MiSTer Main? If so, put it in MiSTer Hi and publish it.
+# If the merge, the build or a check fails, nothing is published and GitHub writes to the owner of the repository.
+name: MiSTer Hi follows the official MiSTer
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write # only for the last step
+concurrency: mister-hi
+jobs:
+  update:
+    if: github.repository == 'thiagonunesdev/Main_MiSTer_Hi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { ref: frontend, fetch-depth: 0, path: work }
+      - uses: actions/checkout@v7
+        with: { ref: db, path: work-db }
+      - run: bash .github/mister_hi_update.sh work work-db
+      # GitHub turns a schedule off after 60 days without a commit
+      - if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/mister_hi.yml/enable"
