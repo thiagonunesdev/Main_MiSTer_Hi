@@ -13,7 +13,7 @@ say() { printf '   %s\n' "$@"; }
 # In 10 seconds, or at once with any key. Stays here until the MiSTer goes down: a script that ends
 # gives the screen back to the menu
 restart() {
-	trap '' INT TERM HUP QUIT TSTP
+	trap '' INT
 	while read -rsn1 -t 0.05; do :; done # keys pressed before
 	for LEFT in 10 9 8 7 6 5 4 3 2 1; do
 		printf '\r   Restarting in %2d seconds. Press any key to restart now.  ' $LEFT
