@@ -6,6 +6,8 @@
 #include <dirent.h>
 #include <fcntl.h>
 #include <stdbool.h>
+#include <string.h>
+#include <strings.h>
 #include "spi.h"
 
 struct fileZipArchive;
@@ -35,6 +37,13 @@ struct direntext_t
 	char datecode[16];
 	char altname[256];
 };
+
+// FRONTEND HOOK: a ZIP is listed as a directory, but for the order of the list it is a file like the others
+static inline bool flist_is_folder(const direntext_t *d)
+{
+	const size_t len = strlen(d->de.d_name);
+	return d->de.d_type == DT_DIR && !(d->flags & DT_EXT_ZIP) && !(len > 4 && !strcasecmp(d->de.d_name + len - 4, ".zip"));
+}
 
 struct fileTextReader
 {

@@ -11,6 +11,7 @@
 #include <sys/types.h>
 #include <unistd.h>
 #include <math.h>
+#include <sys/mman.h>
 
 #include "hardware.h"
 #include "user_io.h"
@@ -22,6 +23,8 @@
 #include "osd.h"
 #include "video.h"
 #include "frontend/frontend.h" // FRONTEND HOOK
+#include "frontend/fe_lens.h" // FRONTEND HOOK
+#include <algorithm>
 #include "cover.h"
 #include "input.h"
 #include "shmem.h"
@@ -583,12 +586,20 @@ static void send_video_filters(const VideoFilter *horiz, const VideoFilter *vert
 	DisableIO();
 }
 
+static int last_flags = 0; // FRONTEND HOOK: outside of set_vfilter()
+
+// FRONTEND HOOK: outside of it too
+static int vfilter_in_use(const ScalerFilter *scaler_flt)
+{
+	if (current_video_info.interlaced) return scaler_flt[VFILTER_ILACE].mode ? VFILTER_ILACE : VFILTER_HORZ;
+	if ((last_flags & 0x30) && scaler_flt[VFILTER_SCAN].mode) return VFILTER_SCAN;
+	return scaler_flt[VFILTER_VERT].mode ? VFILTER_VERT : VFILTER_HORZ;
+}
+
 static void set_vfilter(int force)
 {
 	PROFILE_FUNCTION();
 
-
-	static int last_flags = 0;
 
 	int flt_flags = spi_uio_cmd_cont(UIO_SET_FLTNUM);
 	if (!flt_flags || (!force && last_flags == flt_flags))
@@ -603,11 +614,7 @@ static void set_vfilter(int force)
 	spi8(scaler_flt[0].mode);
 	DisableIO();
 
-	int vert_flt;
-	if (current_video_info.interlaced) vert_flt = scaler_flt[VFILTER_ILACE].mode ? VFILTER_ILACE : VFILTER_HORZ;
-	else if ((flt_flags & 0x30) && scaler_flt[VFILTER_SCAN].mode) vert_flt = VFILTER_SCAN;
-	else if (scaler_flt[VFILTER_VERT].mode) vert_flt = VFILTER_VERT;
-	else vert_flt = VFILTER_HORZ;
+	const int vert_flt = vfilter_in_use(scaler_flt);
 
 	send_video_filters(&scaler_flt_data[VFILTER_HORZ], &scaler_flt_data[vert_flt], flt_flags & 0xF);
 }
@@ -1022,9 +1029,44 @@ void video_set_shadow_mask(const char *name)
 }
 
 // FRONTEND HOOK: show the effect of a file without selecting or saving it.
-// kind: 0 = scaler filter of the given type, 1 = gamma, 2 = shadow mask. No name: back to the selected one.
+// kind: 0 = scaler filter of the given type, 1 = gamma, 2 = shadow mask, 3 = preset, with its folder.
+// No name: back to the selected one.
+static struct { bool on; ScalerFilter flt[4]; char gamma[1024], mask[1024]; } preset_keep; // what a preset replaces meanwhile
+
+static void preset_back()
+{
+	if (!preset_keep.on) return;
+	memcpy(scaler_flt, preset_keep.flt, sizeof(scaler_flt));
+	memcpy(gamma_cfg, preset_keep.gamma, sizeof(gamma_cfg));
+	memcpy(shadow_mask_cfg, preset_keep.mask, sizeof(preset_keep.mask));
+	preset_keep.on = false;
+}
+
+static void preview_preset(const char *name)
+{
+	if (!name && !preset_keep.on) return; // it was chosen
+	preset_back();
+	if (name)
+	{
+		memcpy(preset_keep.flt, scaler_flt, sizeof(scaler_flt));
+		memcpy(preset_keep.gamma, gamma_cfg, sizeof(gamma_cfg));
+		memcpy(preset_keep.mask, shadow_mask_cfg, sizeof(preset_keep.mask));
+		preset_keep.on = true;
+		static char file[1024];
+		snprintf(file, sizeof(file), "%s", name);
+		video_loadPreset(file, false);
+	}
+	for (int i = 0; i < 4; i++) read_video_filter(i, &scaler_flt_data[i]);
+	setScaler();
+	setGamma();
+	if (has_gamma && !gamma_cfg[0]) spi_uio_cmd8(UIO_SET_GAMMA, 0);
+	setShadowMask();
+	user_io_send_buttons(1);
+}
+
 void video_preview(int kind, int type, const char *name)
 {
+	if (kind == 3) { preview_preset(name); return; }
 	static char keep[1024];
 	char *file = (kind == 0) ? scaler_flt[type].filename : (kind == 1) ? gamma_cfg + 1 : shadow_mask_cfg + 1;
 	if (name && strlen(name) > 1000) return;
@@ -1044,6 +1086,46 @@ void video_preview(int kind, int type, const char *name)
 	else setShadowMask();
 	user_io_send_buttons(1);
 	strcpy(file, keep);
+}
+
+// FRONTEND HOOK: what the picture is made with now, or would be with this file. See video_preview()
+void video_lens_setup(FeLensSetup *s, int kind, int type, const char *name)
+{
+	const auto file = [&](char *to, const char *dir, int k, int t, const char *own)
+	{
+		snprintf(to, sizeof(s->horz), "%s/%s/%s", getRootDir(), dir, (name && k == kind && t == type) ? name : own);
+	};
+	memset(s, 0, sizeof(*s));
+	const bool kept = preset_keep.on && kind != 3; // what is saved, and not the preset
+	const ScalerFilter *scaler_flt = kept ? preset_keep.flt : ::scaler_flt;
+	const char *gamma_cfg = kept ? preset_keep.gamma : ::gamma_cfg, *shadow_mask_cfg = kept ? preset_keep.mask : ::shadow_mask_cfg;
+	const int v = vfilter_in_use(scaler_flt);
+	s->filter = scaler_flt[VFILTER_HORZ].mode != 0;
+	s->version = last_flags & 0xF;
+	file(s->horz, COEFF_DIR, 0, VFILTER_HORZ, scaler_flt[VFILTER_HORZ].filename);
+	file(s->vert, COEFF_DIR, 0, v, scaler_flt[v].filename);
+	s->mask_mode = has_shadow_mask ? shadow_mask_cfg[0] : 0;
+	file(s->mask, SMASK_DIR, 2, 0, shadow_mask_cfg + 1);
+	s->gamma_on = has_gamma && gamma_cfg[0];
+	file(s->gamma, GAMMA_DIR, 1, 0, gamma_cfg + 1);
+}
+
+// FRONTEND HOOK: the picture a core makes in memory by itself, like an arcade game that is turned.
+// Not while the framebuffer of Linux is on: the same registers tell about that one
+int video_core_fb(FeCoreFb *f)
+{
+	memset(f, 0, sizeof(*f));
+	uint16_t v[8] = {};
+	spi_uio_cmd_cont(UIO_GET_FB_PAR);
+	for (int i = 0; i < 8; i++) v[i] = spi_w(0);
+	DisableIO();
+	if ((v[2] & 0xC0) != 0x40) return 0;
+	f->format = v[2] & 0x3F;
+	f->w = v[3];
+	f->h = v[4];
+	f->base = v[5] | ((uint32_t)v[6] << 16);
+	f->stride = v[7];
+	return 1;
 }
 
 static void loadShadowMaskCfg()
@@ -1113,6 +1195,7 @@ void video_loadPreset(char *name, bool save)
 	bool mask_dirty = false;
 	bool gamma_dirty = false;
 
+	if (save) preset_back(); // FRONTEND HOOK: it was shown before it is chosen
 	if (FileOpenTextReader(&reader, name))
 	{
 		const char *line;
@@ -2910,6 +2993,13 @@ void video_hdmi_power(int on)
 	}
 }
 
+// FRONTEND HOOK
+int video_hdmi_seen()
+{
+	const int r = hdmi_main_fd < 0 ? -1 : i2c_smbus_read_byte_data(hdmi_main_fd, 0x42);
+	return r < 0 ? -1 : (r & 0x40) ? 1 : 0;
+}
+
 void video_poll()
 {
 	if (!hdmi_has_int()) return;
@@ -3176,12 +3266,20 @@ static void video_resolution_adjust(const VideoInfo *vi, vmode_custom_t *vm)
 	setPLL(vm->Fpix, vm);
 }
 
+static uint32_t limit_w = 0, limit_h = 0; // FRONTEND HOOK: for video_game_size()
+
+static void scaler_limit(uint8_t cmd, uint32_t size)
+{
+	(cmd == UIO_SETWIDTH ? limit_w : limit_h) = size;
+	spi_uio_cmd16(cmd, size);
+}
+
 static void video_scaling_adjust(const VideoInfo *vi, const vmode_custom_t *vm)
 {
 	if (cfg.vscale_mode >= 4)
 	{
-		spi_uio_cmd16(UIO_SETHEIGHT, 0);
-		spi_uio_cmd16(UIO_SETWIDTH, 0);
+		scaler_limit(UIO_SETHEIGHT, 0);
+		scaler_limit(UIO_SETWIDTH, 0);
 		return;
 	}
 
@@ -3196,7 +3294,7 @@ static void video_scaling_adjust(const VideoInfo *vi, const vmode_custom_t *vm)
 			uint32_t mag = (scrh*div) / height;
 			scrh = (height * mag) / div;
 			printf("Set vertical scaling to : %d\n", scrh);
-			spi_uio_cmd16(UIO_SETHEIGHT, scrh);
+			scaler_limit(UIO_SETHEIGHT, scrh);
 		}
 		else if (cfg.vscale_border)
 		{
@@ -3204,11 +3302,11 @@ static void video_scaling_adjust(const VideoInfo *vi, const vmode_custom_t *vm)
 			if ((border + 100) > scrh) border = scrh - 100;
 			scrh -= border;
 			printf("Set max vertical resolution to : %d\n", scrh);
-			spi_uio_cmd16(UIO_SETHEIGHT, scrh);
+			scaler_limit(UIO_SETHEIGHT, scrh);
 		}
 		else
 		{
-			spi_uio_cmd16(UIO_SETHEIGHT, 0);
+			scaler_limit(UIO_SETHEIGHT, 0);
 		}
 	}
 
@@ -3221,11 +3319,11 @@ static void video_scaling_adjust(const VideoInfo *vi, const vmode_custom_t *vm)
 			if ((border + 100) > scrw) border = scrw - 100;
 			scrw -= border;
 			printf("Set max horizontal resolution to : %d\n", scrw);
-			spi_uio_cmd16(UIO_SETWIDTH, scrw);
+			scaler_limit(UIO_SETWIDTH, scrw);
 		}
 		else
 		{
-			spi_uio_cmd16(UIO_SETWIDTH, 0);
+			scaler_limit(UIO_SETWIDTH, 0);
 		}
 	}
 
@@ -3672,6 +3770,7 @@ static void fb_write_module_params()
 		{
 			fprintf(fp, "%d %d %d %d %d\n", 8888, 1, width, height, width * 4);
 			fclose(fp);
+			fe_page_lost(); // FRONTEND HOOK: the console has drawn itself anew
 		}
 
 		for (int i = 1; font && i <= 2; i++)
@@ -3688,7 +3787,75 @@ volatile uint32_t* video_get_fb_base() { return fb_base; }
 int video_get_fb_width()  { return fb_width; }
 int video_get_fb_height() { return fb_height; }
 int video_get_fb_size()   { return FB_SIZE; }
+// FRONTEND HOOK: video_core_fb() while the framebuffer of Linux is on: that one is off for the moment.
+// Right after the vertical sync, when nobody sees it
+static uint16_t fe_on = FB_EN | FB_FMT_RxB | FB_FMT_565; // how our page is shown now
+
+int video_core_fb_behind(FeCoreFb *f)
+{
+	spi_uio_cmd_cont(UIO_SET_FBUF);
+	spi_w(0);
+	DisableIO();
+	const int r = video_core_fb(f);
+	spi_uio_cmd_cont(UIO_SET_FBUF);
+	spi_w(fe_on);
+	DisableIO();
+	return r;
+}
+
+// FRONTEND HOOK: how large the game is on the screen, as sys_top.v finds it. The scaler tells
+// about the framebuffer of Linux while that is on
+void video_game_size(int *w, int *h)
+{
+	uint32_t v[2];
+	spi_uio_cmd_cont(UIO_GET_FB_PAR);
+	for (auto &i : v) i = spi_w(0);
+	DisableIO();
+	const bool exact = (v[0] | v[1]) & 0x1000;
+	const uint32_t arx = v[0] & 0xFFF, ary = v[1] & 0xFFF, pr = v_cur.param.pr ? 1 : 0, W = v_cur.item[1], H = v_cur.item[5];
+	const uint32_t hh = limit_h && limit_h < H ? limit_h : H, ww = (limit_w && limit_w < W ? limit_w : W) << pr;
+	uint32_t x = ww, y = hh;
+	if (arx && ary)
+	{
+		x = exact ? arx : hh * arx / ary;
+		y = exact ? ary : ww * ary / arx;
+	}
+	*w = std::min(x, ww) >> pr;
+	*h = std::min(y, hh);
+}
+
 void video_get_output(int *w, int *h) { *w = v_cur.item[1]; *h = v_cur.item[5]; } // FRONTEND HOOK
+
+// FRONTEND HOOK: writing through the driver of the console is ten times as fast as through /dev/mem. The
+// page of the frontend has 16 bits per pixel: it fits into the lower half of the console, where nothing
+// is drawn while that is not shown (its cursor blinks near the top)
+#define FE_PAGE_AT 0x3F4000
+
+static uint16_t *fe_page_map()
+{
+	static uint16_t *const page = []() -> uint16_t*
+	{
+		const int fd = open("/dev/fb0", O_RDWR | O_CLOEXEC);
+		if (fd < 0) return nullptr;
+		struct fb_fix_screeninfo i;
+		uint16_t *at = nullptr;
+		if (!ioctl(fd, FBIOGET_FSCREENINFO, &i) && i.smem_start >= FB_ADDR && i.smem_start <= FB_ADDR + FE_PAGE_AT && i.smem_start + i.smem_len >= FB_ADDR + FE_PAGE_AT + FB_SIZE * 2)
+		{
+			void *m = mmap(0, i.smem_len, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+			if (m != MAP_FAILED) at = (uint16_t*)((uint8_t*)m + (FB_ADDR + FE_PAGE_AT - i.smem_start));
+		}
+		close(fd);
+		return at;
+	}();
+	return page;
+}
+
+uint16_t *video_fe_page(bool *fast)
+{
+	uint16_t *p = fe_page_map();
+	*fast = p != nullptr;
+	return p ? p : (uint16_t*)(fb_base + (size_t)FB_SIZE * 2);
+}
 
 void video_fb_enable(int enable, int n)
 {
@@ -3710,7 +3877,9 @@ void video_fb_enable(int enable, int n)
 			if (enable)
 			{
 				uint32_t fb_addr = FB_ADDR + (FB_SIZE * 4 * n) + (n ? 0 : 4096);
+				if (fe_fb_565(n) && fe_page_map()) fb_addr = FB_ADDR + FE_PAGE_AT; // FRONTEND HOOK
 				fb_num = n;
+				fe_on = FB_EN | FB_FMT_RxB | FB_FMT_565;
 
 				int xoff = 0, yoff = 0;
 				if (video_is_direct())
@@ -3773,6 +3942,50 @@ void video_fb_enable(int enable, int n)
 		if (cfg.direct_video) set_vga_fb(enable);
 		if (is_menu()) user_io_status_set("[8:5]", (fb_enabled && !fb_num) ? 0xB : 0);
 	}
+}
+
+// FRONTEND HOOK: two pages with few lines, in the memory of the console, which draws itself anew when
+// it is opened. Writing through its driver is ten times as fast as through /dev/mem. Both addresses
+// have the same low word, so that the scaler never takes one half of a new one
+#define FB_LINES_AT(n) (0x10000 + (n) * 0x3E0000)
+#define FB_FILTER      0x4000
+
+uint8_t *video_fb_fast(int n)
+{
+	static uint8_t *map = nullptr;
+	static uint32_t from = 0;
+	if (!map)
+	{
+		const int fd = open("/dev/fb0", O_RDWR | O_CLOEXEC);
+		struct fb_fix_screeninfo i;
+		if (fd < 0) return nullptr;
+		if (!ioctl(fd, FBIOGET_FSCREENINFO, &i) && i.smem_start >= FB_ADDR && i.smem_start <= FB_ADDR + FB_LINES_AT(0) && i.smem_start + i.smem_len >= FB_ADDR + FB_LINES_AT(1) + 0x3C0000)
+		{
+			void *m = mmap(0, i.smem_len, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+			if (m != MAP_FAILED) { map = (uint8_t*)m; from = i.smem_start - FB_ADDR; }
+		}
+		close(fd);
+	}
+	return map ? map + FB_LINES_AT(n) - from : nullptr;
+}
+
+// The scaler enlarges it to the lines y to y + h, with the filter of the core. The address counts from
+// the next vertical sync on
+void video_fb_lines(int n, int w, int lines, int y, int h, bool filter)
+{
+	const uint32_t addr = FB_ADDR + FB_LINES_AT(n);
+	const uint16_t on = FB_EN | (filter ? FB_FILTER : 0) | FB_FMT_RxB | FB_FMT_8888;
+	const uint16_t v[] = { (uint16_t)(fb_enabled ? on : on & ~FB_EN), (uint16_t)addr, (uint16_t)(addr >> 16), (uint16_t)w, (uint16_t)lines,
+		0, (uint16_t)(v_cur.item[1] - 1), (uint16_t)y, (uint16_t)(y + h - 1), (uint16_t)((w * 4 + 255) & ~255) };
+	fe_on = on;
+	spi_uio_cmd_cont(UIO_SET_FBUF);
+	for (uint16_t i : v) spi_w(i);
+	DisableIO();
+	if (fb_enabled) return;
+	fe_switch(on);
+	fb_enabled = 1;
+	fb_num = 2;
+	input_switch(1);
 }
 
 int video_fb_state()

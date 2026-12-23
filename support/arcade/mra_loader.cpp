@@ -1259,7 +1259,8 @@ static const char *get_rbf(const char *xml, int arcade)
 	}
 
 	int len;
-	static char lastfound[256] = {};
+	static char lastfound[256];
+	lastfound[0] = 0; // it is asked more than once
 	while ((entry = readdir(dir)) != NULL)
 	{
 		len = strlen(entry->d_name);
@@ -1297,6 +1298,25 @@ static const char *get_rbf(const char *xml, int arcade)
 	closedir(dir);
 
 	return lastfound[0] ? rbfname : NULL;
+}
+
+int xml_core_missing(const char *xml, char *name, int size) // FRONTEND HOOK
+{
+	static char path[kBigTextSize];
+	snprintf(path, sizeof(path), "%s", xml);
+	const int len = strlen(path);
+	const int is_arcade = (len > 4) && !strcasecmp(path + len - 4, ".mra");
+	if (is_arcade) set_arcade_root(path);
+	name[0] = 0;
+	SAX_Callbacks sax;
+	SAX_Callbacks_init(&sax);
+	sax.all_event = xml_scan_rbf;
+	static char want[kBigTextSize];
+	want[0] = 0;
+	XMLDoc_parse_file_SAX(path, &sax, want);
+	if (!want[0] || get_rbf(path, is_arcade)) return 0;
+	snprintf(name, size, "%s", want);
+	return 1;
 }
 
 int xml_load(const char *xml)

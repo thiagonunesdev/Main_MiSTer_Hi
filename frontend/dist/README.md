@@ -10,6 +10,10 @@ Um menu novo para o MiSTer FPGA, com capas e informações dos jogos. Abre ao li
 
 **O que tem:**
 
+- **Jogo do dia**: a cada dia, um jogo da sua coleção com imagem, etiquetas, estrelas e um texto sobre ele, em português e inglês. São 144 jogos escolhidos, e só aparecem os que você tem.
+- Menu com a cor que você escolher, também dentro dos jogos.
+- Rodapé que mostra o que cada botão faz em cada tela.
+- Troca do papel de parede com o menu escondido.
 - Continuar o último jogo, jogo aleatório e busca em todos os consoles e no arcade.
 - Filtro por console, gênero, ano e número de jogadores.
 - Favoritos, coleções criadas por você e lista dos mais jogados, com o tempo de cada jogo.
@@ -19,7 +23,7 @@ Um menu novo para o MiSTer FPGA, com capas e informações dos jogos. Abre ao li
 
 ### Instalar
 
-O MiSTer precisa estar na internet. O download tem **23 MB** e ocupa cerca de **30 MB** no cartão, sem contar as capas, que são opcionais. O instalador pede 50 MB livres e, se o espaço acabar no meio do download, para sem mudar nada.
+O MiSTer precisa estar na internet. O download tem **25 MB** e ocupa cerca de **33 MB** no cartão, sem contar as capas, que são opcionais. O instalador pede 50 MB livres e, se o espaço acabar no meio do download, para sem mudar nada.
 
 1. Baixe [mister_hi_install_update.sh](https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/mister_hi_install_update.sh) (botão direito, salvar link como).
 2. Copie o arquivo para a pasta `Scripts` do cartão.
@@ -28,7 +32,7 @@ O MiSTer precisa estar na internet. O download tem **23 MB** e ocupa cerca de **
 
 ### Atualizar
 
-As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. Nos dois casos, desligue e ligue o MiSTer depois. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta4**.
+As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. Nos dois casos, desligue e ligue o MiSTer depois. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta5**.
 
 ### Desempenho
 
@@ -53,9 +57,13 @@ Para usar as suas, coloque em:
 
 ### Manuais
 
-Coloque o PDF com o nome do jogo em `docs/<console>/Manuals`, por exemplo `docs/SNES/Manuals/Super Metroid.pdf`. Região e versão não precisam estar no nome. Uma faixa amarela no box do jogo avisa que há um manual: aperte X. Durante o jogo ele aparece no menu como **Manual**. Os manuais não vêm na instalação.
+Coloque o PDF com o nome do jogo em `docs/<console>/Manuals`, por exemplo `docs/SNES/Manuals/Super Metroid.pdf`. Região e versão não precisam estar no nome. O rodapé da lista mostra **X Manual** quando há um: aperte X e escolha **Ler o manual**. Durante o jogo ele aparece no menu como **Manual**. Os manuais não vêm na instalação.
 
 Prefira PDF com as páginas em JPEG comum. Muitos manuais digitalizados usam **JPEG 2000**, que o MiSTer lê bem mais devagar: no nosso teste, uns 4 segundos por página, contra menos de 1 no mesmo manual em JPEG comum. Se um PDF demorar, procure outra versão dele ou converta as páginas para JPEG no computador.
+
+### Cor do menu
+
+Em **Configurações**, **Aparência**, **Cor dos menus**: a cor vale para todos os menus, também o do jogo. Para isso o MiSTer Hi troca a cor do menu no core que está na memória, na hora de carregar. O arquivo do core no cartão nunca é alterado, e com **Original** o core é carregado como está. Se um core não for reconhecido, o menu dele fica com a cor de sempre.
 
 ### Botões na lista de jogos
 
@@ -63,16 +71,16 @@ Prefira PDF com as páginas em JPEG comum. Muitos manuais digitalizados usam **J
 |---|---|
 | A / B | abrir / voltar |
 | Y | marcar ou desmarcar favorito |
-| X | opções do jogo: ler o manual, coleções, favorito |
+| X | opções do jogo: ler o manual, coleções, favorito, e o texto sobre ele quando houver |
 | Start | buscar |
 | Select | jogos recentes |
 | Esquerda / direita | virar a página; segurando, pular de letra em letra |
 | L / R | trocar de aba no menu principal: Sistemas, Biblioteca, MiSTer |
-| Menu | no menu principal, esconder o menu para ver o papel de parede |
+| Menu | no menu principal, esconder o menu para ver o papel de parede; esquerda e direita trocam a imagem |
 
 Durante o jogo, **Main menu** (no menu do core) volta ao menu principal. Aperte OK duas vezes. Em **Core**, escolha outro console: os jogos dele aparecem antes, como no menu principal, e **Abrir sem jogo** abre só o console.
 
-No **Filtrar**, X limpa tudo e Y limpa só a linha do cursor. Nas **Capturas de tela**, X apaga a imagem, depois de confirmar.
+O rodapé mostra os botões da tela em que você está. No **Filtrar**, X limpa tudo e Y limpa só a linha do cursor. Nas **Capturas de tela**, X apaga a imagem, depois de confirmar.
 
 ### Jogos em HD, SSD ou rede
 
@@ -80,7 +88,7 @@ Funcionam como no menu oficial: discos USB (`games/<console>` no disco), rede em
 
 ### Opções
 
-Em **Configurações**, no menu principal: volume geral e do core, idioma, começar no menu ou na última lista, baixar imagens, mostrar o endereço IP, mostrar ícones, opacidade e largura do menu, botões dos controles, teclado e mouse, espaço do cartão, arquivo `MiSTer.ini`, jogos no cartão ou USB, informações, e reiniciar. Esquerda e direita mudam o valor.
+Em **Configurações**, no menu principal: volume geral e do core, idioma, começar no menu ou na última lista, baixar imagens, mostrar o endereço IP e o espaço livre, estilo e ícones do topo, mostrar ícones, cor, opacidade e largura do menu, usar na TV de tubo, botões dos controles, teclado e mouse, espaço do cartão, arquivo `MiSTer.ini`, jogos no cartão ou USB, informações, e reiniciar. Esquerda e direita mudam o valor.
 
 **Reiniciar**, logo abaixo, reinicia só o menu ou o sistema todo: esquerda e direita escolhem, A duas vezes confirma.
 
@@ -96,10 +104,12 @@ Em **Scripts**, escolha **mister_hi_uninstall**. Ele pergunta se você quer apag
 
 ### Limites desta versão
 
-- Feito para TV por HDMI. Monitores CRT ainda não têm suporte.
+- Feito para TV por HDMI. Em TV de tubo (CRT) abre o menu oficial. Em **Configurações** há a opção **Usar na TV de tubo**, que ainda não foi testada.
 - Só o `MiSTer.ini` é configurado. Quem usa outros arquivos `MiSTer_*.ini` precisa repetir neles a linha `main=`.
-- O filtro só encontra jogos com informações. Os menus dos cores e as configurações do sistema continuam em inglês.
+- O filtro só encontra jogos com informações. Os menus dos cores são traduzidos quando o nome da opção é conhecido; o resto continua em inglês.
 - As informações dos jogos cobrem arcade, SNES, Mega Drive, NES, N64, PlayStation, Master System, Game Gear, PC Engine, Game Boy, Game Boy Advance, Atari, Neo Geo e outros. Também Saturn, Mega-CD e 3DO. Nem todo jogo tem todas.
+
+O que vem de outros projetos está em `frontend/licences.txt`.
 
 Achou um problema? Abra uma [issue](https://github.com/thiagonunesdev/Main_MiSTer_Hi/issues) com o modelo do controle, o core e o que você fez.
 
@@ -111,6 +121,10 @@ A new menu for the MiSTer FPGA with artwork and game information. It opens at po
 
 **Features:**
 
+- **Game of the day**: every day a game of your own collection with its picture, tags, stars and a text about it, in English and Portuguese. There are 144 chosen games, and only the ones you have appear.
+- Menus in the colour you choose, also inside the games.
+- A footer that shows what each button does on every screen.
+- Change the wallpaper while the menu is hidden.
 - Continue the last game, random game, and search across every console and arcade.
 - Filter by console, genre, year and number of players.
 - Favorites, your own collections, and the games you have played most, with the time spent on each.
@@ -120,7 +134,7 @@ A new menu for the MiSTer FPGA with artwork and game information. It opens at po
 
 ### Install
 
-The MiSTer must be online. The download is **23 MB** and takes about **30 MB** on the card, without the covers, which are optional. The installer asks for 50 MB of free space and, should the card fill up during the download, stops without changing anything.
+The MiSTer must be online. The download is **25 MB** and takes about **33 MB** on the card, without the covers, which are optional. The installer asks for 50 MB of free space and, should the card fill up during the download, stops without changing anything.
 
 1. Download [mister_hi_install_update.sh](https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/mister_hi_install_update.sh) (right click, save link as).
 2. Copy it to the `Scripts` folder of the card.
@@ -129,7 +143,7 @@ The MiSTer must be online. The download is **23 MB** and takes about **30 MB** o
 
 ### Update
 
-Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. Either way, turn the MiSTer off and on afterwards. **Settings** shows your version, such as **MiSTer Hi 1.0-beta4**.
+Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. Either way, turn the MiSTer off and on afterwards. **Settings** shows your version, such as **MiSTer Hi 1.0-beta5**.
 
 ### Performance
 
@@ -154,9 +168,13 @@ To use your own, put them in:
 
 ### Manuals
 
-Put the PDF with the name of the game in `docs/<console>/Manuals`, such as `docs/SNES/Manuals/Super Metroid.pdf`. Region and version need not be in the name. A yellow bar in the box of the game tells that there is a manual: press X. During the game it is in the menu as **Manual**. Manuals are not part of the installation.
+Put the PDF with the name of the game in `docs/<console>/Manuals`, such as `docs/SNES/Manuals/Super Metroid.pdf`. Region and version need not be in the name. The footer of the list shows **X Manual** when there is one: press X and choose **Read the manual**. During the game it is in the menu as **Manual**. Manuals are not part of the installation.
 
 Prefer PDFs with pages in ordinary JPEG. Many scanned manuals use **JPEG 2000**, which the MiSTer reads much more slowly: in our test about 4 seconds for each page, against less than 1 for the same manual in ordinary JPEG. If a PDF is slow, look for another version of it or convert its pages to JPEG on a computer.
+
+### Colour of the menu
+
+In **Settings**, **Appearance**, **Colour of the menus**: the colour is for all menus, also the one of the game. To do this MiSTer Hi changes the colour of the menu in the copy of the core in memory, while it loads. The file of the core on the card is never changed, and with **Original** the core is loaded as it is. The menu of a core that is not recognized keeps its usual colour.
 
 ### Buttons in the list of games
 
@@ -164,16 +182,16 @@ Prefer PDFs with pages in ordinary JPEG. Many scanned manuals use **JPEG 2000**,
 |---|---|
 | A / B | open / back |
 | Y | add or remove a favorite |
-| X | options of the game: read the manual, collections, favorite |
+| X | options of the game: read the manual, collections, favorite, and the text about it when there is one |
 | Start | search |
 | Select | recent games |
 | Left / right | turn the page; hold to jump by letter |
 | L / R | change the tab of the main menu: Systems, Library, MiSTer |
-| Menu | in the main menu, hide it to see the wallpaper |
+| Menu | in the main menu, hide it to see the wallpaper; left and right change the picture |
 
 During a game, **Main menu** (in the menu of the core) goes back to the main menu. Press OK twice. In **Core**, choose another console: its games come first, as in the main menu, and **Open without a game** starts only the console.
 
-In **Filter**, X clears everything and Y only the row of the cursor. In **Screenshots**, X deletes the picture, after asking.
+The footer shows the buttons of the screen you are on. In **Filter**, X clears everything and Y only the row of the cursor. In **Screenshots**, X deletes the picture, after asking.
 
 ### Games on a hard disk, SSD or the network
 
@@ -181,7 +199,7 @@ They work as in the official menu: USB disks (`games/<console>` on the disk), th
 
 ### Options
 
-In **Settings**, in the main menu: global and core volume, language, start in the main menu or in the last list, download pictures, show the IP address, show icons, opacity and width of the menu, buttons of the controllers, keyboard and mouse, space on the card, `MiSTer.ini` file, games on the card or USB, information, and restart. Left and right change the value.
+In **Settings**, in the main menu: global and core volume, language, start in the main menu or in the last list, download pictures, show the IP address and the free space, style and icons of the top, show icons, colour, opacity and width of the menu, use on a CRT, buttons of the controllers, keyboard and mouse, space on the card, `MiSTer.ini` file, games on the card or USB, information, and restart. Left and right change the value.
 
 **Restart**, right below, starts only the menu or the whole system again: left and right choose, A twice confirms.
 
@@ -197,9 +215,9 @@ In **Scripts**, choose **mister_hi_uninstall**. It asks whether to delete the do
 
 ### Limits of this version
 
-- Made for TVs over HDMI. CRTs are not supported yet.
+- Made for TVs over HDMI. On a CRT the official menu opens. **Settings** has the option **Use on a CRT**, which has not been tested yet.
 - Only `MiSTer.ini` is set up. If you use other `MiSTer_*.ini` files, add the same `main=` line to them.
-- The filter only finds games with information. The menus of the cores and the system settings stay in English.
+- The filter only finds games with information. In Portuguese, the menus of cores are translated when the name of the option is known. The rest stays in English.
 - Game information covers arcade, SNES, Mega Drive, NES, N64, PlayStation, Master System, Game Gear, PC Engine, Game Boy, Game Boy Advance, Atari, Neo Geo and others. Also Saturn, Mega-CD and 3DO. Not every game has all of it.
 
 Found a problem? Open an [issue](https://github.com/thiagonunesdev/Main_MiSTer_Hi/issues) with your controller, the core and what you did.
@@ -212,6 +230,7 @@ Found a problem? Open an [issue](https://github.com/thiagonunesdev/Main_MiSTer_H
 - Game information: [libretro database](https://github.com/libretro/libretro-database), CC BY-SA 4.0, converted to another format. What it lacks: [Wikidata](https://www.wikidata.org), CC0. Genre and players of Neo Geo games: driver list of [FBNeo](https://github.com/finalburnneo/FBNeo).
 - Downloaded pictures: [libretro-thumbnails](https://github.com/libretro-thumbnails). They belong to the publishers of the games and are not part of this package.
 - Console photos: Evan-Amos, Wikimedia Commons, public domain or CC BY-SA 3.0. See [LICENSE.txt](files/frontend/systems/LICENSE.txt).
+- Where the colour of the menu is in a core: data of [Project Mistral](https://github.com/Ravenslofty/mistral), BSD 3-Clause. Small letters: [Spleen](https://github.com/fcambus/spleen), BSD 2-Clause. Their licences are in `frontend/licences.txt`.
 - List of consoles: [mrext](https://github.com/wizzomafizzo/mrext), GPL-3.0.
 
 MiSTer Hi is a community project, not an official MiSTer one.

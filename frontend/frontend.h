@@ -1,7 +1,8 @@
 // Frontend for the MiSTer menus on the HPS framebuffer.
 //
-// It takes over the main menu and, during a game, the game browser. All other menus of a
-// running game stay on the stock OSD, the only layer the FPGA can show over a live picture.
+// It takes over the main menu and, during a game, the lists of games and the video filters, over a photo
+// of the game. All other menus of a game stay on the stock OSD, the only layer the FPGA can show over a
+// live picture; its colour is changed when the core is loaded (fe_tint.cpp).
 // menu.cpp keeps doing the actual work. Upstream files
 // only carry small calls marked "FRONTEND HOOK":
 //   osd.cpp    write/clear/enable/disable/update
@@ -10,7 +11,7 @@
 #ifndef FRONTEND_H
 #define FRONTEND_H
 
-#define FE_VERSION "1.0-beta4" // shown in the settings; a new one for each release
+#define FE_VERSION "1.0-beta5" // shown in the settings; a new one for each release
 
 // Nonzero when the frontend draws the menus. Zero means the stock OSD is in use:
 // core without framebuffer support, rotated OSD, or /media/fat/frontend/disabled exists.
@@ -24,6 +25,7 @@ int  fe_osd_hold();     // nonzero: keep what the stock OSD shows until our scre
 void fe_osd_disable();
 void fe_osd_text(const unsigned char *text); // what the OSD shows, 256 bytes per line
 void fe_poll();         // from OsdUpdate(), main thread
+int  fe_lens_key(unsigned int key); // any key, before the menus see it. Nonzero: it was for the photo of a running game
 
 void fe_dirlist(int options, const char *ext, int row); // SCANO_ flags, extensions, menu row that opened the browser
 
@@ -69,8 +71,10 @@ int  fe_stays();                        // settings, search, lists: not hidden a
 int  fe_menu_button(uint32_t *key, unsigned char *menu, bool list); // main menu. Below zero: hide it, above: show it again
 int  fe_once(unsigned int key);           // nonzero: this key does not repeat while it is held
 
+void *fe_core_colour(const char *path, const void *core, size_t *size); // from fpga_load_rbf(). Zero: load it as it is, or else a copy to free
 int  fe_menu_bg(int n, int idle);         // nonzero: handled, skip the stock wallpaper
 void fe_switch(unsigned flags);           // sends the framebuffer flags in the gap between two frames
+void fe_page_lost();                      // somebody else has drawn over it; any thread
 int  fe_fb_565(int page);                 // the overlay page is RGB565
 int  fe_fb_request(int enable, int page); // nonzero: handled, leave the framebuffer alone
 

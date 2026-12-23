@@ -276,6 +276,11 @@ int substrcpy(char *d, const char *s, char idx)
 
 static char cur_status[16] = {};
 
+// FRONTEND HOOK: bits the core gets instead of the chosen ones for a while. Neither the menus nor
+// the saved settings know about them
+static char forced_mask[16] = {}, forced_status[16] = {};
+static inline char status_byte(uint32_t i) { return (cur_status[i] & ~forced_mask[i]) | (forced_status[i] & forced_mask[i]); }
+
 int user_io_status_bits(const char *opt, int *s, int *e, int ex, int single)
 {
 	uint32_t start = 0, end = 0;
@@ -368,9 +373,24 @@ void user_io_status_set(const char *opt, uint32_t value, int ex)
 	{
 		uint32_t ext = minimig_core_extcfg();
 		spi_uio_cmd_cont(UIO_SET_STATUS2);
-		for (uint32_t i = 0; i < sizeof(cur_status); i += 2) spi_w((is_minimig() && (i >> 2) == 1) ? (uint16_t)(ext >> ((i & 2) << 3)) : (cur_status[i + 1] << 8) | cur_status[i]);
+		for (uint32_t i = 0; i < sizeof(cur_status); i += 2) spi_w((is_minimig() && (i >> 2) == 1) ? (uint16_t)(ext >> ((i & 2) << 3)) : ((uint8_t)status_byte(i + 1) << 8) | (uint8_t)status_byte(i));
 		DisableIO();
 	}
+}
+
+// FRONTEND HOOK: no option: back to the chosen ones
+void user_io_status_force(const char *opt, uint32_t value, int ex)
+{
+	memset(forced_mask, 0, sizeof(forced_mask));
+	int start, end;
+	if (opt && user_io_status_bits(opt, &start, &end, ex)) for (int i = start; i <= end; i++)
+	{
+		const char bit = 1 << (i & 7);
+		forced_mask[i / 8] |= bit;
+		if (value >> (i - start) & 1) forced_status[i / 8] |= bit;
+		else forced_status[i / 8] &= ~bit;
+	}
+	user_io_status_set("[0]", user_io_status_get("[0]")); // sends all of it
 }
 
 int user_io_status_save(const char *filename)
@@ -2618,8 +2638,8 @@ static void check_status_change()
 		for (uint i = 0; i < sizeof(cur_status); i += 2)
 		{
 			uint16_t x = spi_w(0);
-			cur_status[i] = (char)x;
-			cur_status[i + 1] = (char)(x >> 8);
+			cur_status[i] = (cur_status[i] & forced_mask[i]) | ((char)x & ~forced_mask[i]); // FRONTEND HOOK: not what was forced
+			cur_status[i + 1] = (cur_status[i + 1] & forced_mask[i + 1]) | ((char)(x >> 8) & ~forced_mask[i + 1]);
 		}
 		DisableIO();
 		user_io_status_set("[0]", 0);

@@ -67,7 +67,7 @@ ifeq ($(PROFILING),1)
 endif
 
 # MiSTer Hi: pictures are made for exactly this processor
-$(BUILDDIR)/frontend/fe_image.cpp.o: CFLAGS += -mcpu=cortex-a9 -mfpu=neon
+$(BUILDDIR)/frontend/fe_image.cpp.o $(BUILDDIR)/frontend/fe_view.cpp.o $(BUILDDIR)/frontend/fe_lens.cpp.o $(BUILDDIR)/frontend/fe_live.cpp.o: CFLAGS += -mcpu=cortex-a9 -mfpu=neon
 
 $(BUILDDIR)/$(PRJ): $(OBJ)
 	$(Q)$(info $@)

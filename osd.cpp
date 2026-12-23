@@ -50,6 +50,10 @@ as rotated copies of the first 128 entries.  -- AMR
 
 #include "support.h"
 #include "frontend/frontend.h" // FRONTEND HOOK
+#include "frontend/fe_osd_tr.h" // FRONTEND HOOK
+
+static bool latin = false; // FRONTEND HOOK: a translated text, with accents
+static const unsigned char *glyph(unsigned char c) { return latin ? fe_glyph(charfont, c) : charfont[c]; }
 
 #define OSDLINELEN       256       // single line length in bytes
 #define OSD_CMD_WRITE    0x20      // OSD write video data command
@@ -156,6 +160,9 @@ static void rotatechar(unsigned char *in, unsigned char *out)
 void OsdSetTitle(const char *s, int a)
 {
 	fe_osd_title(s); // FRONTEND HOOK
+	std::string words;
+	latin = strcmp(s, user_io_get_core_name()) && fe_osd_text_tr(s, words, OSDHEIGHT / 7);
+	if (latin) s = words.c_str();
 	// Compose the title, condensing character gaps
 	arrow = a;
 	int zeros = 0;
@@ -163,10 +170,10 @@ void OsdSetTitle(const char *s, int a)
 	uint outp = 0;
 	while (1)
 	{
-		int c = s[i++];
+		int c = (unsigned char)s[i++];
 		if (c && (outp<OSDHEIGHT-8))
 		{
-			unsigned char *p = &charfont[c][0];
+			const unsigned char *p = glyph(c);
 			for (j = 0; j<8; ++j)
 			{
 				unsigned char nc = *p++;
@@ -215,7 +222,7 @@ void OsdSetArrow(int a)
 
 void OsdWrite(unsigned char n, const char *s, unsigned char invert, unsigned char stipple, char usebg, int maxinv, int mininv)
 {
-	OsdWriteOffset(n, s, invert, stipple, 0, 0, usebg, maxinv, mininv);
+	OsdWriteOffset(n, s, invert, stipple, 0, 0, usebg, maxinv, mininv, true);
 }
 
 static void osd_start(int line)
@@ -247,10 +254,13 @@ static void draw_title(const unsigned char *p)
 }
 
 // write a null-terminated string <s> to the OSD buffer starting at line <n>
-void OsdWriteOffset(unsigned char n, const char *s, unsigned char invert, unsigned char stipple, char offset, char leftchar, char usebg, int maxinv, int mininv)
+void OsdWriteOffset(unsigned char n, const char *s, unsigned char invert, unsigned char stipple, char offset, char leftchar, char usebg, int maxinv, int mininv, bool words)
 {
 	//printf("OsdWriteOffset(%d)\n", n);
 	fe_osd_line(n, s); // FRONTEND HOOK
+	std::string line;
+	latin = words && n < 16 && fe_osd_line_tr(s, line);
+	if (latin) s = line.c_str();
 	unsigned short i;
 	unsigned char b;
 	const unsigned char *p;
@@ -349,7 +359,7 @@ void OsdWriteOffset(unsigned char n, const char *s, unsigned char invert, unsign
 			else if (i<(linelimit - 8))
 			{  // normal character
 				unsigned char c;
-				p = &charfont[b][0];
+				p = glyph(b);
 				for (c = 0; c<8; c++) {
 					char bg = usebg ? framebuffer[n][i+c-22] : 0;
 					osdbuf[osdbufpos++] = (((*p++ << offset)&stipplemask) ^ xormask ^ xorchar) | bg;
@@ -455,6 +465,9 @@ void OSD_PrintInfo(const char *message, int *width, int *height, int frame)
 	// calc height/width if none provided. Add frame to calculated size.
 	// no frame will be added if width and height are provided.
 	int calc = !*width || !*height || frame;
+	std::string words; // FRONTEND HOOK
+	latin = (!*width || !*height) && fe_osd_text_tr(message, words, INFO_MAXW - 2);
+	if (latin) message = words.c_str();
 
 	int maxw = 0;
 	int x = calc ? 1 : 0;
@@ -509,7 +522,7 @@ void OSD_PrintInfo(const char *message, int *width, int *height, int frame)
 
 		for (x = 0; x < w; x++)
 		{
-			const unsigned char *p = charfont[(uint)str[(y*INFO_MAXW) + x]];
+			const unsigned char *p = glyph((unsigned char)str[(y*INFO_MAXW) + x]);
 			for (int i = 0; i < 8; i++) osdbuf[osdbufpos++] = *p++;
 		}
 	}
@@ -611,28 +624,28 @@ static void print_line(unsigned char line, const char *hdr, const char *text, un
 	while (*hdr)
 	{
 		width -= 8;
-		p = charfont[(uint)(*hdr++)];
+		p = glyph((unsigned char)*hdr++);
 		for (int i = 0; i < 8; i++) osdbuf[osdbufpos++] = *p++ ^ invert;
 	}
 
 	if (offset)
 	{
 		width -= 8 - offset;
-		p = &charfont[(uint)(*text++)][offset];
+		p = glyph((unsigned char)*text++) + offset;
 		for (; offset < 8; offset++) osdbuf[osdbufpos++] = *p++ ^ invert;
 	}
 
 	while (width > 8)
 	{
 		unsigned char b;
-		p = &charfont[(uint)(*text++)][0];
+		p = glyph((unsigned char)*text++);
 		for (b = 0; b < 8; b++) osdbuf[osdbufpos++] = *p++ ^ invert;
 		width -= 8;
 	}
 
 	if (width)
 	{
-		p = &charfont[(uint)(*text++)][0];
+		p = glyph((unsigned char)*text++);
 		while (width--) osdbuf[osdbufpos++] = *p++ ^ invert;
 	}
 }
@@ -649,6 +662,8 @@ void ScrollText(char n, const char *str, int off, int len, int max_len, unsigned
 
 	if (str && str[0] && CheckTimer(scroll_timer[idx])) // scroll if long name and timer delay elapsed
 	{
+		latin = false; // FRONTEND HOOK: names of files stay as they are, the help does not
+		if (idx == 1) { const char *t = fe_osd_help(str); latin = t != str; str = t; }
 		hdr[0] = 0;
 		if (off)
 		{
@@ -706,7 +721,7 @@ char* OsdCoreNameGet()
 void OsdUpdate()
 {
 	PROFILE_FUNCTION();
-	if (fe_osd_hold()) { fe_poll(); return; } // FRONTEND HOOK
+	if (fe_osd_hold()) { fe_osd_text(osdbuf); fe_poll(); return; } // FRONTEND HOOK
 	int n = is_menu() ? 19 : osd_size;
 	for (int i = 0; i < n; i++)
 	{

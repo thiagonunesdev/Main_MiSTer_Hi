@@ -1366,8 +1366,8 @@ struct DirentComp
 		if ((de1.de.d_type == DT_DIR) && !strcmp(de1.altname, "..")) return true;
 		if ((de2.de.d_type == DT_DIR) && !strcmp(de2.altname, "..")) return false;
 
-		if ((de1.de.d_type == DT_DIR) && (de2.de.d_type != DT_DIR)) return true;
-		if ((de1.de.d_type != DT_DIR) && (de2.de.d_type == DT_DIR)) return false;
+		const bool dir1 = flist_is_folder(&de1), dir2 = flist_is_folder(&de2); // FRONTEND HOOK: one alphabet for zipped and plain files
+		if (dir1 != dir2) return dir1;
 
 		int len1 = strlen(de1.altname);
 		int len2 = strlen(de2.altname);
@@ -1973,9 +1973,9 @@ int ScanDirectory(char* path, int mode, const char *extension, int options, cons
 			//advances through directories, and then advances through files
 			//
 			int found = -1;
-			char curdType = DirItem[iSelectedEntry].de.d_type;
+			bool curDir = flist_is_folder(&DirItem[iSelectedEntry]);
 			char curChar = DirItem[iSelectedEntry].altname[0];
-			if ((curChar == '_') && (curdType == DT_DIR) && (options & SCANO_CORES))
+			if ((curChar == '_') && curDir && (options & SCANO_CORES))
 				curChar = DirItem[iSelectedEntry].altname[1];
 			curChar = toupper(curChar);
 
@@ -1984,7 +1984,7 @@ int ScanDirectory(char* path, int mode, const char *extension, int options, cons
 				char tryChar = DirItem[i].altname[0];
 				if ((tryChar == '_') && (DirItem[i].de.d_type == DT_DIR) && (options & SCANO_CORES))
 					tryChar = DirItem[i].altname[1];
-				if (toupper(tryChar) != curChar || DirItem[i].de.d_type != curdType)
+				if (toupper(tryChar) != curChar || flist_is_folder(&DirItem[i]) != curDir)
 				{
 					found = i;
 					break;
@@ -2004,10 +2004,10 @@ int ScanDirectory(char* path, int mode, const char *extension, int options, cons
 
 
 			int found = -1;
-			char curdType = DirItem[iSelectedEntry].de.d_type;
+			bool curDir = flist_is_folder(&DirItem[iSelectedEntry]);
 			bool sawChange = false;
 			char curChar = DirItem[iSelectedEntry].altname[0];
-			if ((curChar == '_') && (curdType == DT_DIR) && (options & SCANO_CORES))
+			if ((curChar == '_') && curDir && (options & SCANO_CORES))
 				curChar = DirItem[iSelectedEntry].altname[1];
 			curChar = toupper(curChar);
 			for (int i = iSelectedEntry-1; i >= 0; i--)
@@ -2015,7 +2015,7 @@ int ScanDirectory(char* path, int mode, const char *extension, int options, cons
 				char tryChar = DirItem[i].altname[0];
 				if ((tryChar == '_') && (DirItem[i].de.d_type == DT_DIR) && (options & SCANO_CORES))
 					tryChar = DirItem[i].altname[1];
-				if (toupper(tryChar) != curChar || DirItem[i].de.d_type != curdType)
+				if (toupper(tryChar) != curChar || flist_is_folder(&DirItem[i]) != curDir)
 				{
 					if (sawChange)
 					{

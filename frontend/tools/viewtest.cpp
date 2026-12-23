@@ -4,13 +4,14 @@
 #include "../fe_view.h"
 #include "../fe_info.h"
 #include "../fe_text.h"
+#include <algorithm>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 extern unsigned char charfont[256][8];
 static const char *games[] = { "Contra III - The Alien Wars (USA).sfc", "Cool Spot (USA)", "Sonic The Hedgehog 3 (USA) (Sonic Classic Collection) (Rev A)", "Desert Strike - Return to the Gulf (USA)", "Dig & Spike Volleyball (USA)", "Donkey Kong Country 2 - Diddy's Kong Quest (USA)", "Doom (USA)", "Dragon View (USA)", "Dragon's Lair (USA)" };
 static const char *cores[] = { "Atari 2600", "Atari 7800", "ColecoVision", "Game Boy", "Game Boy Advance", "Master System", "Mega Drive / Genesis", "Neo Geo", "NES / Famicom", "PlayStation", "Super Nintendo", "Saturn", "TurboGrafx-16" };
-static const char *roots[] = { "Arcade", "Computer", "Console", "Console (autoboot)", "Consoles RA", "DOS Games", "Favorites", "LLAPI", "Other", "Utility" };
+static const char *roots[] = { "Arcade", "Computer", "Console", "Console (autoboot)", "Consoles RA", "DOS Games", "Favorites", "LLAPI", "Enhanced SNAC+LLAPI", "Utility" };
 static void set(char *d, const char *s, size_t n) { snprintf(d, n, "%s", s); }
 static void fill(FeState &s, const char **n, int count, int total, int sel, bool game)
 {
@@ -36,7 +37,7 @@ int main(int, char **v)
 	auto line = [&](int r, const char *t, bool inv) { for (int i = 0; t[i] && i < 32; i++) for (int b = 0; b < 8; b++) osd[r][i * 8 + b] = charfont[(unsigned char)t[i]][b] ^ (inv ? 255 : 0); };
 	line(2, "      Storage: SD card", 0); line(5, "  Remap keyboard            \x16", 1); line(6, "  Define joystick buttons   \x16", 0); line(7, "  Scripts                   \x16", 0);
 	const int modes[][4] = { {1920,1080,1920,1080}, {1280,720,1280,720}, {1280,720,2560,1440}, {720,480,720,480}, {640,240,1280,240}, {2560,810,2560,810} };
-	const char *names[] = { "root", "extra", "console", "arcade", "settings", "ingame", "idle", "hidden", "up", "folder", "letter", "continue", "random", "search", "searchgame", "consoles", "favorites", "noart", "options", "lists", "collect", "name", "filter", "shots", "whole", "playcollect", "playname", "docs", "window", "game", "playgame" };
+	const char *names[] = { "root", "extra", "console", "arcade", "settings", "ingame", "idle", "hidden", "up", "folder", "letter", "continue", "random", "search", "searchgame", "consoles", "favorites", "noart", "options", "lists", "collect", "name", "filter", "shots", "whole", "playcollect", "playname", "docs", "window", "game", "playgame", "day" };
 	const int screens = sizeof(names) / sizeof(*names);
 	const bool pt = getenv("VT_PT");
 	fe_language_set(pt ? FE_PORTUGUESE : FE_ENGLISH);
@@ -52,6 +53,8 @@ int main(int, char **v)
 			s.visible = scr != 7; s.menu_core = !play; s.size = 16; s.idle = scr == 6 ? 3 : 0; s.wallpaper = 1;
 			set(s.core, play ? "SNES" : "MENU", 64); set(s.status, step & 1 ? " MiSTer \x1c\x04\x94  Dec 22 Tu 21:47:05" : " MiSTer \x1c    Dec 22 Tu 21:47:05", 64);
 			if (rand() % 4 || shot) set(s.ip, "192.168.0.10", 24);
+			s.top = shot ? !!getenv("VT_TOP") : rand() % 2; s.top_signs = shot ? !!getenv("VT_SIGNS") : rand() % 2;
+			if (shot || rand() % 3) { set(s.space, shot ? "SD 5,1GB" : rand() % 2 ? "SD 1,8TB" : "USB 238GB", 16); s.space_low = shot ? !getenv("VT_ROOM") : rand() % 2; }
 			for (auto r : roots) { s.root_num[s.root_count] = shot ? 1204 >> s.root_count : rand() % 3 * 40; set(s.root[s.root_count++], r, 48); }
 			s.no_icons = shot ? scr == 1 : rand() % 4 == 0;
 			s.narrow = shot ? getenv("VT_NARROW") ? FE_WIDTHS - 1 : 2 : rand() % 8 ? s.narrow : rand() % FE_WIDTHS;
@@ -136,18 +139,27 @@ int main(int, char **v)
 			else if (scr > 7)
 			{
 				set(s.path, "games/SNES", 256); fill(s, games, 9, 728, scr == 8 ? 0 : 16, 1); s.games = 1;
-				if (scr == 10) s.letter = shot ? 'D' : r & 1 ? '#' : 0;
+				{
+					s.rail = shot ? scr == 10 || getenv("VT_RAIL") ? 2 : 1 : s.games ? rand() % 3 : 0; s.rail_at = rand() % (FE_LETTERS + 1) - 1;
+					for (int i = 0; i < FE_LETTERS; i++) s.rail_has[i] = rand() % 5 != 0;
+					if (shot) { const FeEntry &e = s.entry[std::max(0, std::min(s.count - 1, s.selected - s.first))]; s.rail_at = isalpha((unsigned char)e.name[0]) ? toupper(e.name[0]) - 'A' + 1 : 0; s.rail_has[s.rail_at] = 1; }
+				}
 				if (scr == 8) { set(s.entry[0].name, "..", 256); s.entry[0].is_dir = s.entry[0].up = 1; s.entry[0].game = 0; set(s.entry[1].name, "Open without a game", 256); s.entry[1].game = 0; s.lead = 2; side.key = "!SNES"; side.data = rand() % 3 || shot ? &con : nullptr; if (side.data) side.key += "+"; }
 			}
 			if (scr == 18)
 			{
-				static const struct { const char *head, *name, *value; int kind; } rows[] = {
-					{ "", "Global volume", "\6", FE_ROW_LEVEL }, { "", "Core volume", "\10\2", FE_ROW_LEVEL }, { "MiSTer Hi 1.0-beta3", "Language", "English", 0 }, { "", "Start in", "Main menu", 0 }, { "", "Download pictures", "Cover", 0 }, { "", "Show the IP address", "On", 0 }, { "", "Show icons", "Off", 0 }, { "", "Opacity of the menu", "85%", 0 }, { "", "Width of the menu", "100%", 0 },
-					{ "Controllers", "Joypad buttons", "", 1 }, { "", "Keyboard", "", 1 }, { "", "Mouse buttons", "", 1 }, { "", "Forget the buttons", "", 1 },
-					{ "System", "SD card", "\142116 de 119 GB", FE_ROW_SPACE }, { "", "MiSTer.ini", "240p", 0 }, { "", "Games are on", "SD card", 0 }, { "", "Information", "1920x1080 60 Hz", 0 }, { "", "Restart", "Only the menu", 0 } };
+				static const struct { const char *name, *value; int kind; } rows[FE_SETS][FE_ROWS] = {
+					{ { "Global volume", "\6", FE_ROW_LEVEL }, { "Core volume", "\10\2", FE_ROW_LEVEL } },
+					{ { "Colour of the menus", "Blue", 0 }, { "Opacity of the menu", "85%", 0 }, { "Width of the menu", "90%", 0 }, { "Show icons", "Off", 0 }, { "Language", "English", 0 } },
+					{ { "Style of the top", "Capsules", 0 }, { "Icons at the top", "On", 0 }, { "IP address", "On", 0 }, { "Free space", "On", 0 } },
+					{ { "Start in", "Main menu", 0 }, { "Download pictures", "Game screen", 0 }, { "Games are on", "SD card", FE_ROW_TEXT } },
+					{ { "Joypad buttons", "", 1 }, { "Keyboard", "", 1 }, { "Mouse buttons", "", 1 }, { "Forget the buttons", "", 1 } },
+					{ { "SD card", "\142116 de 119 GB", FE_ROW_SPACE }, { "MiSTer.ini", "240p", 0 }, { "Information", "1920x1080 60 Hz", FE_ROW_TEXT }, { "Restart", "Only the menu", 0 } } };
 				fill(s, roots, 10, 10, 0, 0);
-				s.page = s.games = s.search = 0; s.path[0] = 0; s.extra = FE_SETTINGS; s.row_at = shot ? 3 : rand() % 19 - 1;
-				for (auto &r : rows) { auto &o = s.row[s.rows++]; set(o.head, tr(r.head), 24); set(o.name, tr(r.name), 32); set(o.value, r.kind ? r.value : tr(r.value), 24); o.kind = r.kind; }
+				s.page = s.games = s.search = s.rail = 0; s.path[0] = 0; s.extra = FE_SETTINGS; set(s.version, "MiSTer Hi 1.0-beta5", 32);
+				s.set_group = shot ? getenv("VT_GROUP") ? atoi(getenv("VT_GROUP")) : 1 : rand() % (FE_SETS + 2) - 2;
+				if (s.set_group >= 0) for (auto &r : rows[s.set_group]) if (r.name) { auto &o = s.row[s.rows++]; set(o.name, tr(r.name), 32); set(o.value, r.kind == 1 || r.kind == 2 || r.kind == 3 ? r.value : tr(r.value), 24); o.kind = r.kind; }
+				s.row_at = shot ? getenv("VT_LEFT") || s.set_group < 0 ? -1 : 0 : s.set_group < 0 ? -1 : rand() % (s.rows + 1) - 1;
 				set(s.note, s.row_at < 0 ? "MiSTer 261222  OS 250402  2.6 GB" : tr("From the libretro project, when the cursor stops on a game without one"), 128);
 				side.data = nullptr; side.key = ""; side.pending = false;
 			}
@@ -158,7 +170,31 @@ int main(int, char **v)
 				fill(s, roots, 3, 3, 0, 0); s.page = s.games = 1; s.lead = 3; set(s.path, tr("Options"), 256);
 				for (int i = 0; i < 3; i++) { set(s.entry[i].name, tr(rows[i]), 256); set(s.entry[i].tag, tags[i], 24); }
 				set(s.card.name, n, 256); set(s.card.tag, "SNES", 12); s.card.game = 1;
-				side.key = std::string("g") + n; cov.info = fe_game_info(n, v[4], ""); cov.info.push_back(std::string("Manual  ") + tr("press X")); side.data = &cov;
+				memset(&s.day, 0, sizeof(s.day));
+				s.page = 2; set(s.day.folder, "SNES", 24);
+				if (shot || rand() % 4) s.day.stars = 5;
+				if (shot ? !getenv("VT_NOTEXT") : rand() % 4)
+				{
+					const char *t = pt ? "Quando o mago Agahnim quebra o selo de um poder antigo, o jovem Link ouve o pedido de socorro da princesa Zelda e parte para o castelo. Entre o Mundo da Luz e o Mundo das Trevas, ele atravessa masmorras, encontra ferramentas e resolve enigmas para reunir os sete descendentes dos sábios." : "When the wizard Agahnim breaks the seal of an ancient power, young Link hears the plea of princess Zelda and sets out for the castle. Between the Light World and the Dark World he crosses dungeons, finds tools and solves puzzles to gather the seven descendants of the sages.";
+					for (int i = shot ? 3 : 1 + rand() % 3; i--; ) { strcat(s.day.text, t); if (i) strcat(s.day.text, "\n"); }
+					s.day.reading = shot ? 0 : rand() % 2; s.day.from = shot ? 0 : rand() % 40;
+				}
+				side.key = std::string("g") + n; cov.info = fe_game_info(n, v[4], ""); cov.info.push_back(std::string("Manual  ") + tr("press X")); if (getenv("VT_STORY") || !shot) cov.info.push_back("Story   X"); if (getenv("VT_STORY") && atoi(getenv("VT_STORY")) == 2) cov.info.erase(std::remove(cov.info.begin(), cov.info.end(), std::string("Manual  ") + tr("press X")), cov.info.end()); side.data = &cov;
+			}
+			if (scr == 31)
+			{
+				static const struct { const char *title, *folder, *genre, *text[2]; int players; } day[] = {
+					{ "Chrono Trigger", "SNES", "Role-playing", { "A teleporter fails, and young Crono crosses time to save a mysterious girl. But the future he finds lies in ruins. From prehistory to the end of the world, gather heroes of every age and change the fate of the planet.", "Um teletransporte falha, e o jovem Crono atravessa o tempo para salvar uma garota misteriosa. Mas o futuro que ele encontra está em ruínas. Da pré-história ao fim do mundo, reúna heróis de todas as eras e mude o destino do planeta." }, 1 },
+					{ "Castlevania: Symphony of the Night", "PSX", "Adventure", { "Dracula's castle has risen again, and this time his own son Alucard walks in to end it. Explore every hall, collect weapons, turn into a bat or a wolf. And when it seems over, look up.", "O castelo de Drácula ressurgiu, e desta vez é Alucard, seu próprio filho, quem entra para acabar com tudo. Explore cada salão, junte armas, vire morcego ou lobo. E quando parecer o fim, olhe para cima." }, 1 },
+					{ "Donkey Kong Country 2", "MegaDrive", "Platform", { "Donkey Kong has been kidnapped by pirates! Diddy and Dixie climb masts, ride animals and cross haunted parks to bring him back. Music to remember forever, and secrets in every corner.", "Donkey Kong foi sequestrado por piratas! Diddy e Dixie sobem mastros, montam em bichos e cruzam parques assombrados para trazê-lo de volta. Música para lembrar a vida toda e segredos em cada canto." }, 2 } };
+				fill(s, roots, 10, 10, 0, 0); for (int i = 0; i < 10; i++) s.entry[i].is_dir = 1;
+				s.has_day = 1; s.extra = FE_DAY; s.search = s.page = s.games = 0; s.path[0] = 0;
+				const auto &d = day[shot ? getenv("VT_DAY") ? atoi(getenv("VT_DAY")) : 0 : rand() % 3];
+				if (shot || rand() % 5) { set(s.day.title, d.title, 80); set(s.day.folder, d.folder, 24); set(s.day.year, "1995", 8); set(s.day.genre, d.genre, 24); set(s.day.text, d.text[pt], sizeof(s.day.text)); s.day.players = d.players; s.day.stars = 4; if (shot ? !!getenv("VT_LONG") : rand() % 2) { for (int i = 0; i < 4; i++) { strcat(s.day.text, "\n"); strcat(s.day.text, d.text[pt]); } s.day.reading = rand() % 2; s.day.from = shot ? 6 : rand() % 60; } }
+				static FeCover snap, high, none; if (!snap.img.ok()) { snap.img = game; high.img = cov.img; none.stand = photo; }
+				const int k = shot ? getenv("VT_DAY") ? atoi(getenv("VT_DAY")) : 0 : rand() % 3;
+				side.data = k == 0 ? &snap : k == 1 ? &high : &none; side.key = "*" + std::to_string(k);
+				if (rand() % 2) a.prepare_scene(*side.data);
 			}
 			if (side.pending) side.data = nullptr;
 			if (play != (was == 1) || was < 0)

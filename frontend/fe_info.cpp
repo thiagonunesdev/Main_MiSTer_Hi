@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <strings.h>
+#include <list>
 #include <map>
 
 std::string fe_fold(const std::string &s)
@@ -50,15 +51,25 @@ static std::string lower(std::string s) { for (auto &c : s) c = tolower((unsigne
 
 enum { YEAR, PUBLISHER, DEVELOPER, GENRE, PLAYERS, FIELDS };
 struct Facts { std::string f[FIELDS]; };
+static const size_t BOOKS = 5;
 
 static bool lookup(const std::string &name, const std::string &db, Facts &out)
 {
-	static thread_local std::string loaded;
-	static thread_local std::map<std::string, Facts> exact, title;
-	if (loaded != db)
+	// The last ones are kept: a list may mix the games of several consoles
+	struct Book { std::string of; std::map<std::string, Facts> exact, title; };
+	static thread_local std::list<Book> books;
+	auto b = books.begin();
+	while (b != books.end() && b->of != db) ++b;
+	if (b != books.end()) books.splice(books.begin(), books, b);
+	else
 	{
-		loaded = db;
-		exact.clear(); title.clear();
+		if (books.size() >= BOOKS) books.pop_back();
+		books.emplace_front();
+	}
+	std::map<std::string, Facts> &exact = books.front().exact, &title = books.front().title;
+	if (books.front().of != db)
+	{
+		books.front().of = db;
 		if (FILE *f = fopen(db.c_str(), "r"))
 		{
 			char line[1024];

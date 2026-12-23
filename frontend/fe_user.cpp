@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <map>
 #include <mutex>
+#include <set>
 #include <thread>
 
 #define FE_OPTIONS_FILE FE_DATA "options.txt"
@@ -31,14 +32,16 @@ static std::vector<std::string> split(const std::string &s, char by)
 // A file that is there but cannot be read is not an empty one: it must not be written again
 static bool damaged(const std::string &file)
 {
-	struct stat s;
-	return !stat(file.c_str(), &s) && s.st_size > 0 && fe_read_file(file).empty();
+	return fe_damaged(file, fe_read_file(file));
 }
 
-static std::vector<std::string> lines_of(const std::string &file)
+// bad: not all of it could be read. What is made of it must not be written back
+static std::vector<std::string> lines_of(const std::string &file, bool *bad)
 {
 	std::vector<std::string> o;
-	for (auto &l : split(fe_read_file(file), '\n'))
+	const std::string text = fe_read_file(file);
+	*bad = fe_damaged(file, text);
+	for (auto &l : split(text, '\n'))
 	{
 		while (!l.empty() && l.back() == '\r') l.pop_back(); // edited on a PC
 		if (!l.empty()) o.push_back(l);
@@ -48,19 +51,25 @@ static std::vector<std::string> lines_of(const std::string &file)
 
 // --- Options -------------------------------------------------------------------------
 static const char *codes[] = { "en", "pt" };
+static bool options_bad = false;
 
 FeOptions fe_options_load()
 {
 	FeOptions o;
-	for (auto &l : lines_of(FE_OPTIONS_FILE))
+	for (auto &l : lines_of(FE_OPTIONS_FILE, &options_bad))
 	{
 		const size_t e = l.find('=');
 		if (e == std::string::npos) continue;
 		const std::string k = l.substr(0, e), v = l.substr(e + 1);
 		if (k == "language") { for (int i = 0; i < (int)(sizeof(codes) / sizeof(*codes)); i++) if (v == codes[i]) o.language = i; }
 		else if (k == "show_ip") o.ip = v != "0";
+		else if (k == "show_space") o.space = v != "0";
+		else if (k == "top_style") o.top = v != "0";
+		else if (k == "top_icons") o.top_signs = v != "0";
+		else if (k == "use_on_crt") o.crt = v == "1";
 		else if (k == "show_icons") o.icons = v != "0";
 		else if (k == "clear_menu") o.clear = v.size() == 1 && v[0] > '0' && v[0] < '0' + FE_CLEARS ? v[0] - '0' : 0;
+		else if (k == "menu_colour") o.theme = v.size() == 1 && v[0] > '0' && v[0] < '0' + FE_THEMES ? v[0] - '0' : 0;
 		else if (k == "narrow_menu") o.narrow = v.size() == 1 && v[0] > '0' && v[0] < '0' + FE_WIDTHS ? v[0] - '0' : 0;
 		else if (k == "start_in_last_list") o.last_list = v == "1";
 		else if (k == "download_covers") o.covers = v == "1" ? 1 : v == "2" ? 2 : 0;
@@ -70,8 +79,9 @@ FeOptions fe_options_load()
 
 bool fe_options_save(const FeOptions &o)
 {
-	return fe_write_file(FE_OPTIONS_FILE, std::string("language=") + codes[o.language] + "\nshow_ip=" + (o.ip ? "1" : "0") + "\nshow_icons=" + (o.icons ? "1" : "0") + "\nclear_menu=" + std::to_string(o.clear) + "\nnarrow_menu=" + std::to_string(o.narrow) +
-		"\nstart_in_last_list=" + (o.last_list ? "1" : "0") + "\ndownload_covers=" + std::to_string(o.covers) + "\n");
+	if (options_bad || damaged(FE_OPTIONS_FILE)) return false;
+	return fe_write_file(FE_OPTIONS_FILE, std::string("language=") + codes[o.language] + "\nshow_ip=" + (o.ip ? "1" : "0") + "\nshow_space=" + (o.space ? "1" : "0") + "\ntop_style=" + std::to_string(o.top) + "\ntop_icons=" + (o.top_signs ? "1" : "0") + "\nshow_icons=" + (o.icons ? "1" : "0") + "\nclear_menu=" + std::to_string(o.clear) + "\nnarrow_menu=" + std::to_string(o.narrow) + "\nmenu_colour=" + std::to_string(o.theme) +
+		"\nstart_in_last_list=" + (o.last_list ? "1" : "0") + "\ndownload_covers=" + std::to_string(o.covers) + "\nuse_on_crt=" + (o.crt ? "1" : "0") + "\n");
 }
 
 // --- Time ----------------------------------------------------------------------------
@@ -80,6 +90,7 @@ static std::map<std::string, FeTime> times;
 static bool times_known = false, times_bad = false;
 static std::string running;
 static uint32_t unsaved = 0;
+static std::set<std::string> lists_bad; // collections that could not be read
 
 std::string fe_time_key(const FeGame &g) { return lower(std::string(g.sys < 0 ? "Mame" : fe_sys_folder(g.sys)) + "/" + g.base); }
 
@@ -87,8 +98,7 @@ static void load_times() // time_lock is held
 {
 	if (times_known) return;
 	times_known = true;
-	times_bad = damaged(FE_TIME_FILE);
-	for (auto &l : lines_of(FE_TIME_FILE))
+	for (auto &l : lines_of(FE_TIME_FILE, &times_bad))
 	{
 		const auto f = split(l, '\t');
 		if (f.size() < 5) continue;
@@ -159,6 +169,15 @@ bool fe_time_of(const std::string &key, FeTime &t)
 	return true;
 }
 
+std::map<std::string, uint32_t> fe_times()
+{
+	std::map<std::string, uint32_t> o;
+	std::lock_guard<std::mutex> l(time_lock);
+	load_times();
+	for (auto &i : times) o[i.first] = i.second.seconds;
+	return o;
+}
+
 std::vector<FeTime> fe_time_all()
 {
 	std::vector<FeTime> o;
@@ -201,7 +220,9 @@ static void load_lists()
 		{
 			const std::string n = e->d_name;
 			if (n[0] == '.' || n.size() < 5 || strcasecmp(n.c_str() + n.size() - 4, ".txt")) continue;
-			lists.push_back({ n.substr(0, n.size() - 4), lines_of(FE_COLLECTIONS + n) });
+			bool bad;
+			lists.push_back({ n.substr(0, n.size() - 4), lines_of(FE_COLLECTIONS + n, &bad) });
+			if (bad) lists_bad.insert(lists.back().name);
 		}
 		closedir(h);
 	}
@@ -248,7 +269,7 @@ bool fe_collection_set(const std::string &name, const std::string &path, bool on
 	else now.paths.erase(now.paths.begin() + at);
 	std::string text;
 	for (auto &p : now.paths) text += p + "\n";
-	if (damaged(FE_COLLECTIONS + now.name + ".txt")) return false;
+	if (lists_bad.count(now.name) || damaged(FE_COLLECTIONS + now.name + ".txt")) return false;
 	make_dir(FE_COLLECTIONS);
 	if (!fe_write_file(FE_COLLECTIONS + now.name + ".txt", text)) return false;
 	if (l) *l = now;

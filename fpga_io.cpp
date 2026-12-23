@@ -23,6 +23,7 @@
 #include "fpga_system_manager.h"
 #include "fpga_reset_manager.h"
 #include "fpga_nic301.h"
+#include "frontend/frontend.h"
 
 #define FPGA_REG_BASE 0xFF000000
 #define FPGA_REG_SIZE 0x01000000
@@ -490,8 +491,11 @@ int fpga_load_rbf(const char *name, const char *cfg, const char *xml)
 						sz = *(uint32_t*)(((uint8_t*)buf) + 12);
 						p = (void*)(((uint8_t*)buf) + 16);
 					}
+					size_t own_size = sz;
+					void *own = strcasecmp(name, menu) ? fe_core_colour(path, p, &own_size) : 0; // FRONTEND HOOK
 					do_bridge(0);
-					ret = socfpga_load(p, sz);
+					ret = own ? socfpga_load(own, own_size) : socfpga_load(p, sz);
+					free(own);
 					if (ret)
 					{
 						printf("Error %d while loading %s\n", ret, path);

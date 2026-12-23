@@ -3,6 +3,7 @@
 
 int arcade_send_rom(const char *xml);
 int xml_load(const char *xml);
+int xml_core_missing(const char *xml, char *name, int size); // FRONTEND HOOK: nonzero, and which one, when its core is not on the card
 void arcade_check_error();
 
 struct dip_struct

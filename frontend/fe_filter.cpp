@@ -118,7 +118,7 @@ static void facts_thread(std::string root, std::shared_ptr<const FeLibrary> lib)
 	cpu_set_t set; CPU_ZERO(&set); CPU_SET(0, &set);
 	pthread_setaffinity_np(pthread_self(), sizeof(set), &set);
 #ifdef __linux__
-	setpriority(PRIO_PROCESS, syscall(SYS_gettid), 5);
+	setpriority(PRIO_PROCESS, syscall(SYS_gettid), 15); // after the covers
 #endif
 	auto f = std::make_shared<FeFacts>();
 	f->lib = lib;
@@ -202,8 +202,8 @@ std::vector<int> fe_filter(const FeFacts &f, const FeFilter &w)
 	if (v[FE_BY_ORDER] == 1)
 	{
 		std::map<int, uint32_t> t;
-		FeTime x;
-		for (int i : o) if (fe_time_of(fe_time_key(f.lib->games[i]), x)) t[i] = x.seconds;
+		const auto times = fe_times();
+		if (!times.empty()) for (int i : o) { const auto x = times.find(fe_time_key(f.lib->games[i])); if (x != times.end()) t[i] = x->second; }
 		std::stable_sort(o.begin(), o.end(), [&](int a, int b)
 		{
 			const auto i = t.find(a), j = t.find(b);

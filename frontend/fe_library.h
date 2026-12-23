@@ -13,6 +13,7 @@
 #endif
 
 std::string fe_read_file(const std::string &name, size_t most = 16 << 20);
+bool fe_damaged(const std::string &name, const std::string &read); // not all of the file could be read
 bool fe_write_file(const std::string &name, const std::string &text); // complete or not at all
 
 struct FeGame
@@ -73,6 +74,7 @@ std::string fe_core_resolve(const std::string &root, const std::string &rbf); //
 std::string fe_core_memo(const std::string &root, const FeGame &g, const std::string &rbf); // what to keep in FeGame::rbf for it
 
 // Favorites are files in _Favorites, as made by favorites.sh. Folders inside are never changed
+void fe_favorites_start(const std::string &root); // reads them ahead
 bool fe_is_favorite(const std::string &root, const std::string &path);
 bool fe_favorite_set(const std::string &root, const FeGame &g, const std::string &mgl, bool on);
 const FeGame *fe_favorite_game(const std::string &root, const std::string &file); // of an .mgl in _Favorites

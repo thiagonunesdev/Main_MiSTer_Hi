@@ -985,7 +985,7 @@ static void MenuWrite(unsigned char n, const char *s = "", unsigned char invert 
 	}
 
 	OsdSetArrow(arrow);
-	OsdWriteOffset(row, s, invert, stipple, 0, (row == 0 && firstmenu) ? 17 : (row == (OsdGetSize()-1) && !arrow) ? 16 : 0, 0);
+	OsdWriteOffset(row, s, invert, stipple, 0, (row == 0 && firstmenu) ? 17 : (row == (OsdGetSize()-1) && !arrow) ? 16 : 0, 0, 256, 0, true); // FRONTEND HOOK: the last one
 }
 
 const char* get_rbf_name_bootcore(char *str)
@@ -1525,6 +1525,8 @@ void HandleUI(void)
 	}
 
 	if (c && cfg.bootcore[0] != '\0') cfg.bootcore[0] = '\0';
+
+	if (fe_lens_key(c)) c = 0; // FRONTEND HOOK
 
 	// FRONTEND HOOK: the menu button hides the main menu, and any button brings it back where it was
 	bool fe_woke = false;

@@ -4,6 +4,7 @@
 #define FE_USER_H
 
 #include <stdint.h>
+#include <map>
 #include <string>
 #include <vector>
 #include "fe_library.h"
@@ -12,9 +13,14 @@ struct FeOptions
 {
 	int  language = 0;
 	bool ip = true;          // show the address in the main menu
-	bool icons = false;      // in the main menu
+	bool space = true;       // show the room left on the card, beside it
+	int  top = 1;            // look of the bar on top: FeState::top. A new installation has capsules with signs
+	bool top_signs = true;   // small signs in it
+	bool crt = false;        // these menus also without a screen on HDMI
+	bool icons = true;       // in the main menu
 	int  narrow = 2;         // width of the main menu: FeState::narrow. A new installation has 90%
 	int  clear = 0;          // how much of the wallpaper shows behind it: FeState::clear
+	int  theme = 0;          // colours of all menus: FeState::theme
 	bool last_list = false;  // open the list of the last game first
 	int  covers = 0;         // download missing pictures, FE_GET_...: only when the player asks for it
 };
@@ -32,6 +38,7 @@ void fe_time_start(const FeGame &g);             // this one is running now
 void fe_time_add(uint32_t seconds);              // it was played this long
 void fe_time_save(uint32_t least);               // when that much is not on the card yet; returns at once
 bool fe_time_of(const std::string &key, FeTime &t);
+std::map<std::string, uint32_t> fe_times();         // seconds of all
 std::vector<FeTime> fe_time_all();               // most played first
 std::string fe_time_text(uint32_t seconds);      // "3 h 20 min", empty below a minute
 

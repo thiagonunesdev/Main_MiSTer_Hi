@@ -8,7 +8,7 @@ Medido em 22/12/2026 em um MiSTer (DE10-Nano) com 5223 jogos e 9190 capas no car
 
 ### Durante o jogo
 
-Com o menu fechado, o que o MiSTer Hi acrescenta fica parado: **0,000% do processador** em 50 minutos de registro com 8 cores (Mega Drive, Saturn, TurboGrafx-16, AO486 e 4 de arcade). Os jogos rodam no FPGA, que o MiSTer Hi não altera.
+Com o menu fechado, o que o MiSTer Hi acrescenta fica parado: **0,000% do processador** em 50 minutos de registro com 8 cores (Mega Drive, Saturn, TurboGrafx-16, AO486 e 4 de arcade). Os jogos rodam no FPGA. Desde a 1.0-beta5, o MiSTer Hi troca ali só a cor do menu, ao carregar o core; medido antes disso.
 
 ### No menu
 
@@ -40,7 +40,7 @@ Measured on 2026-12-22 on one MiSTer (DE10-Nano) with 5223 games and 9190 covers
 
 ### During a game
 
-With the menu closed, what MiSTer Hi adds is asleep: **0.000% of the processor** in 50 minutes of log with 8 cores (Mega Drive, Saturn, TurboGrafx-16, AO486 and 4 arcade ones). Games run in the FPGA, which MiSTer Hi does not change.
+With the menu closed, what MiSTer Hi adds is asleep: **0.000% of the processor** in 50 minutes of log with 8 cores (Mega Drive, Saturn, TurboGrafx-16, AO486 and 4 arcade ones). Games run in the FPGA. Since 1.0-beta5 MiSTer Hi changes only the colour of the menu there, while the core loads; this was measured before that.
 
 ### In the menu
 

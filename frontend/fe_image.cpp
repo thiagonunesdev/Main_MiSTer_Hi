@@ -1,4 +1,7 @@
 #include "fe_image.h"
+#ifdef __ARM_NEON
+#include <arm_neon.h>
+#endif
 
 #include <algorithm>
 
@@ -95,8 +98,128 @@ void fe_scale(const FeImage &src, FeImage &dst, int w, int h)
 	dst = std::move(out);
 }
 
-bool fe_load_image(const char *path, FeImage &out)
+#if defined(__arm__) && defined(__linux__)
+// Pictures by the libraries of the system: about a third faster, the same pixels. The program is linked with libpng
+// already, by Imlib2, but its header is not here. Whatever goes wrong: stb_image decides
+#include <dlfcn.h>
+#include <setjmp.h>
+#include <string.h>
+
+extern "C"
 {
+	typedef void *png_any;
+	png_any png_create_read_struct(const char *ver, png_any err, void (*bad)(png_any, const char*), void (*warn)(png_any, const char*));
+	png_any png_create_info_struct(png_any);
+	png_any png_get_error_ptr(png_any);
+	void png_init_io(png_any, FILE*);
+	void png_read_info(png_any, png_any);
+	void png_set_expand(png_any);
+	void png_set_strip_16(png_any);
+	void png_set_gray_to_rgb(png_any);
+	void png_set_bgr(png_any);
+	void png_set_filler(png_any, uint32_t, int);
+	int  png_set_interlace_handling(png_any);
+	void png_read_update_info(png_any, png_any);
+	void png_read_image(png_any, uint8_t**);
+	uint32_t png_get_image_width(png_any, png_any);
+	uint32_t png_get_image_height(png_any, png_any);
+	size_t png_get_rowbytes(png_any, png_any);
+	void png_destroy_read_struct(png_any*, png_any*, png_any*);
+}
+
+static void png_bad(png_any p, const char*) { longjmp(*(jmp_buf*)png_get_error_ptr(p), 1); }
+static void png_quiet(png_any, const char*) {}
+
+static bool load_png(FILE *f, FeImage &out)
+{
+	jmp_buf jump;
+	std::vector<uint8_t*> rows; // nothing with a destructor may be made after setjmp
+	png_any p = png_create_read_struct("1.6.37", &jump, png_bad, png_quiet), i = nullptr;
+	if (!p) return false;
+	volatile png_any info = nullptr;
+	if (setjmp(jump)) { i = info; png_destroy_read_struct(&p, i ? &i : nullptr, nullptr); return false; }
+	info = png_create_info_struct(p);
+	if (!info) png_bad(p, "");
+	png_init_io(p, f);
+	png_read_info(p, info);
+	const uint32_t w = png_get_image_width(p, info), h = png_get_image_height(p, info);
+	if (!w || !h || (uint64_t)w * h > 12000000) png_bad(p, "");
+	png_set_expand(p); png_set_strip_16(p); png_set_gray_to_rgb(p); png_set_bgr(p); png_set_filler(p, 255, 1);
+	png_set_interlace_handling(p);
+	png_read_update_info(p, info);
+	if (png_get_rowbytes(p, info) != (size_t)w * 4) png_bad(p, "");
+	out.resize(w, h);
+	rows.resize(h);
+	for (uint32_t y = 0; y < h; y++) rows[y] = (uint8_t*)&out.px[(size_t)y * w];
+	png_read_image(p, rows.data());
+	i = info;
+	png_destroy_read_struct(&p, &i, nullptr);
+	for (auto &c : out.px)
+	{
+		const uint32_t a = c >> 24;
+		if (a != 255) c = !a ? 0 : a << 24 | ((c >> 16 & 255) * a / 255) << 16 | ((c >> 8 & 255) * a / 255) << 8 | (c & 255) * a / 255;
+	}
+	return true;
+}
+
+static bool load_jpeg(FILE *f, FeImage &out, int want_w, int want_h)
+{
+	typedef void *(*Start)();
+	typedef int (*Head)(void*, const uint8_t*, unsigned long, int*, int*, int*, int*);
+	typedef int (*Read)(void*, const uint8_t*, unsigned long, uint8_t*, int, int, int, int, int);
+	typedef int (*End)(void*);
+	struct Lib
+	{
+		Start start = 0; Head head = 0; Read read = 0; End end = 0;
+		Lib()
+		{
+			void *l = dlopen("libturbojpeg.so.0", RTLD_NOW);
+			if (!l) return;
+			start = (Start)dlsym(l, "tjInitDecompress"); head = (Head)dlsym(l, "tjDecompressHeader3"); read = (Read)dlsym(l, "tjDecompress2"); end = (End)dlsym(l, "tjDestroy");
+		}
+	};
+	static const Lib lib;
+	if (!lib.start || !lib.head || !lib.read || !lib.end) return false;
+	std::vector<uint8_t> d;
+	if (fseek(f, 0, SEEK_END)) return false;
+	const long n = ftell(f);
+	if (n <= 0 || n > 64 << 20 || fseek(f, 0, SEEK_SET)) return false;
+	d.resize(n);
+	if (fread(d.data(), 1, n, f) != (size_t)n) return false;
+	void *t = lib.start();
+	if (!t) return false;
+	int w, h, sub, space;
+	bool ok = !lib.head(t, d.data(), n, &w, &h, &sub, &space) && w > 0 && h > 0 && (int64_t)w * h <= 12000000 && space <= 2; // not those for printing
+	if (ok)
+	{
+		if (want_w > 0 && want_h > 0 && w >= 2 * want_w && h >= 2 * want_h) { w = (w + 1) / 2; h = (h + 1) / 2; }
+		out.resize(w, h);
+		ok = !lib.read(t, d.data(), n, (uint8_t*)out.px.data(), w, w * 4, h, 8, 0); // blue, green, red, 255
+	}
+	lib.end(t);
+	return ok;
+}
+
+static bool load_quick(const char *path, FeImage &out, int w, int h)
+{
+	FILE *f = fopen(path, "rb");
+	if (!f) return false;
+	uint8_t m[8] = {};
+	const bool head = fread(m, 1, 8, f) == 8;
+	rewind(f);
+	const bool ok = head && (!memcmp(m, "\x89PNG", 4) ? load_png(f, out) : m[0] == 0xFF && m[1] == 0xD8 ? load_jpeg(f, out, w, h) : false);
+	fclose(f);
+	if (!ok) out = FeImage();
+	return ok;
+}
+#endif
+
+bool fe_load_image(const char *path, FeImage &out, int want_w, int want_h)
+{
+#if defined(__arm__) && defined(__linux__)
+	if (load_quick(path, out, want_w, want_h)) return true;
+#endif
+	(void)want_w; (void)want_h;
 	int w, h, n;
 	if (!stbi_info(path, &w, &h, &n) || w <= 0 || h <= 0 || (int64_t)w * h > 12000000) return false;
 	unsigned char *d = stbi_load(path, &w, &h, &n, 4);
@@ -116,13 +239,20 @@ bool fe_load_image(const char *path, FeImage &out)
 
 void fe_trim(FeImage &m)
 {
-	int x0 = m.w, y0 = m.h, x1 = -1, y1 = -1;
-	for (int y = 0; y < m.h; y++) for (int x = 0; x < m.w; x++) if (m.px[(size_t)y * m.w + x] >> 24 > 8)
+	// from the edges inwards: most covers have nothing to cut
+	const auto line = [&](int y) { return &m.px[(size_t)y * m.w]; };
+	const auto solid = [&](int y) { const uint32_t *p = line(y); for (int x = 0; x < m.w; x++) if (p[x] >> 24 > 8) return true; return false; };
+	int x0 = m.w, x1 = -1, y0 = 0, y1 = m.h - 1;
+	while (y0 < m.h && !solid(y0)) y0++;
+	if (y0 >= m.h) return;
+	while (!solid(y1)) y1--;
+	for (int y = y0; y <= y1; y++)
 	{
-		x0 = std::min(x0, x); x1 = std::max(x1, x);
-		y0 = std::min(y0, y); y1 = std::max(y1, y);
+		const uint32_t *p = line(y);
+		for (int x = 0; x < x0; x++) if (p[x] >> 24 > 8) x0 = x;
+		for (int x = m.w - 1; x > x1; x--) if (p[x] >> 24 > 8) x1 = x;
 	}
-	if (x1 < 0) return;
+	if (!x0 && !y0 && x1 == m.w - 1 && y1 == m.h - 1) return;
 	FeImage o;
 	o.resize(x1 - x0 + 1, y1 - y0 + 1);
 	for (int y = 0; y < o.h; y++) std::copy_n(&m.px[(size_t)(y + y0) * m.w + x0], o.w, &o.px[(size_t)y * o.w]);
@@ -161,5 +291,54 @@ void fe_cut_white(FeImage &m)
 		uint32_t o = (uint32_t)a << 24;
 		for (int s = 0; s < 24; s += 8) o |= (uint32_t)std::max(0, (int)(p >> s & 255) - white) << s;
 		m.px[i] = o;
+	}
+}
+
+// The picture behind a menu: k of 256, and a colour added
+void fe_behind(const uint32_t *__restrict s, uint32_t *__restrict d, int n, uint32_t k, uint32_t add)
+{
+	int i = 0;
+#ifdef __ARM_NEON
+	if (k < 256)
+	{
+		const uint8x8_t m = vdup_n_u8(k);
+		const uint32x4_t a = vdupq_n_u32(add), rgb = vdupq_n_u32(0xFFFFFF);
+		for (; i + 4 <= n; i += 4)
+		{
+			__builtin_prefetch(s + i + 32);
+			const uint8x16_t p = vld1q_u8((const uint8_t*)(s + i));
+			const uint8x16_t v = vcombine_u8(vshrn_n_u16(vmull_u8(vget_low_u8(p), m), 8), vshrn_n_u16(vmull_u8(vget_high_u8(p), m), 8));
+			vst1q_u32(d + i, vaddq_u32(vandq_u32(vreinterpretq_u32_u8(v), rgb), a));
+		}
+	}
+#endif
+	for (; i < n; i++) { const uint32_t f = s[i]; d[i] = ((((f & 0xFF00FF) * k >> 8) & 0xFF00FF) | (((f & 0xFF00) * k >> 8) & 0xFF00)) + add; }
+}
+
+// Ordered dithering hides the steps of RGB565 in dark gradients
+void fe_to_565(const uint32_t *s, uint16_t *d, int n, int y, int x)
+{
+	static const uint8_t bayer[4][4] = { {0,8,2,10},{12,4,14,6},{3,11,1,9},{15,7,13,5} };
+	uint8_t m[4];
+	for (int k = 0; k < 4; k++) m[k] = bayer[y & 3][(x + k) & 3];
+	int i = 0;
+#ifdef __ARM_NEON
+	uint8_t two[8], four[8];
+	for (int k = 0; k < 8; k++) { two[k] = m[k & 3] / 2; four[k] = m[k & 3] / 4; }
+	const uint8x8_t rb = vld1_u8(two), g = vld1_u8(four);
+	for (; i + 8 <= n; i += 8)
+	{
+		const uint8x8x4_t p = vld4_u8((const uint8_t*)(s + i));
+		uint16x8_t v = vshll_n_u8(vqadd_u8(p.val[2], rb), 8);
+		v = vsriq_n_u16(v, vshll_n_u8(vqadd_u8(p.val[1], g), 8), 5);
+		v = vsriq_n_u16(v, vshll_n_u8(vqadd_u8(p.val[0], rb), 8), 11);
+		vst1q_u16(d + i, v);
+	}
+#endif
+	for (; i < n; i++)
+	{
+		const uint32_t p = s[i], k = m[i & 3];
+		const uint32_t r = std::min(255u, (p >> 16 & 255) + k / 2), g = std::min(255u, (p >> 8 & 255) + k / 4), b = std::min(255u, (p & 255) + k / 2);
+		d[i] = (uint16_t)(r >> 3 << 11 | g >> 2 << 5 | b >> 3);
 	}
 }

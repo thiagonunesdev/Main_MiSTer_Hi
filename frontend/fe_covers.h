@@ -56,7 +56,7 @@ enum { FE_GET_NOTHING, FE_GET_COVERS, FE_GET_SCREENS };
 void fe_covers_start(const std::string &root, void (*got)(const std::string &folder, const std::string &game, const std::string &file));
 void fe_covers_set(int what);
 void fe_covers_pause(bool paused);                                    // the network is needed for something else
-void fe_covers_want(const std::string &folder, const std::string &game); // the cursor is on it; empty: on no game
+void fe_covers_want(const std::string &folder, const std::string &game, bool scene = false); // the cursor is on it; empty: on no game. scene: a picture of the game itself, whatever the player has
 FeCoverStatus fe_covers_status();
 void fe_covers_stop_old(); // a game has started: ends a download the main menu has left behind
 

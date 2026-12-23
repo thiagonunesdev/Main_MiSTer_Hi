@@ -2,6 +2,7 @@
 #include "fe_info.h"
 
 #include <algorithm>
+#include <future>
 #include <map>
 #include <mutex>
 #include <set>
@@ -257,6 +258,13 @@ std::string fe_read_file(const std::string &name, size_t most)
 		fclose(f);
 	}
 	return o;
+}
+
+// A file that is there but cannot be read, or only a part of it, is not an empty one
+bool fe_damaged(const std::string &name, const std::string &read)
+{
+	struct stat s;
+	return !stat(name.c_str(), &s) && (size_t)s.st_size != read.size();
 }
 
 static bool parse(const std::string &t, FeLibrary &l)
@@ -619,6 +627,9 @@ static void find_favorites(const std::string &root, const std::string &dir, int 
 	{
 		const std::string n = e->d_name, p = dir + "/" + n;
 		if (n[0] == '.') continue;
+#ifdef __linux__
+		if (n == "cores" && e->d_type == DT_LNK) continue; // where the arcade loader finds the cores
+#endif
 		if (folder_entry(root + "/" + p, e)) { if (depth < 4) find_favorites(root, p, depth + 1); continue; }
 		FeGame g;
 		if (ends(n, ".mra")) { g.path = p; g.base = g.name = stem_of(n); if (!depth) add_favorite(p, g, true); }
@@ -627,8 +638,24 @@ static void find_favorites(const std::string &root, const std::string &dir, int 
 	closedir(h);
 }
 
+static std::future<void> fav_reader;
+
+// Ahead of the first list. Nobody touches the maps before it has finished
+void fe_favorites_start(const std::string &root)
+{
+	if (fav_known) return;
+	fav_known = true;
+	fav_reader = std::async(std::launch::async, [root]
+	{
+		cpu_set_t set; CPU_ZERO(&set); CPU_SET(0, &set); // the main loop has core 1
+		pthread_setaffinity_np(pthread_self(), sizeof(set), &set);
+		find_favorites(root, FE_FAVORITES, 0);
+	});
+}
+
 static void load_favorites(const std::string &root)
 {
+	if (fav_reader.valid()) fav_reader.get();
 	if (fav_known) return;
 	fav_known = true;
 	find_favorites(root, FE_FAVORITES, 0);
@@ -656,7 +683,9 @@ bool fe_favorite_set(const std::string &root, const FeGame &g, const std::string
 	{
 		if (i == fav_file.end()) return true;
 		const std::string file = i->second;
-		fav_was[key] = { file, fe_read_file(root + "/" + file) };
+		const std::string text = fe_read_file(root + "/" + file);
+		if (text.empty() || fe_damaged(root + "/" + file, text)) return false; // it could not be brought back
+		fav_was[key] = { file, text };
 		if (unlink((root + "/" + file).c_str())) return false;
 		for (auto j = fav_file.begin(); j != fav_file.end();) if (j->second == file) j = fav_file.erase(j); else ++j;
 		return true; // fav_game stays: the open list still shows the line

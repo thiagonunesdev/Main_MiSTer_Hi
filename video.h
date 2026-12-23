@@ -50,6 +50,14 @@ void  video_set_scaler_coeff(int type, const char *name);
 
 void  video_get_output(int *w, int *h);                    // FRONTEND HOOK
 void  video_preview(int kind, int type, const char *name); // FRONTEND HOOK
+struct FeLensSetup;
+struct FeCoreFb;
+void  video_lens_setup(FeLensSetup *s, int kind = -1, int type = 0, const char *name = 0); // FRONTEND HOOK
+int   video_core_fb(FeCoreFb *f); // FRONTEND HOOK
+int   video_core_fb_behind(FeCoreFb *f); // FRONTEND HOOK
+void  video_game_size(int *w, int *h); // FRONTEND HOOK
+uint8_t *video_fb_fast(int n); // FRONTEND HOOK
+void  video_fb_lines(int n, int w, int lines, int y, int h, bool filter); // FRONTEND HOOK
 int   video_get_gamma_en();
 void  video_set_gamma_en(int n);
 char* video_get_gamma_curve(int only_name = 1);
@@ -70,6 +78,8 @@ void  video_mode_adjust(bool force = false);
 int   hasAPI1_5();
 
 void video_fb_enable(int enable, int n = 0);
+uint16_t *video_fe_page(bool *fast); // FRONTEND HOOK: its page
+int video_hdmi_seen(); // FRONTEND HOOK: 1 a screen is connected to HDMI, 0 none, -1 unknown
 int video_fb_state();
 void video_menu_bg(int n, int idle = 0);
 int video_bg_has_picture();
