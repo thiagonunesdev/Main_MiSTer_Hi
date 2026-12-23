@@ -1,161 +1,205 @@
 {
  "v": 1,
  "db_id": "thiagonunesdev/Main_MiSTer_Hi",
- "timestamp": 1797975487,
+ "timestamp": 1797991071,
  "base_files_url": "https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/files/",
  "files": {
-  "Scripts/mister_hi_install.sh": {
-   "hash": "ade34015e93b63f91c01719fe213b11d",
-   "size": 3709
+  "Scripts/mister_hi_install_update.sh": {
+   "hash": "369ff212fdecc86d34c90365b98717d1",
+   "size": 3787
   },
   "Scripts/mister_hi_uninstall.sh": {
-   "hash": "18ca53d3d010f3e3df237fd7ef22841f",
-   "size": 1551
+   "hash": "f01e6b8968c9ca4efe314a75d981f020",
+   "size": 3552
   },
   "frontend/MiSTer_Frontend": {
-   "hash": "f87fdd3e53c91bd04def9b4ef79f653f",
-   "size": 1814244,
+   "hash": "bc04be7857c3e7e6b6e8991d53b4ebbf",
+   "size": 2049732,
    "reboot": true
   },
   "frontend/files.txt": {
-   "hash": "10de69faf9342a6fb440a321734e6d50",
-   "size": 4790
+   "hash": "137969a1d06405dfb3d47e8357297a8e",
+   "size": 5469
+  },
+  "frontend/info/3DO.txt": {
+   "hash": "6bd24d6eea4d2f78ece65053d03d14c2",
+   "size": 15364
   },
   "frontend/info/ATARI5200.txt": {
-   "hash": "2834fcec367076d598bf94b3ae1c1461",
-   "size": 5397
+   "hash": "3d68f0c384d3250860dc62f5119a0b72",
+   "size": 7812
   },
   "frontend/info/ATARI7800.txt": {
-   "hash": "b3c41bdbfa0a617dd01e342bdb4833cb",
-   "size": 6285
+   "hash": "cc89d0fe1d4e22c5f345cbc2907ee59e",
+   "size": 7673
   },
   "frontend/info/AVision.txt": {
-   "hash": "adcd59c18779c42e9633896162702021",
-   "size": 313
+   "hash": "f4d9f4bf81f4960a0372479771691be8",
+   "size": 331
   },
   "frontend/info/Arcadia.txt": {
-   "hash": "283cff68722aa44c849544c033a3504e",
-   "size": 2559
+   "hash": "f4bd5514cd80cc9bfbb7e9d0e52227e9",
+   "size": 2708
+  },
+  "frontend/info/Astrocade.txt": {
+   "hash": "fc7db0db0d1a50378246492aa155dc93",
+   "size": 49
   },
   "frontend/info/Atari2600.txt": {
-   "hash": "031d96cd499f9b43db337aa20e356286",
-   "size": 42097
+   "hash": "29d1989041cdee2c6dc5c11015575a11",
+   "size": 54365
   },
   "frontend/info/AtariLynx.txt": {
-   "hash": "158a49afafe86481c65c6c6edaa4b379",
-   "size": 5891
+   "hash": "9b2ce1139e9c9e1b9831d03b2b41caf8",
+   "size": 7298
+  },
+  "frontend/info/CD-i.txt": {
+   "hash": "fc000682269909e4cb0d44d536b51857",
+   "size": 7312
+  },
+  "frontend/info/Casio_PV-1000.txt": {
+   "hash": "3207343946d571c8bd9e61b0728f357f",
+   "size": 148
   },
   "frontend/info/ChannelF.txt": {
-   "hash": "825707f9e72d319b9bd7080245f972d4",
-   "size": 2187
+   "hash": "35807ddbf2a59ac30931296e193e3b3e",
+   "size": 2249
   },
   "frontend/info/Coleco.txt": {
-   "hash": "63a677e068b7fb7b1dba9c8bdbccd1a7",
-   "size": 12315
+   "hash": "2fcc2c917ffff15c5cacf5fa7e3af47a",
+   "size": 15474
   },
   "frontend/info/GAMEBOY.txt": {
-   "hash": "65ab7a98cfe61c3f615496e661de6617",
-   "size": 259768
+   "hash": "1463f927bf244142eb0fef640a563cdc",
+   "size": 307817
   },
   "frontend/info/GAMEBOY2P.txt": {
-   "hash": "65ab7a98cfe61c3f615496e661de6617",
-   "size": 259768
+   "hash": "1463f927bf244142eb0fef640a563cdc",
+   "size": 307817
   },
   "frontend/info/GBA.txt": {
-   "hash": "21cb78ac8bdd2b9d14aea28450c78c23",
-   "size": 359984
+   "hash": "239482835818c9ce3d8f71d01bc647b3",
+   "size": 414572
   },
   "frontend/info/GBA2P.txt": {
-   "hash": "21cb78ac8bdd2b9d14aea28450c78c23",
-   "size": 359984
+   "hash": "239482835818c9ce3d8f71d01bc647b3",
+   "size": 414572
   },
   "frontend/info/GBC.txt": {
-   "hash": "caeffb54900eee479c0f3e8eb7d3d034",
-   "size": 137673
+   "hash": "46105ec2b88dd84e3b81d86c94a6d0d0",
+   "size": 159242
   },
   "frontend/info/GameGear.txt": {
-   "hash": "d045026f56eb4289cc68815677232129",
-   "size": 59235
+   "hash": "c374fe0acf0b4cc1095410b8b61645be",
+   "size": 70130
+  },
+  "frontend/info/GameGear2P.txt": {
+   "hash": "c374fe0acf0b4cc1095410b8b61645be",
+   "size": 70130
+  },
+  "frontend/info/GameNWatch.txt": {
+   "hash": "f58117ba0d3064107dca86af3ccb5343",
+   "size": 3515
   },
   "frontend/info/Genesis.txt": {
-   "hash": "fb23c5abb9035e433cd5122f428025a8",
-   "size": 219118
+   "hash": "1946564e6202f2cbd42fde35a968549c",
+   "size": 266329
   },
   "frontend/info/Intellivision.txt": {
-   "hash": "e526468df394b38bc35723be46f2eb89",
-   "size": 13059
+   "hash": "c86e849def89b26b9d6cb648a51019e4",
+   "size": 17155
   },
   "frontend/info/Jaguar.txt": {
-   "hash": "a58a91fb047218f86f179d07ee3cdb26",
-   "size": 8546
+   "hash": "cb3d60558d7eee17c9fc0bf152a73261",
+   "size": 10385
   },
   "frontend/info/LICENSE.txt": {
-   "hash": "322dee51541f1a12edd5ad8cb249e27b",
-   "size": 189
+   "hash": "b2f5f837f9ba7790b93f58c67afcac54",
+   "size": 375
+  },
+  "frontend/info/MegaCD.txt": {
+   "hash": "23bf490dddbfc790bd78f49561998722",
+   "size": 13187
   },
   "frontend/info/MegaDrive.txt": {
-   "hash": "fb23c5abb9035e433cd5122f428025a8",
-   "size": 219118
+   "hash": "1946564e6202f2cbd42fde35a968549c",
+   "size": 266329
+  },
+  "frontend/info/MegaDuck.txt": {
+   "hash": "6f7ecdcbeea7e4fb229a8befdd4e1319",
+   "size": 21
   },
   "frontend/info/N64.txt": {
-   "hash": "8756489ce6e41048d29eb664d4706599",
-   "size": 93203
+   "hash": "5b6baaa787747b9fbb8e0a917dc2890e",
+   "size": 111386
   },
   "frontend/info/NEOGEO.txt": {
-   "hash": "57c33df999ff47a60294ff60025efda5",
-   "size": 27782
+   "hash": "2712a94f368043054468e25698262b11",
+   "size": 102635
   },
   "frontend/info/NES.txt": {
-   "hash": "3e6a5dd6bc4eebfd2e4328da824dc6af",
-   "size": 277932
+   "hash": "c1a4e4307d97b46dc211ec880d421dd4",
+   "size": 333125
+  },
+  "frontend/info/NeoGeo-CD.txt": {
+   "hash": "a83ca2dea4549a8d52a208a087cbccae",
+   "size": 98564
   },
   "frontend/info/ODYSSEY2.txt": {
-   "hash": "d184ffdd59f2c52b77361a28edc3701e",
-   "size": 9981
+   "hash": "e7d74b8e869eb57b0d54b225638c776f",
+   "size": 10540
   },
   "frontend/info/PSX.txt": {
-   "hash": "ad188c1617fd101e32783c34c5736558",
-   "size": 719525
+   "hash": "402f393ae20648311e2c6b673e3e3c75",
+   "size": 804821
+  },
+  "frontend/info/PokemonMini.txt": {
+   "hash": "5f95868dbd05cb3d369b19305fee0816",
+   "size": 536
   },
   "frontend/info/S32X.txt": {
-   "hash": "b0142058191b819155f024023f876e21",
-   "size": 17114
+   "hash": "10ce6c1afdf29230997a51ba8d038c07",
+   "size": 19465
   },
   "frontend/info/SGB.txt": {
-   "hash": "65ab7a98cfe61c3f615496e661de6617",
-   "size": 259768
+   "hash": "1463f927bf244142eb0fef640a563cdc",
+   "size": 307817
   },
   "frontend/info/SMS.txt": {
-   "hash": "375110fa69b9b88939a3be1e08373bb4",
-   "size": 40157
+   "hash": "a3e71c3f4c9cdb178a00eb018b677ecd",
+   "size": 53446
   },
   "frontend/info/SNES.txt": {
-   "hash": "f81a8c2abf0b8249ce5291cd63cdf642",
-   "size": 330630
+   "hash": "b6382ce3c9ba598aa4f8130eaf78cb7a",
+   "size": 396457
+  },
+  "frontend/info/Saturn.txt": {
+   "hash": "6ea20de80e7a9cc631872348f3c97175",
+   "size": 57023
   },
   "frontend/info/SuperVision.txt": {
-   "hash": "41d14d07c50664a132f71ea72ad87914",
-   "size": 3534
+   "hash": "8a4efae387675f1de1097980ce1c3b2b",
+   "size": 3553
   },
   "frontend/info/TGFX16-CD.txt": {
-   "hash": "700a5cdf1aa26a83b31016212fb502ef",
-   "size": 154
+   "hash": "aa1fb21c9fc6b31cd2e4e9b89fc2d297",
+   "size": 53542
   },
   "frontend/info/TGFX16.txt": {
-   "hash": "b4800442b6fa5cfe55e94fc35df7f14c",
-   "size": 28464
+   "hash": "e872b1ab67a170cd2e5bb6c67f62d0ed",
+   "size": 52556
   },
   "frontend/info/VECTREX.txt": {
-   "hash": "52350e54ac1b97cfa6b2801b0296ecd5",
-   "size": 2181
+   "hash": "f58a5f0c5bbb0e1b51a5ea14fea4cae2",
+   "size": 2647
   },
   "frontend/info/WonderSwan.txt": {
-   "hash": "20fc4034879cbb5c770db017bde5bfea",
-   "size": 9349
+   "hash": "175d433215ef215f2da0df940fed562c",
+   "size": 11778
   },
   "frontend/info/WonderSwanColor.txt": {
-   "hash": "df77121c7e8a4f44cbbbe289db9e44d6",
-   "size": 11022
+   "hash": "e8b9994871bb800e41f2d67d1c63f7bb",
+   "size": 13069
   },
   "frontend/systems/3DO.png": {
    "hash": "210cc936a2c66fb308999faaf9079c8e",

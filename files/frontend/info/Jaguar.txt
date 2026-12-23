@@ -1,22 +1,37 @@
+1993 Doom|1994|Atari|id Software|Shooter|1
+1993 Syndicate|1993|Electronic Arts|Bullfrog Productions|Strategy|1
 Aircars (USA) (Beta) (1994-11-14)||ICD|Midnite Entertainment Group|Racing|8
 Aircars (USA)|1997|ICD|Midnite Entertainment Group|Racing|8
 Alien vs Predator (World) (Beta) (1993-08-18)||Atari Corporation|Rebellion Developments|Shooter|1
 Alien vs Predator (World) (Beta) (1993-10-13)||Atari Corporation|Rebellion Developments|Shooter|1
 Alien vs Predator (World) (v0.93) (Beta) (1994-04-08T082644)||Atari Corporation|Rebellion Developments|Shooter|1
 Alien vs Predator (World)||Atari Corporation|Rebellion Developments|Shooter|1
+Alien vs Predator|1994||||
+Another World|||Éric Chahi|Adventure|1
 Arena Football '95 (World)|2006|Atari Corporation|V-Real Interactive|Sports|8
 Atari Karts (World) (Beta)||Atari Corporation|Miracle Designs|Racing|2
 Atari Karts (World)|1995|Atari Corporation|Miracle Designs|Racing|2
 Attack of the Mutant Penguins (World)||Atari Corporation|Sunrise Games|Puzzle|1
+Attack of the Mutant Penguins|1995||||
+Baldies|1995|Atari||Strategy|
 Barkley Shut Up and Jam (World) (Beta)||B&C Computervision|Ringler Studios|Sports|4
 Barkley Shut Up and Jam (World)||B&C Computervision|Ringler Studios|Sports|4
 Battle Sphere (World)||4Play / ScatoLogic||Shoot'em Up|1
 Battle Sphere Gold (World)|2002|4Play / ScatoLogic||Shoot'em Up|1
 BattleSphere (World)|||4Play||
 BattleSphere Gold (World)|||4Play||
+BattleSphere|2000||||
+Battlemorph|1995|Atari||Action|
+Black Ice\White Noise||||Adventure|
+Black Out!||||Puzzle|
+Blue Lightning|1995||Attention to Detail|Shooter|
+Brain Dead 13|1995|ReadySoft Incorporated|ReadySoft Incorporated|Adventure|1
 Breakout 2000 (USA, Europe) (Beta)||Atari Corporation|MP Games|Action|2
 Breakout 2000 (USA, Europe)||Atari Corporation|MP Games|Action|2
+Breakout 2000|1996||||
 Brett Hull Hockey (World)||B&C Computervisions|Ringler Studios|Sports|2
+Brutal Football: Brutal Sports Series|1993|Gremlin Interactive|Krisalis Software|Beat'em up|
+Brutal Football|1993|Gremlin Interactive|Krisalis Software|Beat'em up|
 Brutal Sports Football (World)|1994|Telegames|Teque|Sports|2
 Bubsy in Fractured Furry Tales (World)|1994|Atari Corporation|Imagitec Design|Platform|1
 Cannon Fodder (World)|1995|Virgin Interactive|The Dome Software Developments|Strategy|1
@@ -27,9 +42,15 @@ Club Drive (World)|1994|Atari Corporation|Atari Corporation|Racing|2
 Cybermorph (World) (Beta) (1993-08-23)||Atari Corporation|Attention to Detail|Shooter|1
 Cybermorph (World) (Rev A)||Atari Corporation|Attention to Detail|Shooter|1
 Cybermorph (World) (Rev B)||Atari Corporation|Attention to Detail|Shooter|1
+Cybermorph|1993||||
+DOOM + DOOM II|1994|Atari|id Software|Shooter|1
+Dactyl Joust||||Action|
 Defender 2000 (World) (Beta)|1996|Atari Corporation|Llamasoft|Shoot'em Up|2
 Defender 2000 (World)|1996|Atari Corporation|Llamasoft|Shoot'em Up|2
 Doom (World)|1994|Atari Corporation|id Software|Shooter|2
+Doom 1993|1994|Atari|id Software|Shooter|1
+Doom 1|1994|Atari|id Software|Shooter|1
+Doom engine|1993||id Software||
 Double Dragon V - The Shadow Falls (World)|1995|||Fighting|2
 Double Dragon V: The Shadow Falls (World)||Williams|Telegames||
 Dragon - The Bruce Lee Story (World) (Beta) (1994-09-26)|1994|||Fighting|1
@@ -44,27 +65,40 @@ Fever Pitch Soccer (World) (En,Fr,De,Es,It)|1995|Atari Corporation|Distinctive D
 Fight for Life (USA, Europe) (Beta) (1995-03-22)||Atari Corporation|Atari Corporation|Fighting|2
 Fight for Life (USA, Europe) (Beta) (1995-09-07)||Atari Corporation|Atari Corporation|Fighting|2
 Fight for Life (USA, Europe)||Atari Corporation|Atari Corporation|Fighting|2
+Fight for Life|1996||||
 Flashback - The Quest for Identity (World) (En,Fr)|1995|||Platform|1
 Flashback: The Quest for Identity (World) (En,Fr)||U.S. Gold|Tiertex Design Studios||
 Flip Out! (World)||Atari Corporation||Puzzle|1
+Flip Out!|1995||||
 FlipOut! (World)|||Gorilla Systems Corporation||
 Frog Feast (World)||Rastersoft|Rastersoft|Action|2
+Frog Feast|2005||||
+Gotcha!||Atari Corporation||Action|
+Highlander: The Last of the MacLeods|1995|Atari||Adventure|
 Hover Strike (World)|1995|Atari Corporation|Atari Corporation|Shoot'em Up|2
+Hover Strike: Unconquered Lands|1995|||Simulation|
 Hyper Force (World)|2000|Songbird Productions|Visual Impact|Platform|1
 I-War (USA, Europe)|1995|Atari Corporation|Imagitec Design|Shooter|2
 International Sensible Soccer (World)|1995|Telegames|Renegade Software|Sports|2
 Iron Soldier (World)||Atari Corporation|Eclipse Software|Shooter|1
 Iron Soldier 2 (USA, Europe)|1997|Atari Corporation|Eclipse Software|Simulation|1
+Iron Soldier|1994||||
 Jack Nicklaus Cyber Golf (USA) (v0.02) (Proto) (1994-07-04)||B&C Computervisions|Hand Made Software|Sports|1
 Jack Nicklaus Cyber Golf (USA) (v0.03) (Demo) (1995-01-13)||B&C Computervisions|Hand Made Software|Sports|1
 Jack Nicklaus Cyber Golf (USA) (v0.04) (Demo) (1995-01-16)||B&C Computervisions|Hand Made Software|Sports|1
+Jaguar Doom|1994|Atari Corporation|||
 Kasumi Ninja (World) (Demo)||Atari Corporation|Hand Made Software|Beat'em Up|2
 Kasumi Ninja (World)|1994|Atari Corporation|Hand Made Software|Beat'em Up|2
+Legions of the Undead||||Role-playing|
 Missile Command 3D (World)||Atari Corporation|Virtuality Entertainment|Shooter|1
+Missile Command 3D|1995||||
 Missile Command VR (World) (Beta) (1995-07-05)||Atari Corporation|Virtuality Entertainment|Shooter|1
+Myst|1993|Midway Games|Cyan Worlds|Adventure|1
 NBA Jam - Tournament Edition (USA, Europe)|1996|||Sports|1
 NBA Jam: Tournament Edition (USA, Europe)||Acclaim|High Voltage Software||
 Native (USA) (Proto)|||Duranik|Demo|1
+Out of This World|||Éric Chahi|Adventure|1
+Painter|2003|||Puzzle|
 Phase Zero (World)|2002||Hyper Image|Shooter|1
 Pinball Fantasies (World)|1995|20th Century Fox|Spidersoft|Pinball|8
 Pitfall - The Mayan Adventure (USA, Europe)|1995|||Platform|1
@@ -79,6 +113,8 @@ Raiden (World)||Atari Corporation|Imagitec Design|Shoot'em Up|2
 Rayman (World) (Beta 1)||Ubi Soft|Ubi Pictures|Platform|1
 Rayman (World) (Beta 2)||Ubi Soft|Ubi Pictures|Platform|1
 Rayman (World)||Ubi Soft|Ubi Pictures|Platform|1
+Rayman|1995||||
+Robinson's Requiem|1994|Silmarils|Silmarils|Simulation|1
 Ruiner Pinball (USA, Europe)|1995|Atari Corporation|High Voltage Software|Pinball|4
 Skyhammer (World)|2000|Songbird Productions|Rebellion Developments|Lightgun Shooter|1
 Slam Racer (USA) (Proto)|||Sinister Developments|Racing|1
@@ -87,11 +123,16 @@ Soccer Kid (World)|2000|Songbird Productions|Krisalis Software|Platform|1
 Space War 2000 (World)|2001|Atari Corporation|Atari Corporation|Shooter|2
 Super Burnout (World) (Demo) (WCES 1995)||Atari Corporation|Shen Technologies|Racing|2
 Super Burnout (World)||Atari Corporation|Shen Technologies|Racing|2
+Super Burnout|1995||||
 Supercross 3D (USA, Europe)||Atari Corporation|Tiertex Design Studios|Racing|1
+Supercross 3D|1995||||
 Syndicate (World)|1995|Ocean|Bullfrog Productions|Strategy|1
 Tempest 2000 (World)||Atari Corporation|Llamasoft|Shoot'em Up|2
+Tempest 2000|1994||||
+The Humans||Mirage Technologies|Imagitec Design|Puzzle|
 Thea Realm Fighters (USA) (Proto 1)|||High Voltage Software|Fighting|2
 Thea Realm Fighters (USA) (Proto 2)|||High Voltage Software|Fighting|2
+Thea Realm Fighters|2007|Atari|||
 Theme Park (World)|1995|Ocean|Bullfrog Productions|Simulation|1
 Tiny Toon Adventures (USA) (Proto)|||Digital Delirium|Platform|1
 Total Carnage (World) (Beta)||Songbird Productions|Midway|Shooter|1
@@ -101,15 +142,22 @@ Towers II: Plight of the Stargazer (USA, Europe)||Telegames|JV Games||
 Trevor McFur in the Crescent Galaxy (World) (Beta)||Atari Corporation|Atari Corporation|Shoot'em Up|1
 Trevor McFur in the Crescent Galaxy (World) (Rev A)||Atari Corporation|Atari Corporation|Shoot'em Up|1
 Trevor McFur in the Crescent Galaxy (World)||Atari Corporation|Atari Corporation|Shoot'em Up|1
+Trevor McFur in the Crescent Galaxy|1993||||
 Troy Aikman NFL Football (World)||Williams|Telegames|Sports|2
 Ultra Vortek (World)|1995|Atari Corporation|Beyond Games|Fighting|2
 Ultra Vortex (World) (Beta) (1995-03-20)|1995|Atari Corporation|Beyond Games|Fighting|2
 Val d'Isere Skiing and Snowboarding (World)||Atari Corporation|Virtual Studio|Sports|2
+Val d'Isère Skiing and Snowboarding|1994||||
+Vid Grid|1994|Atari Corporation|High Voltage Software|Puzzle|
 Virtual VCS (USA) (Proto)|||Temporary Sanity Designs|Compilation|2
 White Men Can't Jump (USA, Europe)|1995|Atari Corporation|High Voltage Software|Sports|4
 Wolfenstein 3D (World)|1994|Atari Corporation|id Software|Shooter|1
+Wolfenstein||||Shooter|
+World Tour Racing|1997|||Racing|
 Worms (USA, Europe)|1998|Telegames|Team17|Strategy|2
 Zero 5 (USA, Europe) (Beta)||Telegames|Caspian Software|Shoot'em Up|2
 Zero 5 (USA, Europe)|1997|Telegames|Caspian Software|Shoot'em Up|2
 Zool 2 (World)|1994|Atari Corporation|Gremlin Interactive|Platform|2
 Zoop (USA, Europe)|1996|Atari Corporation|Electric Spectacle Productions|Puzzle|1
+id Tech 1 engine|1993||id Software||
+id Tech 1|1993||id Software||

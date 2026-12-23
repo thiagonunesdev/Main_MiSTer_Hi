@@ -1,11 +1,13 @@
 4 en 1 Ligne (France)|1982|Philips Interactive Media|Philips Interactive Media|Various|2
 4 in 1 Row (Europe)|1982|Philips Interactive Media|Philips Interactive Media|Various|2
+Air-Sea War – Battle|1978|Koninklijke Philips NV|||
 Alien Invaders - Plus (USA, Europe)||Magnavox|Magnavox|Action|1
 Alpine Skiing (USA, Europe)||Philips Interactive Media|Magnavox|Sports|2
 Armored Encounter + Sub Chase (USA, Europe)||Magnavox|Magnavox|Shooter|2
 Atlantis (USA, Europe)||Imagic|Imagic|Action|2
 Attack of the Timelord (USA)|1983|Philips Interactive Media|Philips Interactive Media|Shooter|1
 Baseball (USA, Europe)||Magnavox|Magnavox|Sports|2
+Baseball!|1978||||
 Billard Electrique (France)|1980|Philips Interactive Media|Philips Interactive Media|Various|4
 Billiard Americain (France)|1981|Philips Interactive Media|Philips Interactive Media|Various|2
 Blackjack (France)|1980|Philips Interactive Media|Philips Interactive Media|Card|
@@ -24,6 +26,7 @@ Comando Noturno (Brazil)|1983|Philips Interactive Media|GST Video|Simulation|1
 Computer Golf (USA)|1980|Magnavox|Magnavox|Sports|4
 Computer Intro (USA)||Magnavox|Magnavox|Educational|1
 Computer Programmer (Europe)||Magnavox|Magnavox|Educational|1
+Computer Programmer|1978||||
 Conflit Cosmique (Canada)|1980|Philips Interactive Media|Magnavox|Action|1
 Conquest of the World (USA, Europe)||Philips Interactive Media|Philips Interactive Media|Strategy|6
 Cosmic Conflict (Europe) (Alt 1)|||Magnavox|Simulation|
@@ -32,20 +35,25 @@ Cosmic Conflict (Europe)||Philips Interactive Media|Magnavox|Action|1
 Cosmic Conflict (USA)|1978|Philips Interactive Media|Magnavox|Action|1
 Course de Voitures + Autodrome + Cryptogramme (France)|1980|Philips Interactive Media|Magnavox|Various|1
 Demon Attack (USA, Europe)||Imagic|Imagic|Action|2
+Demon Attack|1982||||
 Depth Charge + Marksman (Europe)|1980|N.V. Philips Gloeilampenfabrieken|Philips Interactive Media|Strategy|1
 Desafio Chines (Brazil)||Magnavox|Magnavox|Strategy|1
 Dynasty (USA)|1980|Magnavox|Magnavox|Strategy|2
+Electronic Table Football|1980|||Sports|
 Electronic Table Soccer (USA, Europe)||Magnavox|Magnavox|Sports|2
+Electronic Table Soccer|1980||||
 Football (USA, Europe)||Magnavox|Magnavox|Sports|2
 Football Electronique + Hockey Electronique (France)|1981|Philips Interactive Media|Magnavox|Sports|2
 Freedom Fighters (USA, Europe)||Magnavox|Magnavox|Action|1
 Frogger (Brazil)|1983|Parker Brothers|Konami|Action|1
 Frogger (Europe)|1983|Parker Brothers|Konami|Action|1
 Golf (Europe)||Magnavox|Magnavox|Sports|4
+Golf|1979||||
 Great Wall Street Fortune Hunt, The (USA, Europe)||Philips Interactive Media|Philips Interactive Media|Strategy|2
 Guerre Laser (France)|1980|Philips Interactive Media|Magnavox|Shooter|2
 Gunfighter (Europe)|1980|Philips Interactive Media|Magnavox|Action|2
 Hockey + Soccer (USA, Europe)||Philips Interactive Media|Magnavox|Sports|2
+Hockey! / Soccer!|1979||||
 I've Got Your Number (USA, Europe)||Magnavox|Magnavox|Educational|2
 Interpol (Europe) (Proto)||Philips Interactive Media|Magnavox|Action|
 Invaders from Hyperspace (USA)||Philips Interactive Media|Magnavox|Shooter|2
@@ -55,6 +63,7 @@ Jumping Acrobats (Europe) (Alt)|1981|Philips Interactive Media|Philips Interacti
 Jumping Acrobats (Europe)|1981|Philips Interactive Media|Philips Interactive Media|Action|1
 K.C. Munchkin (USA)|1982|Magnavox|Magnavox|Action|1
 K.C.'s Krazy Chase (USA, Europe)||Magnavox|Magnavox|Action|1
+K.C.'s Krazy Chase!|1982||||
 Keyboard Creations (USA)|1981|Philips Interactive Media||Educational|
 Killer Bees (USA)|1983|Philips Interactive Media|Philips Interactive Media|Action|1
 Kinder im Verkehr 1 (Germany)||Philips Interactive Media|||
@@ -77,6 +86,7 @@ Mousing Cat, The (Europe)||Philips Interactive Media|Philips Interactive Media|A
 Munchkin (Europe)|1982|Magnavox|Magnavox|Action|1
 Mur Magique, Le (France)|1981|Philips Interactive Media|Magnavox|Action|2
 Musician (Europe)||Philips Interactive Media|||
+Musician|1980||||
 Neutron Star (Europe) (Proto)||Philips Interactive Media|Philips Interactive Media|Action|1
 Newscaster (Europe)||Philips Interactive Media||Educational|
 Nightfighter (Europe) (Proto)||Philips Interactive Media|GST Video|Simulation|1
@@ -90,6 +100,7 @@ P.T. Barnum's Acrobats (USA)|1982|Philips Interactive Media|Philips Interactive 
 Pachinko (USA, Europe)||Magnavox|Magnavox|Strategy|2
 Pairs + Space Rendezvous + Logic (Europe)|1980|Philips Interactive Media|Magnavox|Strategy|2
 Pick Axe Pete (USA, Europe)||Philips Interactive Media|Philips Interactive Media|Action|1
+Pickaxe Pete|1982||||
 Pinball (USA) (Proto)||CGE Services Corporation|Sanders Associates|Pinball|
 Playtag (Europe) (Proto)||Philips Interactive Media||Various|2
 Pocket Billiards (USA, Europe)||Philips Interactive Media|Philips Interactive Media|Various|2
@@ -101,6 +112,8 @@ Power Lords (USA)|1983|Philips Interactive Media|Philips Interactive Media|Actio
 Prendre l'Argent et Fuir (France)||Magnavox|Magnavox|Action|2
 Q-Bert (Europe)|1983|Parker Brothers|D. Gottlieb & Co.|Action|1
 Quest for the Rings (USA, Europe)||Magnavox|Magnavox|Various|5
+Quest for the Rings|1981||||
+Race – Spin-out – Cryptogram|1978|Magnavox|Magnavox|Racing|
 Red Baron (Europe) (Proto) (Alt)||Philips Interactive Media||Simulation|1
 Red Baron (Europe) (Proto)||Philips Interactive Media||Simulation|1
 Robot City (Europe) (Proto)||Philips Interactive Media||Shooter|
@@ -112,6 +125,7 @@ Showdown in 2100 A.D. (USA)|1979|Philips Interactive Media|Magnavox|Action|2
 Sid the Spellbinder (USA)|1982|Philips Interactive Media|Philips Interactive Media|Educational|1
 Skiing (France)|1980|Philips Interactive Media|Magnavox|Sports|2
 Smithereens (USA)|1980|Philips Interactive Media|Philips Interactive Media|Strategy|2
+Space Monster|1980|Koninklijke Philips NV||Shooter|
 Speedway + Spin-out + Crypto-logic (USA, Europe)||Philips Interactive Media|Magnavox|Various|1
 Spider-Man (Europe) (Proto) (Alt)||Parker Brothers|Parker Brothers|Action|1
 Spider-Man (Europe) (Proto)||Parker Brothers|Parker Brothers|Action|1
@@ -120,7 +134,10 @@ Super Bee (Brazil)|1983|Philips Interactive Media|Philips Interactive Media|Acti
 Super Bee (Europe)|1983|Philips Interactive Media|Philips Interactive Media|Action|1
 Super Cobra (Brazil)|1983|Parker Brothers|Konami|Shoot'em Up|1
 Super Cobra (Europe)|1983|Parker Brothers|Konami|Shoot'em Up|1
+Super Demon Attack|1982|Imagic|Imagic|Shooter|
 Take the Money and Run (USA, Europe)||Magnavox|Magnavox|Action|2
+Take the Money and Run|1978||||
+Terrahawks|1983|||Shooter|
 Thunderball (USA, Europe)||Philips Interactive Media|Philips Interactive Media|Various|4
 Turtles (Europe)|1983|Philips Interactive Media|Konami|Action|1
 Turtles (USA)|1983|Philips Interactive Media|Konami|Action|1

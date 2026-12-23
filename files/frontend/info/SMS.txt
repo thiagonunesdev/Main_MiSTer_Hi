@@ -1,23 +1,46 @@
+1985 Great Baseball|1985|||Sports|
+1985 Great Soccer|1985|||Sports|
+1986 Fantasy Zone|1986|Sunsoft|Sega|Shooter|
+1987 Alien Syndrome|1987|Sega|Sega|Shooter|2
+1987 Great Baseball|1987|||Sports|
+1987 Great Soccer|1987||Sega|Sports|
+1990 Castle of Illusion Starring Mickey Mouse|1990|Sega|Sega|Platform|
+1991 Asterix|1991|Sega|Sega|Platform|
+1991 Star Wars|1991|||Platform|
+1991 Terminator 2: Judgment Day|1991|Acclaim Entertainment|Midway Games|Shooter|
+1992 Mortal Kombat|1992|Midway Games|Midway Games|Fighting|
+1992 Taz-Mania|1992|Sega|NuFX|Adventure|
+1992 Terminator 2: Judgment Day|1992|Pack-In-Video|Software Creations||
+1994 Jungle Book|1993|Virgin Interactive|Virgin Interactive|Platform|
 20 em 1 (Brazil)|1995|Tec Toy|Tec Toy|Action|1
+3-D Glasses|||Sega||
 3D Gunner (USA) (Beta)||SEGA|SEGA|Lightgun Shooter|1
 4 PAK All Action (Australia) (Unl)|1995|Home Entertainment Suppliers|Open Corp|Compilation|2
 94 Super World Cup Soccer (Korea) (Unl)|1994|Daou Infosys|Open Corp|Sports|2
 94-Nen Super Basketball (Taiwan) (En) (Unl)||SEGA|SEGA|Sports|2
+ALF|1989||||
 Ace of Aces (Europe, Brazil) (En)||SEGA|Artech Studios|Simulation|1
+Ace of Aces|1986||||
 Action Boy (Taiwan) (En) (Unl)||SEGA|SEGA|Action|2
 Action Fighter (Japan, Europe) (En) (Beta)|1986|SEGA|SEGA|Racing|2
 Action Fighter (Japan, Europe) (En)||SEGA|SEGA|Racing|2
 Action Fighter (Taiwan) (Unl)||SEGA|SEGA|Racing|2
 Action Fighter (USA, Europe, Brazil) (En) (Rev 1)||SEGA|SEGA|Racing|2
 Addams Family, The (Europe)||Flying Edge||Action|1
+Advanced Dungeons & Dragons: Heroes of the Lance|1988|Strategic Simulations|U.S. Gold|Adventure|
+Adventure Island|1990|Sega|Westone Bit Entertainment|Platform|
 Aerial Assault (Europe, Brazil) (En)||SEGA|Sanritsu Denki|Action|1
 Aerial Assault (Taiwan) (En) (Unl)||SEGA|Sanritsu Denki|Action|1
 Aerial Assault (USA)|1990|SEGA|Sanritsu Denki|Action|1
 After Burner (World)||SEGA|SEGA|Shooter|1
+After Burner Complete|1987|Sega|Sega AM2|Shooter|
+After Burner|1987||||
 Agigongnyong Dooly (Korea) (Unl)|1991|Innovation|Daou Infosys|Shoot'em Up|1
 Air Rescue (Europe, Brazil) (En)||SEGA|Sims|Action|1
+Air Rescue|1992||||
 Aladdin (Europe, Brazil) (En)|1994|SEGA|Nexa|Platform|1
 Aleste (Japan)||SEGA|SEGA|Action|1
+Aleste|1988||||
 Alex Kidd - High-Tech World (USA, Europe, Brazil) (En) (Beta)|1989|SEGA|SEGA|Platform|1
 Alex Kidd - High-Tech World (USA, Europe, Brazil) (En)||SEGA|SEGA|Platform|1
 Alex Kidd - The Lost Stars (World)||SEGA|SEGA|Platform|1
@@ -28,29 +51,43 @@ Alex Kidd 3 - Curse in Miracle World (Unknown) (Es) (v1.1) (Aftermarket) (Homebr
 Alex Kidd 3 - Curse in Miracle World (Unknown) (Fr) (v1.1) (Aftermarket) (Homebrew)||Yeti|Yeti|Platform|1
 Alex Kidd 3 - Curse in Miracle World (Unknown) (It) (v1.0) (Aftermarket) (Homebrew)||Yeti|Yeti|Platform|1
 Alex Kidd 3 - Curse in Miracle World (Unknown) (Pt) (v1.1) (Aftermarket) (Homebrew)||Yeti|Yeti|Platform|1
+Alex Kidd BMX Trial|1987|Sega|Sega|Racing|
+Alex Kidd in High-Tech World|1987|Sega|Sega|Platform|
 Alex Kidd in Miracle World (USA, Europe)||SEGA|SEGA|Action|1
 Alex Kidd in Miracle World (USA, Europe, Brazil) (En) (Rev 1)||SEGA|SEGA|Action|1
 Alex Kidd in Miracle World (World) (Ja) (Sega Ages)|1986|SEGA|SEGA|Action|1
 Alex Kidd in Miracle World (World) (Sega Ages)|1986|SEGA|SEGA|Action|1
 Alex Kidd in Miracle World 2 (World) (Unl)|2017|Ian Wall|Ian Wall|Platform|1
 Alex Kidd in Shinobi World (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|1
+Alex Kidd in Shinobi World|1990||||
 Alex Kidd no Miracle World (Japan)|1986|SEGA|SEGA|Action|1
+Alex Kidd: The Lost Stars|1986||||
+Alex Kidd||Sega|Sega|Platform|
 Alex Kido (Taiwan) (En) (Unl)||SEGA|SEGA|Action|1
 Alf (USA)||SEGA|SEGA|Adventure|1
 Alibaba and 40 Thieves (Korea) (En) (Unl)|1989|HiCom|HiCom|Action|1
 Alien 3 (Europe, Brazil) (En)|1992|Arena Entertainment|Probe Software|Platform|2
 Alien Storm (Europe, Brazil) (En)||SEGA|SEGA|Action|1
+Alien Storm|1990||||
 Alien Syndrome (Japan)|1987|SEGA|SEGA|Shooter|2
 Alien Syndrome (USA, Europe, Brazil) (En) (Beta)||SEGA|SEGA|Shooter|2
 Alien Syndrome (USA, Europe, Brazil) (En)||SEGA|SEGA|Shooter|2
 Altered Beast (USA, Europe, Brazil) (En)||SEGA|SEGA|Beat'em Up|1
+Altered Beast|1988||||
 American Baseball (Europe, Brazil) (En)||SEGA|SEGA|Sports|2
 American Pro Football (Europe)||SEGA|SEGA|Sports|2
+Ancient Land of Ys|1987|Nihon Falcom|Nihon Falcom|Role-playing|
+Ancient Ys Vanished: Omen|1987|Nihon Falcom|Nihon Falcom|Role-playing|
 Andre Agassi Tennis (Europe, Brazil) (En)||Tecmagik|Epyx|Sports|2
+Andre Agassi Tennis|1994||||
 Anmitsu Hime (Japan)|1987|SEGA|SEGA|Platform|1
 Arcade Smash Hits (Europe)||Atari|Images Software|Compilation|2
+Arcade Smash Hits|1992||||
+Arcade Terminator 2: Judgment Day|1991|Acclaim Entertainment|Midway Games|Shooter|
 Argos no Juujiken (Japan)|1988|Salio|Tecmo|Action|2
+Argos no Senshi|1987|Tecmo|Tecmo||
 Ariel - The Little Mermaid (Brazil) (En)|1993|Tec Toy|BlueSky Software|Platform|1
+As Aventuras da TV Colosso|1996||||
 Ashura (Japan)|1986|SEGA|SEGA|Shooter|2
 Assault City (Europe) (Joypad)||SEGA|Sanritsu Denki|Action|1
 Assault City (USA, Europe, Brazil) (En) (Light Phaser)||SEGA|Sanritsu Denki|Action|1
@@ -63,28 +100,47 @@ Astro Flash (Japan)|1985|SEGA|SEGA|Action|2
 Astro Warrior & Pit Pot (Europe) (Sample)|1986|SEGA|SEGA|Compilation|2
 Astro Warrior & Pit Pot (Europe)||SEGA|SEGA|Compilation|2
 Astro Warrior (Japan, USA, Brazil) (En)||SEGA|SEGA|Action|2
+Astro Warrior|1986||||
+Astérix and the Secret Mission|1993||||
 Aventuras da TV Colosso, As (Brazil)|1996|Tec Toy|SEGA|Action|2
 Ayrton Senna's Super Monaco GP II (Europe, Brazil) (En)||SEGA|SEGA|Racing|1
+Ayrton Senna's Super Monaco GP II|1992||||
 Aztec Adventure (World)||SEGA|SEGA|Action|1
+Aztec Adventure|1987||||
 BMX Trial - Alex Kidd (Japan)||SEGA|SEGA|Racing|1
+Back to the Future III|1991|Image Works|Acclaim Studios London|Action|
+Back to the Future II||||Puzzle|
 Back to the Future Part II (Europe, Brazil) (En)||Image Works|Images Software|Adventure|1
 Back to the Future Part III (Europe)||Image Works|Probe Software|Adventure|1
+Back to the Future Part III|1991||||
 Baku Baku (Brazil) (En)||Tec Toy|SEGA|Puzzle|1
+Baku Baku Animal|1996|Sega|Sega|Puzzle|
 Bank Panic (Europe, Brazil) (En)||SEGA|Sanritsu Denki|Action|1
+Bare Knuckle II: The Requiem of the Deadly Battle|1992|Sega|Sega|Beat'em up|
+Bare Knuckle II|1992|Sega|Sega|Beat'em up|
+Bart vs. the World|1991|Acclaim Entertainment|Imagineering|Action|
 Basketball Nightmare (Europe, Brazil) (En) (Beta 1)||SEGA|SEGA|Sports|2
 Basketball Nightmare (Europe, Brazil) (En) (Beta 2)||SEGA|SEGA|Sports|2
 Basketball Nightmare (Europe, Brazil) (En)||SEGA|SEGA|Sports|2
 Batman Returns (Europe, Brazil) (En)|1993|SEGA|Aspect|Platform|1
+Battle City (SMS)|2023||||
 Battle Out Run (Europe, Brazil) (En)||SEGA|SEGA|Racing|1
+Battle Out Run|1989||||
 Battle Wings (World) (Beta) (1988-09-07)|1988|SEGA|Sanritsu|Action|1
 Battlemaniacs (Brazil) (En)|1994|Tec Toy|Rareware|Beat'em Up|2
+Battletoads|1991|Electronic Arts|Rare Ltd.|Beat'em up|
 Black Belt (Taiwan) (En) (Unl)||SEGA|SEGA|Action|2
 Black Belt (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|2
+Black Belt|1986||||
 Blade Eagle (World) (Beta)|1988|SEGA|SEGA|Action|1
 Blade Eagle 3-D (World)||SEGA|SEGA|Action|1
+Blade Eagle 3-D|1988||||
 Bobble Bobble (Korea) (En) (Unl)|1990|Clover|Clover|Action|1
 Bomber Raid (World)||SEGA|Sanritsu|Action|1
+Bomber Raid|1989||||
 Bonanza Bros. (Europe, Brazil) (En)||SEGA|SEGA|Action|1
+Bonanza Bros.|1990||||
+Bonanza Brothers|1990|Sega|Sega|Action|
 Bonkers Wax Up! (Brazil) (En)||Tectoy|Al Baker & Associates|Platform|1
 Bram Stoker's Dracula (Europe)||Sony Imagesoft|Probe Software|Action|1
 Bruce Lee (Unknown) (v0.20) (Aftermarket) (Homebrew)|2015||Kagesan|Action|2
@@ -102,21 +158,27 @@ Bruce Lee (Unknown) (v1.04) (Tech Demo) (Aftermarket) (Homebrew)|2015||Kagesan|A
 Bruce Lee (Unknown) (v1.05) (Tech Demo) (Aftermarket) (Homebrew)|2015||Kagesan|Action|2
 Bubble Bobble (Europe, Brazil) (En)||SEGA|Taito|Action|2
 Bubble Bobble (Taiwan) (En) (Unl)||SEGA|Taito|Action|2
+Bubble Bobble|1986||||
 Buggy Run (Europe, Brazil) (En)||SEGA|Sims|Racing|2
 C_So! (Korea) (Unl)||SEGA|Compile|Action|
 California Games (USA, Europe, Brazil) (En)||SEGA|Epyx|Sports|8
 California Games II (Europe)|1993|SEGA|Probe Software|Sports|8
+California Games|1987||||
 Captain Silver (Japan, Europe, Brazil) (En)||SEGA|SEGA|Action|1
 Captain Silver (USA) (Beta)|1989|SEGA|SEGA|Action|1
 Captain Silver (USA)|1989|SEGA|SEGA|Action|1
 Casino Games (USA, Europe)||SEGA|Compile|Gambling|1
+Casino Games|1989||||
 Castelo Ra-Tim-Bum (Brazil)|1997|Tec Toy|Tec Toy|Adventure|1
 Castle of Illusion Starring Mickey Mouse (USA, Europe, Brazil) (En) (Demo)||SEGA|SEGA|Action|1
 Castle of Illusion Starring Mickey Mouse (USA, Europe, Brazil) (En) (Rev 1)|1991|SEGA|SEGA|Action|1
 Castle of Illusion Starring Mickey Mouse (USA, Europe, Brazil) (En)|1991|SEGA|SEGA|Action|1
 Champions of Europe (Europe, Brazil) (En)||Tecmagik|Tecmagik|Sports|1
+Champions of Europe|1992||||
 Championship Hockey (Europe)||U.S. Gold|Electronic Arts|Sports|1
+Championship Hockey|1994||||
 Chapolim x Dracula - Um Duelo Assustador (Brazil)|1993|Tec Toy|SEGA|Action|2
+Cheese Cat-Astrophe starring Speedy Gonzales|1995||||
 Cheese Cat-astrophe Starring Speedy Gonzales (Europe, Brazil) (En,Fr,De,Es)||SEGA|Cryo Interactive|Action|1
 Choplifter (Japan) (Proto)|1985|SEGA|SEGA|Shoot'em Up|2
 Choplifter (USA, Europe, Brazil) (En) (Beta)||SEGA|SEGA|Shoot'em Up|2
@@ -126,6 +188,7 @@ Chouon Senshi Borgman (Japan)||SEGA|SEGA|Action|1
 Chuck Rock (Europe, Brazil) (En)||Virgin Games|Core Design|Action|1
 Chuck Rock II - Son of Chuck (Brazil) (En)|1994|SEGA|Core Design|Platform|1
 Chuck Rock II - Son of Chuck (Europe)||SEGA|Core Design|Platform|1
+Chūka taisen|1988|Hot B|Taito|Action|
 Circuit, The (Japan)|1986|SEGA|SEGA|Simulation|1
 Cloud Master (USA, Europe, Brazil) (En)||SEGA|Opera House|Action|2
 Columns (USA, Europe, Brazil) (En) (Beta)||SEGA|SEGA|Puzzle|2
@@ -134,26 +197,40 @@ Comical Machine Gun Joe (Japan)|1986|SEGA|SEGA|Shooter|1
 Comical Machine Gun Joe (Korea) (Unl)||SEGA|SEGA|Shooter|1
 Comical Machine Gun Joe (Taiwan) (Unl)||SEGA|SEGA|Shooter|1
 Cool Spot (Europe)||Virgin|Virgin|Platform|1
+Cool Spot|1993||||
 Cosmic Spacehead (Europe) (En,Fr,De,Es)|1993|Codemasters|Supersonic Software|Adventure|2
+Cyber Police ESWAT|1989|Sega|Sega|Shooter|
 Cyber Shinobi, The (Europe, Brazil) (En) (Beta)||SEGA|SEGA|Platform|1
 Cyber Shinobi, The (Europe, Brazil) (En)||SEGA|SEGA|Platform|1
 Cyber Shinobi, The (Taiwan) (En) (Unl)||SEGA|SEGA|Platform|1
+Cyber Shinobi|1990||Sega|Action|
 Cyborg Hunter (USA, Europe, Brazil) (En) (Sample) (1988-09-12)||SEGA|SEGA|Action|1
 Cyborg Hunter (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|1
+Cyborg Hunter|1988||||
 Cyborg Z (Korea) (Unl)|1991|Zemina|Zemina|Shoot'em Up|
 DINOBASHER - Starring Bignose the Caveman (Europe) (Proto)||Codemasters|Optimus Software|Platform|
 Daffy Duck in Hollywood (Europe, Brazil) (En,Fr,De,Es,It)||SEGA|Psionic Systems|Platform|1
+Dai Makaimura|1988|Capcom|Capcom|Platform|
 Dallyeora Pigu-Wang (Korea) (Unl)|1995|Gameline|Open Corp|Sports|2
 Danan - The Jungle Fighter (Europe, Brazil) (En)||SEGA|SEGA|Action|1
+Danan: The Jungle Fighter|1990||||
+Darius 2|1990|Taito|Taito|Shooter|
+Darius II|1990|Taito|Taito|Shooter|
 Dead Angle (USA, Europe, Brazil) (En) (Beta)||SEGA|SEGA|Shooter|1
 Dead Angle (USA, Europe, Brazil) (En)||SEGA|SEGA|Shooter|1
+Dead Angle|1990||||
 Deep Duck Trouble Starring Donald Duck (Europe, Brazil) (En)||SEGA|SEGA|Platform|1
+Deep Duck Trouble Starring Donald Duck|1993||||
 Desert Speedtrap Starring Road Runner and Wile E. Coyote (Europe, Brazil) (En,Fr,De,Es,It)||SEGA|Probe Software|Action|1
+Desert Speedtrap|1993|Sega|Acclaim Studios London|Platform|
 Desert Strike (Europe) (En,Fr,De,Es)||Domark|The Kremlin|Shooter|1
 Dick Tracy (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|1
+Dick Tracy|1990||||
 Dinosaur Dooley, The (Korea) (En) (Unl)|1991|Innovation|Daou Infosys|Shoot'em Up|1
+Disney's Aladdin|1994|Sega|SIMS Co., Ltd.|Action|
 Doki Doki Penguin Land - Uchuu Daibouken (Japan) (Beta)|1987|SEGA|SEGA|Action|1
 Doki Doki Penguin Land - Uchuu Daibouken (Japan)|1987|SEGA|SEGA|Action|1
+Dokidoki Penguin Land|1987|Pony Canyon|Sega|Puzzle|
 Double Dragon (Taiwan) (En) (Unl)||SEGA|Arc System Works|Action|2
 Double Dragon (World)|1988|SEGA|Arc System Works|Action|2
 Double Hawk (Europe) (Beta)||SEGA|Opera House|Shooter|2
@@ -161,11 +238,16 @@ Double Hawk (Europe)||SEGA|Opera House|Shooter|2
 Double Target - Cynthia no Nemuri (Japan)|1987|SEGA|SEGA|Action|2
 Dr. HELLO (Korea) (En) (Unl)|1991|Sis Co|Sis Co|Puzzle|2
 Dr. Robotnik's Mean Bean Machine (Europe, Brazil) (En)||SEGA|Compile|Puzzle|2
+Dr. Robotnik's Mean Bean Machine|1993||||
 Dragon - The Bruce Lee Story (Europe)||Acclaim|Acclaim|Platform|2
 Dragon Crystal (Europe, Brazil) (En)||SEGA|SEGA|Role-playing (RPG)|1
+Dragon Crystal|1990||||
+Dragon's Curse|1990|Sega|Westone Bit Entertainment|Platform|
 Dynamite Duke (Europe, Brazil) (En)||SEGA|SEGA|Action|1
+Dynamite Duke|1989||||
 Dynamite Dux (Europe, Brazil) (En) (Beta)||SEGA|AM2|Beat'em Up|1
 Dynamite Dux (Europe, Brazil) (En)||SEGA|AM2|Beat'em Up|1
+Dynamite Düx|1989||||
 Dynamite Headdy (Brazil) (En)|1995|SEGA|Minato Giken|Action|1
 E-SWAT (USA, Europe, Brazil) (En) (Beta 1)||SEGA|Sanritsu|Platform|2
 E-SWAT (USA, Europe, Brazil) (En) (Beta 2)||SEGA|Sanritsu|Platform|2
@@ -173,13 +255,22 @@ E-SWAT (USA, Europe, Brazil) (En) (Beta 3)||SEGA|Sanritsu|Platform|2
 E-SWAT (USA, Europe, Brazil) (En) (Rev A)||SEGA|Sanritsu|Platform|2
 E-SWAT (USA, Europe, Brazil) (En)||SEGA|Sanritsu|Platform|2
 E.I. - Exa Innova (Korea) (En) (Unl)||HiCom|Compile|Shoot'em Up|
+EA Soccer|1993|EA Sports|EA Vancouver|Sports|6
 Eagles 5 (Korea) (Unl)|1990|Zemina|Zemina|Shoot'em Up|
 Earthworm Jim (Brazil) (En)|1996|Shiny Entertainment|Tec Toy|Action|1
 Ecco - The Tides of Time (Brazil)|1996|Tectoy|Novotrade|Adventure|1
+Ecco Dolphin|1992|Sega|Appaloosa Interactive|Adventure|
 Ecco The Dolphin (Europe, Brazil) (En)||SEGA|Novotrade|Action|1
+Ecco the Dolphin: The Tides of Time|1994|Sega|Novotrade|Action|
+Ecco the Dolphin: Tides of Time|1994|Sega|Novotrade|Action|
+Ecco the Dolphin|1992||||
+Ecco: Tides of Time|1994|Sega|Novotrade|Action|
+Ecco|1992|Sega|Appaloosa Interactive|Adventure|
+Echoes from the Past||Sega||Adventure|
 Enduro Racer (Japan)|1987|SEGA|SEGA|Racing|1
 Enduro Racer (USA, Europe, Brazil) (En)||SEGA|SEGA|Racing|1
 Excellent Dizzy Collection, The (Europe) (En,Fr,De,Es,It) (Proto)||Codemasters|Codemasters|Compilation|
+Excellent Dizzy Collection|1993|Codemasters|Blitz Games|Action|
 F-1 Spirit - The Way to Formula-1 (Korea) (En) (Unl)|1987|Zemina|Zemina|Racing|
 F-16 Fighter (USA, Europe, Brazil) (En)||SEGA|Nexa Corporation|Simulation|1
 F-16 Fighting Falcon (Japan)|1985|SEGA|Nexa Corporation|Simulation|1
@@ -187,8 +278,12 @@ F-16 Fighting Falcon (Taiwan) (Unl)||SEGA|Nexa Corporation|Simulation|1
 F-16 Fighting Falcon (USA)|1986|SEGA|Nexa Corporation|Simulation|1
 F1 (Europe, Brazil) (En)||Domark|Lankhor|Sports|2
 FA Tetris (Korea) (Unl)|1990|FA Soft|Fresh Fishes|Puzzle|
+FIFA 1994|1993|EA Sports|EA Vancouver|Sports|6
+FIFA 94|1993|EA Sports|EA Vancouver|Sports|6
 FIFA International Soccer (Brazil) (En,Es,Pt)|1994|EA Sports|Tec Toy|Sports|1
+FIFA International Soccer Championship Edition|1993|EA Sports|EA Vancouver|Sports|6
 Family Games (Japan)|1987|SEGA|Compile|Sports|4
+Fantastic Adventures of Dizzy|1991|Codemasters|Oliver Twins|Adventure|
 Fantastic Dizzy (Europe) (En,Fr,De,Es,It)|1993|Codemasters|Chameleon|Platform|1
 Fantasy Zone (Japan)|1986|SEGA|SEGA|Action|2
 Fantasy Zone (Taiwan) (Unl)||SEGA|SEGA|Action|2
@@ -197,30 +292,49 @@ Fantasy Zone (World) (Rev 1)|1986|SEGA|SEGA|Action|2
 Fantasy Zone - The Maze (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|2
 Fantasy Zone II (USA, Europe, Brazil) (En)|1987|SEGA|SEGA|Action|1
 Fantasy Zone II - Opa-Opa no Namida (Japan)|1997|SEGA|SEGA|Action|1
+Fantasy Zone II: The Tears of Opa-Opa|1987|Sunsoft|Sunsoft|Shooter|
 Ferias Frustradas do Pica Pau (Brazil)|1996|Tec Toy|Tec Toy|Action|1
 Final Bubble Bobble (Japan)|1988|SEGA|Taito|Action|2
 Fire & Forget II (Europe)||SEGA|Titus|Racing|1
+Fire & Forget II|1989||||
 Fire & Ice (Brazil) (En)|1993|Tec Toy|Graftgold|Platform|2
+Fire & Ice: The Daring Adventures of Cool Coyote|1992|Renegade Software|Graftgold|Platform|
+Fire And Forget II: The Death Convoy|1989|Titus Interactive|Titus Interactive||
+Fire and Ice|1992|Renegade Software|Graftgold|Platform|
 Flash, The (Europe, Brazil) (En)||SEGA|Probe Software|Platform|1
 Flashpoint (Korea) (Unl)|1990|Zemina|Zemina|Puzzle|
 Flintstones, The (Europe, Brazil) (En)||Grandslam Entertainment|Tiertex|Action|1
 Forgotten Worlds (Europe, Brazil) (En)||SEGA|SEGA|Shoot'em Up|1
 Forgotten Worlds (Taiwan) (En) (Unl)||SEGA|SEGA|Shoot'em Up|1
+Forgotten Worlds|1988||||
 Fushigi no Oshiro Pit Pot (Japan)|1985|SEGA|SEGA|Action|1
+G Sonic|1996|Sega|Aspect|Platform|
 G-LOC Air Battle (Europe, Brazil) (En)||SEGA|SEGA|Simulation|1
+G-LOC: Air Battle|1993||||
+G-Loc R360|1993|Sega|SEGA-AM2||
+G-Loc|1993|Sega|SEGA-AM2||
 GP Rider (Europe, Brazil) (En)||SEGA|SEGA|Racing|2
 Gaegujangi Ggachi (Korea) (Unl)|1993|HiCom|HiCom|Platform|
 Gain Ground (Europe, Brazil) (En) (Beta)||SEGA|SEGA|Strategy|2
 Gain Ground (Europe, Brazil) (En)||SEGA|SEGA|Strategy|2
+Gain Ground SX|1991|Sega|Sega|Action|
+Gain Ground|1991||||
 Galactic Protector (Japan)||SEGA|SEGA|Action|2
+Galactic Protector|1988||||
 Galaxian (Korea) (Unl)||HiCom|Namco|Shoot'em Up|1
 Galaxy Force (Europe, Brazil) (En)||SEGA|AM R&D Dept. #2|Shooter|1
 Galaxy Force (USA)|1989|SEGA|AM R&D Dept. #2|Shooter|1
 Game Box Serie Esportes Radicais (Brazil) (En)|1989|Tec Toy|Epyx|Sports|8
+Game Boy Star Wars|1991|||Platform|
+Game Gear Sonic the Hedgehog 2|1992|Sega|Aspect|Platform|
+Gang Hunter|1990|Sega|Seibu Kaihatsu|Shooter|
 Gangcheol RoboCop (Korea) (En) (Unl)|1992|Sieco|Sieco|Action|1
 Gangster Town (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|2
+Gangster Town|1987||||
 Gauntlet (Europe, Brazil) (En)||U.S. Gold|Tiertex|Action|2
+Gear Sonic the Hedgehog|1991|Sega|Ancient|Platform|
 George Foreman's KO Boxing (Europe, Brazil) (En)||Flying Edge|Sims|Sports|2
+George Foreman's KO Boxing|1992||||
 Geraldinho (Brazil) (En)|1994|Tec Toy|SEGA|Platform|2
 Ghost House (Japan)|1986|SEGA|SEGA|Action|2
 Ghost House (USA, Europe, Brazil) (En) (Beta)||SEGA|SEGA|Action|2
@@ -232,21 +346,25 @@ Global Defense (USA, Europe, Brazil) (En) (Beta)||SEGA|SEGA|Action|1
 Global Defense (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|1
 Global Gladiators (Europe, Brazil) (En)||Virgin|Krisalis Software|Action|1
 Gokuaku Doumei Dump Matsumoto (Japan)|1986|SEGA|SEGA|Sports|2
+Gokuraku! Chūka taisen|1988|Hot B|Taito|Action|
 Golden Axe (USA, Europe, Brazil) (En) (Demo)||SEGA|SEGA|Beat'em Up|1
 Golden Axe (USA, Europe, Brazil) (En)||SEGA|SEGA|Beat'em Up|1
 Golden Axe Warrior (USA, Europe, Brazil) (En)|1991|SEGA|SEGA|Role-playing (RPG)|1
 Golfamania (Europe) (Beta)||SEGA|Sanritsu|Sports|4
 Golfamania (Europe, Brazil) (En)||SEGA|Sanritsu|Sports|4
 Golvellius - Valley of Doom (USA, Europe, Brazil) (En)|1988|SEGA|Compile|Adventure|1
+Golvellius|1988||Compile|Role-playing|
 Great Baseball (Japan)|1985|SEGA|SEGA|Sports|2
 Great Baseball (USA, Europe)||SEGA|SEGA|Sports|2
 Great Basketball (World)|1987|SEGA|SEGA|Sports|2
 Great Football (World)||SEGA|SEGA|Sports|2
+Great Football|1987||||
 Great Golf (Japan)|1986|SEGA|SEGA|Sports|2
 Great Golf (Korea) (En) (Unl)||SEGA|SEGA|Sports|2
 Great Golf (World) (Beta)||SEGA|SEGA|Sports|4
 Great Golf (World)|1987|SEGA|SEGA|Sports|4
 Great Ice Hockey (Japan, USA) (En)||SEGA|SEGA|Sports|2
+Great Ice Hockey|1986||||
 Great Soccer (Europe)|1985|SEGA|SEGA|Sports|2
 Great Soccer (Japan)|1985|SEGA|SEGA|Sports|2
 Great Soccer (Taiwan) (Unl)||SEGA|SEGA|Sports|2
@@ -262,8 +380,10 @@ Hang On (Europe) (Beta)|1990|SEGA|SEGA|Racing|1
 Hang On (Europe)||SEGA|SEGA|Racing|1
 Hang On (Japan)|1985|SEGA|SEGA|Racing|1
 Heavyweight Champ (Europe, Brazil) (En)||SEGA|Sims|Sports|2
+Heavyweight Champ|1991||||
 Heroes of the Lance (Europe, Brazil) (En) (Beta)||U.S. Gold|Tiertex|Role-playing (RPG)|1
 Heroes of the Lance (Europe, Brazil) (En)||U.S. Gold|Tiertex|Role-playing (RPG)|1
+Heroes of the Lance|1988||||
 High School! Kimengumi (Japan)|1986|SEGA|SEGA|Adventure|1
 Hokuto no Ken (Japan)|1986|SEGA|SEGA|Action|2
 Hokuto no Ken (Taiwan) (Unl)||SEGA|SEGA|Action|2
@@ -274,55 +394,88 @@ Hoshi wo Sagashite... (Japan)|1988|SEGA|SEGA|Adventure|1
 Hwarang-ui Geom (Korea) (Unl)||SEGA|SEGA|Platform|1
 Impossible Mission (Europe, Brazil) (En) (Beta)||U.S. Gold|Epyx|Action|1
 Impossible Mission (Europe, Brazil) (En)||U.S. Gold|Epyx|Action|1
+In the Wake of Vampire|1992|Sega|SIMS Co., Ltd.|Action|
 Incredible Crash Dummies, The (Europe, Brazil) (En)||Flying Edge|Teeny Weeny Games|Action|2
 Incredible Hulk, The (Europe, Brazil) (En)||U.S. Gold|Probe Software|Platform|1
+Incredible Hulk|1994|U.S. Gold|Acclaim Studios London|Action|
 Indiana Jones and the Last Crusade (Europe, Brazil) (En)||U.S. Gold|Tiertex|Platform|1
 Indiana Jones and the Last Crusade (USA) (Proto)||U.S. Gold|Tiertex|Platform|1
+Indiana Jones and the Last Crusade: The Action Game|1989|U.S. Gold|Tiertex Design Studios|Adventure|
+Ivan 'Ironman' Stewart's Super Off Road|1989|Virgin Interactive|Leland Corporation|Racing|
 James 'Buster' Douglas Knockout Boxing (USA) (Sample)|1990|SEGA|Sims|Sports|2
 James 'Buster' Douglas Knockout Boxing (USA)|1990|SEGA|Sims|Sports|2
 James Bond 007 - The Duel (Brazil) (En)|1993|Domark|The Kremlin|Platform|1
 James Bond 007 - The Duel (Europe)||Domark|The Kremlin|Platform|1
 James Pond 2 - Codename RoboCod (Europe, Brazil) (En)||U.S. Gold|Millenium Interactive|Platform|1
+James Pond 2: Codename: RoboCod|1991||||
+James Pond 2: Robocod|1991|||Platform|
+James Pond 2|1991|||Platform|
 Jang Pung 3 (Korea) (Unl)|1994|Sieco|Open Corp.|Fighting|2
 Jang Pung II (Korea) (Unl)||Sieco|Open Corp.||
 Janggun-ui Adeul (Korea) (Unl)|1992|Daou Infosys|Daou Infosys|Action|
+Jewels|1990|Sega|Sega|Puzzle|
 Joe Montana Football (USA, Europe, Brazil) (En)||SEGA|SEGA|Sports|2
+Joe Montana Football|1991||||
 Jogos de Verao II (Brazil) (En)||SEGA|Probe Software|Sports|8
 Jungle Book, The (Europe, Brazil) (En)||Virgin Interactive Entertainment|Syrox Developments|Platform|1
 Jurassic Park (Europe, Brazil) (En)||SEGA|SEGA|Platform|1
+Jurassic Park|1993||||
 KLAX (Europe)||Tengen|Tengen|Strategy|1
 Kenseiden (Japan)|1988|SEGA|SEGA|Platform|1
 Kenseiden (USA, Europe, Brazil) (En)||SEGA|SEGA|Platform|1
+Kick Off|1989|||Sports|
 King & Balloon (Korea) (En) (Unl)||Namco|Namco|Shoot'em Up|
 King's Quest - Quest for the Crown (USA) (Beta)|1989|Parker Brothers|Sierra|Adventure|1
 King's Quest - Quest for the Crown (USA)|1989|Parker Brothers|Sierra|Adventure|1
+King's Quest I||IBM|Sierra Entertainment|Adventure|
+King's Quest||IBM|Sierra Entertainment|Adventure|
+Kiwi Kraze|1988|Taito|Taito|Platform|
+Klax|1989||||
 Knightmare II - The Maze of Galious (Korea) (Unl)|||Konami|Action|1
 Krusty's Fun House (Europe, Brazil) (En)||Flying Edge|The Black Team|Puzzle|1
+Krusty's Fun House|1992||||
 Kujaku Ou (Japan)|1988|SEGA|SEGA|Adventure|1
+Kujakuō|1988|Sega|Sega|Role-playing|
 Kung Fu Kid (Taiwan) (En) (Unl)||SEGA|SEGA|Action|2
 Kung Fu Kid (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|2
+Kung Fu Kid|1987||||
 Land of Illusion Starring Mickey Mouse (Europe, Brazil) (En)|1993|SEGA|SEGA|Platform|1
 Laser Ghost (Europe)||SEGA|SEGA|Action|1
+Laser Ghost|1990||||
+Lead Angle|1990|Sega|Seibu Kaihatsu|Shooter|
 Legend of Illusion Starring Mickey Mouse (Brazil) (En)||Tectoy|Aspect|Action|1
+Legend of Illusion Starring Mickey Mouse|1995||||
+Legend of Illusion|1995|Sega|Sega|Platform|
 Lemmings (Europe) (Beta)||SEGA|Probe Software|Strategy|1
 Lemmings (Europe, Brazil) (En)||SEGA|Probe Software|Strategy|1
 Lemmings 2 - The Tribes (Europe) (Proto) (1995-09-04)||Psygnosis|Digital Developments|Puzzle|1
+Lemmings|1991||||
 Line of Fire (Europe, Brazil) (En)||SEGA|Sanritsu Denki|Shoot'em Up|1
+Line of Fire|1991||||
+Linus Spacehead's Cosmic Crusade|1992|Camerica|Codemasters|Adventure|
 Lion King, The (Europe, Brazil) (En)||Virgin|Syrox Developments|Platform|1
 Lord of Sword (Japan)|1988|SEGA|SEGA|Action|1
 Lord of Sword (Taiwan) (Ja) (Unl)||SEGA|SEGA|Action|1
 Lord of the Sword (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|1
+Lord of the Sword|1988||||
 Loretta no Shouzou - Sherlock Holmes (Japan)|1987|SEGA|Saga|Adventure|1
+Lost Worlds|1988|Capcom|Capcom|Shooter|
 Lucky Dime Caper Starring Donald Duck, The (Europe, Brazil) (En) (Beta)||SEGA|SEGA|Platform|1
 Lucky Dime Caper Starring Donald Duck, The (Europe, Brazil) (En)|1991|SEGA|SEGA|Platform|1
+Lucky Dime Caper|1991|Sega|Sega|Platform|
+MKII|1993|Acclaim Entertainment|Midway Games|Fighting|
 Mahjong Sengoku Jidai (Japan) (Beta)|1987|SEGA|Sanritsu Denki|Board|1
 Mahjong Sengoku Jidai (Japan, Hong Kong) (Ja)|1987|SEGA|Sanritsu Denki|Board|1
+Majestic Twelve: The Space Invaders P|1990|Taito|Taito|Action|
 Makai Retsuden (Japan)|1987|SEGA|SEGA|Action|2
 Maou Golvellius (Japan) (Beta)|1988|SEGA|Compile|Adventure|1
 Maou Golvellius (Japan)|1988|SEGA|Compile|Adventure|1
 Marble Madness (Europe)||Virgin|Tengen|Action|1
 Marksman Shooting & Trap Shooting & Safari Hunt (Europe)||SEGA|SEGA|Lightgun Shooter|2
 Marksman Shooting & Trap Shooting (USA, Brazil) (En)||SEGA|SEGA|Compilation|2
+Marksman Shooting & Trap Shooting|1986||||
+Master System Sonic the Hedgehog 2|1992|Sega|Aspect|Platform|
+Master System Sonic the Hedgehog|1991|Sega|Ancient|Platform|
 Master of Darkness (Europe, Brazil) (En)|1992|SEGA|Sims|Platform|1
 Masters of Combat (Europe, Brazil) (En)||SEGA|Sims|Fighting|2
 Maze Hunter 3-D (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|1
@@ -332,10 +485,13 @@ Mercs (Europe, Brazil) (En)||SEGA|Tiertex|Shooter|1
 Michael Jackson's Moonwalker (USA, Europe, Brazil) (En) (Beta)||SEGA|ARC|Action|1
 Michael Jackson's Moonwalker (USA, Europe, Brazil) (En)||SEGA|ARC|Action|1
 Mickey's Ultimate Challenge (Brazil) (En)||Tectoy|Master Designer Software|Strategy|1
+Mickey's Ultimate Challenge|1994||||
 Micro Machines (Europe)||Codemasters|Codemasters|Racing|2
 Micro Xevious, The (Korea) (Unl)||Namco|Zemina|Action|1
+Mighty Cuphead Adventure||Studio MDHR|Studio MDHR||
 Miracle Warriors - Seal of The Dark Lord (USA, Europe, Brazil) (En) (Beta)||SEGA|Kogado|Role-playing (RPG)|1
 Miracle Warriors - Seal of The Dark Lord (USA, Europe, Brazil) (En)||SEGA|Kogado|Role-playing (RPG)|1
+Miracle Warriors: Seal of the Dark Lord|1987||||
 Missile Defense 3-D (USA, Europe, Brazil) (En) (Sample)|1987|SEGA|SEGA|Lightgun Shooter|1
 Missile Defense 3-D (USA, Europe, Brazil) (En)||SEGA|SEGA|Lightgun Shooter|1
 Monica no Castelo do Dragao (Brazil)|1991|Tec Toy|Westone|Action|1
@@ -344,40 +500,58 @@ Monopoly (USA) (Beta)||SEGA|Nexa|Board|10
 Monopoly (USA, Europe)|1988|SEGA|Nexa|Board|10
 Montezuma's Revenge - Featuring PANAMA JOE (USA) (Beta)|1989|Parker Brothers|Parker Brothers|Action|1
 Montezuma's Revenge - Featuring PANAMA JOE (USA)|1989|Parker Brothers|Parker Brothers|Action|1
+Montezuma's Revenge||Parker Brothers|||
 Mopiranger (Korea) (En) (Unl)||Konami|Konami|Action|1
 Mortal Kombat (Europe, Brazil) (En)||Arena Entertainment|Probe Software|Action|2
+Mortal Kombat 2|1993|Acclaim Entertainment|Midway Games|Fighting|
 Mortal Kombat 3 (Brazil) (En)||Tec Toy|Software Creations|Fighting|2
+Mortal Kombat 3|1995||||
 Mortal Kombat II (Europe, Brazil) (En)||Acclaim|Probe Software|Action|2
+Mortal Kombat II|1993||||
+Mortal Kombat|1992||||
 Ms. Pac-Man (Europe, Brazil) (En)||Tengen|Tengen|Action|2
 My Hero (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|2
+My Hero|1985||||
 NBA Jam (Europe) (Proto)|1994||Iguana Entertainment|Sports|2
+NES Star Wars|1991|||Platform|
+NES Terminator 2: Judgment Day|1992|Pack-In-Video|Software Creations||
 Nekkyuu Koushien (Japan)|1988|SEGA|SEGA|Sports|2
+Nekyuu Kousien|1988||||
 Nemesis (Korea) (Unl)|1987|Zemina|Konami|Shoot'em Up|
 Nemesis 2 (Korea) (En) (Unl)|1987|Zemina|Konami|Shoot'em Up|
 New Boggle Boggle 2 (Korea) (En) (Unl)|1989|Zemina|MBitM|Action|
+New Zealand Story|1988|Taito|Taito|Platform|
 NewZealand Story, The (Europe)||Tecmagik|Taito|Action|1
 Ninja (Japan)|1986|SEGA|SEGA|Shooter|2
 Ninja Gaiden (Europe, Brazil) (En) (Beta)||SEGA|Sims|Platform|1
 Ninja Gaiden (Europe, Brazil) (En)|1992|SEGA|Sims|Platform|1
+Ninja Princess|1985|Sega|Sega|Shooter|
 Ninja, The (USA, Europe, Brazil) (En)||SEGA|SEGA|Shooter|2
 Olympic Gold (Brazil) (En,Fr,De,Es,It,Nl,Pt,Sv)|1992|U.S. Gold|U.S. Gold|Sports|4
 Olympic Gold (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv)|1992|U.S. Gold|U.S. Gold|Sports|4
+Olympic Gold: Barcelona '92|1992|U.S. Gold|Tiertex Design Studios||
 Opa Opa (Japan)|1987|SEGA|SEGA|Action|2
 Operation Wolf (Europe, Brazil) (En)||SEGA|Taito|Action|1
+Operation Wolf|1987||||
 Ottifants, The (Europe, Brazil) (En,Fr,De,Es,It)||SEGA|Graftgold|Platform|1
+Out Run Europa|1991||||
+Out-Run 3-D|1988||||
 OutRun (World)|1987|SEGA|AM R&D Dept. #2|Racing|1
 OutRun 3-D (Europe, Brazil) (En) (Beta)||SEGA|SEGA|Racing|1
 OutRun 3-D (Europe, Brazil) (En)||SEGA|SEGA|Racing|1
 OutRun Europa (Europe, Brazil) (En)||U.S. Gold|Probe Software|Racing|1
 PGA Tour Golf (Europe)||Tengen|Polygames|Sports|4
+PGA Tour Golf|1990||||
 Pac-Mania (Europe)||Tecmagik|Tecmagik|Action|1
 Paper Boy (Taiwan) (En) (Unl)||U.S. Gold|Tiertex|Sports|1
 Paperboy (Europe)||U.S. Gold|Tiertex|Sports|1
 Paperboy (USA, Brazil) (En)|1990|U.S. Gold|Tiertex|Sports|1
 Parlour Games (USA, Europe)||SEGA|Compile|Sports|4
+Parlour Games|1990||||
 Pat Riley Basketball (USA) (Proto)||SEGA|SEGA|Sports|2
 Penguin Adventure (Korea) (En) (Unl)||Zemina|Konami|Action|1
 Penguin Land (USA, Europe)||SEGA|SEGA|Action|1
+Penguin Land|1987||||
 Phantasy Star (Brazil) (En)|1991|SEGA|SEGA|Action|1
 Phantasy Star (Japan) (Virtual Console)|1991|SEGA|SEGA|Action|1
 Phantasy Star (Japan)|1987|SEGA|SEGA|Action|1
@@ -386,13 +560,17 @@ Phantasy Star (USA, Europe) (Rev A)||SEGA|SEGA|Action|1
 Phantasy Star (USA, Europe)||SEGA|SEGA|Action|1
 Phantasy Star (World) (Ja) (Sega Ages)|1988|SEGA|SEGA|Action|1
 Phantasy Star (World) (Sega Ages)|1988|SEGA|SEGA|Action|1
+Pit Pot|1985||Sega|Puzzle|
 Pit-Fighter (Brazil) (En)|1990|Domark|The Kremlin|Fighting|2
 Pit-Fighter (Europe)||Domark|The Kremlin|Fighting|2
 Pooyan (Korea) (En) (Unl)||HiCom|Konami|Shooter|
 Populous (Europe, Brazil) (En)||Tecmagik|Bullfrog|Strategy|1
+Populous|1989||||
 Poseidon Wars 3-D (USA, Europe, Brazil) (En)||SEGA|SEGA|Simulation|1
+Poseidon Wars 3-D|1989||||
 Power Boggle Boggle (Korea) (En) (Unl)||YM Soft|Screen Software|Action|1
 Power Strike (USA, Europe, Brazil) (En)|1988|SEGA|SEGA|Action|1
+Power Strike 2|1993|Sega|Compile|Shooter|
 Power Strike II (Europe, Brazil) (En)|1993|SEGA|Compile|Shoot'em Up|1
 Ppang Gongjang (Korea) (En) (Unl)||Konami|Konami|Action|
 Predator 2 (Brazil) (En)|1992|Arena Entertainment|Teeny Weeny Games|Shooter|1
@@ -400,17 +578,22 @@ Predator 2 (Europe)||Arena Entertainment|Teeny Weeny Games|Shooter|1
 Prince of Persia (Europe, Brazil) (En)|1992|Domark|Domark|Action|1
 Prince of Persia (Taiwan) (En) (Unl)||Domark|Domark|Action|1
 Pro Wrestling (USA, Europe, Brazil) (En)||SEGA|SEGA|Sports|2
+Pro Wrestling|1986||||
 Pro Yakyuu, The - Pennant Race (Japan)|1987|SEGA|SEGA|Sports|
 Promocao Especial M. System III Compact (Brazil) (Sample)||SEGA|SEGA|Strategy|1
 Psychic World (Europe, Brazil) (En)||SEGA|SEGA|Action|1
+Psychic World|1988||||
 Psycho Fox (USA, Europe, Brazil) (En) (Beta)||SEGA|Tokai Engineering|Platform|1
 Psycho Fox (USA, Europe, Brazil) (En)|1989|SEGA|Tokai Engineering|Platform|1
 Putt & Putter (Europe, Brazil) (En) (Beta)||SEGA|Sims|Sports|2
 Putt & Putter (Europe, Brazil) (En)||SEGA|Sims|Sports|2
+Putt & Putter|1991||||
 Puzzle Game (Korea) (En) (Unl)|1990|Zemina|Taito|Puzzle|1
 Quartet (Taiwan) (En) (Unl)||SEGA|SEGA|Action|2
 Quartet (USA, Europe)||SEGA|SEGA|Action|2
+Quartet|1986||||
 Quest for the Shaven Yak Starring Ren Hoek & Stimpy (Brazil) (En)||Tectoy|Realtime Associates|Platform|1
+Quest for the Shaven Yak Starring Ren Hoëk and Stimpy|1994|Sega|Realtime Associates|Action|
 R-Type (Taiwan) (En) (Unl)||SEGA|Compile|Action|1
 R-Type (World) (Beta)||SEGA|Compile|Action|1
 R-Type (World)|1988|SEGA|Compile|Action|1
@@ -420,21 +603,34 @@ Rainbow Islands (Brazil) (En)|1993|SEGA|Taito|Action|1
 Rainbow Islands (Europe)||SEGA|Taito|Action|1
 Rambo - First Blood Part II (USA)||SEGA|SEGA|Shooter|2
 Rambo III (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|1
+Rambo III|1988||||
+Rambo: First Blood Part II|1986||||
+Rambo|1986||Sega|Shooter|
 Rampage (USA, Europe, Brazil) (En) (Beta)||SEGA|SEGA|Action|2
 Rampage (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|2
+Rampage|1986||||
 Rampart (Europe)||Tengen|Punk Development|Strategy|2
 Rastan (USA, Europe, Brazil) (En) (Beta)||Taito|Taito|Action|1
 Rastan (USA, Europe, Brazil) (En)|1989|Taito|Taito|Action|1
+Rastan Saga|1987|Taito|Taito|Platform|
 Reggie Jackson Baseball (USA)|1988|SEGA|SEGA|Sports|2
 Renegade (Europe, Brazil) (En)||SEGA|Natsume|Beat'em Up|2
 Rescue Mission (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|1
 Road Fighter (Korea) (En) (Unl)||Samsung|Konami|Racing|
 Road Rash (Europe, Brazil) (En)||U.S. Gold|Probe Software|Racing|2
 RoboCop 3 (Europe, Brazil) (En)||Flying Edge|Eden Entertainment Software|Platform|1
+RoboCop 3|1992||||
+RoboCop Versus The Terminator|1993||||
 RoboCop versus The Terminator (Europe, Brazil) (En)||Virgin|NMS Software|Platform|1
 Rocky (World)|1987|SEGA|SEGA|Sports|2
 Running Battle (Europe, Brazil) (En)||SEGA|Opera House|Beat'em Up|1
+Running Battle|1992||||
+Rygar|1987|Tecmo|Tecmo||
 SDI (Japan)||SEGA|SEGA|Action|1
+SDI - Strategic Defense Initiative|1987|Activision|Sega|Shooter|
+SDI: Now The Odds Are Even|1987|Activision|Sega|Shooter|
+SDI|1987||||
+SFII|1991|Data East|Capcom|Fighting|
 Sagaia (Europe, Brazil) (En)||Taito|Natsume|Shoot'em Up|1
 Sagak-ui Bimil (Korea) (En) (Unl)||Zemina|Konami|Shoot'em Up|2
 Samgukji 3 (Korea) (Unl)|1994|Panda Software|Open Corp.|Fighting|2
@@ -446,23 +642,42 @@ Schtroumpfs Autour du Monde, Les (Europe) (En,Fr,De,Es) (Beta) (1996-08-12)||Inf
 Schtroumpfs Autour du Monde, Les (Europe) (En,Fr,De,Es)||Infogrames|Virtual Studio|Platform|1
 Scramble Spirits (Europe, Brazil) (En)||SEGA|SEGA|Shoot'em Up|2
 Scramble Spirits (Taiwan) (En) (Unl)||SEGA|SEGA|Shoot'em Up|2
+Scramble Spirits|1988||||
 Secret Command (Europe)|1986|SEGA|SEGA|Shooter|2
+Secret Commando|1986||Sega|Shooter|
 Sega Chess (Europe, Brazil) (En)||SEGA|Probe Software|Board|2
+Sega Chess|1991||||
+Sega Game Gear Sonic the Hedgehog 2|1992|Sega|Aspect|Platform|
+Sega Game Gear Sonic the Hedgehog|1991|Sega|Ancient|Platform|
+Sega Master System Power Strike 2|1993|Sega|Compile|Shooter|
+Sega Master System Power Strike II|1993|Sega|Compile|Shooter|
+Sega Master System Sonic the Hedgehog 2|1992|Sega|Aspect|Platform|
+Sega Master System Sonic the Hedgehog|1991|Sega|Ancient|Platform|
+Sega Ninja|1985|Sega|Sega|Shooter|
 Sega World Tournament Golf (Europe, Brazil) (En)||SEGA|SEGA|Sports|4
+Sega World Tournament Golf|1993||||
+SegaScope 3-D Glasses|||Sega||
+SegaScope|||Sega||
 Seishun Scandal (Japan)|1986|SEGA|SEGA|Action|2
 Sensible Soccer (Europe)||Sony Imagesoft|Eurocom|Sports|2
 Shadow Dancer (Taiwan) (En) (Unl)||SEGA|SEGA|Action|1
 Shadow Dancer - The Secret of Shinobi (Europe, Brazil) (En)||SEGA|SEGA|Action|1
+Shadow Dancer|1989||||
 Shadow of the Beast (Europe, Brazil) (En)||Tecmagik|Tecmagik|Action|1
 Shadow of the Beast (Taiwan) (En) (Unl)||Tecmagik|Tecmagik|Action|1
 Shanghai (USA, Europe) (Beta)||SEGA|SEGA|Board|2
 Shanghai (USA, Europe)||SEGA|SEGA|Board|2
+Shanghai|1986||||
 Shangwei Mingling (Taiwan) (En) (Unl)||SEGA|SEGA|Shooter|2
+Shapes and Columns|1990|Sega|Sega|Puzzle|
 Shinobi (Japan, Brazil) (Ja)|1988|SEGA|SEGA|Action|1
 Shinobi (USA, Europe, Brazil) (En) (Rev 1)|1988|SEGA|SEGA|Action|1
+Shinobi Part 2|1990||Sega|Action|
+Shootagem|2023||||
 Shooting Gallery (USA, Europe, Brazil) (En)||SEGA|SEGA|Lightgun Shooter|1
 Simpsons, The - Bart vs. The Space Mutants (Europe, Brazil) (En)||Flying Edge|Arc Developments|Platform|1
 Simpsons, The - Bart vs. The World (Europe, Brazil) (En)||Flying Edge|Arc Developments|Platform|1
+Simpsons: Bart vs. the World|1991|Acclaim Entertainment|Imagineering|Action|
 Sitio do Picapau Amarelo (Brazil)|1997|Tec Toy|Tec Toy|Action|2
 Sky Fighter (Korea) (En) (Unl)|1990|Clover Soft|Clover Soft|Shoot'em Up|
 Sky Jaguar (Korea) (Clover) (Unl)|1984|Clover|Konami|Shoot'em Up|
@@ -471,9 +686,15 @@ Slap Shoot (USA) (Beta)||SEGA|Sims|Sports|2
 Slap Shot (Europe) (Sample)||SEGA|Sims|Sports|2
 Slap Shot (Europe)||SEGA|Sims|Sports|2
 Slap Shot (USA, Europe, Brazil) (En)|1990|SEGA|Sims|Sports|2
+Smash TV|1990|WMS Industries|WMS Industries|Action|
 Smurfs, The (Europe, Brazil) (En,Fr,De,Es)||Infogrames|Bit Managers|Platform|1
+Snail Maze|1986|Sega|Sega|Action|
+SoR 2|1992|Sega|Sega|Beat'em up|
 Solomon no Kagi - Oujo Rihita no Namida (Japan) (Beta)|1988|Salio|Salio|Strategy|1
 Solomon no Kagi - Oujo Rihita no Namida (Japan)|1988|Salio|Salio|Strategy|1
+Solomon's Key|1986|Tecmo|Tecmo|Puzzle|
+Sonic & Tails|1993|Sega|Aspect|Platform|
+Sonic 8-bit|1991|Sega|Ancient|Platform|
 Sonic Blast (Brazil) (En)|1997|Tectoy|Aspect|Action|1
 Sonic Chaos (Europe, Brazil) (En) (Beta) (1993-06-30)||SEGA|Aspect|Platform|1
 Sonic Chaos (Europe, Brazil) (En) (Beta) (1993-07-13)||SEGA|Aspect|Platform|1
@@ -482,36 +703,62 @@ Sonic Spinball (Europe, Brazil) (En)||SEGA|SEGA|Pinball|1
 Sonic The Hedgehog (USA, Europe, Brazil) (En)|1991|SEGA|Ancient|Action|1
 Sonic The Hedgehog 2 (Europe, Brazil) (En) (Rev 1)|1992|SEGA|Aspect|Action|1
 Sonic The Hedgehog 2 (Europe, Brazil) (En)||SEGA|Aspect|Action|1
+Sonic franchise||Sega|||
+Sonic series||Sega|||
+Sonic the Hedgehog 2 8-bit|1992|Sega|Aspect|Platform|
+Sonic the Hedgehog 8-bit|1991|Sega|Ancient|Platform|
+Sonic the Hedgehog Chaos|1993|Sega|Aspect|Platform|
+Sonic the Hedgehog Spinball|1993|Sega|Sonic Team|Action|
+Sonic the Hedgehog for Sega Game Gear|1991|Sega|Ancient|Platform|
+Sonic the Hedgehog for Sega Master System|1991|Sega|Ancient|Platform|
+Sonic the Hedgehog for the Sega Game Gear|1991|Sega|Ancient|Platform|
+Sonic the Hedgehog for the Sega Master System|1991|Sega|Ancient|Platform|
+Sonic the Hedgehog series||Sega|||
 Sonic's Edusoft (Unknown) (Proto)||U.S. Gold|Tiertex|Educational|2
+Sonic||Sega|||
 Space Gun (Europe)||Taito|Cream|Action|1
+Space Gun|1990||||
 Space Harrier (Europe)||SEGA|SEGA|Shooter|1
 Space Harrier (Japan, USA) (En)||SEGA|SEGA|Shooter|1
 Space Harrier 3-D (USA, Europe, Brazil) (En)||SEGA|SEGA|Shooter|1
 Space Harrier 3D (Japan)|1988|SEGA|SEGA|Shooter|1
+Space Harrier|1986||||
 Special Criminal Investigation (Europe) (Beta)||Taito|Taito|Racing|1
 Special Criminal Investigation (Europe)||Taito|Taito|Racing|1
 Speedball (Europe) (Rev 1)||Virgin|The Bitmap Brothers|Sports|2
 Speedball (Europe)||Virgin|The Bitmap Brothers|Sports|2
 Speedball 2 (Europe)||Virgin Games|The Bitmap Brothers|Sports|2
+Speedball 2: Brutal Deluxe|1990|Image Works|The Bitmap Brothers|Sports|
 SpellCaster (USA, Europe, Brazil) (En)||SEGA|SEGA|Adventure|1
+SpellCaster|1988||||
 Spider-Man (USA, Europe, Brazil) (En)||SEGA|Technopop|Action|1
 Spider-Man - Return of the Sinister Six (Europe, Brazil) (En)||Flying Edge|B.I.T.S.|Action|1
+Spider-Man vs. The Kingpin|1990|Sega|Technopop|Adventure|
+Spider-Man: Return of the Sinister Six|1992||||
 Sports Pad Football (USA)||SEGA|SEGA|Sports|2
 Sports Pad Soccer (Japan)|1987|SEGA|SEGA|Sports|2
 Spy vs Spy (Japan)|1985|SEGA|SEGA|Strategy|2
 Spy vs Spy (Taiwan) (Unl)||SEGA|SEGA|Strategy|2
 Spy vs Spy (USA, Europe, Brazil) (En)||SEGA|SEGA|Strategy|2
 Star Wars (Europe, Brazil) (En)|1993|U.S. Gold|Tiertex|Platform|1
+Street Fighter 2|1991|Data East|Capcom|Fighting|
 Street Fighter II' (Brazil) (En)|1997|Tectoy|Tec Toy|Fighting|2
+Street Fighter II: The World Warrior|1991|Data East|Capcom|Fighting|
+Street Fighter|1987|Capcom|Capcom|Fighting|
 Street Master (Korea) (Unl)|1992|Zemina|Zemina|Fighting|2
 Streets of Rage (Europe, Brazil) (En)|1993|SEGA|Ancient|Beat'em Up|1
+Streets of Rage 2|1992|Sega|Sega|Beat'em up|
 Streets of Rage II (Europe, Brazil) (En)||SEGA|Japan System House|Action|1
 Strider (USA, Europe, Brazil) (En) (Demo)||SEGA|Tiertex|Action|1
 Strider (USA, Europe, Brazil) (En)||SEGA|Tiertex|Action|1
 Strider II (Europe, Brazil) (En)||U.S. Gold|Tiertex|Platform|1
+Strider II|1990||||
 Strider, The (Taiwan) (En) (Unl)||SEGA|Tiertex|Action|1
+Strike series|||Electronic Arts|Shooter|
+Strike|||Electronic Arts|Shooter|
 Submarine Attack (Europe, Brazil) (En)||SEGA|SEGA|Action|1
 Submarine Attack (Taiwan) (En) (Unl)||SEGA|SEGA|Action|1
+Submarine Attack|1990||||
 Suho Jeonsa (Korea) (Unl)|1994|Open Corp|||
 Sukeban Deka II - Shoujo Tekkamen Densetsu (Japan)|1987|SEGA|SEGA|Action|1
 Summer Games (Europe, Brazil) (En) (Beta 1)||SEGA|ZAP|Sports|4
@@ -520,6 +767,7 @@ Summer Games (Europe, Brazil) (En)||SEGA|ZAP|Sports|4
 Super Arkanoid (Korea) (Unl)|1990|SEGA|SEGA|Puzzle|1
 Super Basketball (USA) (Demo)||SEGA|SEGA|Sports|
 Super Bioman I (Korea) (Unl)||HiCom|Hello Soft||
+Super Bobble Bobble|1986|Taito|Taito|Platform|
 Super Boy 4 (Korea) (Unl)|1992|Zemina|Zemina|Action|
 Super Boy I (Korea) (En) (Unl)||Zemina|Zemina||
 Super Boy II (Korea) (En) (Unl)|1989|Zemina|Zemina|Action|
@@ -527,6 +775,9 @@ Super Boy III (Korea) (En) (Unl)|1991|Zemina|Zemina|Action|
 Super Bubble Bobble (Korea) (En) (Unl)||Zemina|Zemina|Action|2
 Super Futebol II (Brazil)||SEGA|SEGA|Sports|2
 Super Golf (Europe) (Beta)||SEGA|Sanritsu|Sports|4
+Super James Pond 2|1991|||Platform|
+Super James Pond II|1991|||Platform|
+Super James Pond|1991|||Platform|
 Super Kick Off (Europe, Brazil) (En,Fr,De,Es,It,Nl,Pt,Sv)||U.S. Gold|Tiertex|Sports|2
 Super Monaco GP (Europe, Brazil) (En) (Beta)||SEGA|SEGA|Racing|2
 Super Monaco GP (Europe, Brazil) (En)||SEGA|SEGA|Racing|2
@@ -536,17 +787,22 @@ Super Off Road (Europe) (Beta)|1992|Virgin|Graftgold|Racing|2
 Super Off Road (Europe)||Virgin|Graftgold|Racing|2
 Super Racing (Japan)||SEGA|SEGA|Racing|1
 Super Smash T.V. (Europe)||Flying Edge|Probe Software|Shoot'em Up|2
+Super Space Harrier|1986|Sega|Sega AM2|Shooter|
+Super Space Invaders '91|1990|Taito|Taito|Action|
 Super Space Invaders (Europe)||Domark|The Kremlin|Shooter|2
 Super Tennis (USA, Europe)||SEGA|SEGA|Sports|2
+Super Tennis|1985||||
 Super Tetris (Korea) (Unl)||||Puzzle|1
 Super Wonder Boy - Monster World (Japan)|1988|SEGA|Shimada Kikaku|Adventure|1
 Superman - The Man of Steel (Europe, Brazil) (En)||Virgin|Graftgold|Platform|1
 T2 - The Arcade Game (Europe)|1993|Arena Entertainment|Probe Software|Lightgun Shooter|1
+T2: Terminator 2: Judgment Day|1992|Pack-In-Video|Software Creations||
 Taito Chase H.Q. (Europe) (Beta)|1990|Taito|Taito|Racing|1
 Taito Chase H.Q. (Europe)||Taito|Taito|Racing|1
 Taz in Escape from Mars (Brazil) (En)|1996|Tec Toy|Tectoy|Action|1
 Taz-Mania (Europe, Brazil) (En) (Beta)||SEGA|SEGA|Action|1
 Taz-Mania (Europe, Brazil) (En)||SEGA|SEGA|Action|1
+Taz-Mania|1992||||
 Tecmo World Cup '92 (Europe) (Beta)||SEGA|Sims|Sports|2
 Tecmo World Cup '93 (Europe)|1993|SEGA|Sims|Sports|2
 Teddy Boy (USA, Europe, Brazil) (En)||SEGA|SEGA|Platform|2
@@ -555,52 +811,99 @@ Teddy Boy Blues (Japan)|1985|SEGA|SEGA|Platform|2
 Tennis Ace (Europe, Brazil) (En)||SEGA|Sims|Sports|2
 Tensai Bakabon (Japan)|1988|SEGA|SEGA|Action|1
 Terminator 2 - Judgment Day (Europe)||Flying Edge|Arc Developments|Platform|1
+Terminator 2: Judgment Day|1991||||
+Terminator 2: The Arcade Game|1991|Acclaim Entertainment|Midway Games|Shooter|
+Terminator 2|1992|Pack-In-Video|Software Creations||
 Terminator, The (Brazil) (En)|1992|Virgin|Probe Software|Platform|1
 Terminator, The (Europe)||Virgin|Probe Software|Platform|1
+The Addams Family 16-bit version|1992|Ocean Software|Ocean Software|Platform|
+The Addams Family 8-bit console version|1992|Ocean Software|Ocean Software||
+The Addams Family|1992||Ocean Software||
+The Amazing Spider-Man vs. The Kingpin|1990|Sega|Technopop|Adventure|
+The Cyber Shinobi|1990||||
+The Dynastic Hero|1991|Sega|Westone Bit Entertainment|Adventure|
+The Excellent Dizzy Collection|1993||||
+The Fantastic Adventures of Dizzy|1991|Codemasters|Oliver Twins|Adventure|
+The Flash|1993||||
+The Flintstones|1988||||
+The Incredible Crash Dummies|1993||||
+The Incredible Hulk|1994||||
+The Jungle Book|1993||||
+The Lemmings|1991|SCE Studio Liverpool|Rockstar North|Puzzle|1
+The NewZealand Story|1988||||
+The Ottifants|1993||||
+The Simpsons: Bart vs. the World|1991||||
+The Smurfs 2|1994|Infogrames|Infogrames|Action|
+The Smurfs Travel the World|1994|Infogrames|Infogrames|Action|
+The Smurfs|1994||||
+The Tides of Time|1994|Sega|Novotrade|Action|
 Three Dragon Story, The (Korea) (Unl)|1989|Zemina|Zemina|Action|1
 Thunder Blade (Japan)|1988|SEGA|SEGA|Shoot'em Up|1
 Thunder Blade (Taiwan) (En) (Unl)||SEGA|SEGA|Shoot'em Up|1
 Thunder Blade (USA, Europe, Brazil) (En) (Beta)||SEGA|SEGA|Shoot'em Up|1
 Thunder Blade (USA, Europe, Brazil) (En)||SEGA|SEGA|Shoot'em Up|1
+Tides of Time|1994|Sega|Novotrade|Action|
 Time Soldiers (USA, Europe, Brazil) (En)||SEGA|ADK|Action|2
+Time Soldiers|1987||||
 Tom & Jerry (Europe, Brazil) (En) (Beta)||SEGA|Sims|Platform|1
+Tom & Jerry: The Movie|1992|Sega|Sega|Platform|
 Tom and Jerry - The Movie (Europe, Brazil) (En)||SEGA|Sims|Platform|1
 Toto World 3 (Korea) (Unl)|1995|Daou Infosys|Open Corp.|Platform|1
 TransBot (USA, Europe, Brazil) (En) (Beta)||SEGA|SEGA|Action|2
 TransBot (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|2
+Transbot|1985||||
 Trivial Pursuit - Genus Edition (Europe) (En,Fr,De,Es)||Domark|Teque|Strategy|4
 Ttoriui Moheom (Korea) (En) (Unl)|1986|SEGA|SEGA|Action|2
 Turma da Monica em O Resgate (Brazil)|1993|Tec Toy|SEGA|Role-playing (RPG)|1
 Ultima IV - Quest of the Avatar (Europe, Brazil) (En) (Beta)||SEGA|SEGA|Role-playing (RPG)|1
 Ultima IV - Quest of the Avatar (Europe, Brazil) (En)||SEGA|SEGA|Role-playing (RPG)|1
+Ultima IV: Quest of the Avatar|1985||||
+Ultima IV|1985|Pony Canyon|Origin Systems|Role-playing|
 Ultimate Soccer (Europe, Brazil) (En,Fr,De,Es,It)||SEGA|Rage Software|Sports|2
+Ultimate Soccer|1993||||
+Ultima||Origin Systems|Origin Systems|Role-playing|
 Vampire (Europe) (Beta)||SEGA|Sims|Platform|1
+Vampire Master of Darkness|1992|Sega|SIMS Co., Ltd.|Action|
+Vexed|2023|||Puzzle|
 Vigilante (USA, Europe, Brazil) (En)||SEGA|SEGA|Action|1
 Virtua Fighter Animation (Brazil) (En)||Tec Toy|Aspect|Fighting|2
+Virtua Fighter Animation|1996||||
+WWF WrestleMania: Steel Cage Challenge|1992||||
 WWF Wrestlemania - Steel Cage Challenge (Europe, Brazil) (En)||Flying Edge|Teeny Weeny Games|Sports|2
 Walter Payton Football (USA)|1990|SEGA|SEGA|Sports|2
 Wanted (USA, Europe, Brazil) (En)||SEGA|Sanritsu Denki|Action|1
+Wanted|1989||||
+Warrior Quest|1988|Sega|Sega|Role-playing|
 Where in the World is Carmen Sandiego (Brazil) (En)||Parker Brothers|Venture Technologies|Adventure|1
 Where in the World is Carmen Sandiego (USA)|1989|Parker Brothers|Venture Technologies|Adventure|1
 Wimbledon (Brazil) (En)||SEGA|Sims|Sports|2
 Wimbledon (Europe)||SEGA|Sims|Sports|2
+Wimbledon Championship Tennis|1992|||Sports|
 Wimbledon II (Europe, Brazil) (En)||SEGA|Sims|Sports|2
 Winter Olympics (Brazil) (En,Fr,De,Es,It,Pt,Sv,No)|1993|U.S. Gold|Tiertex|Sports|4
 Winter Olympics (Europe) (En,Fr,De,Es,It,Pt,Sv,No)||U.S. Gold|Tiertex|Sports|4
 Wolfchild (Europe, Brazil) (En)||Virgin|Core Design|Action|1
+Wolfchild|1992||||
 Wonder Boy (Japan, Europe) (En)||SEGA|SEGA|Platform|2
 Wonder Boy (USA, Europe, Brazil) (En) (Rev 1)||SEGA|SEGA|Platform|2
+Wonder Boy 3: The Dragon's Trap|1990|Sega|Westone Bit Entertainment|Platform|
 Wonder Boy III - The Dragon's Trap (USA, Europe) (Aftermarket) (Unl)||SEGA|Westone|Platform|1
 Wonder Boy III - The Dragon's Trap (USA, Europe)|1989|SEGA|Westone|Platform|1
+Wonder Boy Monster Land|1987|Activision|Sega|Platform|
+Wonder Boy V: Monster World III|1991|Sega|Westone Bit Entertainment|Adventure|
 Wonder Boy in Monster Land (USA, Europe) (Beta)||SEGA|SEGA|Platform|1
 Wonder Boy in Monster Land (USA, Europe)|1988|SEGA|SEGA|Platform|1
 Wonder Boy in Monster World (Europe) (Beta)||SEGA|Shimada Kikaku|Adventure|1
 Wonder Boy in Monster World (Europe)||SEGA|Shimada Kikaku|Adventure|1
+Wonder Boy in Monster World|1991||||
 Wonsiin (Korea) (Unl)|1991|Zemina|Zemina||
 Woody Pop - Shinjinrui no Block Kuzushi (Japan)|1987|SEGA|SEGA|Puzzle|1
+Woody Pop|1987|Sega|Sega||
+World Class Leader Board|1987||||
 World Class Leaderboard (Europe, Brazil) (En)||U.S. Gold|Tiertex|Sports|4
 World Cup Italia '90 (Europe, Brazil) (En)||SEGA|SEGA|Sports|2
 World Cup Italia '90 (USA) (Demo)|1990|SEGA|SEGA|Sports|2
+World Cup USA '94|1994||||
 World Cup USA 94 (Europe, Brazil) (En,Fr,De,Es,It,Nl,Pt,Sv)||U.S. Gold|Tiertex|Sports|2
 World Games (Europe, Brazil) (En) (Beta)||SEGA|SEGA|Sports|4
 World Games (Europe, Brazil) (En)||SEGA|SEGA|Sports|4
@@ -609,18 +912,34 @@ World Grand Prix (USA, Brazil) (En) (Beta)||SEGA|SEGA|Simulation|1
 World Grand Prix (USA, Brazil) (En)|1986|SEGA|SEGA|Simulation|1
 World Soccer (World)||SEGA|SEGA|Sports|2
 X-Men - Mojo World (Brazil) (En)||Tec Toy|SEGA|Platform|1
+X-Men: Mojo World|1996||||
 Xenon 2 - Megablast (Europe) (Rev 1)||Image Works|Data Design|Shoot'em Up|1
 Xenon 2 - Megablast (Europe)||Image Works|Data Design|Shoot'em Up|1
+Xenon 2: Megablast|1989||||
 Xyzolog (Korea) (En) (Unl)|||Compile||
 Ys (Japan)|1988|SEGA|SEGA|Role-playing (RPG)|1
 Ys - The Vanished Omens (USA, Europe) (Ja) (Demo)||SEGA|SEGA|Role-playing (RPG)|1
 Ys - The Vanished Omens (USA, Europe, Brazil) (En)||SEGA|SEGA|Role-playing (RPG)|1
+Ys I: Ancient Ys Vanished - Omen|1987|Nihon Falcom|Nihon Falcom|Role-playing|
+Ys I: Ancient Ys Vanished – Omen|1987|Nihon Falcom|Nihon Falcom|Role-playing|
+Ys I: Ancient Ys Vanished|1987|Nihon Falcom|Nihon Falcom|Role-playing|
+Ys I|1987|Nihon Falcom|Nihon Falcom|Role-playing|
+Ys: Ancient Ys Vanished – Omen|1987|Nihon Falcom|Nihon Falcom|Role-playing|
+Ys: Ancient Ys Vanished|1987|Nihon Falcom|Nihon Falcom|Role-playing|
 Yuyryeong-ui Jip (Korea) (Unl)||SEGA|SEGA|Action|2
+Y’s Book I|1987|Nihon Falcom|Nihon Falcom|Role-playing|
 Zaxxon 3-D (World) (Beta)|1987|SEGA|SEGA|Shoot'em Up|1
 Zaxxon 3-D (World)||SEGA|SEGA|Shoot'em Up|1
+Zaxxon||Sega|Sega|Action|
 Zillion (Europe, Brazil) (En) (Rev 2)||SEGA|SEGA|Action|1
 Zillion (Japan, Europe) (En,Ja)||SEGA|SEGA|Action|1
 Zillion (USA, Europe) (Rev 1)||SEGA|SEGA|Action|1
 Zillion II - The Tri Formation (World) (Beta)|1987|SEGA|SEGA|Platform|1
 Zillion II - The Tri Formation (World)||SEGA|SEGA|Platform|1
+Zillion II|1987|Sega|Tatsunoko Production|Platform|
+Zillion|2010||||
 Zool - Ninja of the 'Nth' Dimension (Europe)||Gremlin Interactive|Gremlin Interactive|Platform|1
+Zool|1993|Gremlin Interactive|Gremlin Interactive|Action|
+アースワームジム|1994|Sega|Shiny Entertainment|Platform|
+オパオパ|1987||Sega||
+バトルトード|1991|Electronic Arts|Rare Ltd.|Beat'em up|

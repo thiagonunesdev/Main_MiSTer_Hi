@@ -32,3 +32,4 @@ Spitfire (USA)|1977|Fairlight|Fairlight|Shooter|2
 Tic-Tac-Toe, Shooting Gallery, Doodle, Quadra-Doodle (USA)|1976|Fairlight|Fairlight|Casual Game|2
 Video Blackjack (USA)|1976|Fairlight|Fairlight|Gambling|2
 Video Whizball (USA)|1978|Fairlight|Fairlight|Shoot'em Up|2
+Videocart-8: Mind Reader, Nim|1977|Fairchild Semiconductor|||

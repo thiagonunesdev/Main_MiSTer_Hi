@@ -1,4 +1,5 @@
 007 - The World Is Not Enough (USA, Europe)||Electronic Arts|2n Productions|Shooter|2
+007: The World is Not Enough|2001||||
 10-Pin Bowling (Europe)|1999|Majesco|Morning Star Multimedia|Sports|1
 10-Pin Bowling (USA) (Rumble Version)|1999|Majesco|Morning Star Multimedia|Sports|1
 102 Dalmatas - Cachorros Al Rescate (Spain)||Activision|Crystal Dynamics|Platform|1
@@ -6,6 +7,11 @@
 102 Dalmatiens a la Rescousse, Les (France)|2001|Activision|Crystal Dynamics|Platform|1
 102 Dalmatiner (Germany)||Activision|Crystal Dynamics|Platform|1
 1942 (USA, Europe)||Capcom|Capcom|Action|2
+1981 Frogger||Konami|Konami|Action|
+1993 Link's Awakening|1998|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
+1993 The Legend of Zelda: Link's Awakening|1998|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
+1998 Link's Awakening DX|1998|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
+1999 Grand Theft Auto|1999|Take-Two Interactive|Rockstar Lincoln|Adventure|1
 3-D Ultra Pinball - Thrillride (USA) (Rumble Version)|2001|Sierra|Left Field Productions|Pinball|4
 31 in 1 (Taiwan) (31B-001, Sachen) (Unl)|||Sachen|Compilation|
 31-in-1 Mighty Mix (Australia) (31B-001, Sachen) (Unl)|||Sachen|Compilation|
@@ -16,10 +22,17 @@
 4 in 1 + 8 in 1 (World) (4B-007, 4B-008, 8B-004, Sachen) (Unl)|||Sachen|Compilation|
 4x4 World Trophy (Europe) (En,Fr,De,Es,It) (GB Compatible)||Infogrames|Infogrames|Racing|2
 720 Degrees (USA, Europe) (GB Compatible)||Midway|Atari|Sports|1
+720°||Atari Games|Atari Games|Action|
+A Bug's Life|1998|Disney Interactive Studios|Traveller's Tales|Platform|
+ACA NEOGEO Magical Drop III|||Data East|Puzzle|
 ATV Racing & Karate Joe (Europe) (Unl) (Alt)|2001|Rocket Games|Rocket Games|Compilation|
 ATV Racing & Karate Joe (Europe) (Unl)|2001|Rocket Games|Rocket Games|Compilation|
 ATV Racing (Europe) (Unl)|2001|Datel||Racing|
+Abe's Exoddus|1998|Atari, Inc.|Oddworld Inhabitants||
+Abe's Oddysee||Atari, Inc.|Oddworld Inhabitants|Platform|
 Action Man - Search for Base X (USA, Europe)||THQ|Natsume|Platform|1
+Action Man: Search for Base X|2001||||
+Advance Wars||Nintendo||Strategy|
 Adventures of the Smurfs, The (Europe) (En,Fr,De,Es,It,Nl)|2000|Infogrames|Infogrames|Adventure|1
 AirForce Delta (Japan)|2000|Konami|Climax Studios|Simulation|2
 AirForce Delta (USA)|2000|Konami|Climax Studios|Simulation|2
@@ -29,14 +42,20 @@ Alfred's Adventure (Europe) (En,Fr,De,Es,It)|2000|Mobius Entertainment|Mobius En
 Alice in Wonderland (Europe) (En,Fr,De,Es)||Nintendo|Digital Eclipse|Platform|2
 Alice in Wonderland (USA, Australia)|2000|Nintendo|Digital Eclipse|Platform|2
 Aliens - Thanatos Encounter (USA, Europe)||THQ|Crawfish Interactive|Shooter|1
+Aliens: Thanatos Encounter|2001||||
 All Star Tennis 2000 (Europe) (AZTP) (GB Compatible)|1999|Ubisoft|Smart Dog|Sports|2
 All Star Tennis 2000 (Europe) (AZTX) (Proto) (GB Compatible)||Ubisoft|Smart Dog|Sports|2
 All Star Tennis 2000 (USA) (Proto) (GB Compatible)||Ubisoft|Smart Dog|Sports|2
 All-Star Baseball 2000 (USA, Europe)||Acclaim|Realtime Associates|Sports|1
 All-Star Baseball 2001 (USA)|2000|Acclaim|Griptonite Games|Sports|1
+All-Star Baseball||||Sports|
 Alone in the Dark - The New Nightmare (Europe) (En,Fr,De,Es,It,Nl) (Beta)||Infogrames|Pocket Studios|Action|1
 Alone in the Dark - The New Nightmare (Europe) (En,Fr,De,Es,It,Nl)||Infogrames|Pocket Studios|Action|1
 Alone in the Dark - The New Nightmare (USA) (En,Fr,Es)|2001|Infogrames|Pocket Studios|Action|1
+Alone in the Dark 4: The New Nightmare|2001|Infogrames|Darkworks|Adventure|
+Alone in the Dark 4|2001|Infogrames|Darkworks|Adventure|
+Alone in the Dark IV|2001|Infogrames|Darkworks|Adventure|
+Alone in the Dark||Atari SA|Infogrames|Adventure|
 Animal Breeder 3 (Japan) (SGB Enhanced) (GB Compatible)|1999|J-Wing|J-Wing|Role-playing (RPG)|1
 Animal Breeder 4 (Japan)|2001|J-Wing|J-Wing|Role-playing (RPG)|1
 Animastar GB (Japan)||Media Factory|AKI Corporation|Role-playing (RPG)|2
@@ -50,18 +69,24 @@ Antz Racing (Europe) (En,Fr,De,Es,It,Nl)|2001|Acclaim|RFX Interactive|Racing|1
 Antz Racing (USA) (En,Fr,De,Es,It,Nl)|2001|Acclaim|RFX Interactive|Racing|1
 Antz World Sportz (Europe) (En,Fr,De,Es,It,Nl)|2001|Light & Shadow Productions (LSP)|M4 Ltd.|Sports|1
 Aqualife (Japan) (SGB Enhanced) (GB Compatible)|1999|Tamsoft|Tamsoft|Strategy|1
+Arcade Classic||Nintendo|WMS Industries|Action|
 Arle no Bouken - Mahou no Jewel (Japan) (SGB Enhanced) (GB Compatible)|2000|Compile|Compile|Role-playing (RPG)|2
 Armada - FX Racers (USA)|2000|Metro3D|Metro3D|Racing|1
 Armorines - Project S.W.A.R.M. (USA, Europe) (En,De)||Acclaim|NEON Software|Action|1
+Armorines: Project S.W.A.R.M.|1999||||
 Army Men (USA, Europe) (En,Fr,De)||The 3DO Company|Digital Eclipse|Strategy|1
 Army Men - Air Combat (USA, Europe) (En,Fr,De)||The 3DO Company|Fluid Studios|Shooter|1
 Army Men - Sarge's Heroes 2 (USA, Europe) (En,Fr,De)||The 3DO Company|3d6 Games|Action|1
 Army Men 2 (USA, Europe) (En,Fr,De)||The 3DO Company|Digital Eclipse|Strategy|2
+Army Men: Air Attack|1999|The 3DO Company|The 3DO Company|Shooter|
+Army Men: Sarge's Heroes 2|2000||||
 Arthur's Absolutely Fun Day! (USA)|2000|The Learning Company|Ed Magnin and Associates|Casual Game|1
 Asterix & Obelix (Europe) (En,Fr,De,Es)|1999|Infogrames|Bit Managers|Platform|1
 Asterix & Obelix Contre Cesar (Europe) (En,Fr,De,Es,Nl) (GB Compatible)|2000|Cryo Interactive|Tek 5|Adventure|1
 Asterix - Sur la Trace D'Idefix (Europe) (En,Fr,De,Es,It,Nl)|2000|Infogrames|Rebellion|Platform|1
+Asterix: Search for Dogmatix|2000||Rebellion Developments|Action|
 Asteroids (USA, Europe) (GB Compatible)||Activision|Syrox Developments, Ltd.|Action|2
+Asteroids|1998||||
 Atlantis - The Lost Empire (Europe) (En,Es,It)|2001|THQ|Eurocom|Platform|1
 Atlantis - The Lost Empire (Europe) (Fr,De,Nl)|2001|THQ|Eurocom|Platform|1
 Atlantis - The Lost Empire (USA, Europe)||THQ|Eurocom|Platform|1
@@ -70,14 +95,21 @@ Austin Powers - Oh, Behave! (Europe) (En,Fr,De,Es,It)|2000|Take 2 Interactive|Ta
 Austin Powers - Oh, Behave! (USA)|2000|Take 2 Interactive|Tarantula Studios|Platform|2
 Austin Powers - Welcome to My Underground Lair! (Europe) (En,Fr,De,Es,It)||Take 2 Interactive|Tarantula Studios|Platform|2
 Austin Powers - Welcome to My Underground Lair! (USA)|2000|Take 2 Interactive|Tarantula Studios|Platform|2
+Auto Zone||Players Software||Action|
 Aventures de Buzz l'Eclair, Les (France)||Activision|Travellers Tales|Platform|1
 Azarashi Sentai Inazuma - Dokidoki Daisakusen! (Japan)|2002|Omega Micott Inc.|Omega Micott Inc.|Action|1
 Azure Dreams (Europe) (En,Fr,De) (SGB Enhanced) (GB Compatible)||Konami|Konami|Role-playing (RPG)|1
 Azure Dreams (USA) (SGB Enhanced) (GB Compatible)||Konami|Konami|Role-playing (RPG)|1
+Azure Dreams|2000||||
 B-Daman Bakugaiden - Victory e no Michi (Japan) (SGB Enhanced) (GB Compatible)|1999|Media Factory|C.P. Brain|Role-playing (RPG)|2
 B-Daman Bakugaiden V - Final Mega Tune (Japan)|2000|Media Factory|Mirai-Keikaku|Strategy|2
+B.B-Daman Bakugaiden: Victory e no Michi|1999|||Role-playing|
+BM: EB|2000|Sunsoft|Sunsoft|Shooter|
+BULB!|2021||||
+Babe & Friends|1999||Aqua Pacific||
 Babe and Friends (Europe) (En,Fr,De,Es,It) (GB Compatible)||Crave Entertainment|Aqua Pacific|Strategy|1
 Babe and Friends (USA) (GB Compatible)||Crave Entertainment|Aqua Pacific|Strategy|1
+Babe and Friends|1999||||
 Baby Felix - Halloween (Europe) (En,Fr,De,Es,It,Nl)|2001|Light & Shadow Productions (LSP)|Bit Managers|Platform|1
 Back to Earth 3D (Europe) (Demo)||||Demo|
 Backgammon (Europe) (En,Fr,De,Es) (GB Compatible)||JVC|Altron|Board|1
@@ -105,6 +137,7 @@ Barca Total 2000 (Europe) (En,Fr,De,Es,It,Nl,Ca)|2000|Ubisoft|LiveMedia UK|Sport
 Barcode Taisen Bardigun (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)||Tam|Graphic Research|Role-playing (RPG)|
 Barcode Taisen Bardigun (Japan) (SGB Enhanced) (GB Compatible)|1998|Tam|Graphic Research|Role-playing (RPG)|
 Bass Masters Classic (USA, Europe) (GB Compatible)||THQ|Natsume|Hunting and Fishing|1
+Bass Masters Classic|1999||||
 Batman - Chaos in Gotham (Europe) (En,Fr,De,Es,It,Nl)|2001|Ubisoft|Digital Eclipse|Platform|1
 Batman - Chaos in Gotham (USA)|2001|Ubisoft|Digital Eclipse|Platform|1
 Batman Beyond - Return of the Joker (Japan) (NP)|2001|Ubisoft|Kemco|Action|1
@@ -116,10 +149,14 @@ BattleTanx (USA)|2000|The 3DO Company|Lucky Chicken Games, Inc.|Action|1
 Battleship (USA, Europe) (GB Compatible)||Majesco|Pack In Video|Strategy|1
 Beach'n Ball (Europe) (En,Fr,De,Es,It) (Beta) (2000-11-21)||Infogrames|Spark|Sports|2
 Beach'n Ball (Europe) (En,Fr,De,Es,It)||Infogrames|Spark|Sports|2
+Bear in the Big Blue House|2002||||
 Beast Fighter (Taiwan) (En) (Sachen) (Unl)||||Action|1
 Beatmania GB (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|KCEK|Music / Dancing|
 Beatmania GB - Gotcha Mix 2 (Japan)|2000|Konami|KCEJ|Music / Dancing|
 Beatmania GB 2 - Gotcha Mix (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|Konami|Music / Dancing|1
+Beatmania GB GatchaMIX2|2000||||
+Beatmania GB2 GatchaMIX|1999||||
+Beatmania||Konami|Bemani||
 Beauty and the Beast - A Board Game Adventure (Europe) (En,Fr,De,Es,It) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Left Field Productions|Board|1
 Beauty and the Beast - A Board Game Adventure (USA, Australia) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Left Field Productions|Board|1
 Benjamin Bluemchen - Ein verrueckter Tag im Zoo (Germany)|2001|Kiddinx|BVM Produktion GmbH|Platform|
@@ -127,12 +164,17 @@ Beyblade - Fighting Tournament (Japan)|2000|Hudson|Rokumendo||
 Bibi Blocksberg - Im Bann der Hexenkugel (Germany)||Kiddinx|BVM Produktion GmbH|Adventure|1
 Bikkuriman 2000 - Charging Card GB (Japan) (SGB Enhanced) (GB Compatible)|2000|Imagineer||Role-playing (RPG)|
 Billy Bob's Huntin' 'n' Fishin' (USA, Europe)||Midway|Saffire|Hunting and Fishing|1
+Billy Bob's Huntin'-n-Fishin'|1999||||
 Biohazard Gaiden (Japan)|2002|Capcom|M4 Ltd.|Action|1
+Biohazard series||Capcom|Capcom|Shooter|
+Biohazard||Capcom|Capcom|Shooter|
 Bionic Commando - Elite Forces (USA, Australia)|2000|Nintendo|Nintendo|Action|1
 Black Bass - Lure Fishing (USA, Europe) (GB Compatible)||Majesco|Hot-B|Hunting and Fishing|1
 Black Onyx, The (Japan)|2001|Taito|Atelier Double|Role-playing (RPG)|1
 Blade (USA, Europe)||Activision|HAL Laboratory|Beat'em Up|1
+Blade|2000||||
 Blaster Master - Enemy Below (USA, Europe) (SGB Enhanced) (GB Compatible)||Sunsoft|Sunsoft|Platform|1
+Blaster Master: Enemy Below|2000||||
 Blue's Clues - Blue's Alphabet Book (USA) (Rev 1) (Proto)||Mattel|Vicarious Vision|Educational|1
 Blue's Clues - Blue's Alphabet Book (USA)|2001|Mattel|Vicarious Vision|Educational|1
 Boarder Zone (USA)|1999|Infogrames|Infogrames|Sports|1
@@ -145,34 +187,45 @@ Boku no Camp-jou (Japan)|2000|Naxat Soft|Kouyousha|Strategy|1
 Bokujou Monogatari 2 GB (Japan) (GB Compatible)|1999|Natsume|Natsume|Strategy|1
 Bokujou Monogatari 3 GB - Boy Meets Girl (Japan) (Rev 1)||Natsume|Victor Interactive|Simulation|1
 Bokujou Monogatari 3 GB - Boy Meets Girl (Japan)|2000|Natsume|Victor Interactive|Simulation|1
+Bokujō Monogatari||Xseed Games||Simulation|
+Bomberman B-Daman Bakugaiden: Victory e no Michi|1999|||Role-playing|
 Bomberman Max - Ain Version (Japan)|1999|Hudson|Vatical Entertainment|Role-playing (RPG)|2
 Bomberman Max - Blue Champion (USA)|2000|Vatical Entertainment|Hudson|Action|2
 Bomberman Max - Hikari no Yuusha (Japan)|1999|Vatical Entertainment|Hudson|Action|2
 Bomberman Max - Red Challenger (USA)|2000|Vatical Entertainment|Hudson|Action|2
 Bomberman Max - Yami no Senshi (Japan)|1999|Vatical Entertainment|Hudson|Action|2
+Bomberman Max|1999|Hudson Soft|Hudson Soft|Action|
 Bomberman Quest (Europe) (En,Fr,De) (SGB Enhanced) (GB Compatible)|1999|Electro Brain Corp.|Hudson|Role-playing (RPG)|2
 Bomberman Quest (Japan) (SGB Enhanced) (GB Compatible)|1998|Electro Brain Corp.|Hudson|Role-playing (RPG)|2
 Bomberman Quest (USA) (SGB Enhanced) (GB Compatible)|1999|Electro Brain Corp.|Hudson|Role-playing (RPG)|2
 Bouken! Dondoko Shima (Japan)|2002|Global A|D-1000 Project|Simulation|
 Brave Saga - Shinshou Astaria (Japan)|2001|Takara|Takara|Role-playing (RPG)|1
+Bubble Bobble||Taito|Taito|Platform|
+Buck and The Cursed Cartridge|2025|||Platform|
 Buffy the Vampire Slayer (USA, Europe)||THQ|Game Brains|Action|1
+Buffy the Vampire Slayer|2000||||
 Bug's Life, A (Europe) (SGB Enhanced) (GB Compatible)||THQ|Tiertex|Platform|1
 Bug's Life, A (USA) (SGB Enhanced) (GB Compatible)|1998|THQ|Tiertex|Platform|1
 Bugs Bunny & Lola Bunny - Operation Carrot Patch (Europe) (En,Fr,De,Es,It,Nl) (GB Compatible)||Infogrames|Infogrames|Platform|1
+Bugs Bunny & Lola Bunny: Operation Carrot Patch|1998||||
 Bugs Bunny - Crazy Castle 3 (Japan) (GB Compatible)|1999|Nintendo|Kemco|Strategy|1
 Bugs Bunny - Crazy Castle 3 (USA, Europe) (GB Compatible)||Nintendo|Kemco|Strategy|1
 Bugs Bunny - Crazy Castle 4 (Japan)|2000|Kemco|Kemco|Strategy|1
 Bugs Bunny et le Chateau des Catastrophes (France) (En)|2000|Kemco|Kemco|Strategy|1
 Bugs Bunny in - Crazy Castle 4 (Europe)|2000|Kemco|Kemco|Strategy|1
 Bugs Bunny in - Crazy Castle 4 (USA)|2000|Kemco|Kemco|Strategy|1
+Bugsite|2001|Smilesoft|KAZe||
 Bundesliga Stars 2001 (Germany)||THQ|Krisalis Software|Sports|1
 Burai Senshi Color (Japan)|1999|Agetec|Kindle Imagine Develop|Action|1
 Burger Burger Pocket - Hamburger Simulation (Japan) (SGB Enhanced) (GB Compatible)|1999|Gaps|Biox|Simulation|
 Burger Paradise International (Japan)|2000|Gaps|Biox|Simulation|1
 Bust-A-Move 4 (USA, Europe) (GB Compatible)||Taito|Taito|Puzzle|2
 Bust-A-Move Millennium (USA, Europe)||Acclaim|Dreams Co., Ltd.|Puzzle|2
+Bust-a-Move Millennium|2000||||
 Buzz Lightyear of Star Command (USA, Europe)||Activision|Travellers Tales|Platform|1
+Buzz Lightyear of Star Command|2000||||
 Caesars Palace II (USA, Europe)||Interplay|Runecraft|Gambling|1
+Candy Fluffy|||Formula|Platform|
 Cannon Fodder (Europe) (En,Fr,De,Es,It) (Beta)||Codemasters|Sensible Software|Strategy|1
 Cannon Fodder (Europe) (En,Fr,De,Es,It)||Codemasters|Sensible Software|Strategy|1
 Cannon Fodder (USA) (En,Fr,De,Es,It)|2000|Codemasters|Sensible Software|Strategy|1
@@ -185,13 +238,21 @@ Cardcaptor Sakura - Tomoeda Shougakkou Daiundoukai (Japan) (Rev 1) (Proto)||MTO 
 Cardcaptor Sakura - Tomoeda Shougakkou Daiundoukai (Japan)|2000|MTO Co|MTO Co|Sports|
 Carl Lewis Athletics 2000 (Europe) (En,Fr,De,Es,It,Nl) (Beta)||Ubisoft|Planet Interactive|Sports|
 Carl Lewis Athletics 2000 (Europe) (En,Fr,De,Es,It,Nl)||Ubisoft|Planet Interactive|Sports|
+Carl Lewis Athletics 2000|2020||||
 Carmageddon - Carpocalypse Now (Germany)||Titus|Aqua Pacific|Racing|1
 Carmageddon - Carpocalypse Now (USA) (En,Es) (Beta)||Titus|Aqua Pacific|Racing|1
 Carmageddon - Carpocalypse Now (USA, Europe) (En,Fr,Es,It)||Titus|Aqua Pacific|Racing|1
+Carmageddon 2|1998|Eidos Interactive|Stainless Games|Racing|
+Carmageddon 64|1998|Eidos Interactive|Stainless Games|Racing|
+Carmageddon II: Carpocalypse Now|1998|Eidos Interactive|Stainless Games|Racing|
+Carmageddon II|1998|Eidos Interactive|Stainless Games|Racing|
+Carmageddon||Square Enix|Stainless Games||
 Casper (Europe) (En,Es,It)|2000|Interplay|Funcom|Adventure|1
 Casper (Europe) (En,Fr,De)|2000|Interplay|Funcom|Adventure|1
 Casper (USA) (Rev 1) (Proto)||Interplay|Funcom|Adventure|1
 Casper (USA)|2000|Interplay|Funcom|Adventure|1
+Casper: A Haunting 3D Challenge||Interplay Entertainment|Funcom|Adventure|1
+Castlevania II: Belmont's Revenge||Konami|Konami|Platform|
 Caterpillar Construction Zone (USA, Europe) (GB Compatible)||Mattel Electronics|Realtime Associates|Simulation|1
 Catwoman (Europe)|2000|Vatical Entertainment|Kemco|Action|1
 Catwoman (Japan) (Proto)||Vatical Entertainment|Kemco|Action|1
@@ -200,57 +261,78 @@ Catz (Europe)||Mindscape|Saffire|Simulation|1
 Catz (USA)|1999|Mindscape|Saffire|Simulation|1
 Centipede (Europe) (En,Fr,De,Es,It,Nl) (GB Compatible)|1998|Majesco|Morning Star Multimedia|Shooter|2
 Centipede (USA) (GB Compatible)|1998|Majesco|Morning Star Multimedia|Shooter|2
+Championship Motocross 2001 Featuring Ricky Carmichael|2000||||
+Championship Motocross 2001 feat. Ricky Carmichael|2000||||
 Championship Motocross 2001 featuring Ricky Carmichael (USA, Europe)||THQ|Tiertex|Racing|
+Chaos in Gotham|2001|Ubisoft|Backbone Entertainment|Action|
 Chase H.Q. - Secret Police (Europe) (SGB Enhanced) (GB Compatible)||Metro 3D|Dreams Co., Ltd.|Racing|2
 Chase H.Q. - Secret Police (USA) (SGB Enhanced) (GB Compatible)|1999|Metro 3D|Dreams Co., Ltd.|Racing|2
 Checkmate (Japan) (En,Ja) (GB Compatible)||Altron|Altron|Board|1
 Chee-Chai Alien (Japan) (Rumble Version)|2001|Creatures Inc.|Creatures Inc.||1
+Chee-Chai Alien||||Action|
 Chessmaster (USA, Europe) (GB Compatible)||Mindscape|Park Place Productions|Strategy|2
+Chessmaster|1999||||
 Chi to Ase to Namida no Koukou Yakyuu (Japan)|2000|J-Wing||Simulation|1
 Chibi Maruko-chan - Go Chounai Minna de Game Da yo! (Japan)|2001|Epoch|||
 Chicken Run (USA, Europe) (En,Fr,De,Es,It)||THQ|Blitz Games|Strategy|2
+Chicken Run|2000||||
 Chiki Chiki Machine Mou Race (Japan)|2001|Infogrames|Velez & Dubail|Racing|1
 Choro Q - Hyper Customable GB (Japan) (SGB Enhanced) (GB Compatible)|1999|Takara|Eleca|Role-playing (RPG)|
 Classic Bubble Bobble (Europe) (SGB Enhanced) (GB Compatible)||Metro 3D|Taito|Platform|1
 Classic Bubble Bobble (USA) (SGB Enhanced) (GB Compatible)|1999|Metro 3D|Taito|Platform|1
+Colin McRae Dirt|1998|Codemasters|Codemasters|Racing|
 Colin McRae Rally (Europe)|2001|THQ|Spellbound|Racing|1
+Colin McRae Rally and Dirt|1998|Codemasters|Codemasters|Racing|
 Columns GB - Tezuka Osamu Characters (Japan) (SGB Enhanced) (GB Compatible)|1999|Media Factory|GAME STUDIO Inc.|Strategy|2
 Command Master (Japan)|2000|Enix|Brain Dock|Role-playing (RPG)|2
 Commander Keen (USA, Europe)||Activision|David A. Palmer Productions|Adventure|1
+Commander Keen in Aliens Ate My Babysitter||3D Realms|id Software|Platform|
+Commander Keen|2001||||
 Conker's Pocket Tales (USA, Europe) (En,Fr,De) (SGB Enhanced) (GB Compatible)||Rareware|Rareware|Adventure|1
+Conker's Pocket Tales|1999||||
 Cool Bricks (Europe) (En,Fr,De,Es,It)|1999|SCi Games|Pukka Games|Action|1
 Cool Hand (Europe) (En,Fr,De) (GB Compatible)|1998|Take 2 Interactive|Tarantula Studios|Gambling|1
 Crazy Bikers (Europe)|1999|Konami|Konami|Racing|2
+Crazy Castle 4|2000|Kemco|Kotobuki System|Action|
 Croc (USA, Europe)||THQ|Virtucraft|Platform|1
 Croc 2 (USA, Europe)||THQ|Natsume|Platform|1
+Croc 2|2001||||
+Croc|2000||||
 Cross Country Racing (Europe) (En,Fr,De) (SGB Enhanced) (GB Compatible)|2000|Konami|Konami|Racing|2
 Cross Hunter - Monster Hunter Version (Japan)|2001|Game Village|Game Village|Role-playing (RPG)|1
 Cross Hunter - Treasure Hunter Version (Japan)|2001|Game Village|Game Village|Role-playing (RPG)|1
 Cross Hunter - X Hunter Version (Japan)|2001|Game Village|Game Village|Role-playing (RPG)|1
+Cross Hunter|2001||fonfun|Role-playing|
 Cruis'n Exotica (USA)|2000|Midway|Crawfish Interactive Ltd.|Racing|1
 Crystalis (USA)|2000|Nintendo|Nintendo|Role-playing (RPG)|1
 Cubix - Robots for Everyone - Race 'n Robots (USA) (En,Fr,De,Es,It)|2001|The 3DO Company|Blitz Games|Racing|
 CyberTiger (USA, Europe)||EA Sports|Xantera|Sports|
 Cyborg Kuro-chan - Devil Fukkatsu (Japan)|2000|Konami|KCEN||1
 Cyborg Kuro-chan 2 - White Woods no Gyakushuu (Japan)|2000|Konami|ITL||1
+DKC3||Nintendo|Rare Ltd.|Platform|
 DT - Lords of Genomes (Japan) (SGB Enhanced) (GB Compatible)|2001|Media Factory|GAME STUDIO Inc.|Adventure|
 DX Jinsei Game (Japan)|2001|Takara||Board|
 DX Monopoly GB (Japan) (SGB Enhanced) (GB Compatible)|2000|Takara|OeRSTED|Board|
 Daa! Daa! Daa! - Totsuzen Card de Battle de Uranai de! (Japan)|2000|Video System|Video System||1
 Daffy Duck - Fowl Play (USA, Europe) (GB Compatible)||Sunsoft|Sunsoft|Platform|1
 Daffy Duck - Subette Koron de Oogane Mochi (Japan) (GB Compatible)|2000|Sunsoft|Sunsoft|Platform|1
+Daffy Duck: Fowl Play|1999||||
 Daikaijuu Monogatari - Poyon no Dungeon Room (Japan) (SGB Enhanced) (GB Compatible)|1999|Hudson|Birthday|Role-playing (RPG)|1
 Daikaijuu Monogatari - Poyon no Dungeon Room 2 (Japan)|2000|Hudson|A.I|Action|1
 Daikaijuu Monogatari - The Miracle of the Zone II (Japan) (SGB Enhanced) (GB Compatible)|1999|Hudson|||
 Daikatana (USA) (Proto 1) (2000-04-19)||Kemco|Will|Role-playing (RPG)|1
 Daikatana (USA) (Proto 2)||Kemco|Will|Role-playing (RPG)|1
 Daikatana GB (Japan) (NP)|2001|Kemco|Will|Role-playing (RPG)|1
+Daikatana|2000||||
 Daiku no Gen-san - Kachikachi no Tonkachi ga Kachi (Japan) (SGB Enhanced) (GB Compatible)|2000|Gaps|Biox|Platform|1
 Dance Dance Revolution GB (Japan)|2000|Konami|Now Production|Music / Dancing|
 Dance Dance Revolution GB - Disney Mix (Japan)|2001|Konami|Now Production|Music / Dancing|
 Dance Dance Revolution GB 2 (Japan)|2000|Konami|Now Production|Music / Dancing|
 Dance Dance Revolution GB 3 (Japan)|2001|Konami|Now Production|Music / Dancing|
+Dance Dance Revolution||Konami|Now Production||
 Dancing Furby (Japan) (GB Compatible)||Tomy|Tomy|Music / Dancing|2
+Dangan GB2|2023|||Shooter|
+Das Geheimnis der Happy Hippo-Insel|2001|Jowood Entertainment|Kritzelkratz 3000 GmbH|Platform|
 Data-Navi Pro Yakyuu (Japan)|2000|Media Group|Now Production|Simulation|
 Data-Navi Pro Yakyuu 2 (Japan)|2001|Now Production|Now Production|Sports|
 Dave Mirra Freestyle BMX (USA, Europe)||Acclaim|NEON Software|Sports|1
@@ -260,38 +342,64 @@ David O'Leary's Total Soccer 2000 (Europe) (En,Fr,De,Es,It,Nl)|2000|Ubisoft|Exie
 Deadly Skies (Europe) (En,Fr,De)|2000|Konami|Climax Studios|Simulation|2
 Dear Daniel no Sweet Adventure - Kitty-chan o Sagashite (Japan) (SGB Enhanced) (GB Compatible)|2000|Imagineer|TOSE|Adventure|2
 Deer Hunter (USA)||Vatical Entertainment|Morning Star Multimedia|Hunting and Fishing|
+Defender/Joust||Nintendo|WMS Industries|Action|
 Deja Vu I & II (Japan)|1999|Kemco|Infinite Ventures|Adventure|1
 Deja Vu I & II - The Casebooks of Ace Harding (Europe) (En,Fr)||Kemco|Infinite Ventures|Adventure|1
 Deja Vu I & II - The Casebooks of Ace Harding (Europe) (Fr,De)||Kemco|Infinite Ventures|Adventure|1
 Deja Vu I & II - The Casebooks of Ace Harding (USA)|1999|Kemco|Infinite Ventures|Adventure|1
+Deja Vu: A Nightmare Comes True!||Mindscape|ICOM Simulations|Adventure|
 Dejiko no Mahjong Party (Japan) (Rev 1) (Proto)||King Records||Board|
 Dejiko no Mahjong Party (Japan)|2000|King Records||Board|
 Denki Blocks! (Europe) (En,Fr,De,Es,It)|2001|Rage Software|Denki Ltd.|Strategy|2
 Denki Blocks! (USA) (En,Es) (Proto)||Rage Software|Denki Ltd.|Strategy|2
 Densha de Go! (Japan)|1999|Taito|Cyberfront Corporation|Simulation|2
 Densha de Go! 2 (Japan)|2000|Cyberfront Corporation|Taito|Simulation|2
+Detective Conan: Legend of the Treasure of Strange Rock Island|2000|Banpresto|Alpha-Unit|Adventure|
+Detective Conan: The Cursed Sea Route|2001|Banpresto|Alpha-Unit|Adventure|
+Detective Conan: The Mechanical Temple Murder Case|2000|Banpresto|Alpha-Unit|Adventure|
 Dexter's Laboratory - Robot Rampage (USA, Europe)||Bam Entertainment|Altron|Platform|1
+Dexter's Laboratory: Robot Rampage|2000||||
 Dino Breeder 3 - Gaia Fukkatsu (Japan) (SGB Enhanced) (GB Compatible)|1999|J-Wing|Digital Kids|Simulation|
+Dino Breeder 3|1999||Digital Kids|Role-playing|
 Dino Breeder 4 (Japan) (SGB Enhanced) (GB Compatible)|2000|J-Wing|Digital Kids|Simulation|
 Dinosaur (Europe) (En,Fr,De,Es,It)||Digital Eclipse|Ubisoft|Adventure|1
 Dinosaur (USA) (Beta)|2000|Digital Eclipse|Ubisoft|Adventure|1
 Dinosaur (USA)|2000|Digital Eclipse|Ubisoft|Adventure|1
 Dinosaur'us (Europe) (En,Fr,De,Es,It,Nl)||PFX Interactive|Electronic Arts|Platform|
+Dinosaur'us|2001||||
+Disney's Aladdin||Virgin Interactive|Virgin Interactive|Platform|
+Disney's Atlantis: The Lost Empire|2001|||Platform|
+Disney's Beauty & The Beast: A Board Game Adventure|1999|Disney Interactive Studios|Left Field Productions||
+Disney's Donald Duck: Goin' Qu@ckers|2000|Ubisoft|Ubisoft Montreal|Platform|
+Disney's Donald Duck: Goin' Quackers|2000|Ubisoft|Ubisoft Montreal|Platform|
+Disney's Tarzan|1999|Activision|Eurocom|Platform|
+Disney's The Emperor's New Groove|2000|Sony Interactive Entertainment|Argonaut Games|Platform|
+Disney's The Lion King: Simba's Mighty Adventure|2000|Activision|Activision|Adventure|
+Disney’s Aladdin||Virgin Interactive|Virgin Interactive|Platform|
+Disney•Pixar Toy Story 2|1999||Tiertex Design Studios||
 Diva Starz (Europe)|2001|Universal|Dice|Educational|4
 Diva Starz (France)||Universal|Dice|Educational|4
 Diva Starz (Germany)||Universal|Dice|Educational|4
 Diva Starz - Mall Mania (USA)|2001|Universal|Dice|Educational|4
+Dixie Kong's Double Trouble!||Nintendo|Rare Ltd.|Platform|
 Dogz (Europe)||Saffire|Mindscape|Simulation|1
 Dogz (USA)|1999|Saffire|Mindscape|Simulation|1
+Dokapon MillenniumQuest|||Asmik Ace Entertainment||
 Dokapon! - Millennium Quest (Japan) (SGB Enhanced) (GB Compatible)|2000|Asmik||Role-playing (RPG)|
+Dokapon||||Role-playing|
 Doki x Doki Sasete!! (Japan)|2001|Victor||Adventure|
 Dokidoki Densetsu - Mahoujin Guruguru (Japan)|2000|Enix||Role-playing (RPG)|
 Donald Duck - Daisy o Sukue! (Japan)|2000|Disney Interactive|Ubisoft|Platform|1
 Donald Duck - Goin' Quackers (USA) (En,Fr,De,Es,It)||Disney Interactive|Ubisoft|Platform|1
 Donald Duck - Quack Attack (Europe) (En,Fr,De,Es,It)||Disney Interactive|Ubisoft|Platform|1
+Donald Duck: Goin' Quackers|2000||||
+Donald Duck: Qu@ck Att@ck?*!|2000|Ubisoft|Ubisoft Montreal|Platform|
 Donkey Kong 2001 (Japan)|2001|Nintendo|Rareware|Platform|2
 Donkey Kong Country (USA) (En,Fr,De,Es,It) (Demo) (Kiosk)||Nintendo|Rareware|Platform|2
 Donkey Kong Country (USA, Europe) (En,Fr,De,Es,It)||Nintendo|Rareware|Platform|2
+Donkey Kong Country 3: Dixie Kong's Double Trouble!||Nintendo|Rare Ltd.|Platform|
+Donkey Kong Country 3||Nintendo|Rare Ltd.|Platform|
+Donkey Kong Country|2000||||
 Donkey Kong GB - Dinky Kong & Dixie Kong (Japan)|2000|Nintendo|Rareware|Platform|1
 Doraemon - Aruke Aruke Labyrinth (Japan) (GB Compatible)|1999|Epoch|||
 Doraemon - Kimi to Pet no Monogatari (Japan) (GB Compatible)|2001|Epoch||Role-playing (RPG)|
@@ -310,6 +418,7 @@ Doug's Big Game (USA)|2000|Magellan Interactive|NewKidCo|Adventure|1
 Dr. Rin ni Kiitemite! - Koi no Rin Fuusui (Japan)|2002|Hudson|Will|Adventure|
 Dracula - Crazy Vampire (Europe) (En,Fr,De,Es,It)|2001|Dreamcatcher|Planet Interactive|Adventure|1
 Dracula - Crazy Vampire (USA)|2001|Dreamcatcher|Planet Interactive|Adventure|1
+Dracula Densetsu II||Konami|Konami|Platform|
 Dragon Ball Z - Densetsu no Chou Senshi-tachi (Japan) (Beta) (All Unlocked)||Infogrames|Banpresto|Role-playing (RPG)|1
 Dragon Ball Z - Densetsu no Chou Senshi-tachi (Japan) (Beta)||Infogrames|Banpresto|Role-playing (RPG)|1
 Dragon Ball Z - Densetsu no Chou Senshi-tachi (Japan)|2002|Infogrames|Banpresto|Role-playing (RPG)|1
@@ -332,8 +441,10 @@ Dragon Dance (Europe) (Proto) (SGB Enhanced) (GB Compatible)||Crave Entertainmen
 Dragon Dance (USA) (Beta 1) (SGB Enhanced) (GB Compatible)||Crave Entertainment|Natsume|Action|2
 Dragon Dance (USA) (Beta 2) (SGB Enhanced) (GB Compatible)||Crave Entertainment|Natsume|Action|2
 Dragon Dance (USA) (SGB Enhanced) (GB Compatible)|2000|Crave Entertainment|Natsume|Action|2
+Dragon Quest 1|1999|Square Enix|Chunsoft|Role-playing|
 Dragon Quest I & II (Japan) (SGB Enhanced) (GB Compatible)|1999|Enix|Enix|Role-playing (RPG)|1
 Dragon Quest III - Soshite Densetsu e... (Japan)|2000|Enix|Enix|Role-playing (RPG)|1
+Dragon Quest I|1999|Square Enix|Chunsoft|Role-playing|
 Dragon Quest Monsters (Germany) (SGB Enhanced) (GB Compatible)||Eidos Interactive|Enix|Role-playing (RPG)|1
 Dragon Quest Monsters - Terry no Wonderland (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)|1998|Eidos Interactive|Enix|Role-playing (RPG)|1
 Dragon Quest Monsters - Terry no Wonderland (Japan) (Rev 1) (SGB Enhanced, GB Compatible) (NP)||Eidos Interactive|Enix|Role-playing (RPG)|1
@@ -341,6 +452,8 @@ Dragon Quest Monsters - Terry no Wonderland (Japan) (SGB Enhanced) (GB Compatibl
 Dragon Quest Monsters 2 - Maruta no Fushigi na Kagi - Iru no Bouken (Japan) (SGB Enhanced) (GB Compatible)|2001|Enix|Enix|Role-playing (RPG)|2
 Dragon Quest Monsters 2 - Maruta no Fushigi na Kagi - Ruka no Tabidachi (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)||Enix|Enix|Role-playing (RPG)|2
 Dragon Quest Monsters 2 - Maruta no Fushigi na Kagi - Ruka no Tabidachi (Japan) (SGB Enhanced) (GB Compatible)|2001|Enix|Enix|Role-playing (RPG)|2
+Dragon Quest Monsters: Terry's Wonderland 3D|1998|Enix|Enix|Role-playing|
+Dragon Quest|1999|Square Enix|Chunsoft|Role-playing|
 Dragon Tales - Dragon Adventures (USA)||NewKidCo|Handheld Games|Platform|1
 Dragon Tales - Dragon Wings (Europe)|2000|Ubisoft|Zed Two|Puzzle|1
 Dragon Tales - Dragon Wings (USA)|2000|Ubisoft|Zed Two|Puzzle|1
@@ -349,11 +462,17 @@ Dragon Warrior III (USA)|2001|Enix|Enix|Role-playing (RPG)|1
 Dragon Warrior Monsters (USA, Europe) (SGB Enhanced) (GB Compatible)|2000|Eidos Interactive|Enix|Role-playing (RPG)|1
 Dragon Warrior Monsters 2 - Cobi's Journey (USA) (SGB Enhanced) (GB Compatible)|2001|Enix|Enix|Role-playing (RPG)|2
 Dragon Warrior Monsters 2 - Tara's Adventure (USA) (SGB Enhanced) (GB Compatible)|2001|Enix|Enix|Role-playing (RPG)|2
+Dragon Warrior Monsters 2|2001|Enix|Tose Co.|Role-playing|
+Dragon Warrior|1999|Square Enix|Chunsoft|Role-playing|
 Dragon's Lair (USA, Europe) (En,Ja,Fr,De,Es,Zh)||Capcom|Digital Eclipse|Adventure|1
+Dragon's Lair|2001||||
+Dreaming Island DX|1998|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
+Dreaming Island|1998|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
 Driver (Europe) (En,Fr,De,Es,It) (Beta)||Infogrames|Crawfish Interactive|Racing|2
 Driver (Europe) (En,Fr,De,Es,It)||Infogrames|Crawfish Interactive|Racing|2
 Driver - You Are the Wheelman (USA) (En,Fr,De,Es,It)|2000|Infogrames|Crawfish Interactive|Racing|2
 Dropzone (Europe) (GB Compatible)|1999|Acclaim|Arena Graphics|Shoot'em Up|1
+Dueling Transformers Beast Wars: Strongest Beast Warrior Finals|1999|Takara||Fighting|
 Duke Nukem (Europe) (En,Fr,De,Es,It)|1999|GT Interactive|Torus Games|Platform|1
 Duke Nukem (USA) (En,Fr,De,Es,It)|1999|GT Interactive|Torus Games|Platform|1
 Dukes of Hazzard, The - Racing for Home (Europe) (En,Fr,De)||SouthPeak Games|Spellbound|Racing|1
@@ -361,6 +480,7 @@ Dukes of Hazzard, The - Racing for Home (USA)|2000|SouthPeak Games|Spellbound|Ra
 Dungeon Savior (Japan) (Rev 1) (Proto) (SGB Enhanced) (GB Compatible)||J-Wing|Halloween|Role-playing (RPG)|
 Dungeon Savior (Japan) (SGB Enhanced) (GB Compatible)|2000|J-Wing|Halloween|Role-playing (RPG)|
 DynaMike (Europe) (Proto)||Never released|Engine Software|Puzzle|
+Déjà Vu||Mindscape|ICOM Simulations|Adventure|
 E.T. - The Extra-Terrestrial - Digital Companion (USA)||NewKidCo|Powerhead Games|Various|
 E.T. - The Extra-Terrestrial - Escape from Planet Earth (Europe) (En,Fr,De,Es,It,Nl)|2002|NewKidCo|Saffire|Adventure|1
 E.T. - The Extra-Terrestrial - Escape from Planet Earth (USA)|2001|NewKidCo|Saffire|Adventure|1
@@ -370,17 +490,24 @@ ECW Hardcore Revolution (USA, Europe)||Acclaim|Crawfish Interactive Ltd.|Sports|
 ESPN International Track & Field (USA)||Konami|KCEO|Sports|
 ESPN National Hockey Night (USA)||Konami|Konami|Sports|
 Earthworm Jim - Menace 2 the Galaxy (USA, Europe) (GB Compatible)||Crave Entertainment|David A. Palmer Productions|Adventure|1
+Earthworm Jim: Menace 2 the Galaxy|1999||||
+Earthworm Jim||||Platform|
 Elevator Action EX (Europe) (En,Fr,De,Es,It)||TDK|Altron|Platform|1
 Elevator Action EX (Japan)|2000|TDK|Altron|Platform|1
 Elie no Atelier GB (Japan) (SGB Enhanced) (GB Compatible)|2000|Imagineer|TOSE|Role-playing (RPG)|1
+Elmo's ABCs|1999||||
 Emperor's New Groove, The (Europe) (En,Fr,De,Es,It)||Ubisoft|Sandbox Studios|Platform|1
 Emperor's New Groove, The (USA)|2000|Ubisoft|Sandbox Studios|Platform|1
+Emperor’s New Groove|2000|Sony Interactive Entertainment|Argonaut Games|Platform|
+Enemy Below|2000|Sunsoft|Sunsoft|Shooter|
 Estpolis Denki - Yomigaeru Densetsu (Japan)|2001|Natsume|Neverland Co., Ltd.|Role-playing (RPG)|1
 European Super League (Europe) (En,Fr,De,Es,It)|2001|Virgin|Aqua Pacific|Sports|1
 Evel Knievel (Europe) (En,Fr,De,Es,It,Nl,Sv) (GB Compatible)|1999|Rockstar Games|Tarantula Studios|Racing|1
 Evel Knievel (USA) (GB Compatible)|1999|Rockstar Games|Tarantula Studios|Racing|1
 Extreme Ghostbusters (Europe) (En,Fr,De,Es,It,Pt)||Dreamcatcher|Magic Pockets|Platform|1
+Extreme Ghostbusters|2001||||
 Extreme Sports with the Berenstain Bears (USA, Europe) (En,Fr,De,Es,It)||Sound Source|Ed Magnin and Associates|Sports|
+Extreme Sports with the Berenstain Bears|2000||||
 F-1 World Grand Prix (Europe) (Beta)|2000|Video System|Video System|Racing|1
 F-1 World Grand Prix (Europe) (En,Fr,De,Es)||Video System|Video System|Racing|1
 F-1 World Grand Prix (Japan) (En) (Beta 1)||Video System|Video System|Racing|1
@@ -397,9 +524,15 @@ F1 World Grand Prix II for Game Boy Color (Europe) (En,Fr,De,Es)||Konami|ITL|Rac
 F1 World Grand Prix II for Game Boy Color (Japan) (En,Ja)|2000|Konami|ITL|Racing|2
 F1 World Grand Prix II for Game Boy Color (USA) (En,Fr,De,Es)||Konami|ITL|Racing|2
 FIFA 2000 (USA, Europe) (SGB Enhanced) (GB Compatible)||THQ|Tiertex Design Studios|Sports|1
+FIFA 2000: Major League Soccer|1999|EA Sports|EA Vancouver|Sports|
+FIFA 2000|1999||||
 Fairy Kitty no Kaiun Jiten - Yousei no Kuni no Uranai Shugyou (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)|1998|Imagineer|TOSE||
 Fairy Kitty no Kaiun Jiten - Yousei no Kuni no Uranai Shugyou (Japan) (SGB Enhanced) (GB Compatible)|1998|Imagineer|TOSE||
+Famicom Wars||Nintendo||Strategy|
+Feng Shen Yanyi 2: Gold Version|||Vast Fame|Role-playing|
 Ferret Monogatari (Japan)|2000|Culture Brain||Simulation|
+Ferret Monogatari: Watashi no Okini Iri|2000||Culture Brain||
+Final Bubble Bobble||Taito|Taito|Platform|
 Fish Files, The (Europe) (En,Fr,De,Es,It)|2001|Microïds|7th Sense|Adventure|1
 Fix & Foxi - Episode 1 - Lupo (Europe) (En,Fr,De)||Classified Games|Conspiracy Entertainment|Platform|
 Flintstones, The - Burgertime in Bedrock (Europe) (En,Fr,De,Es,It) (Beta)|2000|Classified Games|Conspiracy Entertainment|Platform|2
@@ -428,26 +561,44 @@ Full Time Soccer & Hang Time Basketball (Europe) (Unl)|2001|Rocket Games|DAG|Com
 Full Time Soccer (Europe) (Unl)|2001|Rocket Games|DAG|Sports|
 Fushigi no Dungeon - Fuurai no Shiren GB 2 - Sabaku no Majou (Japan) (AFMJ)|2001|Chunsoft|Chunsoft|Role-playing (RPG)|1
 Fushigi no Dungeon - Fuurai no Shiren GB 2 - Sabaku no Majou (Japan) (BFWJ)||Chunsoft|Chunsoft|Role-playing (RPG)|1
+G3 DPG|1999|Eidos Interactive||Platform|
 GB Harobots (Japan)|2000|Sunrise Interactive|Sunrise Interactive|Role-playing (RPG)|1
 GB Karan Koron Gakuen - Hanafuda Mahjong (Japan)|2000|J-Wing||Board|
+GTA 2 GBC|2000|Take-Two Interactive||Adventure|
+GTA 2|1999|Rockstar Games|Rockstar North|Adventure|
+GTA II|1999|Rockstar Games|Rockstar North|Adventure|
+GTA games||Capcom||Adventure|
+GTA series||Capcom||Adventure|
 Gaiamaster Duel - Card Attackers (Japan)|2001|Capcom|||
 Gakkyuu Ou Yamazaki (Japan) (GB Compatible)||Koei||Role-playing (RPG)|
 Gakkyuu Ou Yamazaki (Japan) (Rev 1) (GB Compatible)|1999|Koei||Role-playing (RPG)|
 Galaga - Destination Earth (USA)|2000|Majesco|Pipedream Interactive, Inc.|Shoot'em Up|1
+Galaxian||Namco|Namco|Shooter|
 Gambler Densetsu Tetsuya - Shinjuku Tenun Hen (Japan) (Rev 1)||Athena||Puzzle|2
 Gambler Densetsu Tetsuya - Shinjuku Tenun Hen (Japan)|2001|Athena||Puzzle|2
 Game & Watch Gallery 2 (USA, Europe) (SGB Enhanced) (GB Compatible)||Nintendo|Nintendo|Compilation|1
 Game & Watch Gallery 3 (USA, Europe) (SGB Enhanced) (GB Compatible)||Nintendo|TOSE|Compilation|2
+Game & Watch Gallery 3|2000||||
+Game Boy Color Grand Theft Auto|1999|Take-Two Interactive|Rockstar Lincoln|Adventure|1
 Game Boy Gallery 2 (Japan) (SGB Enhanced, GB Compatible) (NP)||||Compilation|
 Game Boy Gallery 3 (Australia) (SGB Enhanced) (GB Compatible)||Nintendo|Nintendo|Compilation|1
 Game Boy Gallery 3 (Japan) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Nintendo|Compilation|1
+Game Boy Link's Awakening|1998|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
+Game Boy The Legend of Zelda: Link's Awakening|1998|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
 Game Boy Wars 2 (Japan) (SGB Enhanced) (GB Compatible)||Hudson|Hudson|Strategy|
+Game Boy Wars 2|1998||||
 Game Boy Wars 3 (Japan)|2001|Hudson|Hudson|Strategy|
+Game Boy Wars II|1998||||
 Game Conveni 21 (Japan) (GB Compatible)|2000|Starfish||Strategy|
+Game and Watch Gallery 2||Nintendo|Nintendo||
+Game and Watch Gallery 3|2000||Nintendo Research & Development 1||
 Games Frenzy (Europe) (En,Fr,De)||The 3DO Company|2n Productions|Puzzle|2
 Ganbare Goemon - Mononoke Douchuu Tobidase Nabebugyou! (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|KCEK||
 Ganbare Goemon - Seikuushi Dynamites Arawaru!! (Japan)|2000|Konami|Konami|Action|2
 Ganbare Goemon - Tengutou no Gyakushuu (Japan) (GB Compatible)|1999|Konami|TOSE|Role-playing (RPG)|
+Ganbare Goemon: Hoshizorashi Dynamites Arawaru!!|2000||Konami|Adventure|
+Ganbare Goemon: Mononoke Dōchū Tobidase Nabe-Bugyō!|1999|||Role-playing|
+Ganbare Goemon: Tengu-tō no Gyakushū!|1999|Konami|Tose Co.|Role-playing|
 Ganbare! Nippon! Olympic 2000 (Japan)|2000|Konami|KCEO|Sports|
 Geheimnis der Happy Hippo-Insel, Das (Germany)||JoWood Produtions|Kritzelkratz 3000 GmbH|Platform|1
 Gekisou Dangun Racer - Onsoku Buster Dangun Dan (Japan)|2001|Imagineer||Simulation|
@@ -457,6 +608,7 @@ Get Chuu Club - Minna no Konchuu Daizukan (Japan) (Rumble Version) (SGB Enhanced
 Gex - Enter the Gecko (USA, Europe) (GB Compatible)||Crave Entertainment|David A. Palmer Productions|Adventure|1
 Gex 3 - Deep Cover Gecko (Europe) (En,Fr,De,Es,It)||Eidos Interactive|David A. Palmer Productions|Platform|1
 Gex 3 - Deep Pocket Gecko (USA)|1999|Eidos Interactive|David A. Palmer Productions|Platform|1
+Gex: Enter the Gecko|1998||||
 Ghosts'n Goblins (USA, Europe) (GB Compatible)||Capcom|Capcom|Action|1
 Gift (Europe) (Rev 1) (Proto)||Cryo Interactive|Cryo Interactive|Action|1
 Gift (Europe) (Sample)|2001|Cryo Interactive|Cryo Interactive|Action|1
@@ -481,7 +633,13 @@ Grand Theft Auto (Europe) (En,Fr,De,Es,It) (GB Compatible)|1999|Take 2 Interacti
 Grand Theft Auto (USA) (GB Compatible)||Take 2 Interactive|Tarantula Studios|Racing|1
 Grand Theft Auto 2 (Europe) (En,Fr,De,Es,It)|2000|Rockstar Games|Tarantula Studios|Racing|1
 Grand Theft Auto 2 (USA)|2000|Rockstar Games|Tarantula Studios|Racing|1
+Grand Theft Auto 2 GBC|2000|Take-Two Interactive||Adventure|
+Grand Theft Auto II GBC|2000|Take-Two Interactive||Adventure|
+Grand Theft Auto II|1999|Rockstar Games|Rockstar North|Adventure|
+Grand Theft Auto games||Capcom||Adventure|
+Grand Theft Auto series||Capcom||Adventure|
 Grandia - Parallel Trippers (Japan)|2000|Hudson|Game Arts|Role-playing (RPG)|1
+Grandia|2000|Hudson Soft|Game Arts|Role-playing|
 Granduel - Shinki Dungeon no Hihou (Japan) (Sample)|1999|Bottom Up|Studio VeX|Puzzle|
 Granduel - Shinki Dungeon no Hihou (Japan)|1999|Bottom Up|Studio VeX|Puzzle|
 Great Battle Pocket, The (Japan) (SGB Enhanced) (GB Compatible)|1999|Banpresto|Alpha-Unit||
@@ -493,6 +651,7 @@ Grinch, The (USA)|2000|Konami|Konami|Puzzle|1
 Guruguru Garakutas (Japan) (SGB Enhanced) (GB Compatible)|1999|Atlus|Multimedia Intelligence Transfer|Role-playing (RPG)|1
 Guruguru Town Hanamaru-kun (Japan)|2001|J-Wing|||
 Gyouten Ningen Batseelor - Doctor Guy no Yabou (Japan)|2001|Konami||Role-playing (RPG)|
+HOMM||Ubisoft|Nival|Strategy|
 Halloween Racer (Europe) (En,Fr,De,Es,It,Pt)||Microïds|Visual Impact|Racing|1
 Hamster Club (Japan) (GB Compatible)|1999|Jorudan|Nekogumi|Strategy|
 Hamster Club - Awasete Chuu (Japan)|2000|Jorudan|Nekogumi||
@@ -506,23 +665,30 @@ Hamster Paradise 3 (Japan)|2000|Atlus|Digital Kids|Simulation|1
 Hamster Paradise 4 (Japan)|2001|Atlus|Digital Kids|Simulation|1
 Hamtaro - Ham-Hams Unite! (Europe) (En,Fr,De,Es,It)|2003|Nintendo|Nintendo|Role-playing (RPG)|1
 Hamtaro - Ham-Hams Unite! (USA)|2002|Nintendo|Nintendo|Role-playing (RPG)|1
+Hamtaro||||Adventure|
 Hamunaptra - Ushinawareta Sabaku no Miyako (Japan)|2000|Konami|Konami|Platform|1
 Hana Yori Dango - Another Love Story (Japan)|2001|TDK Core|||
 Hanasaka Tenshi Tenten-kun no Beat Breaker (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|Konami|Strategy|2
 Hands of Time (USA, Europe) (En,Fr,De,Es,It,Nl)||Titus|Mirage Media|Adventure|2
+Hands of Time|2001||||
 Hang Time Basketball (Europe) (Unl)|2001|Rocket Games|DAG|Sports|
 Harley-Davidson Motor Cycles - Race Across America (USA)|2000|WizardWorks|Canopy Games|Racing|
 Harry Potter (Taiwan) (Unl)||Electronic Arts|Griptonite Games|Role-playing (RPG)|2
 Harry Potter and the Chamber of Secrets (USA, Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,Da)||Electronic Arts|Griptonite Games|Role-playing (RPG)|2
+Harry Potter and the Chamber of Secrets|2002||||
+Harry Potter and the Philosopher's Stone|2001|Electronic Arts|Griptonite Games|Role-playing|
 Harry Potter and the Sorcerer's Stone (USA, Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da,Fi)||Electronic Arts|Griptonite Games|Role-playing (RPG)|1
 Harry Potter to Kenja no Ishi (Japan)|2001|Electronic Arts|Griptonite Games|Role-playing (RPG)|1
 Harvest Moon 2 GBC (Europe) (SGB Enhanced) (GB Compatible)|2001|Natsume|Natsume|Strategy|1
 Harvest Moon 2 GBC (Germany) (SGB Enhanced) (GB Compatible)||Natsume|Natsume|Strategy|1
 Harvest Moon 2 GBC (USA) (SGB Enhanced) (GB Compatible)|2000|Natsume|Natsume|Strategy|1
+Harvest Moon 2|2012|Winning Entertainment Group|Victor Interactive Software|Role-playing|
 Harvest Moon 3 GBC (USA)|2001|Natsume|Victor Interactive|Simulation|1
+Harvest Moon 3|2012|Winning Entertainment Group|Victor Interactive Software|Role-playing|
 Harvest Moon GB (Europe) (SGB Enhanced) (GB Compatible)|1999|Natsume|Victor Interactive|Simulation|2
 Harvest Moon GB (Germany) (SGB Enhanced) (GB Compatible)||Natsume|Victor Interactive|Simulation|2
 Harvest Moon GBC (USA) (SGB Enhanced) (GB Compatible)|1998|Natsume|Victor Interactive|Simulation|2
+Harvest Moon||Xseed Games||Simulation|
 Hello Kitty no Beads Factory (Japan) (SGB Enhanced) (GB Compatible)|1999|Imagineer||Puzzle|
 Hello Kitty no Happy House (Japan)|2002|MTO Co||Various|
 Hello Kitty no Magical Museum (Japan) (SGB Enhanced) (GB Compatible)|1999|Imagineer|Atelier Double|Puzzle|
@@ -532,10 +698,15 @@ Hello Kitty's Cube Frenzy (Europe) (Proto) (GB Compatible)||NewKidCo|Torus Games
 Hello Kitty's Cube Frenzy (USA) (GB Compatible)|1999|NewKidCo|Torus Games|Puzzle|1
 Hercules - The Legendary Journeys (Europe) (En,Fr,De,Es,It,Nl)|2001|Titus|Titus|Adventure|1
 Hero Hero-kun (Japan)|2001|Imagineer|TOSE|Action|
+Heroes 1||New World Computing|New World Computing|Strategy|
 Heroes of Might and Magic (Europe) (En,Fr,De)|2000|The 3DO Company|KnowWonder, Inc.|Role-playing (RPG)|1
 Heroes of Might and Magic (USA) (En,Fr,De) (Rev 1) (Proto)||The 3DO Company|KnowWonder, Inc.|Role-playing (RPG)|1
 Heroes of Might and Magic (USA) (En,Fr,De)|2000|The 3DO Company|KnowWonder, Inc.|Role-playing (RPG)|1
+Heroes of Might and Magic 1||New World Computing|New World Computing|Strategy|
 Heroes of Might and Magic II (USA) (En,Fr,De)|2000|The 3DO Company|KnowWonder, Inc.|Strategy|1
+Heroes of Might and Magic I||New World Computing|New World Computing|Strategy|
+Heroes of Might and Magic: A Strategic Quest||New World Computing|New World Computing|Strategy|
+Heroes||Ubisoft|Nival|Strategy|
 Hexcite (Europe) (En,Fr,De) (Proto) (SGB Enhanced) (GB Compatible)||Ubisoft|Gu, Inc.|Puzzle|2
 Hexcite - The Shapes of Victory (USA, Europe) (SGB Enhanced) (GB Compatible)||Ubisoft|Gu, Inc.|Puzzle|2
 Hiryuu no Ken - Retsuden GB (Japan)|2000|Culture Brain||Action|
@@ -561,16 +732,21 @@ Hype - The Time Quest (Brazil) (En)||Ubisoft|Planet Interactive|Adventure|2
 Hype - The Time Quest (Europe) (En,Fr,De,Es,It,Nl,Sv,Da)|2000|Ubisoft|Planet Interactive|Adventure|2
 Hyper Olympic - Winter 2000 (Japan)|2000|Konami|Konami|Sports|1
 Hyper Olympic Series - Track & Field GB (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|Konami Computer Entertainment Nagoya|Sports|
+IaWR|1999|Konami|Konami Computer Entertainment Nagoya Co., Ltd.|Racing|
 Ide Yousuke no Mahjong Kyoushitsu GB (Japan)|2000|Athena||Board|
 Indiana Jones and the Infernal Machine (USA, Europe) (En,Fr,De)||THQ|LucasArts|Action|1
+Indiana Jones and the Infernal Machine|2001||||
 Inspector Gadget - Operation Madkactus (Europe) (En,Fr,De,Es,It,Nl)|2000|Light & Shadow Productions (LSP)|RFX Interactive|Strategy|1
 Inspector Gadget - Operation Madkactus (USA)||Light & Shadow Productions (LSP)|RFX Interactive|Strategy|1
 International Karate 2000 (Europe)|2000|Studio 3|Studio 3|Action|1
+International Karate Advanced|2001||||
+International Karate||System 3|System 3|Fighting|
 International Rally (USA) (SGB Enhanced) (GB Compatible)|2000|Konami|Konami|Racing|2
 International Superstar Soccer 2000 (Europe)||Konami|Major A|Sports|1
 International Superstar Soccer 2000 (USA)||Konami|Major A|Sports|1
 International Superstar Soccer 99 (Europe) (SGB Enhanced) (GB Compatible)||Konami|Konami|Sports|1
 International Superstar Soccer 99 (USA) (SGB Enhanced) (GB Compatible)||Konami|Konami|Sports|1
+International Superstar Soccer 99|1999||||
 International Track & Field (Europe) (En,Fr,De,It) (SGB Enhanced) (GB Compatible)|1999|Konami|Konami|Sports|2
 International Track & Field (USA) (SGB Enhanced) (GB Compatible)|2000|Konami|Konami|Sports|2
 International Track & Field - Summer Games (Europe)||Konami|Konami|Sports|2
@@ -583,6 +759,7 @@ Jagainu-kun (Japan) (GB Compatible)|2000|Pack-In-Video||Action|
 Jaguar Mishin Sashi Senyou Soft - Mario Family (Japan)|2001|JAGUAR|Natsume||
 Jankyuusei - Cosplay Paradise (Japan)|2001|Elf Corporation||Board|
 Janosch - Das grosse Panama-Spiel (Germany)||||Educational|
+Jason (Player)||Capcom||Adventure|
 Jay und die Spielzeugdiebe (Germany)||||Platform|
 Jeff Gordon XS Racing (USA) (GB Compatible)|1999|ASC Games|Natsume|Racing|
 Jeremy McGrath Supercross 2000 (Japan) (En) (NP)||Acclaim|M4 Ltd.|Racing|1
@@ -608,6 +785,8 @@ Jungle Book, The - Mowgli's Wild Adventure (USA) (En,Fr,De,Es,It)|2000|Ubisoft|U
 Jurassic Boy 2 (Taiwan) (En) (Rev 1) (Sachen) (Unl)||Sachen|Sachen|Platform|
 Juukou Senki Bullet Battlers (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|KCEK|Role-playing (RPG)|
 K.O. - The Pro Boxing (Japan)|2000|Altron||Sports|
+KDL 2||Nintendo|HAL Laboratory|Platform|
+KNIGHTS|2016|Arzola's|Formula|Action|
 Kaept'n Blaubaer - Die verrueckte Schatzsuche (Germany)||||Puzzle|
 Kaitei Densetsu!! Treasure World (Japan) (GB Compatible)|2000|Dazz|Nexus Interact|Strategy|1
 Kakurenbo Battle - Monster Tactics (Japan)|2000|Nintendo||Role-playing (RPG)|
@@ -633,16 +812,31 @@ Keep the Balance (Europe) (En,Fr,De,Es,It)|2001|JoWood Produtions|Karma Studios|
 Keibajou e Ikou! Wide (Japan) (GB Compatible)|2000|HectorSoft||Sports with Animals|
 Keitai Denjuu Telefang - Power Version (Japan) (GB Compatible)|2000|Natsume|Smilesoft|Role-playing (RPG)|
 Keitai Denjuu Telefang - Speed Version (Japan) (GB Compatible)|2000|Smilesoft|Natsume|Role-playing (RPG)|2
+Keitai Denjuu Telefang: Power|2000|Smilesoft|Winning Entertainment Group|Role-playing|
+Keitai Denjuu Telefang: Speed|2000|Smilesoft|Winning Entertainment Group|Role-playing|
+Keitai Denjuu Telefang|2000|Smilesoft|Winning Entertainment Group|Role-playing|
+Keitai Denjū Telefang: Power Version|2000|Smilesoft|Winning Entertainment Group|Role-playing|
+Keitai Denjū Telefang: Power and Speed Version|2000|Smilesoft|Winning Entertainment Group|Role-playing|
+Keitai Denjū Telefang: Power|2000|Smilesoft|Winning Entertainment Group|Role-playing|
+Keitai Denjū Telefang: Speed Version|2000|Smilesoft|Winning Entertainment Group|Role-playing|
+Keitai Denjū Telefang: Speed|2000|Smilesoft|Winning Entertainment Group|Role-playing|
+Keitai Denjū Telefang|2000|Smilesoft|Winning Entertainment Group|Role-playing|
 Kelly Club (USA)|2001|Vivendi Universal Games|Vicarious Vision|Adventure|1
+Kelly Club: Clubhouse Fun|2001|Vivendi Games|Blizzard Albany||
 Ken Griffey Jr.'s Slugfest (USA)|1999|Nintendo|Software Creations|Sports|1
 Kettou Transformers Beast Wars - Beast Senshi Saikyou Ketteisen (Japan) (SGB Enhanced) (GB Compatible)|1999|Takara|Gaibrain|Fighting|
+Kettō Transformers Beast Wars: Beast Senshi Saikyō Ketteisen|1999|Takara||Fighting|
 Kidou Senkan Nadesico - Ruri Ruri Mahjong (Japan)|1999|King Records|Studio Saizensen|Board|
 Kikansha Thomas - Sodor-tou no Nakama-tachi (Japan)|2001|Tam|||
+Kikansha Thomas – Sodor-tou no Nakama-tachi|2001|Tamsoft||Adventure|
 Kindaichi Shounen no Jikenbo - 10 Nenme no Shoutaijou (Japan) (SGB Enhanced) (GB Compatible)|2000|Banpresto|Aspect|Adventure|
 Kinniku Banzuke GB - Chousensha wa Kimida! (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|KCE Sapporo|Sports|
 Kinniku Banzuke GB 2 - Mezase! Muscle Champion (Japan) (SGB Enhanced) (GB Compatible)|2000|Konami||Sports|
 Kinniku Banzuke GB 3 - Shinseiki Survival Retsuden! (Japan)|2001|Konami||Sports|
 Kirby - Tilt 'n' Tumble (USA)|2001|Nintendo|Nintendo|Action|1
+Kirby Dream Land 2||Nintendo|HAL Laboratory|Platform|
+Kirby's Dream Land 2||Nintendo|HAL Laboratory|Platform|
+Kirby||Nintendo||Platform|
 Kirikou (Europe) (En,Fr,De,Es,It,Pt)|2001|Wanadoo Edition|Wanadoo Edition|Platform|1
 Kisekae Series 2 - Oshare Nikki (Japan) (Rev 1)|2001|Victor|||
 Kisekae Series 2 - Oshare Nikki (Japan)|2001|Victor|||
@@ -672,6 +866,7 @@ LEGO Alpha Team (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da)|2000|Lego Media|Climax 
 LEGO Alpha Team (USA)|2000|Lego Media|Climax Studios|Action|1
 LEGO Island 2 - The Brickster's Revenge (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da)|2001|Lego Media|Crawfish Interactive Ltd.|Adventure|1
 LEGO Island 2 - The Brickster's Revenge (USA) (En,Fr,Es)|2001|Lego Media|Crawfish Interactive Ltd.|Adventure|1
+LEGO Island 2|2001||||
 LEGO Racers (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da)|2000|Lego Media|Climax Studios|Racing|1
 LEGO Racers (USA) (En,Fr,Es)|2000|Lego Media|Climax Studios|Racing|1
 LEGO Stunt Rally (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da)|2000|Lego Media|Graphic State Limited|Racing|1
@@ -680,10 +875,14 @@ LNF Stars 2001 (France)||THQ|Krisalis Software|Sports|1
 Land Before Time, The (Europe) (En,Fr,De,Es,It)|2001|Swing! Entertainment|Eclipse Entertainment Ltd.|Platform|1
 Land Before Time, The (USA)|2001|Swing! Entertainment|Eclipse Entertainment Ltd.|Platform|1
 Las Vegas Cool Hand (USA) (GB Compatible)|1998|Take 2 Interactive|Tarantula Studios|Gambling|1
+Last Bible 2||Atlus|||
+Last Bible II||Atlus|||
+Last Bible||Atlus||Role-playing|
 Laura (Europe) (En,Fr,De,Es,It,Nl,Sv,Da) (Beta)|2000|Ubisoft|Planet Interactive|Casual Game|1
 Laura (Europe) (En,Fr,De,Es,It,Nl,Sv,Da) (Rev 1) (Proto)||Ubisoft|Planet Interactive|Casual Game|1
 Laura (Europe) (En,Fr,De,Es,It,Nl,Sv,Da)||Ubisoft|Planet Interactive|Casual Game|1
 Laura (USA)|2000|Ubisoft|Planet Interactive|Casual Game|1
+Laura's Happy Adventures|2000|Ubisoft|Ubisoft Montreal|Adventure|
 Le Mans 24 Hours (Europe) (En,Fr,De,Es,It)||Infogrames|Infogrames|Racing|
 Legend of Zelda, The - Link's Awakening DX (Europe) (Rev 2) (Beta) (1999-09-19) (SGB Enhanced) (GB Compatible)||Nintendo|Nintendo EAD|Role-playing (RPG)|1
 Legend of Zelda, The - Link's Awakening DX (France) (Rev 1) (Beta) (1999-08-19) (SGB Enhanced) (GB Compatible)||Nintendo|Nintendo EAD|Role-playing (RPG)|1
@@ -706,6 +905,8 @@ Legend of Zelda, The - Oracle of Ages (Europe) (En,Fr,De,Es,It)|2001|Nintendo|Fl
 Legend of Zelda, The - Oracle of Ages (USA, Australia)|2001|Nintendo|Flagship Studios|Role-playing (RPG)|1
 Legend of Zelda, The - Oracle of Seasons (Europe) (En,Fr,De,Es,It)|2001|Nintendo|Flagship Studios|Role-playing (RPG)|1
 Legend of Zelda, The - Oracle of Seasons (USA, Australia)|2001|Nintendo|Flagship Studios|Role-playing (RPG)|1
+Legend of Zelda||Nintendo|Nintendo|Adventure|
+Legend of the Lost Spatula|2001|THQ|Blizzard Albany|Action|
 Legend of the River King 2 (Europe) (SGB Enhanced) (GB Compatible)||Natsume|Victor Interactive|Hunting and Fishing|2
 Legend of the River King 2 (USA) (SGB Enhanced) (GB Compatible)||Natsume|Victor Interactive|Hunting and Fishing|2
 Legend of the River King GB (Europe) (SGB Enhanced) (GB Compatible)|2000|Natsume|Victor Interactive|Hunting and Fishing|1
@@ -715,6 +916,9 @@ Lemmings & Oh No! More Lemmings (USA)|2000|Psygnosis|Presage Software|Puzzle|1
 Lemmings (Europe) (Proto)||Psygnosis|Presage Software|Puzzle|1
 Lemmings VS (Japan)|2000|Psygnosis|Presage Software|Puzzle|1
 Lil' Monster (USA) (SGB Enhanced) (GB Compatible)||Agathe|Kindle Imagine Develop|Role-playing (RPG)|2
+Lil' Monster|1999||||
+Link's Awakening DX|1998|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
+Link's Awakening|1998|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
 Lion King, The - Simba's Mighty Adventure (USA, Europe)||Activision|Torus Games|Platform|2
 Little Magic (Japan)|1999|Altron|Altron|Puzzle|
 Little Mermaid II, The - Pinball Frenzy (Europe) (En,Fr,De,Es,It)||Nintendo|Left Field Productions|Pinball|1
@@ -737,6 +941,8 @@ Looney Tunes Collector - Martian Quest! (Japan)|2001|Infogrames|Infogrames|Actio
 Looney Tunes Collector - Martian Revenge! (Europe) (En,Fr,De,Es,It,Nl)|2000|Inforgrames|Infogrames|Action|1
 Looney Tunes Racing (Europe) (En,Fr,De,Es,It,Nl)|2001|Infogrames|Xantera|Racing|1
 Looney Tunes Racing (USA) (En,Fr,De,Es,It,Nl)|2000|Infogrames|Xantera|Racing|1
+Looney Tunes: Bugs Bunny in Crazy Castle 4|2000|Kemco|Kotobuki System|Action|
+Looney Tunes: Marvin Strikes Back!|2001|Infogrames|Infogrames|Action|
 Loppi Puzzle Magazine - Hirameku Puzzle Dai-2-gou (Japan) (Rev 1) (SGB Enhanced, GB Compatible) (NP)|2001|Success||Puzzle|
 Loppi Puzzle Magazine - Hirameku Puzzle Dai-2-gou (Japan) (SGB Enhanced, GB Compatible) (NP)|2001|Success||Puzzle|
 Loppi Puzzle Magazine - Hirameku Puzzle Dai-3-gou (Japan) (Rev 1) (SGB Enhanced, GB Compatible) (NP)|2002|Success||Puzzle|
@@ -759,21 +965,30 @@ Lucky Luke - Desperado Train (Europe) (En,Fr,De,Es,It,Nl) (Beta)||Infogrames|Inf
 Lucky Luke - Desperado Train (Europe) (En,Fr,De,Es,It,Nl)|2000|Infogrames|Infogrames|Adventure|1
 Lufia - The Legend Returns (Europe) (En,De)||Natsume|Neverland Co., Ltd.|Role-playing (RPG)|1
 Lufia - The Legend Returns (USA)||Natsume|Neverland Co., Ltd.|Role-playing (RPG)|1
+Lufia: The Legend Returns|2001||||
 M&M's Minis Madness (Europe)|2001|Majesco|Pipe Dream Interactive|Platform|1
 M&M's Minis Madness (Germany)||Majesco|Pipe Dream Interactive|Platform|1
 M&M's Minis Madness (USA) (Sample)|2000|Majesco|Pipe Dream Interactive|Platform|1
 M&M's Minis Madness (USA)|2000|Majesco|Pipe Dream Interactive|Platform|1
+MIB 2: The Series||||Action|
+MIB2||||Action|
+MIB: The Series 2||||Action|
+MIB: The Series|2001|||Action|
 MTV Sports - Pure Ride (USA, Europe)||THQ|Visual Impact|Racing|1
 MTV Sports - Skateboarding Featuring Andy MacDonald (USA, Europe)||THQ|Darkblack Ltd|Sports|1
 MTV Sports - T.J. Lavin's Ultimate BMX (USA, Europe)||THQ|Handheld Games|Sports|1
+MTV Sports: Skateboarding Featuring Andy Macdonald|2000||||
+MTV Sports: T.J. Lavin's Ultimate BMX|2000||||
 Macross 7 - Ginga no Heart o Furuwasero!! (Japan)|2000|Epoch|Aisystem Tokyo|Shoot'em Up|1
 Madden NFL 2000 (USA, Europe) (SGB Enhanced) (GB Compatible)||THQ|Tiertex|Sports|1
 Madden NFL 2001 (USA)|2000|Electronic Arts|3d6 Games|Sports|2
 Madden NFL 2002 (USA)|2001|Electronic Arts|3d6 Games|Sports|2
 Magi Nation (USA)|2001|Interactive Imagination|Interactive Imagination|Strategy|1
 Magical Chase GB - Minarai Mahoutsukai Kenja no Tani e (Japan)|2000|Microcabin|Quest|Shoot'em Up|
+Magical Chase||Quest|Quest|Shooter|
 Magical Drop (Europe) (En,Fr,De)||swing interactive|Virgin|Puzzle|1
 Magical Drop (USA)|2000|swing interactive|Virgin|Puzzle|1
+Magical Drop III|||Data East|Puzzle|
 Magical Tetris Challenge (Europe) (En,Fr,De,Es,It,Nl,Sv) (Rev 1)||Capcom|Capcom|Puzzle|2
 Magical Tetris Challenge (Europe) (En,Fr,De,Es,It,Nl,Sv)||Capcom|Capcom|Puzzle|2
 Magical Tetris Challenge (USA)|2000|Capcom|Capcom|Puzzle|2
@@ -781,6 +996,7 @@ Mahjong Joou (Japan) (SGB Enhanced) (GB Compatible)|2000|Warashi||Board|
 Mahjong Quest (Japan) (SGB Enhanced) (GB Compatible)|1998|J-Wing||Board|
 Majokko Mari-chan no Kisekae Monogatari (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)|1999|Pack In Video||Role-playing (RPG)|
 Majokko Mari-chan no Kisekae Monogatari (Japan) (SGB Enhanced) (GB Compatible)|1999|Pack In Video||Role-playing (RPG)|
+Makaimura||Capcom|Capcom|Platform|
 Marble Madness (USA, Europe)||Midway|Atari|Action|1
 Marie no Atelier GB (Japan) (SGB Enhanced) (GB Compatible)|2000|Imagineer|TOSE|Role-playing (RPG)|
 Mario Golf (Europe)|1999|Nintendo|Camelot Software|Sports|2
@@ -789,19 +1005,25 @@ Mario Golf GB (Japan)|1999|Nintendo|Camelot Software|Sports|2
 Mario Tennis (Europe)|2001|Nintendo|Camelot Software|Sports|2
 Mario Tennis (USA)|2000|Nintendo|Camelot Software|Sports|2
 Mario Tennis GB (Japan)|2000|Nintendo|Camelot Software|Sports|2
+Mario||Nintendo|Nintendo|Adventure|
+Maru's Mission||Jaleco|Tose Co.|Action|
 Marvin Strikes Back! (USA) (En,Fr,Es)|2000|Inforgrames|Infogrames|Action|1
 Mary-Kate & Ashley - Get a Clue! (USA, Europe) (GB Compatible)||Acclaim|Crawfish Interactive Ltd.|Adventure|1
 Mary-Kate and Ashley - Crush Course (USA, Europe)||Acclaim|Crawfish Interactive|Platform|
 Mary-Kate and Ashley - Pocket Planner (USA, Europe) (GB Compatible)||Acclaim|Powerhead Games|Various|1
 Mary-Kate and Ashley - Winners Circle (USA, Europe)||Acclaim|M4 Ltd.|Racing|1
+Mary-Kate and Ashley: Get A Clue|2000|Acclaim Entertainment|Crawfish Interactive||
+Mary-Kate and Ashley: Winners Circle|2001||||
 Mask of Zorro, The (Europe)|2000|Saffire|Ubisoft|Platform|1
 Mask of Zorro, The (USA)|2000|Saffire|Ubisoft|Platform|1
 Mat Hoffman's Pro BMX (USA, Europe)||Activision|HotGen Ltd.|Sports|1
 Matchbox Emergency Patrol (USA, Europe)||Mattel Electronics|Lucky Chicken Games, Inc.|Racing|1
+Matchbox: Emergency Patrol|2001||||
 Maus, Die (Europe) (En,Fr,De,Es) (Beta)||Infogrames|Bit Managers|Puzzle|1
 Maus, Die (Europe) (En,Fr,De,Es)|1999|Infogrames|Bit Managers|Puzzle|1
 Maya the Bee & Her Friends (Europe) (En,Fr,De) (GB Compatible)|2000|Acclaim|Crawfish Interactive Ltd.|Strategy|1
 Maya the Bee - Garden Adventures (Europe) (En,Fr,De,Es)|2000|Acclaim|NEON Software|Puzzle|1
+Maya the Bee and Her Friends||||Platform|
 McDonald's Monogatari - Honobono Tenchou Ikusei Game (Japan)|2001|TDK Core||Adventure|
 Medarot 2 - Kabuto Version (Japan) (SGB Enhanced) (GB Compatible)|1999|Imagineer|Natsume|Role-playing (RPG)|
 Medarot 2 - Kuwagata Version (Japan) (SGB Enhanced) (GB Compatible)|1999|Imagineer|Natsume|Role-playing (RPG)|
@@ -817,26 +1039,35 @@ Medarot Cardrobottle - Kabuto Version (Japan) (SGB Enhanced) (GB Compatible)|200
 Medarot Cardrobottle - Kuwagata Version (Japan) (SGB Enhanced) (GB Compatible)|2000|Imagineer|TOSE|Strategy|
 Mega Man Xtreme (USA, Europe) (GB Compatible)|2001|Capcom|Capcom|Platform|1
 Mega Man Xtreme 2 (USA, Europe)||Capcom|Capcom|Platform|1
+Mega Man Xtreme 2|2001||||
+Mega Man|||Capcom|Action|
 Megami Tensei Gaiden - Last Bible (Japan) (SGB Enhanced) (GB Compatible)|1999|Atlus|Atlus|Role-playing (RPG)|
 Megami Tensei Gaiden - Last Bible II (Japan) (SGB Enhanced) (GB Compatible)|1999|Atlus|Access Games|Role-playing (RPG)|1
+Megami Tensei Gaiden: Last Bible 2||Atlus|||
 Meitantei Conan - Karakuri Jiin Satsujin Jiken (Japan) (SGB Enhanced) (GB Compatible)|2000|Banpresto|Alpha Unit|Adventure|
 Meitantei Conan - Kigantou Hihou Densetsu (Japan) (SGB Enhanced) (GB Compatible)|2000|Banpresto|Alpha-Unit|Adventure|
 Meitantei Conan - Norowareta Kouro (Japan) (SGB Enhanced) (GB Compatible)|2001|Banpresto|Alpha-Unit|Adventure|
 Men in Black - The Series (USA, Europe) (SGB Enhanced) (GB Compatible)||Interplay|Tiertex|Platform|1
 Men in Black 2 - The Series (Europe) (En,Fr,De)|2000|Crave Entertainment|David A. Palmer Productions|Platform|1
 Men in Black 2 - The Series (USA) (En,Fr,De)|2000|Crave Entertainment|David A. Palmer Productions|Platform|1
+Men in Black: The Series 2||||Action|
+Men in Black: The Series|2001||||
 Merlin (Europe) (En,Fr,De,Es,It,Nl)|2001|Electronic Arts|RFX Interactive|Platform|1
 MetaFight EX (Japan)|2000|Sunsoft|Sunsoft|Platform|1
 Metal Gear - Ghost Babel (Japan)|2000|Konami|Konami|Action|2
+Metal Gear Series||Konami|||
 Metal Gear Solid (Europe) (En,Fr,De,Es,It)|2000|Konami|Konami|Action|2
 Metal Gear Solid (USA)|2000|Konami|Konami|Action|2
+Metal Gear||Konami|||
 Metal Walker (USA) (GB Compatible)|2001|Capcom|Capcom|Role-playing (RPG)|2
 Metamode (Japan)|2000|Koei||Role-playing (RPG)|
 Mia Hamm Soccer Shootout (USA)|2000|SouthPeak Games|Aqua Pacific|Sports|
 Mickey's Racing Adventure (USA, Europe) (En,Fr,De,Es,It)||Nintendo|Rareware|Racing|1
+Mickey's Racing Adventure|1999||||
 Mickey's Speedway USA (USA, Europe) (En,Fr,De,Es)||Nintendo|Rareware|Racing|2
 Micro Machines 1 and 2 - Twin Turbo (USA, Europe)||THQ|Codemasters|Racing|2
 Micro Machines V3 (USA, Europe)||THQ|Novalicious|Racing|4
+Micro Machines||Codemasters|Codemasters|Racing|
 Micro Maniacs (Europe)|2001|THQ|Hyperion Studios|Racing|4
 Microsoft - The 6 in 1 Puzzle Collection Entertainment Pack (Europe) (En,Fr,De,Es,It)|2000|Classified Games|Conspiracy Entertainment|Puzzle|1
 Microsoft - The 6 in 1 Puzzle Collection Entertainment Pack (USA)|2000|Classified Games|Conspiracy Entertainment|Puzzle|1
@@ -846,6 +1077,7 @@ Microsoft Pinball Arcade (Europe)|2001|Classified Games|Saffire|Pinball|1
 Microsoft Pinball Arcade (USA)|2001|Classified Games|Saffire|Pinball|1
 Midway Presents Arcade Hits - Joust & Defender (USA, Europe) (GB Compatible)||Midway|Digital Eclipse|Compilation|2
 Midway Presents Arcade Hits - Moon Patrol & Spy Hunter (USA, Europe) (GB Compatible)||Midway|Digital Eclipse|Compilation|1
+Might & Magic Heroes||Ubisoft|Nival|Strategy|
 Millennium Winter Sports (USA)|2000|Konami|Konami|Sports|1
 Minna no Shougi - Shokyuu Hen (Japan) (GB Compatible)|1999|MTO Co||Board|
 Minna no Shougi - Shokyuu Hen (Japan) (Rev 1) (GB Compatible)||MTO Co||Board|
@@ -859,6 +1091,7 @@ Mizuki Shigeru no Shin Youkaiden (Japan)|2001|Prime System||Strategy|
 Mobile Golf (Japan)|2001|Nintendo|Camelot Software|Sports|
 Mobile Trainer (Japan)|2001|Nintendo|MissingLink||
 Momotarou Densetsu 1-2 (Japan)|2001|Hudson|TamTam|Role-playing (RPG)|
+Mon-Colle-Knight GB|2000|Kadokawa Shoten|||
 Monkey Puncher (Europe) (SGB Enhanced) (GB Compatible)|2000|Evolution Entertainment srl.|Taito|Strategy|2
 Monopoly (Japan) (SGB Enhanced) (GB Compatible)|1998|Majesco|Majesco|Board|4
 Monopoly (USA) (GB Compatible)|1999|Majesco|Majesco|Board|4
@@ -866,6 +1099,7 @@ Monster AG, Die (Germany)||THQ|Vicarious Vision|Platform|1
 Monster Farm Battle Card GB (Japan) (SGB Enhanced) (GB Compatible)|1999|Tecmo|Tecmo|Role-playing (RPG)|2
 Monster Race 2 (Japan) (SGB Enhanced) (GB Compatible)|1999|Koei|Koei|Role-playing (RPG)|1
 Monster Rancher Battle Card GB (USA) (SGB Enhanced) (GB Compatible)||Tecmo|Tecmo|Role-playing (RPG)|2
+Monster Rancher Battle Card Game|1999|Tecmo||Strategy|
 Monster Rancher Explorer (USA)|2000|Tecmo|Graphic Research Co., Ltd.|Puzzle|1
 Monster Traveler (Japan) (Rev 1)|2002|Taito||Strategy|
 Monster Traveler (Japan)||Taito||Strategy|
@@ -878,6 +1112,7 @@ Montezuma's Return! (USA) (En,Es) (GB Compatible)|1998|Take 2 Interactive|Tarant
 Moomin no Daibouken (Japan) (Beta)||Sunsoft|Pixel|Platform|1
 Moomin no Daibouken (Japan)|2000|Sunsoft|Pixel|Platform|1
 Moomin's Tale (Europe) (En,Fr,De)||Sunsoft|Pixel|Platform|1
+Moomin's Tale|2000||||
 Moorhuhn 2 - Die Jagd geht weiter (Germany)||||Shooter|
 Moorhuhn 3 - ...Es Gibt Huhn! (Europe) (En,Fr,De,Es,It)||Ubisoft|similis|Shooter|1
 Mortal Kombat 4 (Germany) (En) (SGB Enhanced) (GB Compatible)||Midway|Digital Eclipse|Action|2
@@ -891,11 +1126,14 @@ Mr. Nutz (Europe) (En,Fr,De,Es,It,Nl)|1999|Infogrames|Planet Interactive|Platfor
 Mr. Nutz (USA) (En,Fr,Es)|1999|Infogrames|Planet Interactive|Platform|1
 Ms. Pac-Man - Special Color Edition (USA) (SGB Enhanced) (GB Compatible)|1999|Namco|Namco|Action|1
 Ms. Pac-Man - Special Colour Edition (Europe) (SGB Enhanced) (GB Compatible)|1999|Namco|Namco|Action|1
+Ms. Pac-Man||Midway Games|Midway Games|Action|
 Mummy Returns, The (Europe) (En,Fr,De,Es,It)||Universal|Game Brains|Platform|1
 Mummy Returns, The (USA)|2001|Universal|Game Brains|Platform|1
 Mummy, The (Europe) (En,Fr,De)|2000|Konami|Konami|Platform|1
 Mummy, The (USA)|2000|Konami|Konami|Platform|1
+Muppets: Time Travel||Take-Two Interactive|Rockstar Lincoln|Platform|
 Muteki Ou Tri-Zenon (Japan)|2001|Marvelous Entertainment||Adventure|
+Mystery Dungeon|||Chunsoft|Adventure|
 NASCAR 2000 (USA, Europe)||THQ|Software Creations|Racing|2
 NASCAR Challenge (USA) (Rumble Version)|1999|Majesco|Morning Star Multimedia|Racing|
 NASCAR Heat (USA)|2000|Majesco|Game Titan|Racing|
@@ -903,6 +1141,7 @@ NASCAR Racers (USA)|2000|Majesco|Digital Eclipse|Racing|1
 NBA 3 on 3 Featuring Kobe Bryant (USA) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Left Field Productions|Sports|2
 NBA Hoopz (USA)|2001|Midway|Torus Games|Sports|1
 NBA Jam 2001 (USA, Europe)||Acclaim|Digital Creations|Sports|2
+NBA Jam 2001|2000||||
 NBA Jam 99 (USA, Europe) (GB Compatible)||Acclaim|Torus Games|Sports|1
 NBA Pro 99 (Europe) (SGB Enhanced) (GB Compatible)||Konami|Konami|Sports|
 NBA Show Time - NBA on NBC (USA) (Rev 1) (Proto)||Midway|Torus Games|Sports|1
@@ -911,6 +1150,7 @@ NBA in the Zone (USA) (Rev 1) (SGB Enhanced) (GB Compatible)|1999|Konami|KCEK|Sp
 NBA in the Zone (USA) (SGB Enhanced) (GB Compatible)||Konami|KCEK|Sports|2
 NBA in the Zone 2000 (Europe)|2000|Konami|Konami|Sports|1
 NBA in the Zone 2000 (USA)|2000|Konami|Konami|Sports|1
+NES Aladdin||Virgin Interactive|Virgin Interactive|Platform|
 NFL Blitz (USA, Europe) (GB Compatible)|1998|Midway|Digital Eclipse|Sports|1
 NFL Blitz (USA, Europe) (Rev 1) (GB Compatible)||Midway|Digital Eclipse|Sports|1
 NFL Blitz 2000 (USA)|1998|Midway|Digital Eclipse|Sports|
@@ -920,6 +1160,7 @@ NHL Blades of Steel (USA)|1999|Konami|Konami|Sports|2
 NHL Blades of Steel 2000 (USA)|2000|Konami|Konami|Sports|
 NSYNC - Get to the Show (USA)|2001|Infogrames|Stunt Puppy Entertainment, Inc.|Casual Game|
 NYR - New York Race (Europe) (En,Fr,De,Es,It,Pt)||Wanadoo Edition|Kalisto Entertainment SA / Psylogic|Racing|1
+NYR: New York Race|2001||||
 Nakayoshi Cooking Series 1 - Oishii Cake-ya-san (Japan)|2000|MTO Co|||
 Nakayoshi Cooking Series 2 - Oishii Panya-san (Japan)|2001|MTO Co||Strategy|
 Nakayoshi Cooking Series 3 - Tanoshii Obentou (Japan)|2001|MTO Co|||
@@ -935,35 +1176,53 @@ Nakayoshi Pet Series 5 - Kawaii Hamster 2 (Japan)|2001|MTO Co||Strategy|
 Naminori Yarou! (Japan) (NP)|2001|Ubisoft|Natsume|Sports|2
 Nations, The - Land of Legends (Europe) (En,De)|2002|JoWood Produtions|NEON Studios|Adventure|1
 Net de Get - Minigame @ 100 (Japan)|2001|Konami|Mobile21||
+Network Adventure Bugsite|2001|Smilesoft|KAZe||
+Network Boukenki Bug Site|2001|Smilesoft|KAZe||
 Network Boukenki Bugsite - Alpha Version (Japan)|2001|Smilesoft|KAZe|Role-playing (RPG)|
 Network Boukenki Bugsite - Beta Version (Japan)|2001|Smilesoft|KAZe|Role-playing (RPG)|
 New Addams Family Series, The (Europe) (En,Fr,De,Es,It,Pt) (Rev 1) (Proto)||Microïds|7th Sense|Adventure|1
 New Addams Family Series, The (Europe) (En,Fr,De,Es,It,Pt)|2002|Microïds|7th Sense|Adventure|1
 New Adventures of Mary-Kate & Ashley, The (USA, Europe) (GB Compatible)||Acclaim|Crawfish Interactive|Platform|
 Nicktoons Racing (USA)|2000|Hasbro Interactive|Pipedream Interactive, Inc.|Racing|4
+Ninja Jajamaru: The Great World Adventure||Jaleco|Tose Co.|Action|
 Nintama Rantarou - Ninjutsu Gakuen ni Nyuugaku Shiyou no Dan (Japan)|2001|ASK|Polygon Magic||
+Nintendo Wars||Nintendo||Strategy|
 Nisemon Puzzle da Mon! - Feromon Kyuushutsu Daisakusen! (Japan)|2001|Prime System|Prime System||
 No Fear - Downhill Mountain Biking (Europe)|2001|THQ|Codemasters|Sports|
 Nobunaga no Yabou - Game Boy Ban 2 (Japan) (SGB Enhanced) (GB Compatible)|1999|Koei|Koei|Strategy|
 Noddy and the Birthday Party (Europe) (En,Fr,De,Es)|2000|BBC Multimedia|Tiertex Design Studios|Platform|
+Notes Crib Self Games||Capcom||Adventure|
 Nushi Tsuri Adventure - Kite no Bouken (Japan) (Rumble Version)|2000|Victor Interactive|TOSE|Role-playing (RPG)|
 O'Leary Manager 2000 (Europe) (En,Fr,De,Es,It,Nl,Ca)|2000|Ubisoft|LiveMedia UK|Sports|1
 Oddworld Adventures 2 (Europe) (En,Fr,De,Es,It) (GB Compatible)|2000|GT Interactive|Saffire|Platform|1
 Oddworld Adventures 2 (USA) (En,Fr,De,Es,It) (GB Compatible)||GT Interactive|Saffire|Platform|1
+Oddworld: Abe's Exoddus|1998|Atari, Inc.|Oddworld Inhabitants||
+Oddworld: Abe's Oddysee||Atari, Inc.|Oddworld Inhabitants|Platform|
 Ohasuta Dance Dance Revolution GB (Japan)|2001|Konami|Now Production|Music / Dancing|
 Ohasuta Yama-chan & Raymond (Japan) (SGB Enhanced) (GB Compatible)|1999|Epoch||Puzzle|1
 Oide Rascal (Japan)|2001|Tamsoft|Agatsuma|Simulation|
+Oira Jajamaru! Sekai Daibouken||Jaleco|Tose Co.|Action|
 Ojarumaru - Mangan Jinja no Ennichi de Ojaru! (Japan) (GB Compatible)|2000|MTO Co|MTO Co||
 Ojarumaru - Tsukiyo ga Ike no Takaramono (Japan) (GB Compatible)|2000|Success||Board|
+One Piece: Birth of Luffy's Dream Pirate Crew!|2001|Banpresto||Role-playing|
+One Piece: Maboroshi no Grand Line Boukenki|2002|Banpresto|||
+One Piece: Maboroshi no Grand Line Bōkenki|2002|Banpresto|||
+One Piece: Yume no Luffy Kaizoku-dan Tanjō!|2001|Banpresto||Role-playing|
+Oracle of Ages and Oracle of Seasons|2001|Nintendo|Capcom|Adventure|
+Oracle of Ages|2001|Nintendo|Capcom|Adventure|
+Oracle of Seasons and Oracle of Ages|2001|Nintendo|Capcom|Adventure|
+Oracle of Seasons|2001|Nintendo|Capcom|Adventure|
 Original Moorhuhn Jagd, Die (Germany)||Ravensburger Interactive Media|similis|Shooter|
 Othello Millennium (Japan) (GB Compatible)|1999|Tsukuda Original|Tomcat System|Board|
 Other Life - Azure Dreams GB (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|Konami|Role-playing (RPG)|1
+Other Life Azure Dreams||Konami|Konami|Role-playing|
 Ottifanten - Kommando Stoertebeker (Germany)||JoWood Produtions|Kritzelkratz|Platform|
 Ou Dorobou Jing - Angel Version (Japan) (SGB Enhanced) (GB Compatible)|1999|NCS Corporation|C.P. Brain|Role-playing (RPG)|
 Ou Dorobou Jing - Devil Version (Japan) (SGB Enhanced) (GB Compatible)|1999|NCS Corporation|C.P. Brain|Role-playing (RPG)|
 Owarai Yoiko no Geemumichi - Oyaji Sagashite 3 Choume (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|KCEK|Action|
 Pac-Man - Special Color Edition (USA) (SGB Enhanced) (GB Compatible)|1999|Namco|Namco|Action|2
 Pac-Man - Special Colour Edition (Europe) (SGB Enhanced) (GB Compatible)|1999|Namco|Namco|Action|2
+Pac-Man||Midway Games|Namco|Action|
 Pachinko CR Mouretsu Genshijin T (Japan) (GB Compatible)|1999|HectorSoft||Gambling|
 Pachinko Hisshou Guide - Data no Ousama (Japan) (GB Compatible)|1999|Boss Communications||Gambling|
 Pachipachi Pachisurou - New Pulsar Hen (Japan) (SGB Enhanced) (GB Compatible)|1999|Starfish||Gambling|
@@ -972,6 +1231,7 @@ Paperboy (USA, Europe)||Midway|Digital Eclipse|Action|1
 Papyrus (Europe) (En,Fr,De,Es,It,Nl)|2000|Ubisoft|Dupuis|Platform|1
 Perfect Choro Q (Japan)|2000|Takara|Electronics Application|Racing|
 Perfect Dark (USA, Europe) (En,Fr,De,Es,It) (Rumble Version)||Rareware|Rareware|Adventure|2
+Perfect Dark|2000||||
 Phantom Zona (Japan) (SGB Enhanced) (GB Compatible)|2000|Nintendo|Vistec|Strategy|1
 Pia Carrot e Youkoso!! 2.2 (Japan)|2000|NEC Interchannel|TOSE|Adventure|
 Pitfall - Beyond the Jungle (USA, Europe) (GB Compatible)||Crave Entertainment|David A. Palmer Productions|Platform|1
@@ -1005,6 +1265,7 @@ Pocket Monsters Gin (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)|1999|Nintendo
 Pocket Monsters Gin (Japan) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Game Freak|Role-playing (RPG)|1
 Pocket Monsters Kin (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Game Freak|Role-playing (RPG)|1
 Pocket Monsters Kin (Japan) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Game Freak|Role-playing (RPG)|1
+Pocket Monsters||Nintendo||Puzzle|
 Pocket Music (Europe) (En,Fr,De,Es,It)|2002|Rage Software|Jester Interactive|Music / Dancing|
 Pocket Music (USA) (En,Fr,De,Es,It) (Proto)||Rage Software|Jester Interactive|Music / Dancing|
 Pocket Pro Wrestling - Perfect Wrestler (Japan)|2000|J-Wing|Dream Japan|Sports|
@@ -1049,7 +1310,24 @@ Pokemon Trading Card Game (Europe) (En,Es,It) (SGB Enhanced) (GB Compatible)|200
 Pokemon Trading Card Game (Europe) (En,Fr,De) (Rev 1) (SGB Enhanced) (GB Compatible)|2000|Nintendo|Hudson|Card|1
 Pokemon Trading Card Game (Europe) (En,Fr,De) (SGB Enhanced) (GB Compatible)|2000|Nintendo|Hudson|Card|1
 Pokemon Trading Card Game (USA, Australia) (SGB Enhanced) (GB Compatible)|2000|Nintendo|Hudson|Card|1
+Pokemon core series||Nintendo|Game Freak|Role-playing|
 Pokemon de Panepon (Japan)|2000|Nintendo|Intelligent Systems|Puzzle|2
+Pokémon Card GB2: GR-dan Sanjō!|2001|Nintendo|Hudson Soft||
+Pokémon Card GB2: Here Comes Team GR!|2001|Nintendo|Hudson Soft||
+Pokémon Card GB2|2001|Nintendo|Hudson Soft||
+Pokémon Crystal|2000|Nintendo|Game Freak|Role-playing|
+Pokémon Gold and Silver|1999|Nintendo|Game Freak|Role-playing|
+Pokémon Gold, Silver, and Crystal|1999|Nintendo|Game Freak|Role-playing|
+Pokémon Gold|1999|Nintendo|Game Freak|Role-playing|
+Pokémon Silver|1999|Nintendo|Game Freak|Role-playing|
+Pokémon TCG|1998|Nintendo|Hudson Soft||
+Pokémon Trading Card Game 2|2001|Nintendo|Hudson Soft||
+Pokémon Yellow Special Pikachu Edition|1998|Nintendo|Game Freak|Role-playing|
+Pokémon Yellow Version: Special Pikachu Edition|1998|Nintendo|Game Freak|Role-playing|
+Pokémon Yellow|1998|Nintendo|Game Freak|Role-playing|
+Pokémon games||Nintendo||Puzzle|
+Pokémon video games||Nintendo||Puzzle|
+Pokémon||Nintendo|Game Freak|Role-playing|
 Polaris SnoCross (USA) (Rumble Version)|2000|Vatical Entertainment|Vicarious Vision|Racing|
 Pong - The Next Level (USA, Europe)||Hasbro Interactive|Eastridge Technology / Morning Star Multimedia|Puzzle|2
 Pooh and Tigger's Hunny Safari (Europe) (En,Fr,De,Es,It,Nl)|2002|Electronic Arts|Digital Eclipse|Platform|1
@@ -1057,8 +1335,12 @@ Pooh and Tigger's Hunny Safari (USA)|2001|Electronic Arts|Digital Eclipse|Platfo
 Pop'n Music GB (Japan)|2000|Konami|KCEK|Music / Dancing|
 Pop'n Music GB - Animation Melody (Japan)|2000|Konami|Konami Computer Entertainment Kobe|Music / Dancing|
 Pop'n Music GB - Disney Tunes (Japan)|2000|Konami|KCEK|Music / Dancing|
+Pop'n Music Mickey Tunes|2000|Konami|Konami||
+Pop'n Music|1998|Konami|Konami||
 Pop'n Pop (Europe)||Jorudan|Imaginative Technology Land|Puzzle|2
 Pop'n Pop (Japan)|2001|Jorudan|Imaginative Technology Land|Puzzle|2
+Pop'n stage|1998|Konami|Konami||
+Pop'n|1998|Konami|Konami||
 Portal Runner (USA)|2001|The 3DO Company|Handheld Games|Adventure|1
 Power Pro Kun Pocket (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)|1999|Konami|Diamond Head|Sports|
 Power Pro Kun Pocket (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|Diamond Head|Sports|
@@ -1082,9 +1364,11 @@ Powerpuff Girls, The - Paint the Townsville Green (USA) (Rev 1)|2000|Bam Enterta
 Powerpuff Girls, The - Paint the Townsville Green (USA) (Rev 2)|2000|Bam Entertainment|Sennari Interactive|Beat'em Up|1
 Powerpuff Girls, The - Paint the Townsville Green (USA)|2000|Bam Entertainment|Sennari Interactive|Beat'em Up|1
 Powerpuff Girls, The - Panique a Townsville (France)||Bam Entertainment|Sennari Interactive|Beat'em Up|1
+Primera División Stars 2001|2001|THQ|Electronic Arts|Sports|
 Prince Naseem Boxing (Europe) (En,Fr,De)|2001|THQ|Virtucraft|Sports|
 Prince of Persia (Japan) (Proto)||Red Orb Entertainment|Red Orb Entertainment|Platform|1
 Prince of Persia (USA, Europe) (En,Fr,De,Es,It) (GB Compatible)||Red Orb Entertainment|Red Orb Entertainment|Platform|1
+Princess Poffin and the Spider Invasion|2023|NomnomNami|NomnomNami|Adventure|
 Pro Darts (USA)|2002|Vatical Entertainment|Vicarious Vision|Sports|
 Pro Foot (France) (En,Fr,De,Es,It,Nl,Sv) (GB Compatible)|||Take 2 Interactive|Sports|
 Pro Mahjong Kiwame II GB (Japan) (SGB Enhanced) (GB Compatible)|1999|Athena|Athena|Board|
@@ -1097,9 +1381,12 @@ Project S-11 (USA)|2000|Sunsoft|Paragon 5|Shoot'em Up|1
 Puchi Carat (Europe) (SGB Enhanced) (GB Compatible)||Taito|Eon Digital Entertainment|Puzzle|
 Puchi Carat (Japan) (SGB Enhanced) (GB Compatible)|2000|Taito|Eon Digital Entertainment|Puzzle|
 Puchi Carat (USA) (Proto) (SGB Enhanced) (GB Compatible)||Taito|Eon Digital Entertainment|Puzzle|
+Puck Man||Midway Games|Namco|Action|
 Pumuckls Abenteuer bei den Piraten (Germany)||Acclaim|NEON Software|Adventure|1
 Pumuckls Abenteuer im Geisterschloss (Germany)||Acclaim|NEON Software|Puzzle|1
 Puyo Puyo Gaiden - Puyo Wars (Japan) (SGB Enhanced) (GB Compatible)|1999|Compile|Compile|Strategy|
+Puyo Puyo~n 64|1999|Sega|Compile|Puzzle|
+Puyo Puyo~n|1999|Sega|Compile|Puzzle|
 Puzz Loop (Japan) (GB Compatible)|2000|Infogrames|Mitchell Corporation|Strategy|2
 Puzzle Bobble 4 (Japan) (GB Compatible)|2000|Taito|Taito|Puzzle|2
 Puzzle Bobble Millennium (Japan)|2000|Acclaim|Dreams Co., Ltd.|Puzzle|2
@@ -1113,11 +1400,15 @@ Qix Adventure (Japan)|1999|Nintendo|Taito|Puzzle|1
 Qix Adventure (USA) (Proto)||Nintendo|Taito|Puzzle|1
 Quest - Brian's Journey (USA) (GB Compatible)|2000|Sunsoft|Atelier Double|Role-playing (RPG)|1
 Quest - Fantasy Challenge (USA) (SGB Enhanced) (GB Compatible)|1999|Sunsoft|Imagineer|Action|1
+Quest RPG: Brian's Journey|2000|Sunsoft||Role-playing|
 Quest for Camelot (Europe) (En,Fr,De,Es,It,Nl) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Titus|Adventure|1
 Quest for Camelot (USA, Australia) (En,Fr,Es) (SGB Enhanced) (GB Compatible)|1998|Nintendo|Titus|Adventure|1
 Qui Qui (Japan) (GB Compatible)|1999|Magical Company|Magical Company|Strategy|
 R-Type DX (Japan) (En) (GB Compatible)|1999|Nintendo|Bits Studios|Shoot'em Up|1
 R-Type DX (USA, Europe) (GB Compatible)||Nintendo|Bits Studios|Shoot'em Up|1
+RC BSB|2000|Activision|HotGen|Sports|
+RPG Maker||||Role-playing|
+RPG Tkool||||Role-playing|
 RPG Tsukuru GB (Japan) (Rev 1) (NP)||ASCII Corporation|Kuusou Kagaku|Role-playing (RPG)|
 RPG Tsukuru GB (Japan)|2000|ASCII Corporation|Kuusou Kagaku|Role-playing (RPG)|
 Race Time (Europe) (Unl)|2001|Rocket Games|DAG|Racing|
@@ -1136,6 +1427,9 @@ Rayman (USA) (En,Fr,De,Es,It,Nl)|2000|Ubisoft|Ubisoft|Platform|1
 Rayman - Mister Dark no Wana (Japan)|2000|Ubisoft|Ubisoft|Platform|1
 Rayman 2 (USA) (En,Fr,De,Es,It)|2002|Ubisoft|Ubisoft|Platform|1
 Rayman 2 Forever (Europe) (En,Fr,De,Es,It)|2001|Ubisoft|Ubisoft|Platform|1
+Rayman Advance||Ubisoft|Ubisoft Montpellier|Platform|
+Rayman Classic||Ubisoft|Ubisoft Montpellier|Platform|
+Rayman Ultimate||Ubisoft|Ubisoft Montpellier|Platform|
 Razmoket a Paris, Les - Le Film (France)|2001|THQ|Software Creations|Platform|1
 Razmoket, Les - 100% Angelica (France)|2000|THQ|Tiertex|Puzzle|1
 Razmoket, Les - Voyage dans le Temps (France)||THQ|Software Creations|Action|1
@@ -1151,12 +1445,18 @@ Resident Evil (World) (Proto 1)||Capcom||Adventure|1
 Resident Evil (World) (Proto 2)||Capcom||Adventure|1
 Resident Evil Gaiden (Europe) (En,Fr,De,Es,It)||Capcom|M4 Ltd.|Action|1
 Resident Evil Gaiden (USA)||Capcom|M4 Ltd.|Action|1
+Resident Evil Gaiden|2001||||
+Resident Evil series||Capcom|Capcom|Shooter|
+Resident Evil|||Capcom||
 Return of the Ninja (Europe)|2001|Natsume|Natsume|Action|1
 Return of the Ninja (USA)|2001|Natsume|Natsume|Action|1
 Revelations - The Demon Slayer (USA) (SGB Enhanced) (GB Compatible)|1999|Atlus|Access Games|Role-playing (RPG)|1
 Rhino Rumble (USA, Europe)||Telegames|Lost Boys Games|Adventure|1
+Rhino Rumble Puzzle|||Formula|Platform|
+Rhino Rumble|2000||||
 Rip-Tide Racer (Europe) (En,Fr,De,Es,It) (GB Compatible)|2000|Cryo Interactive|Cryo Interactive|Racing|
 Road Champs - BXS Stunt Biking (USA, Europe)||Activision|HotGen Ltd.|Sports|1
+Road Champs: BXS Stunt Biking|2000||||
 Road Rash (USA, Europe)||Electronic Arts|3d6 Games|Racing|2
 Roadsters '98 (USA) (Proto) (SGB Enhanced) (GB Compatible)||||Racing|
 Roadsters (Europe) (En,Fr,De,Es,It,Nl) (GB Compatible)||Titus|Titus|Racing|
@@ -1165,6 +1465,7 @@ Robin Hood (Europe) (En,Fr,De,Es,It,Nl)|2001|Electronic Arts|Planet Interactive|
 RoboCop (Europe) (En,Fr,De,Es,It,Nl)|2001|Titus|Mirage Interactive LLC|Action|1
 Robopon - Sun Version (USA) (Beta) (SGB Enhanced) (GB Compatible)||Atlus|Will|Role-playing (RPG)|1
 Robopon - Sun Version (USA) (SGB Enhanced) (GB Compatible)|2000|Atlus|Will|Role-playing (RPG)|1
+Robopon Sun, Star, and Moon Versions|1998|Hudson Soft|Hudson Soft|Role-playing|
 Robot Poncots - Comic Bom Bom Special Version (Japan) (SGB Enhanced) (GB Compatible)|1999|Hudson|Hudson|Role-playing (RPG)|
 Robot Poncots - Moon Version (Japan) (SGB Enhanced) (GB Compatible)|1999|Hudson|Hudson|Role-playing (RPG)|
 Robot Poncots - Star Version (Japan) (SGB Enhanced) (GB Compatible)|1998|Hudson|Will|Role-playing (RPG)|
@@ -1174,6 +1475,7 @@ Rocket Power - Gettin' Air (USA, Europe)||THQ|Tiertex|Sports|
 Rocket Power - La Glisse de l'Extreme (France)||THQ|Tiertex|Sports|
 Rockman X - Cyber Mission (Japan) (GB Compatible)|2000|Capcom|Capcom|Platform|1
 Rockman X2 - Soul Eraser (Japan)|2001|Capcom|Capcom|Platform|1
+Rockman|||Capcom|Action|
 Rocky Mountain - Trophy Hunter (USA)|2000|Infogrames|Xantera|Hunting and Fishing|
 Rocman X Gold + 4 in 1 (Taiwan) (1B-002, 4B-003, Sachen) (Unl)||Sachen|||
 Roi Lion, Le - La Formidable Aventure de Simba (France) (Rev 1)||Activision|Torus Games|Platform|2
@@ -1181,11 +1483,14 @@ Roi Lion, Le - La Formidable Aventure de Simba (France)|2001|Activision|Torus Ga
 Rokumon Tengai Mon-Colle-Knight GB (Japan)|2000|Kadokawa Shoten||Role-playing (RPG)|
 Roland Garros French Open (Europe) (En,Fr,De,Es,It,Nl)|2000|Carapace|Cryo Interactive|Sports|
 Ronaldo V-Football (Europe) (En,Fr,De,Es,It,Nl,Pt) (GB Compatible)||GT Interactive|Bit Managers|Sports|
+Ronaldo V-Football|2000||||
 Ronaldo V-Soccer (USA) (En,Fr,Es,Pt) (GB Compatible)|2001|GT Interactive|Bit Managers|Sports|
 Roswell Conspiracies - Aliens, Myths & Legends (Europe) (En,Fr,De)|2001|Red Storm Entertainment, Inc.|Crawfish Interactive|Adventure|1
 Roswell Conspiracies - Aliens, Myths & Legends (USA) (En,Fr,De)|2001|Red Storm Entertainment, Inc.|Crawfish Interactive|Adventure|1
 Rox (Japan) (En) (GB Compatible)|2001|Titus|Altron|Puzzle|
 Rox (USA, Europe) (GB Compatible)||Titus|Altron|Puzzle|
+Ruby & Rusty Save the Crows|2021||||
+Ruby & Rusty – Save the Crows|2021||||
 Rugrats - Time Travelers (USA, Europe) (GB Compatible)||THQ|Software Creations|Action|1
 Rugrats - Totally Angelica (USA, Europe)||THQ|Tiertex|Puzzle|1
 Rugrats - Typisch Angelica (Germany)||THQ|Tiertex|Puzzle|1
@@ -1193,18 +1498,28 @@ Rugrats Movie, The (Europe) (SGB Enhanced) (GB Compatible)||THQ|Software Creatio
 Rugrats Movie, The (USA) (SGB Enhanced) (GB Compatible)|1999|THQ|Software Creations|Platform|1
 Rugrats en Paris - La pelicula (Spain) (En,Es)||THQ|Software Creations|Platform|1
 Rugrats in Paris - The Movie (USA, Europe)||THQ|Software Creations|Platform|1
+Rugrats: Time Travelers|1999||||
+Rugrats: Totally Angelica|2000||||
+Rush 2049|1999|Midway Games|Atari Games|Racing|
+Rush||Midway Home Entertainment||Racing|
 SD Hiryuu no Ken EX (Japan) (SGB Enhanced) (GB Compatible)|1999|Culture Brain|||
+SF Rush 2049|1999|Midway Games|Atari Games|Racing|
+SG: AA|1999|Sunsoft|Sunsoft|Platform|
 SWiV (Europe) (En,Fr,De,Es,It)|2001|Codemasters|Codemasters|Shoot'em Up|1
 Saban's Power Rangers - Lightspeed Rescue (USA, Europe)||THQ|Natsume|Platform|1
 Saban's Power Rangers - Time Force (USA, Europe)||THQ|Natsume|Platform|1
 Sabrina - The Animated Series - Spooked! (USA, Europe)||Simon & Schuster Interactive|Wayforward|Platform|1
 Sabrina - The Animated Series - Zapped! (Europe) (En,Fr,De)|2000|Havas Interactive|Wayforward|Platform|1
 Sabrina - The Animated Series - Zapped! (USA, Europe)||Havas Interactive|Wayforward|Platform|1
+Sacred Beasts of the Water Margin|||Vast Fame|Role-playing|
 Sakata Gorou Kudan no Renju Kyoushitsu (Japan) (SGB Enhanced) (GB Compatible)|1999|Culture Brain||Board|
 Sakura Taisen GB - Geki Hana Gumi Nyuutai! (Japan)|2000|Media Factory|Jupiter Corporation|Adventure|
 Sakura Taisen GB 2 - Thunderbolt Sakusen (Japan)|2001|SEGA|Red Company|Role-playing (RPG)|
+Sakura Taisen|||Sega|Role-playing|
+Sakura Wars|||Sega|Role-playing|
 Samurai Kid (Japan)|2001|Koei|Biox|Action|1
 San Francisco Rush 2049 (USA, Europe)||Midway|Atari|Racing|1
+San Francisco Rush 2049|1999||||
 Sangokushi - Game Boy Ban 2 (Japan) (SGB Enhanced) (GB Compatible)|1999|Koei|Koei|Strategy|1
 Sanrio Timenet - Kako Hen (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)||Imagineer|TOSE|Role-playing (RPG)|
 Sanrio Timenet - Kako Hen (Japan) (SGB Enhanced) (GB Compatible)|1998|Imagineer|TOSE|Role-playing (RPG)|
@@ -1213,7 +1528,10 @@ Sanrio Timenet - Mirai Hen (Japan) (SGB Enhanced) (GB Compatible)|1998|Imagineer
 Santa Claus Junior (Europe)|2001|JoWood Produtions|NEON Software|Action|1
 Saru Puncher (Japan) (SGB Enhanced) (GB Compatible)|2000|Evolution Entertainment srl.|Taito|Strategy|2
 Scooby-Doo! - Classic Creep Capers (USA, Europe)||THQ|Digital Eclipse|Adventure|1
+Scooby-Doo! Classic Creep Capers|2000||||
 Scrabble (Europe)|2001|Ubisoft|Ubisoft|Thinking|
+Sega Genesis Aladdin||Virgin Interactive|Virgin Interactive|Platform|
+Sega Mega Drive Aladdin||Virgin Interactive|Virgin Interactive|Platform|
 Sei Hai Densetsu (Japan) (SGB Enhanced) (GB Compatible)||Gaps||Board|
 Seme COM Dungeon - Drururuaga (Japan) (GB Compatible)|2000|Namco|Kuusou Kagaku|Role-playing (RPG)|
 Senkai Ibunroku Juntei Taisen - TV Animation Senkaiden Houshin Engi Yori (Japan) (SGB Enhanced) (GB Compatible)|2000|Banpresto||Role-playing (RPG)|
@@ -1242,8 +1560,10 @@ Shanghai Pocket (USA) (Rev 1) (Proto) (SGB Enhanced) (GB Compatible)||Activision
 Shanghai Pocket (USA) (SGB Enhanced) (GB Compatible)||Activision|Sunsoft|Board|2
 Shantae (USA) (Beta)||Capcom|Wayforward|Platform|1
 Shantae (USA)|2002|Capcom|Wayforward|Platform|1
+Shantae Series|||WayForward Technologies|Adventure|
 Shaun Palmer's Pro Snowboarder (USA, Australia)|2001|Activision|ITL Co., Ltd.|Sports|
 Shelly Club (Europe) (En,Fr,De,Es,It)|2001|Vivendi Universal Games|Vicarious Vision|Adventure|1
+Shi Kong Xing Shou|||Vast Fame|Role-playing|
 Shin Megami Tensei Devil Children - Aka no Sho (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)||Atlus|Access Games|Role-playing (RPG)|1
 Shin Megami Tensei Devil Children - Aka no Sho (Japan) (SGB Enhanced) (GB Compatible)|2000|Atlus|Access Games|Role-playing (RPG)|1
 Shin Megami Tensei Devil Children - Kuro no Sho (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)||Atlus|Access Games|Role-playing (RPG)|1
@@ -1252,9 +1572,13 @@ Shin Megami Tensei Devil Children - Shiro no Sho (Japan) (Rev 1) (Proto)||Atlus|
 Shin Megami Tensei Devil Children - Shiro no Sho (Japan)|2001|Atlus|Multimedia Intelligence Transfer Co., Ltd.|Role-playing (RPG)|1
 Shin Megami Tensei Trading Card - Card Summoner (Japan)|2001|Enterbrain|Enterbrain|Role-playing (RPG)|1
 Shinseiki Evangelion - Mahjong Hokan Keikaku (Japan)|2000|King Records|Studio Saizensen|Board|
+Shiren the Wanderer GB2: Magic Castle of the Desert|2001|Chunsoft|Chunsoft||
+Shiren the Wanderer GB2|2001|Chunsoft|Chunsoft||
 Shougi 2 (Japan) (GB Compatible)|1999|Pony Canyon||Board|
 Shougi 3 (Japan) (GB Compatible)|2001|Pony Canyon||Board|
 Shrek - Fairy Tale Freakdown (USA, Europe) (En,Fr,De,Es,It)||TDK|Silent Software|Fighting|1
+Shrek: Fairy Tale Freakdown|2001||||
+Shui Hu Shen Shou|||Vast Fame|Role-playing|
 Shutokou Racing, The (Japan) (SGB Enhanced) (GB Compatible)|1998|Pony Canyon|Opera House|Racing|
 Simpsons, The - Night of the Living Treehouse of Horror (USA, Europe)||THQ|Software Creations|Platform|1
 Smurfs Nightmare, The (Europe) (En,Fr,De,Es)|2000|Infogrames|Bit Managers|Platform|1
@@ -1277,70 +1601,96 @@ Soul Getter - Houkago Bouken RPG (Japan) (GB Compatible)|2000|Micro Cabin||Role-
 South Park (USA) (Proto)||Crawfish Entertainment|Crawfish Interactive|Platform|1
 Space Invaders (USA, Europe) (GB Compatible)||Activision|Z-Axis|Shooter|2
 Space Invaders X (Japan) (En) (GB Compatible)|2000|Activision|Z-Axis|Shooter|2
+Space Invaders|1999||||
 Space Invasion & Karate Joe (Europe) (Unl)|2001|Rocket Games||Compilation|
 Space Invasion & Painter (Europe) (Unl)|2001|Rocket Games||Compilation|
 Space Invasion (Europe) (Unl)|2001|Rocket Games|Thalamus|Shoot'em Up|1
 Space Marauder (USA)|2000|Agetec|Kindle Imagine Develop|Action|1
 Space-Net - Cosmo Blue (Japan)|2001|Imagineer||Role-playing (RPG)|
 Space-Net - Cosmo Red (Japan)|2001|Imagineer||Role-playing (RPG)|
+Space-Time Star Beast|||Vast Fame|Role-playing|
 Spacestation Silicon Valley (Europe) (En,Fr,De,Es,It,Nl,Sv) (GB Compatible)|1999|Take 2 Interactive|Tarantula Studios|Platform|
 Spawn (USA)|1999|Konami|Konami|Platform|1
 Speedy Gonzales - Aztec Adventure (Japan) (Proto) (GB Compatible)||Epoch|Natsume|Platform|1
 Speedy Gonzales - Aztec Adventure (USA, Europe) (GB Compatible)||Epoch|Natsume|Platform|1
+Speedy Gonzales: Aztec Adventure|1999||||
 Spider-Man (France)|2000|Activision|Vicarious Vision|Platform|1
 Spider-Man (Japan)|2001|Activision|Vicarious Vision|Platform|1
 Spider-Man (USA, Europe)||Activision|Vicarious Vision|Platform|1
 Spider-Man 2 - The Sinister Six (USA, Europe)||Activision|Torus Games|Platform|1
+Spider-Man 2000|2000|Activision|Neversoft|Beat'em up|
+Spider-Man 2: The Sinister Six|2001||||
 Spirou - The Robot Invasion (Europe) (En,Fr,De,Es,It,Nl,Da)||Ubisoft|Planet Interactive|Platform|1
+Spirou: The Robot Invasion|2000||||
 SpongeBob SquarePants - Legend of the Lost Spatula (USA, Europe)||THQ|Vicarious Vision|Adventure|1
+SpongeBob SquarePants The Legend Of The Lost Spatula|2001|THQ|Blizzard Albany|Action|
+SpongeBob SquarePants: Legend of the Lost Spatula|2001||||
+Spy Hunter||Midway Games|Midway Games||
 Spy vs Spy (Europe) (En,Fr,De,Es,It,Nl,Sv) (Rev 1) (Proto)||Vatical Entertainment|Kemco|Action|2
 Spy vs Spy (Europe) (En,Fr,De,Es,It,Nl,Sv)|1999|Vatical Entertainment|Kemco|Action|2
 Spy vs Spy (Japan) (Rev 1) (NP)||Vatical Entertainment|Kemco|Action|2
 Spy vs Spy (Japan)|1999|Vatical Entertainment|Kemco|Action|2
 Spy vs Spy (USA) (En,Fr,De,Es,It,Nl,Sv) (Rev 1) (Proto)||Vatical Entertainment|Kemco|Action|2
 Spy vs Spy (USA)|1999|Vatical Entertainment|Kemco|Action|2
+Star Heritage 1: The Black Cobra||1C Company|Step Creative Group|Adventure|
 Star Ocean - Blue Sphere (Japan) (SGB Enhanced) (GB Compatible)|2001|Enix|Tri-Ace|Role-playing (RPG)|1
+Star Ocean||Square Enix|tri-Ace|Role-playing|
 Star Wars - Yoda Stories (USA, Europe) (GB Compatible)||THQ|Torus Games|Adventure|1
 Star Wars Episode I - Obi-Wan's Adventures (Europe) (En,Fr,De,Es,It)||THQ|HotGen Ltd.|Adventure|1
 Star Wars Episode I - Obi-Wan's Adventures (USA)|2000|THQ|HotGen Ltd.|Adventure|1
 Star Wars Episode I - Racer (USA, Europe) (Rumble Version)||Nintendo|Pax Softnica|Racing|2
+Star Wars Episode I: Racer|1999||||
+Story of Seasons||Xseed Games||Simulation|
 Stranded Kids (Europe) (En,Fr,De) (SGB Enhanced) (GB Compatible)|1999|Konami|Konami|Role-playing (RPG)|1
 Street Fighter Alpha - Warriors' Dreams (Europe) (Rev 1) (Proto)||Capcom|Capcom|Action|2
 Street Fighter Alpha - Warriors' Dreams (Europe)||Capcom|Capcom|Action|2
 Street Fighter Alpha - Warriors' Dreams (Japan)|2001|Capcom|Capcom|Action|2
 Street Fighter Alpha - Warriors' Dreams (USA)|2000|Capcom|Capcom|Action|2
+Street Fighter Alpha||Capcom|Capcom|Fighting|
+Street Fighter Zero||Capcom|Capcom|Fighting|
 Stuart Little - The Journey Home (Europe) (Fr,De)|2001|Activision|Tiertex|Platform|1
 Stuart Little - The Journey Home (USA, Europe)||Activision|Tiertex|Platform|1
 Super Black Bass - Real Fight (Japan) (Rumble Version)|1999|Starfish|Hot-B|Hunting and Fishing|
 Super Black Bass Pocket 3 (Japan) (SGB Enhanced) (GB Compatible)|1998|American Softworks|Starfish|Hunting and Fishing|
+Super Bobble Bobble||Taito|Taito|Platform|
 Super Bombliss DX (Japan) (En) (SGB Enhanced) (GB Compatible)|1999|Bullet Proof Software|TOSE|Puzzle|
 Super Breakout! (Europe) (En,Fr,De,Es,It,Nl) (GB Compatible)||Majesco|Morning Star Multimedia|Action|2
 Super Breakout! (USA) (GB Compatible)|1998|Majesco|Morning Star Multimedia|Action|2
 Super Chinese Fighter EX (Japan)|1999|Culture Brain|Culture Brain|Fighting|
 Super Doll Licca-chan - Kisekae Daisakusen (Japan)|2000|Vial One|||
+Super Doll Licca-chan: Kisekae Daisakusen||||Role-playing|
+Super Donkey Kong|2000|Nintendo|Rare Ltd.|Platform|
 Super Gals! Kotobuki Ran (Japan)|2001|Konami||Adventure|
 Super Gals! Kotobuki Ran 2 - Miracle Getting (Japan)|2002|Konami||Puzzle|
+Super JetPak DX|2023||||
 Super Mario Bros. Deluxe (Europe) (Rev 2)||Nintendo|Nintendo|Platform|2
 Super Mario Bros. Deluxe (Japan) (En) (Rev 1) (NP)||Nintendo|Nintendo|Platform|2
 Super Mario Bros. Deluxe (Japan) (NP)|2000|Nintendo|Nintendo|Platform|2
 Super Mario Bros. Deluxe (USA, Europe) (Rev 1)||Nintendo|Nintendo|Platform|2
 Super Mario Bros. Deluxe (USA, Europe)||Nintendo|Nintendo|Platform|2
 Super Mario Special 3 (Taiwan) (En) (Unl)|||Makon Soft|Platform|1
+Super Mario franchise||Nintendo|Nintendo Entertainment Analysis & Development|Platform|
+Super Mario series||Nintendo|Nintendo Entertainment Analysis & Development|Platform|
+Super Mario||Nintendo|Nintendo Entertainment Analysis & Development|Platform|
 Super Me-Mail GB - Me-Mail Bear no Happy Mail Town (Japan)|2000|Tomy|||
 Super Nenas, Las - El Malvado Mojo Jojo (Spain)||Bam Entertainment|Sennari Interactive|Platform|1
 Super Nenas, Las - Lucha Con Ese (Spain)||Bam Entertainment|Sennari Interactive|Platform|1
 Super Nenas, Las - Panico en Townsville (Spain)||Bam Entertainment|Sennari Interactive|Beat'em Up|1
+Super Pac-Man||Namco|Namco|Action|
 Super Real Fishing (Japan) (Rumble Version)|1999|Bottom Up Interactive||Hunting and Fishing|
 Super Robot Pinball (Japan)|2001|Media Factory|Jupiter Corporation|Pinball|
 Super Robot Taisen - Link Battler (Japan) (SGB Enhanced) (GB Compatible)|1999|Banpresto|Amble|Strategy|
+Super Robot Wars Link Battler|1999||||
 Supercross Freestyle (Europe) (En,Fr,De,Es,It)|2000|Infogrames|Velez & Dubail|Racing|1
 Superman - Battle for Metropolis (Europe) (Proto) (2001-01-12) (GB Compatible)||||Demo|
+Supermarket Spree DX|2023||||
 Supershot Golf Robot (USA) (Proto)||Digital Kids|Digital Kids|Sports|1
 Supreme Snowboarding (Europe) (En,Fr,De)|1999|Infogrames|Infogrames|Sports|1
 Survival Kids (USA) (SGB Enhanced) (GB Compatible)|1999|Konami|Konami|Role-playing (RPG)|1
 Survival Kids - Kotou no Boukensha (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|Konami|Role-playing (RPG)|1
 Survival Kids 2 - Dasshutsu!! Futago-Jima! (Japan) (Rev 1) (SGB Enhanced, GB Compatible) (NP)||Konami|Konami|Role-playing (RPG)|
 Survival Kids 2 - Dasshutsu!! Futago-Jima! (Japan) (SGB Enhanced) (GB Compatible)|2000|Konami|Konami|Role-playing (RPG)|
+Suske & Wiske: de Tijdtemmers|2002||Engine Software||
 Suske en Wiske - De Tijdtemmers ~ Bob et Bobette - Les Dompteurs du Temps (Europe) (Fr,Nl) (Beta 1)||Infogrames|Witan Entertainment BV|Action|1
 Suske en Wiske - De Tijdtemmers ~ Bob et Bobette - Les Dompteurs du Temps (Europe) (Fr,Nl) (Beta 2)||Infogrames|Witan Entertainment BV|Action|1
 Suzuki Alstare Extreme Racing (Europe) (En,Fr,De,Es,It,Nl)|1999|Ubisoft|Visual Impact|Racing|
@@ -1348,14 +1698,21 @@ Suzuki Alstare Extreme Racing (USA) (Proto)||Ubisoft|Visual Impact|Racing|
 Sweet Ange (Japan) (SGB Enhanced) (GB Compatible)|1999|Koei|Koei|Strategy|
 Swing (Europe) (En,Fr,De,Es,It) (Proto)||||Puzzle|
 Swing (Germany)||||Puzzle|
+Swordbird Song: The Iron Owl Tower|2021|||Adventure|
 Sylvanian Families - Otogi no Kuni no Pendant (Japan) (SGB Enhanced) (GB Compatible)|1999|Epoch||Adventure|
 Sylvanian Families 2 - Irozuku Mori no Fantasy (Japan) (Rev 1) (NP)||Epoch||Role-playing (RPG)|
 Sylvanian Families 2 - Irozuku Mori no Fantasy (Japan)|2000|Epoch||Role-playing (RPG)|
 Sylvanian Families 3 - Hoshi Furu Yoru no Sunadokei (Japan)|2001|Epoch||Role-playing (RPG)|
 Sylvanian Melodies - Mori no Nakama to Odori Masho! (Japan) (SGB Enhanced) (GB Compatible)|2000|Epoch|Natsume|Music / Dancing|
 Sylvester & Tweety - Breakfast on the Run (Europe) (En,Fr,De,Es,It,Nl) (GB Compatible)||Infogrames|Bit Managers|Platform|1
+Sylvester and Tweety: Breakfast on the Run|1998||Bit Managers|Action|
 TG Rally 2 (United Kingdom)|2000|Kemco|Vision Works|Racing|2
+THPS1|1999|Activision|Neversoft|Sports|
+THPS3|2001|Activision||Sports|
+THPS|1999|Activision|Neversoft|Sports|
+TLOZ||Nintendo|Nintendo|Adventure|
 TNN Outdoors Fishing Champ (USA) (SGB Enhanced) (GB Compatible)||American Softworks|Starfish|Hunting and Fishing|
+TNN Outdoors Fishing Champ|1998||||
 TOCA Touring Car Championship (USA, Europe)||THQ|Codemasters|Racing|
 Tabaluga (Germany) (GB Compatible)|1999|Infogrames|NEON Software|Adventure|1
 Taisen Tsume Shougi (Japan) (NP) (GB Compatible)|2000|Athena|Athena|Board|
@@ -1373,6 +1730,8 @@ Taxi 2 (Europe) (En,Fr,De,Es,It,Nl) (Proto)||Ubisoft|Visual Impact|Racing|
 Taxi 2 (France)|2000|Ubisoft|Visual Impact|Racing|
 Taxi 3 (France)|2003|Visual Impact|Ubisoft|Racing|1
 Tech Deck Skateboarding (USA, Europe)||Activision|Handheld Games|Sports|1
+Tech Deck Skateboarding|2001||||
+Telefang|2000|Smilesoft|Winning Entertainment Group|Role-playing|
 Terrifying 911 (China) (En) (Unl)||Hitek|Hitek||
 Test Drive 2001 (USA)|2000|Infogrames|Xantera|Racing|1
 Test Drive 6 (Europe) (En,Fr,De,Es,It) (GB Compatible)|2000|Infogrames|Xantera|Racing|1
@@ -1385,7 +1744,23 @@ Test Drive Off-Road 3 (USA) (Rumble Version) (SGB Enhanced) (GB Compatible)|1999
 Tetris Adventure - Susume Mickey to Nakama-tachi (Japan) (Rev 1)||Capcom|Capcom|Puzzle|2
 Tetris Adventure - Susume Mickey to Nakama-tachi (Japan)|1999|Capcom|Capcom|Puzzle|2
 Tetris DX (World) (SGB Enhanced) (GB Compatible)||Nintendo|Nintendo|Puzzle|2
+Tetris DX|1998||||
 Tezhong Budui (Taiwan) (Unl) (Alt)||||Platform|1
+The Adventures of Elmo in Grouchland|1999||Mattel|Platform|
+The Legend Of The Lost Spatula|2001|THQ|Blizzard Albany|Action|
+The Legend of Zelda: Dreaming Island DX|1998|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
+The Legend of Zelda: Dreaming Island|1998|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
+The Legend of Zelda: Link's Awakening|1998|Nintendo|Nintendo Entertainment Analysis & Development|Adventure|
+The Legend of Zelda: Oracle of Ages/Seasons|2001|Nintendo|Capcom|Adventure|
+The Legend of Zelda: Oracle of Seasons and Oracle of Ages|2001|Nintendo|Capcom|Adventure|
+The Legend of Zelda||Nintendo|Nintendo|Adventure|
+The Lion King: Simba's Mighty Adventure|2000||||
+The Little Mermaid 2: Pinball Frenzy|2000|Nintendo|Left Field Productions|Pinball|
+The Mummy Returns: The Video Game|2001|Universal Interactive|Blitz Games Studios||
+The Muppets||Take-Two Interactive|Rockstar Lincoln|Platform|
+The New Nightmare|2001|Infogrames|Darkworks|Adventure|
+The Road to El Dorado: The Video Game|2000|Ubisoft||Platform|
+The Simpsons: Night of the Living Treehouse of Horror|2001||||
 Three Lions (United Kingdom) (En,Fr,De,Es,It,Nl,Sv) (GB Compatible)||Take 2 Interactive|Tarantula Studios|Sports|2
 Thunder Blast Man (Europe) (Sachen) (Unl)||Sachen|Sachen|Platform|1
 Thunderbirds (Europe) (En,Fr,De,Es,It)|2000|SCi Games|Pukka Games|Racing|2
@@ -1402,8 +1777,12 @@ Titi - Le Tour du Monde en 80 Chats (France)||Kemco|Kemco|Platform|2
 Titus the Fox (Europe) (GB Compatible)||Titus|Titus|Platform|2
 Titus the Fox (USA) (GB Compatible)|2000|Titus|Titus|Platform|2
 Toki Tori (USA, Europe) (En,Ja,Fr,De,Es)||Capcom|Two Tribes B.V.|Action|1
+Toki Tori: Ultimate Edition|2024||Two Tribes||
+Toki Tori|2001||||
 Tokimeki Memorial Pocket - Culture Hen - Komorebi no Melody (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|KCEK|Simulation|
 Tokimeki Memorial Pocket - Sport Hen - Koutei no Photograph (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|KCEK|Simulation|
+Tokimeki Memorial ~forever with you~|||Konami||
+Tokimeki Memorial||Konami|Konami||
 Tokoro-san no Setagaya C.C. (Japan) (GB Compatible)|2000|Natsume|Natsume|Sports|
 Tom Clancy's Rainbow Six (USA, Europe) (En,Fr,De)||Red Storm Entertainment, Inc.|Crawfish Interactive Ltd.|Simulation|1
 Tom and Jerry (USA, Europe)||Majesco|Morning Star Multimedia|Platform|2
@@ -1418,21 +1797,29 @@ Tomb Raider (USA, Europe) (En,Fr,De,Es,It) (Beta)||Eidos Interactive|Core Design
 Tomb Raider (USA, Europe) (En,Fr,De,Es,It)||Eidos Interactive|Core Design|Action|1
 Tomb Raider - Curse of the Sword (USA, Europe)||Activision|Core Design|Platform|1
 Tomb Raider 2 (Taiwan) (Unl)||Activision|Core Design|Platform|1
+Tomb Raider: Curse of the Sword|2001||||
+Tomb Raider|2000||||
 Tonic Trouble (Europe) (En,Fr,De,Es,It,Nl)|2000|Ubisoft|RFX Interactive|Platform|1
 Tonka Construction Site (USA) (Beta)||TDK|Cosmigo|Strategy|
 Tonka Construction Site (USA)|2002|TDK|Cosmigo|Strategy|
 Tonka Raceway (Europe)|1999|Hasbro Interactive|Morning Star Multimedia|Racing|2
 Tonka Raceway (USA) (Rumble Version)|1999|Hasbro Interactive|Morning Star Multimedia|Racing|2
 Tonka Raceway (USA)|1999|Hasbro Interactive|Morning Star Multimedia|Racing|2
+Tony Hawk 3|2001|Activision||Sports|
 Tony Hawk's Pro Skater (Japan) (Proto)||Activision|Natsume|Sports|2
 Tony Hawk's Pro Skater (USA, Europe)||Activision|Natsume|Sports|2
+Tony Hawk's Pro Skater 1|1999|Activision|Neversoft|Sports|
 Tony Hawk's Pro Skater 2 (USA, Europe)||Activision|Natsume|Sports|1
 Tony Hawk's Pro Skater 3 (USA, Europe)||Activision|HotGen Ltd.|Sports|1
+Tony Hawk's Pro Skater 3|2001||||
+Tony Hawk's Pro Skater|1999||||
+Tony Hawk's Skateboarding|1999|Activision|Neversoft|Sports|
 Toobin' (USA)|2000|Midway|Atari|Sports|1
 Toonsylvania (Europe) (En,Fr,De,Es,It,Nl)|2000|Ubisoft|RFX Interactive|Platform|1
 Toonsylvania (USA)|2000|Ubisoft|RFX Interactive|Platform|1
 Tootuff (Europe) (En,Fr,De,Es,It,Nl) (Beta)||Infogrames|Planet Interactive|Casual Game|1
 Tootuff (Europe) (En,Fr,De,Es,It,Nl)||Infogrames|Planet Interactive|Casual Game|1
+Tootuff|2001||||
 Top Gear Pocket (Japan) (En) (Rumble Version)|1999|Kemco|Vision Works|Racing|2
 Top Gear Pocket (USA) (Rumble Version)|1999|Kemco|Vision Works|Racing|2
 Top Gear Pocket 2 (Japan) (Rev 1) (Proto) (Rumble Version)||Kemco|Vision Works|Racing|2
@@ -1442,15 +1829,20 @@ Top Gear Pocket 2 (USA)|2000|Kemco|Vision Works|Racing|2
 Top Gear Rally (Europe) (Rumble Version)|1999|Kemco|Vision Works|Racing|2
 Top Gear Rally 2 (Europe)|2000|Kemco|Vision Works|Racing|2
 Top Gun - Fire Storm (USA, Europe) (En,Fr,De,Es,It,Nl)||Titus|Fluid Studios|Action|1
+Top Gun: Firestorm Advance|2001|||Shooter|
+Top Gun: Firestorm|2001||||
+Total Soccer 2000|2000||||
 Totsugeki! Papparatai (Japan) (SGB Enhanced) (GB Compatible)|2000|J-Wing|J-Wing|Strategy|
 Tottoko Hamutarou - Tomodachi Daisakusen Dechu (Japan) (Rev 1)|2000|Nintendo|Pax Softnica|Action|
 Tottoko Hamutarou - Tomodachi Daisakusen Dechu (Japan)|2000|Nintendo|Pax Softnica|Action|
 Tottoko Hamutarou 2 - Hamu-chan Zu Daishuugou Dechu (Japan)|2001|Nintendo|Nintendo|Role-playing (RPG)|1
+Tottoko Hamutarō - Tomodachi Daisakusen Dechiyu||Nintendo|Pax Softnica||
 Towers - Lord Baniff's Deceit (USA, Europe)||Telegames|JV Games, Inc.|Role-playing (RPG)|2
 Towers II - Plight of the Stargazer (USA) (Proto 1) (2000-05-07)||||Demo|
 Towers II - Plight of the Stargazer (USA) (Proto 2) (2000-08-05)||||Demo|
 Towers II - Plight of the Stargazer (USA) (Proto 3) (2001-12-09)||||Demo|
 Toy Story 2 (USA, Europe) (SGB Enhanced) (GB Compatible)||THQ|Tiertex|Platform|1
+Toy Story 2|1999||||
 Toy Story Racer (Europe) (En,Fr,De)|2001|Activision|Tiertex|Racing|1
 Toy Story Racer (USA, Europe)||Activision|Tiertex|Racing|1
 Trade & Battle Card Hero (Japan) (Rev 1) (3DS Virtual Console) (SGB Enhanced) (GB Compatible)||Nintendo|Intelligent Systems|Strategy|
@@ -1459,6 +1851,7 @@ Trick Boarder (Europe)|2000|Natsume|Natsume|Sports|2
 Trick Boarder (USA)|2000|Natsume|Natsume|Sports|2
 Trickboarder GP (Japan)|2000|Natsume|Natsume|Sports|2
 Triple Play 2001 (USA, Europe)||Electronic Arts|Handheld Games|Sports|
+Triple Play||||Sports|
 Trouballs (USA)|2001|Capcom|Paragon Five, Inc.|Puzzle|1
 Tsuri Sensei 2 (Japan) (SGB Enhanced) (GB Compatible)|1999|J-Wing|J-Wing|Hunting and Fishing|
 Tsuriiko!! (Japan)|2001|ASCII Corporation|ASCII Corporation|Hunting and Fishing|
@@ -1466,7 +1859,10 @@ Turok - Rage Wars (USA, Europe) (En,Fr,De,Es)||Acclaim|Bit Managers|Shooter|4
 Turok 2 - Jikku Senshi (Japan) (GB Compatible)|1999|Acclaim|Bit Managers|Action|1
 Turok 2 - Seeds of Evil (USA, Europe) (En,Fr,De,Es) (Beta) (GB Compatible)||Acclaim|Bit Managers|Action|1
 Turok 2 - Seeds of Evil (USA, Europe) (En,Fr,De,Es) (GB Compatible)||Acclaim|Bit Managers|Action|1
+Turok 2: Seeds of Evil|1998||||
 Turok 3 - Shadow of Oblivion (USA, Europe) (En,Fr,De,Es)||Acclaim|Bit Managers|Action|1
+Turok 3: Shadow of Oblivion|2000||||
+Turok: Rage Wars|1999||||
 Tweenies - Doodles' Bones (Europe) (En,De,Es,It)|2001|BBC Multimedia|Tell-Tale Production|Platform|
 Tweenies - Doodles' Bones (Europe) (En,Nl,Sv,No,Da)|2001|BBC Multimedia|Tell-Tale Production|Platform|
 Tweety Sekaiisshuu - 80 Hiki no Neko o Sagase! (Japan)|2000|Kemco|Kemco|Platform|2
@@ -1495,22 +1891,30 @@ Vegas Games (Europe) (En,Fr,De)||The 3DO Company|Digital Eclipse|Gambling|
 Vegas Games (USA) (En,Fr,De) (Rev 1) (Proto)||The 3DO Company|Digital Eclipse|Gambling|
 Vegas Games (USA)|2000|The 3DO Company|Digital Eclipse|Gambling|
 Vigilante 8 (USA) (Rumble Version)|1999|Vatical Entertainment|Vicarious Vision|Racing|2
+Virgin Aladdin||Virgin Interactive|Virgin Interactive|Platform|
+Virgins Aladdin||Virgin Interactive|Virgin Interactive|Platform|
 Visiteurs, Les (France) (GB Compatible)|1999|Ubisoft|Ubisoft|Platform|1
 WCW Mayhem (USA, Europe)||Electronic Arts|2n Productions|Sports|2
+WCW Mayhem|2000||||
 WDL - World Destruction League - Thunder Tanks (USA) (En,Fr,De)|2000|The 3DO Company|Sunset Entertainment|Strategy|1
 WWF Attitude (USA, Europe)||Acclaim|Crawfish Interactive Ltd.|Sports|2
+WWF Attitude|1999||||
 WWF Betrayal (USA, Europe)||THQ|Wayforward|Beat'em Up|2
+WWF Betrayal|2001||||
 WWF WrestleMania 2000 (USA, Europe) (GB Compatible)||THQ|Natsume|Sports|2
 Wacky Races (Europe) (En,Fr,De,Es,It,Nl)||Infogrames|Velez & Dubail|Racing|1
 Wacky Races (USA) (En,Fr,Es)||Infogrames|Velez & Dubail|Racing|1
+Wacky Races|2000||||
 Walt Disney World Quest - Magical Racing Tour (Europe) (Fr,De,Es)|2000|Activision|Crystal Dynamics|Racing|1
 Walt Disney World Quest - Magical Racing Tour (USA, Europe)||Activision|Crystal Dynamics|Racing|1
+Walt Disney's The Jungle Book: Mowgli's Wild Adventure|2000|||Platform|
 Warau Inu no Bouken - Silly Go Lucky! (Japan)|2001|Capcom|Capcom||
 Wario Land 2 (Japan) (SGB Enhanced) (GB Compatible)|1998|Nintendo|Nintendo|Platform|1
 Wario Land 3 (World) (En,Ja)|2000|Nintendo|Nintendo|Platform|1
 Wario Land II (USA, Europe) (SGB Enhanced) (GB Compatible)|1999|Nintendo|Nintendo|Platform|1
 Warlocked (USA)|2000|Nintendo|Bits Studios|Strategy|2
 Warriors of Might and Magic (USA) (En,Fr,De)|2000|The 3DO Company|Game Boy World|Role-playing (RPG)|1
+Wars||Nintendo||Strategy|
 Watashi no Kitchen (Japan) (Rev 1)|2001|Kirat||Strategy|
 Watashi no Kitchen (Japan)|2001|Kirat||Strategy|
 Watashi no Restaurant (Japan) (Beta 1)||Kirat||Strategy|
@@ -1520,6 +1924,7 @@ Watashi no Restaurant (Japan)|2002|Kirat||Strategy|
 Wendy - Der Traum von Arizona (Germany) (Beta)||Kiddinx|BVM Produktion GmbH|Sports|1
 Wendy - Der Traum von Arizona (Germany)||Kiddinx|BVM Produktion GmbH|Sports|1
 Wendy - Every Witch Way (USA, Europe)||TDK|Wayforward|Strategy|1
+Wendy: Every Witch Way|2001||||
 Wetrix (Europe) (En,Fr,De)|2000|Infogrames|Zed Two|Puzzle|1
 Wetrix GB (Japan) (SGB Enhanced) (GB Compatible)|1999|Infogrames|Zed Two|Puzzle|1
 Who Wants to Be a Millionaire - 2nd Edition (USA)|2000|THQ|Valleycrest Productions|Quiz|
@@ -1534,31 +1939,41 @@ Wizardry Empire (Japan)|1999|Starfish|Starfish|Role-playing (RPG)|
 Wizardry Empire - Fukkatsu no Tsue (Japan)|2000|Starfish|Starfish|Role-playing (RPG)|
 Wizardry I - Proving Grounds of the Mad Overlord (Japan)|2001|Sir-tech|Sir-tech|Role-playing (RPG)|1
 Wizardry II - Llylgamyn no Isan (Japan)|2001|ASCII Corporation|ASCII Corporation|Role-playing (RPG)|1
+Wizardry II: The Knight of Diamonds||Sir-Tech|Sir-Tech|Role-playing|
 Wizardry III - Diamond no Kishi (Japan)|2001|ASCII Corporation|ASCII Corporation|Role-playing (RPG)|
+Wizardry||Sir-Tech|Sir-Tech|Role-playing|
 Woody Woodpecker (Europe) (En,Fr,De,Es,It)|2001|Nintendo|Dreamcatcher|Platform|1
 Woody Woodpecker (USA)|2001|Nintendo|Dreamcatcher|Platform|1
 Woody Woodpecker Racing (Europe)||Konami|Konami|Racing|2
 Woody Woodpecker Racing (USA)|2000|Konami|Konami|Racing|2
 Woody Woodpecker no Go! Go! Racing (Japan)|2001|Konami|Konami|Racing|2
+World Destruction League: Thunder Tanks|2000|The 3DO Company|The 3DO Company||
+World Karate Championship||System 3|System 3|Fighting|
 World Soccer GB 2 (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|Konami|Sports|1
 World Soccer GB 2000 (Japan)|2000|Konami|Major A|Sports|1
 Worms Armageddon (Europe) (Beta)||Infogrames|Infogrames|Strategy|2
 Worms Armageddon (Europe) (En,Fr,De,Es,It,Nl)|1999|Infogrames|Infogrames|Strategy|2
 Worms Armageddon (USA) (En,Fr,Es)|1999|Infogrames|Infogrames|Strategy|2
+Worms||Ocean Software|Team17|Strategy|
 X-Men - Mutant Academy (Japan)|2001|Activision|Crawfish Interactive Ltd.|Fighting|2
 X-Men - Mutant Academy (USA, Europe) (Rev 1)||Activision|Crawfish Interactive Ltd.|Fighting|2
 X-Men - Mutant Academy (USA, Europe)||Activision|Crawfish Interactive Ltd.|Fighting|2
 X-Men - Mutant Wars (USA, Europe)||Activision|HAL Laboratory|Action|1
 X-Men - Wolverine's Rage (Europe)|2001|Activision|Digital Eclipse|Action|1
 X-Men - Wolverine's Rage (USA)|2001|Activision|Digital Eclipse|Action|1
+X-Men: Mutant Wars|2000||||
 Xena - Warrior Princess (USA, Europe) (En,Fr,De,Es,It,Nl)||Titus|Titus|Adventure|1
+Xena: Warrior Princess|2001||||
+Xin Feng Shen Bang|||Vast Fame|Role-playing|
 Xin Tiao Hui Yi (Taiwan) (Unl)||Konami|KCEK|Simulation|
 Xtreme Sports (USA)|2000|Infogrames|Wayforward|Sports|1
 Xtreme Wheels (Europe)|2000|Bam Entertainment|Spike Co|Racing|1
 Xtreme Wheels (Japan) (NP)||Bam Entertainment|Spike Co|Racing|1
 Xtreme Wheels (USA)|2001|Bam Entertainment|Spike Co|Racing|1
 Yakouchuu GB (Japan)||Athena||Adventure|
+Yakōchū|1999||Athena|Adventure|
 Yars' Revenge (USA, Europe) (GB Compatible)||Telegames|Atari|Shoot'em Up|1
+Yie Ar Kung-Fu||Imagine Software|Konami|Fighting|
 Yogi Bear - Great Balloon Blast (USA)|2000|Bam Entertainment|Taito|Puzzle|2
 Yu-Gi-Oh! - Dark Duel Stories (Europe) (Beta)||Konami|Konami|Card|2
 Yu-Gi-Oh! - Dark Duel Stories (Europe)||Konami|Konami|Card|2
@@ -1574,6 +1989,8 @@ Yu-Gi-Oh! Duel Monsters 4 - Battle of Great Duelist - Kaiba Deck (Japan)|2000|Ko
 Yu-Gi-Oh! Duel Monsters 4 - Battle of Great Duelist - Yuugi Deck (Japan)|2000|Konami|Konami|Card|1
 Yu-Gi-Oh! Duel Monsters II - Dark Duel Stories (Japan) (SGB Enhanced) (GB Compatible)|1999|Konami|Konami|Card|
 Yu-Gi-Oh! Duel Monsters III - Tri Holy God Advant (Japan)|2000|Konami|Konami|Card|2
+Yu-Gi-Oh! Duel Monsters III: Sanseisenshin Kōrin|2002||||
+Yu-Gi-Oh! Duel Monsters III: Tri-Holygod Advent|2002||||
 Zebco Fishing! (USA) (Rumble Version)|1999|Vatical Entertainment|Vicarious Vision|Hunting and Fishing|1
 Zelda no Densetsu - Fushigi no Kinomi - Daichi no Shou (Japan)|2001|Nintendo|Flagship Studios|Role-playing (RPG)|1
 Zelda no Densetsu - Fushigi no Kinomi - Jikuu no Shou (Japan)|2001|Nintendo|Flagship Studios|Role-playing (RPG)|1
@@ -1585,11 +2002,23 @@ Zelda no Densetsu - Yume o Miru Shima DX (Japan) (Beta) (1998-07-14) (GB Compati
 Zelda no Densetsu - Yume o Miru Shima DX (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)|1998|Nintendo|Nintendo EAD|Role-playing (RPG)|1
 Zelda no Densetsu - Yume o Miru Shima DX (Japan) (Rev 2) (SGB Enhanced) (GB Compatible)|1998|Nintendo|Nintendo EAD|Role-playing (RPG)|1
 Zelda no Densetsu - Yume o Miru Shima DX (Japan) (SGB Enhanced) (GB Compatible)|1998|Nintendo|Nintendo EAD|Role-playing (RPG)|1
+Zelda||Nintendo|Nintendo|Adventure|
 Zen-Nihon Shounen Soccer Taikai - Mezase Nihon Ichi! (Japan)|2001|Success|Boom|Sports|
 Zidane - Football Generation (Europe) (En,Fr,De,Es,It) (Beta)|2002|Aqua Pacific|Cryo Interactive||
 Zidane - Football Generation (Europe) (En,Fr,De,Es,It)|2002|Aqua Pacific|Cryo Interactive||
+Zidane Football Generation 2002|2001|||Sports|
 Zoboomafoo - Playtime in Zobooland (USA)|2001|Encore|Vicarious Vision|Platform|1
 Zoids - Jashin Fukkatsu! Genobreaker Hen (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)|2000|Tomy|Will|Role-playing (RPG)|
 Zoids - Jashin Fukkatsu! Genobreaker Hen (Japan) (SGB Enhanced) (GB Compatible)|2000|Tomy|Will|Role-playing (RPG)|
 Zoids - Shirogane no Juukishin Liger Zero (Japan)|2001|Tomy|Tomy|Role-playing (RPG)|
 Zok Zok Heroes (Japan)|2000|KAZe|KAZe|Role-playing (RPG)|
+hamtaro:Ham-Ham Games||||Adventure|
+hamtaro:Rainbow Rescue||||Adventure|
+list of Hugo video games||||Platform|
+shuihuss|||Vast Fame|Role-playing|
+テレファング|2000|Smilesoft|Winning Entertainment Group|Role-playing|
+封神演義2 金版|||Vast Fame|Role-playing|
+携帯電獣テレファング|2000|Smilesoft|Winning Entertainment Group|Role-playing|
+新封神榜|||Vast Fame|Role-playing|
+時空星獸|||Vast Fame|Role-playing|
+水滸神獸|||Vast Fame|Role-playing|

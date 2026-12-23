@@ -1,0 +1,73 @@
+1981 Donkey Kong|1981|Nintendo|Nintendo|Platform|
+1983 Popeye|1983|Nintendo|||
+1989 Game & Watch Zelda|1989|Nintendo|Nintendo|Adventure|
+1989 Zelda|1989|Nintendo|Nintendo|Adventure|
+Ball|1980|Nintendo|Nintendo Research & Development 1|Action|
+Bomb Sweeper|1987|Nintendo||Action|
+Climber|1986|Nintendo||Action|
+Donkey Kong 2|1982|Nintendo|Nintendo|Platform|
+Donkey Kong 3|1984|Nintendo|Nintendo|Shooter|
+Donkey Kong Hockey|1984|Nintendo|Nintendo Research & Development 1|Sports|
+Donkey Kong II|1983|Nintendo||Action|
+Donkey Kong Jr.|1982|Nintendo|Nintendo|Platform|
+Donkey Kong Junior|1982|Nintendo|Nintendo|Platform|
+Donkey Kong|1981|Nintendo|Nintendo|Platform|
+Fireman Fireman|1980|Nintendo||Action|
+Fire|1980|Nintendo||Action|
+Flag Man|1980|Nintendo||Puzzle|
+Game & Watch Donkey Kong II|1983|Nintendo||Action|
+Game & Watch HXA-001|2020|Nintendo|Nintendo||
+Game & Watch Multi Screen: Squish|1986|Nintendo||Action|
+Game & Watch Popeye|1983|Nintendo|||
+Game & Watch: Ball|1980|Nintendo|Nintendo Research & Development 1|Action|
+Game & Watch: Bomb Sweeper|1987|Nintendo||Action|
+Game & Watch: Climber|1986|Nintendo||Action|
+Game & Watch: Donkey Kong Hockey|1984|Nintendo|Nintendo Research & Development 1|Sports|
+Game & Watch: Egg|1981|Nintendo||Action|
+Game & Watch: Fire|1980|Nintendo||Action|
+Game & Watch: Flagman|1980|Nintendo||Puzzle|
+Game & Watch: Gold Cliff|1988|Nintendo|Nintendo||
+Game & Watch: Helmet|1981|Nintendo||Action|
+Game & Watch: Judge|1980|Nintendo||Action|
+Game & Watch: Manhole|1981|Nintendo|Nintendo|Action|
+Game & Watch: Mario Bros.|1983|Nintendo|Nintendo|Action|
+Game & Watch: Mario the Juggler|1991|Nintendo|Nintendo|Action|
+Game & Watch: Mario's Cement Factory|1983|Nintendo|Nintendo|Action|
+Game & Watch: Octopus|1981|Nintendo||Action|
+Game & Watch: Oil Panic|1982|Nintendo|Nintendo|Action|
+Game & Watch: Parachute|1981|Nintendo||Action|
+Game & Watch: Snoopy Tennis|1982|Nintendo||Action|
+Game & Watch: Snoopy|1983|Nintendo||Action|
+Game & Watch: Squish|1986|Nintendo||Action|
+Game & Watch: Super Mario Bros.|1986|Nintendo|Nintendo|Action|
+Game & Watch: The Legend of Zelda|2021|Nintendo|Nintendo||
+Gold Cliff|1988|Nintendo|Nintendo||
+Headache|1981|Nintendo||Action|
+Helmet|1981|Nintendo||Action|
+Judge|1980|Nintendo||Action|
+LCD games from The Legend of Zelda series|1989|Nintendo|Epoch Co.|Adventure|
+Manhole|1981|Nintendo|Nintendo|Action|
+Mario Bros.|1983|Nintendo|Nintendo|Action|
+Mario the Juggler|1991|Nintendo|Nintendo|Action|
+Mario's Bombs Away|1983|Nintendo|Nintendo|Action|
+Mario's Cement Factory|1983|Nintendo|Nintendo|Action|
+Mario||Nintendo|Nintendo|Adventure|
+Mysteries of the Deep|1981|Nintendo||Action|
+Mysteries of the Sea|1981|Nintendo||Action|
+Nintendo EG-26 Egg|1981|Nintendo||Action|
+Octopus|1981|Nintendo||Action|
+Oil Panic|1982|Nintendo|Nintendo|Action|
+Parachute|1981|Nintendo||Action|
+Popeye|1983|Nintendo|||
+Snoopy Tennis|1982|Nintendo||Action|
+Snoopy|1983|Nintendo||Action|
+Squish|1986|Nintendo||Action|
+Super Mario Bros. 35th Anniversary Edition|2020|Nintendo|Nintendo||
+Super Mario Bros.|1986|Nintendo|Nintendo|Action|
+Super Mario franchise||Nintendo|Nintendo Entertainment Analysis & Development|Platform|
+Super Mario series||Nintendo|Nintendo Entertainment Analysis & Development|Platform|
+Super Mario||Nintendo|Nintendo Entertainment Analysis & Development|Platform|
+The Exterminator|1980|Nintendo|Nintendo|Action|
+Toss-Up|1980|Nintendo|Nintendo Research & Development 1|Action|
+Vermin|1980|Nintendo|Nintendo|Action|
+Zelda|1989|Nintendo|Nintendo|Adventure|

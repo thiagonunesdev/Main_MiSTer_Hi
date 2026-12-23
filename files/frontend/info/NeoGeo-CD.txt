@@ -1,0 +1,1906 @@
+1993 Samurai Shodown|1993|SNK|SNK|Fighting|2
+1993 Samurai Spirits|1993|SNK|SNK|Fighting|2
+1996 Super Dodge Ball|1996|SNK|Technōs Japan||
+19YY (Neo CD conversion, ADK World)(Original release)|2022|hack||Shooter|2
+19YY (Neo CD conversion, ADK World)|2022|hack||Shooter|2
+19yyo|2022|hack||Shooter|2
+19yy|2022|hack||Shooter|2
+2020 Super Baseball||SNK|SNK|Sports|
+2020bba|1991|SNK / Pallas||Sports|2
+2020bbcd|1991|hack||Sports|2
+2020bbh|1991|SNK / Pallas||Sports|2
+2020bb|1991|SNK / Pallas||Sports|2
+240p Test Suite (v1.0)|2023|Artemio||Other|2
+3 Count Bout / Fire Suplex (NGM-043 ~ NGH-043)|1993|SNK||Fighting|2
+3 Count Bout / Fire Suplex (NGM-043)(NGH-043)|1993|SNK|||
+3 Count Bout / Fire Suplex (NGM-043)|1993|SNK||Fighting|2
+3 Count Bout / Fire Suplex|1993|SNK|||
+3 Count Bout|1993|SNK|SNK|Fighting|
+3countba|1993|SNK||Fighting|2
+3countb|1993|SNK||Fighting|2
+4 player input test||SNK||Other|4
+4play||SNK||Other|4
+8 Man|1991|SNK||Beat'em up|
+ACA NEOGEO 2020 Super Baseball||SNK|SNK|Sports|
+ACA NEOGEO Art of Fighting 2|1994|SNK|SNK|Fighting|
+ACA NEOGEO Art of Fighting||SNK|SNK|Fighting|
+ACA NEOGEO BLAZING STAR|1998|SNK|Aicom|Shooter|
+ACA NEOGEO FATAL FURY|1991|SNK|SNK|Fighting|
+ACA NEOGEO Fatal Fury 3|1995|SNK|SNK|Fighting|
+ACA NEOGEO Ghost Pilots|1991|SNK|SNK|Shooter|
+ACA NEOGEO Karnov's Revenge|1994|SNK|Data East|Fighting|
+ACA NEOGEO King of the Monsters|1991|SNK|SNK|Fighting|
+ACA NEOGEO METAL SLUG|1996|SNK|Nazca Corporation|Shooter|
+ACA NEOGEO Magical Drop III|1997||Data East|Puzzle|
+ACA NEOGEO Metal Slug 2|1998|D4 Enterprise|SNK|Shooter|
+ACA NEOGEO Money Puzzle Exchanger|1997|SNK|FACE|Puzzle|
+ACA NEOGEO Mutation Nation|1991|SNK|SNK|Beat'em up|
+ACA NEOGEO NEO TURF MASTERS|1996|SNK|Nazca Corporation|Sports|
+ACA NEOGEO OVER TOP|1996|SNK||Racing|
+ACA NEOGEO PUZZLE BOBBLE 2|1996|Acclaim Entertainment|Taito|Puzzle|
+ACA NEOGEO PUZZLE BOBBLE|1994|Taito|Taito|Puzzle|2
+ACA NEOGEO Power Spikes II|1994|SNK|Video System|Sports|
+ACA NEOGEO Pulstar|1995|SNK|Aicom|Shooter|
+ACA NEOGEO Real Bout Fatal Fury Special|1997|Sega|Sega|Fighting|
+ACA NEOGEO Real Bout Fatal Fury|1995|Sega|Sega|Fighting|
+ACA NEOGEO Robo Army||SNK|SNK|Beat'em up|
+ACA NEOGEO SAMURAI SHODOWN IV|1996|SNK|SNK|Fighting|
+ACA NEOGEO SAMURAI SHODOWN|1993|SNK|SNK|Fighting|2
+ACA NEOGEO SENGOKU 2||SNK|SNK|Beat'em up|
+ACA NEOGEO SENGOKU|1991|SNK|SNK|Beat'em up|
+ACA NEOGEO SUPER SIDEKICKS||SNK|SNK|Sports|
+ACA NEOGEO Sengoku 3|2001|SNK|Noise Factory|Beat'em up|
+ACA NEOGEO Soccer Brawl||SNK|SNK|Sports|
+ACA NEOGEO Spin Master|1994|SNK|Data East|Platform|
+ACA NEOGEO Stakes Winner|1995|||Racing|
+ACA NEOGEO Street Hoop|1994|D4 Enterprise|Data East|Sports|
+ACA NEOGEO THE KING OF FIGHTERS '95|1995|SNK|SNK|Fighting|
+ACA NEOGEO THE KING OF FIGHTERS '96|1996|SNK|SNK|Fighting|
+ACA NEOGEO THE KING OF FIGHTERS '98|1998|SNK|SNK|Fighting|
+ACA NEOGEO Top Hunter: Roddy & Cathy|1994|SNK|SNK|Platform|
+ACA NEOGEO World Heroes 2 Jet|1994|Takara|ADK|Fighting|
+ACA NEOGEO World Heroes 2||SNK|ADK|Fighting|
+ACA NEOGEO World Heroes|1992|SNK|ADK|Fighting|
+ACA NEOGEO: Blue's Journey||SNK|ADK|Platform|
+ACA NEOGEO: Zed Blade|1994|SNK|NMK|Shooter|
+ACA NeoGeo: Baseball Stars Professional|1990|Sega|SNK|Sports|
+ACA NeoGeo: NAM-1975|1990|SNK|SNK|Shooter|
+ACA NeoGeo: Puzzled||||Puzzle|
+ACA NeoGeo: Super Baseball 2020||SNK|SNK|Sports|
+ADK World|1995|||Shooter|
+ASO II|1991|SNK|SNK|Shooter|
+Abyssal Infants (HB)|2021|Kako Eimon||Shooter|1
+Aero Fighters 2 / Sonic Wings 2|1994|Video System Co.||Shooter|2
+Aero Fighters 2|1994|SNK|Video System|Shooter|
+Aero Fighters 3 / Sonic Wings 3|1995|Video System Co.||Shooter|2
+Aero Fighters 3|1995|SNK|Video System|Shooter|
+Aero Fighters III|1995|SNK|Video System|Shooter|
+Aggressors of Dark Kombat / Tsuukai GANGAN Koushinkyoku (ADM-008 ~ ADH-008)|1994|ADK / SNK||Fighting|2
+Aggressors of Dark Kombat / Tsuukai GANGAN Koushinkyoku (ADM-008)(ADH-008)|1994|ADK / SNK|||
+Aggressors of Dark Kombat / Tsuukai GANGAN Koushinkyoku|1994|ADK / SNK|||
+Aggressors of Dark Kombat|1994|SNK|ADK|Fighting|
+AkeAka NeoGeo: Baseball Stars Professional|1990|Sega|SNK|Sports|
+AkeAka NeoGeo: Real Bout Garou Densetsu Special|1997|Sega|Sega|Fighting|
+AkeAka NeoGeo: Real Bout Garou Densetsu|1995|Sega|Sega|Fighting|
+Alpha Mission II / ASO II - Last Guardian (NGM-007 ~ NGH-007)|1991|SNK||Shooter|2
+Alpha Mission II / ASO II - Last Guardian (NGM-007)(NGH-007)|1991|SNK|||
+Alpha Mission II / ASO II - Last Guardian (prototype)|1991|SNK||Shooter|2
+Alpha Mission II / ASO II - Last Guardian|1991|SNK|||
+Alpha Mission II|1991|SNK|SNK|Shooter|
+Altered Beast - Neo Geo Conversion (HB)|2026|Teo Tormo||Beat'em up|2
+Andro Dunos ()|||Visco Corporation||
+Andro Dunos (NGM-049 ~ NGH-049)|1992|Visco||Shooter|2
+Andro Dunos (NGM-049)(NGH-049)|1992|Visco|||
+Andro Dunos|1992|Visco|||
+Arena 2 (HB)|2026|delarfab||Platform|2
+Art of Fighting / Ryuuko no Ken (NGM-044 ~ NGH-044)|1992|SNK||Fighting|2
+Art of Fighting / Ryuuko no Ken (NGM-044)(NGH-044)|1992|SNK|||
+Art of Fighting / Ryuuko no Ken (Portuguese edition v1.0, Hack)|2016|hack (NeoGeo BR Team)||Fighting|2
+Art of Fighting / Ryuuko no Ken|1992|SNK|||
+Art of Fighting 2 / Ryuuko no Ken 2 (Boss With Simple Attack Edition, Hack)|2018|hack||Fighting|2
+Art of Fighting 2 / Ryuuko no Ken 2 (Enable hidden characters V2)|1994|Yumeji||Fighting|2
+Art of Fighting 2 / Ryuuko no Ken 2 (NGH-056)|1994|SNK||Fighting|2
+Art of Fighting 2 / Ryuuko no Ken 2 (NGM-056)|1994|SNK||Fighting|2
+Art of Fighting 2 / Ryuuko no Ken 2 (set 1)|1994|SNK|||
+Art of Fighting 2 / Ryuuko no Ken 2 (set 2)|1994|SNK|||
+Art of Fighting 2 / Ryuuko no Ken 2|1994|SNK|||
+Art of Fighting 2|1994|SNK|SNK|Fighting|
+Art of Fighting 3 - The Path of the Warrior / Art of Fighting - Ryuuko no Ken Gaiden (Enable Hidden Characters V2)|1996|Yumeji||Fighting|2
+Art of Fighting 3 - The Path of the Warrior / Art of Fighting - Ryuuko no Ken Gaiden|1996|SNK||Fighting|2
+Art of Fighting 3: The Path of the Warrior|1996|SNK|SNK|Fighting|
+Art of Fighting 3|1996|SNK|SNK|Fighting|
+Art of Fighting: Ryuuko no Ken Gaiden|1996|SNK|SNK|Fighting|
+Art of Fighting: Ryūko no Ken Gaiden|1996|SNK|SNK|Fighting|
+Art of Fighting||SNK|SNK|Fighting|
+Ashita no Joe Densetsu|1991|SNK|Wave Corporation|Beat'em up|
+Bad Apple (HB, Tech-Demo)|2017|Hpman||Other|1
+Bad Dudes - Burger Edition (Demo Version)|2025|Balek Corp||Beat'em up|1
+Bakatonosama Mahjong Manyuki|1991|Monolith Corp.|||
+Bakatonosama Mahjong Manyuuki (MOM-002 ~ MOH-002)|1991|Monolith Corp.||Board and cards|2
+Bakatonosama Mahjong Manyuuki (MOM-002)(MOH-002)|1991|Monolith Corp.|||
+Bakatonosama Mahjong Manyuuki|1991|Monolith Corp.|||
+Bakumatsu Roman: Gekka no Kenshi|1997|SNK|SNK|Fighting|
+Bakumatsu Romance: Gekka no Kenshi|1997|SNK|SNK|Fighting|
+Bang Bang Busters 2 (HB, Demo 2)|2025|PixelHeart||Platform|1
+Bang Bang Busters|2012|||Platform|
+Bang Bead ()|||Visco Corporation||
+Bang Bead (Prototype?)|2000|Visco||Puzzle|2
+Bang Bead|2000|Visco||Puzzle|2
+Bang2 Buster|2012|||Platform|
+Baseball Stars 2 ()|||SNK||
+Baseball Stars 2|1992|SNK||Sports|2
+Baseball Stars Professional ()|||SNK||
+Baseball Stars Professional (NGH-002)|1990|SNK||Sports|2
+Baseball Stars Professional (NGM-002)|1990|SNK||Sports|2
+Baseball Stars Professional (set 1)|1990|SNK|||
+Baseball Stars Professional (set 2)|1990|SNK|||
+Baseball Stars Professional|1990|SNK|||
+Battle Flip Shot ()|||Visco Corporation||
+Battle Flip Shot|1998|Visco||Puzzle|2
+Big Tournament Golf|1996|SNK|Nazca Corporation|Sports|
+Blazing Star ()|||Aicom||
+Blazing Star (Stage Select Hack)|2020|Clear Paper, NeoCverA, JustinG||Shooter|2
+Blazing Star|1998|Yumekobo||Shooter|2
+Block Panic DX (HB, ver. 20250101)|2025|Blastar||Puzzle|4
+Blue And Red - Fight The Robots! (HB, v1.7 NTSC)|2026|Kaiju Wasp||Platform|2
+Blue's Journey / Raguy (ALH-001)|1990|Alpha Denshi Co.||Platform|2
+Blue's Journey / Raguy (ALM-001 ~ ALH-001)|1990|Alpha Denshi Co.||Platform|2
+Blue's Journey / Raguy (ALM-001)(ALH-001)|1990|Alpha Denshi Co.|||
+Blue's Journey / Raguy|1990|Alpha Denshi Co.|||
+Blue's Journey||SNK|ADK|Platform|
+Bomberman: Panic Bomber|1994|SNK|Hudson Soft|Puzzle|
+Bonus Stage (HB)|2020|Totologic||Shooter|2
+Breakers ()|||Visco Corporation||
+Breakers Revenge (Boss Hack)|2007|hack||Fighting|2
+Breakers Revenge (Enhanced, Hack)|2022|hack||Fighting|2
+Breakers Revenge (Extra Mode, Hack)|2018|hack||Fighting|2
+Breakers Revenge|1998|Visco||Fighting|2
+Breakers|1996|Visco||Fighting|2
+Brikin'ger|1996|SNK||Shooter|
+Bubble Open (HB, Demo 1)|2026|neslou||Sports|2
+Burning Fight (NGH-018)(US)|1991|SNK|||
+Burning Fight (NGH-018, US)|1991|SNK||Beat'em up|2
+Burning Fight (NGM-018 ~ NGH-018)|1991|SNK||Beat'em up|2
+Burning Fight (NGM-018)(NGH-018)|1991|SNK|||
+Burning Fight (prototype)|1991|SNK|||
+Burning Fight (prototype, near final, ver 23.3, 910326)|1991|SNK||Beat'em up|2
+Burning Fight (prototype, newer, V07)|1991|SNK||Beat'em up|2
+Burning Fight (prototype, older)|1991|SNK||Beat'em up|2
+Burning Fight (set 1)|1991|SNK|||
+Burning Fight (set 2)|1991|SNK|||
+Burning Fight|||SNK||
+Bust-A-Move|1994|Taito|Taito|Puzzle|2
+Cabal - Neo Geo Conversion (HB)|1988|TAD Corporation - iq_132||Shooter|2
+Cake Fighter (hack of Twinkle Star Sprites)|2022|hack||Shooter|2
+Captain Barrel (HB)|2024|Neo Byte Force||Platform|2
+Captain Tomaday|1999|Visco||Shooter|2
+Chaos Demo (Neo Geo)|2002|Chaos||Other|2
+Chibi Maruko-chan: Maruko Deluxe Quiz|1995|Takara||Board and cards|2
+Chibi Marukochan Deluxe Quiz|1995|Takara|||
+Chip n Dale (FMV Demo)|2009|Sergi||Other|1
+Choutetsu Brikin'ger - Iron clad (Prototype)|1996|Saurus|||
+Choutetsu Brikin'ger - Iron clad (Prototype, bootleg)|1996|bootleg|||
+Choutetsu Brikin'ger / Iron Clad (prototype)|1996|Saurus||Shooter|2
+Choutetsu Brikin'ger / Iron Clad (prototype, bootleg)|1996|bootleg||Shooter|2
+Codename - Blut Engel (HB, ver. 20060119)|2006|blastar@gmx.net||Shooter|2
+Codename - Blut Engel (HB, ver. 20180905)|2018|blastar@gmx.net||Shooter|2
+Columns - Neo Geo (HB)||homebrew||Puzzle|2
+Crossed Swords ()|||ADK||
+Crossed Swords (ALM-002 ~ ALH-002)|1991|Alpha Denshi Co.||Beat'em up|2
+Crossed Swords (ALM-002)(ALH-002)|1991|Alpha Denshi Co.|||
+Crossed Swords 2 (Hack, Reconstructed Cartridge Music)|2026|Neo-Alec||Beat'em up|2
+Crossed Swords 2 (bootleg of CD version)|1996|bootleg (Razoola)||Beat'em up|2
+Crossed Swords 2 (bootleg of CD version, full CD audio v2)|2026|bootleg (pierpa86)||Beat'em up|2
+Crossed Swords II||||Shooter|
+Crossed Swords|1991|Alpha Denshi Co.|||
+Crouching Poney Hidden Dragon (HB, Demo)|2013|Le Cortex||Action|2
+Crouching Tiger Hidden Dragon 2003 (The King of Fighters 2001 bootleg)|2003|bootleg|||
+Crouching Tiger Hidden Dragon 2003 (The King of Fighters 2001 bootleg, set 2)|2003|bootleg||Fighting|2
+Crouching Tiger Hidden Dragon 2003 (hack of The King of Fighters 2001)|2003|bootleg (Phenixsoft)||Fighting|2
+Crouching Tiger Hidden Dragon 2003 Super Plus (The King of Fighters 2001 bootleg)|2003|bootleg|||
+Crouching Tiger Hidden Dragon 2003 Super Plus (hack of The King of Fighters 2001)|2003|bootleg (Phenixsoft)||Fighting|2
+Crouching Tiger Hidden Dragon 2003 Super Plus (hack of The King of Fighters 2001, alternate)|2003|bootleg (Phenixsoft)||Fighting|2
+Crouching Tiger Hidden Dragon 2003 Super Plus alternate (The King of Fighters 2001 bootleg)|2003|bootleg|||
+Cyber Police ESWAT - Neo Geo Conversion (HB)|2026|Teo Tormo||Shooter|2
+Cyber-Lip ()|||SNK||
+Cyber-Lip (NGM-010)|1990|SNK||Shooter|2
+Cyber-Lip|1990|SNK|||
+Cyborg Force (HB)|2023|Neo Byte Force||Shooter|2
+DarkWing Duck (FMV Demo)|2009|Sergi||Other|1
+DarkWing Duck (FMV Demo, alt)|2009|Sergi||Other|1
+Digger Man (prototype)|2000|Kyle Hodgetts||Puzzle|2
+DoomGeo (HB, 8643a06)|2026|Sabino||Shooter|1
+Double Dragon '95|1995|SNK|Technōs Japan|Fighting|
+Double Dragon (Boss hack)|1995|hack||Fighting|2
+Double Dragon (Neo-Geo)|1995|Technos Japan||Fighting|2
+Double Dragon (Optimized, Hack)|2014|hack||Fighting|2
+Double Dragon (Plus, Hack)|2015|hack||Fighting|2
+Double Dragon (Special 2017, Hack)|2023|hack||Fighting|2
+Double Dragon One (HB, Beta 3.2)|2025|OzzyOuzo||Beat'em up|2
+Double Dragon One (HB, Early Demo)|2025|OzzyOuzo||Beat'em up|2
+Double Dragon|||Technōs Japan||
+Dragon's Heaven (development board)|1997|Face||Sports|2
+Duck Tales (FMV Demo)|2009|Sergi||Other|1
+Dunk Dream|1994|D4 Enterprise|Data East|Sports|
+Eight Man (NGM-025 ~ NGH-025)|1991|SNK / Pallas||Beat'em up|2
+Eight Man (NGM-025)(NGH-025)|1991|SNK / Pallas|||
+Eight Man|1991|SNK / Pallas|||
+Far East of Eden - Kabuki Klash / Tengai Makyou - Shin Den (Add hidden characters)|2008|Ydmis / Creamymami[EGCG]||Fighting|2
+Far East of Eden - Kabuki Klash / Tengai Makyou - Shin Den (Enhanced, Hack)|2023|hack||Fighting|2
+Far East of Eden - Kabuki Klash / Tengai Makyou - Shin Den|1995|Hudson||Fighting|2
+Far East of Eden: Kabuki Klash||SNK|Hudson Soft|Fighting|
+Fast Striker|2010|NG.DEV.TEAM|NG.DEV.TEAM|Shooter|
+Fatal Fury - King of Fighters / Garou Densetsu - Shukumei no Tatakai (Boss, Hack)|1992|hack||Fighting|2
+Fatal Fury - King of Fighters / Garou Densetsu - Shukumei no Tatakai (NGM-033 ~ NGH-033)|1991|SNK||Fighting|2
+Fatal Fury - King of Fighters / Garou Densetsu - shukumei no tatakai (NGM-033)(NGH-033)|1991|SNK|||
+Fatal Fury - King of Fighters / Garou Densetsu - shukumei no tatakai|1991|SNK|||
+Fatal Fury 2 / Garou Densetsu 2 - Arata-naru Tatakai (Easy Special Attacks, Hack)|1992|hack||Fighting|2
+Fatal Fury 2 / Garou Densetsu 2 - Arata-naru Tatakai (NGM-047 ~ NGH-047)|1992|SNK||Fighting|2
+Fatal Fury 2 / Garou Densetsu 2 - arata-naru tatakai (NGM-047)(NGH-047)|1992|SNK|||
+Fatal Fury 2 / Garou Densetsu 2 - arata-naru tatakai (NGM-047)|1992|SNK||Fighting|2
+Fatal Fury 2 / Garou Densetsu 2 - arata-naru tatakai|1992|SNK|||
+Fatal Fury 2|1992|SNK|SNK|Fighting|
+Fatal Fury 3 - Road to the Final Victory / Garou Densetsu 3 - Haruka-naru Tatakai (Add Char - Ultra kill style changed, Hack)|1995|hack||Fighting|2
+Fatal Fury 3 - Road to the Final Victory / Garou Densetsu 3 - Haruka-naru Tatakai (Ancient Battles Resurgence, Hack)|2015|hack||Fighting|2
+Fatal Fury 3 - Road to the Final Victory / Garou Densetsu 3 - Haruka-naru Tatakai (NGM-069 ~ NGH-069)|1995|SNK||Fighting|2
+Fatal Fury 3 - Road to the Final Victory / Garou Densetsu 3 - haruka-naru tatakai (NGM-069 ~ NGH-069) (alternate set)|1995|SNK||Fighting|2
+Fatal Fury 3 - Road to the Final Victory / Garou Densetsu 3 - haruka-naru tatakai (NGM-069)(NGH-069)|1995|SNK|||
+Fatal Fury 3 - Road to the Final Victory / Garou Densetsu 3 - haruka-naru tatakai|1995|SNK|||
+Fatal Fury 3: Road to the Final Victory|1995|SNK|SNK|Fighting|
+Fatal Fury 3|1995|SNK|SNK|Fighting|
+Fatal Fury HBMame|1991|SNK||Fighting|2
+Fatal Fury Special / Garou Densetsu Special (BT Version PPX, Hack)|1993|hack||Fighting|2
+Fatal Fury Special / Garou Densetsu Special (NGM-058 ~ NGH-058, set 1)|1993|SNK||Fighting|2
+Fatal Fury Special / Garou Densetsu Special (NGM-058 ~ NGH-058, set 2)|1993|SNK||Fighting|2
+Fatal Fury Special / Garou Densetsu Special (Optional Hidden Character Third Edition, Hack)|1993|hack||Fighting|2
+Fatal Fury Special / Garou Densetsu Special (set 1)(NGM-058)(NGH-058)|1993|SNK|||
+Fatal Fury Special / Garou Densetsu Special (set 1)|1993|SNK|||
+Fatal Fury Special / Garou Densetsu Special (set 2)(NGM-058)(NGH-058)|1993|SNK|||
+Fatal Fury Special / Garou Densetsu Special|1993|SNK|||
+Fatal Fury Special|1993|SNK|SNK|Fighting|
+Fatal Fury: King of Fighters|1991|SNK|SNK|Fighting|
+Fatal Fury|1991||SNK|Fighting|
+Fight Fever (set 1)|1994|Viccom|||
+Fight Fever (set 2)|1994|Viccom|||
+Fight Fever / Crystal Legacy|1994|Viccom|||
+Fight Fever / Wang Jung Wang (set 1)|1994|Viccom||Fighting|2
+Fight Fever / Wang Jung Wang (set 2)|1994|Viccom||Fighting|2
+Fight Fever|||SNK|Fighting|
+Fighter's History Dynamite|1994|SNK|Data East|Fighting|
+Fighters Swords (Korean release of Samurai Shodown III)|1995|SNK||Fighting|2
+Fire Suplex|1993|SNK|SNK|Fighting|
+Flappy Chicken (HB, ver. 20230430)|2023|Blastar||Platform|1
+Food Fight - Neo Geo Conversion (HB)|2025|iq_132||Action|1
+Football Frenzy||||Sports|
+Freedoom (HB, v0.13.0 8643a06)|2026|Sabino||Shooter|1
+Frog Feast|2005|||Action|
+Futsal: 5 on 5 Mini Soccer|1996|SNK||Sports|
+Futsal|1996|SNK||Sports|
+Fuu'un Mokushiroku: Kakutou Sousei|1995|SNK|SNK|Fighting|
+Fuu'un Mokushiroku|1995|SNK|SNK|Fighting|
+Fuu'un Super Tag Battle|1996|SNK|SNK|Fighting|
+Fū'un Mokushiroku: Kakutō Sōsei|1995|SNK|SNK|Fighting|
+Fū'un Mokushiroku|1995|SNK|SNK|Fighting|
+Fū'un Super Tag Battle|1996|SNK|SNK|Fighting|
+Galaga Demo (HB, set 1)|2013|Cristiano Bei/www.iocerom.com||Other|1
+Galaga Demo (HB, set 2)|2013|Cristiano Bei/www.iocerom.com||Other|1
+Galaxian - Neo Geo Conversion (HB, Beta2)|1979|Namco - tcdev||Shooter|1
+Galaxy Fight (Enhanced Version 2014)|2014|Yumeji||Fighting|2
+Galaxy Fight - Universal Warriors|1995|Sunsoft||Fighting|2
+Galaxy Fight: Universal Warriors|||Sunsoft||
+Ganryu / Musashi Ganryuki|1999|Visco||Beat'em up|2
+Ganryu|||Visco Corporation||
+Garou - Mark of the Wolves (Enable hidden characters, Hack)|1999|Ydmis||Fighting|2
+Garou - Mark of the Wolves (Enhanced, Hack)|2023|hack||Fighting|2
+Garou - Mark of the Wolves (NGH-2530)|1999|SNK||Fighting|2
+Garou - Mark of the Wolves (NGM-2530 ~ NGH-2530)|1999|SNK||Fighting|2
+Garou - Mark of the Wolves (NGM-2530)(NGH-2530)|1999|SNK|||
+Garou - Mark of the Wolves (NGM-2530)|1999|SNK||Fighting|2
+Garou - Mark of the Wolves (bootleg)|1999|bootleg||Fighting|2
+Garou - Mark of the Wolves (prototype)|1999|SNK||Fighting|2
+Garou - Mark of the Wolves (set 1)|1999|SNK|||
+Garou Densetsu 2: Aratanaru Tatakai|1992|SNK|SNK|Fighting|
+Garou Densetsu 2|1992|SNK|SNK|Fighting|
+Garou Densetsu 3: Harukanaru Tatakai|1995|SNK|SNK|Fighting|
+Garou Densetsu 3|1995|SNK|SNK|Fighting|
+Garou Densetsu Special|1993|SNK|SNK|Fighting|
+Garou Densetsu: Shukumei no Tatakai|1991|SNK|SNK|Fighting|
+Garou Densetsu|1991|SNK|SNK|Fighting|
+Garou: Mark of the Wolves|||SNK||
+Garō Densetsu 2: Aratanaru Tatakai|1992|SNK|SNK|Fighting|
+Garō Densetsu 2|1992|SNK|SNK|Fighting|
+Garō Densetsu 3: Harukanaru Tatakai|1995|SNK|SNK|Fighting|
+Garō Densetsu 3|1995|SNK|SNK|Fighting|
+Garō Densetsu Special|1993|SNK|SNK|Fighting|
+Garō Densetsu: Shukumei no Tatakai|1991|SNK|SNK|Fighting|
+Garō Densetsu|1991|SNK|SNK|Fighting|
+Gekka no Kenshi|1997|SNK|SNK|Fighting|
+Ghost Busters (FMV Demo)|2009|Sergi||Other|1
+Ghost Pilots ()|||SNK||
+Ghost Pilots (NGH-020)(US)|1991|SNK|||
+Ghost Pilots (NGH-020, US)|1991|SNK||Shooter|2
+Ghost Pilots (NGM-020 ~ NGH-020)|1991|SNK||Shooter|2
+Ghost Pilots (NGM-020)(NGH-020)|1991|SNK|||
+Ghost Pilots (prototype)|1991|SNK||Shooter|2
+Ghost Pilots (set 1)|1991|SNK|||
+Ghost Pilots (set 2)|1991|SNK|||
+Ghost Pilots|1991|SNK|||
+Ghostlop (prototype)|1996|Data East Corporation||Puzzle|2
+GladMort (Caravan Mode) (HB)|2025|PixelHeart||Shooter|1
+GladMort (HB)|2025|PixelHeart||Shooter|1
+Goal! Goal! Goal!||||Sports|
+Golden Axe Neo Geo (HB)|2025|h0ffman||Beat'em up|2
+Gouketsuji Ichizoku|1995|Atlus|Atlus|Fighting|
+Gunlord|2012||NEO XYX|Shooter|
+Gururin|1994|Face||Puzzle|2
+Halo Zero (HB, Demo)|2025|earok - misentropy||Shooter|1
+Hang-On - Neo Geo Conversion (HB, v2.1)|2026|ShinobiZ||Racing|1
+Hypernoid (HB, ver. 20220224)|2022|NeoHomeBrew||Puzzle|1
+Idol Mahjong: Final Romance 2|1995||Video System||
+In The Hunt (Demo Version)|2025|OzzyOuzo||Shooter|1
+Ironclad - Tesshō rusha|1996|SNK||Shooter|
+Janshin densetsu - Quest of Jongmaster|1994|SNK|Aicom|Puzzle|
+Jockey Grand Prix (set 1)|2001|Sun Amusement / BrezzaSoft||Racing|2
+Jockey Grand Prix (set 2)|2001|Sun Amusement / BrezzaSoft||Racing|2
+Jockey Grand Prix|2001|Sun Amusement / BrezzaSoft|||
+Jonas Indiana and the Lost Temple of RA (HB, ver. 20050717)|2005|blastar@gmx.net||Platform|2
+Joy Joy Kid||||Puzzle|
+Jurl (HB, v0.3c)|2025|Tonsomo Entertainment||Action|1
+Jyanshin Densetsu - Quest of Jongmaster|1994|Aicom|||
+KOF '01|2002|Eolith|SNK|Fighting|
+KOF '99|1999|SNK|SNK|Fighting|
+Kabuki Klash - Far East of Eden / Tengai Makyou Shinden - Far East of Eden|1995|Hudson|||
+Karnov Neo Geo (HB)|2025|iq_132||Shooter|2
+Karnov's Revenge / Fighter's History Dynamite - Revolution (Hack, v0.2)|2024|GameHackFan||Fighting|2
+Karnov's Revenge / Fighter's History Dynamite|1994|Data East Corporation||Fighting|2
+Karnov's Revenge|1994|SNK|Data East|Fighting|
+Kid no Hore Hore Daisakusen - Neo Geo Conversion (HB)|1987|Nichibutsu - iq_132||Shooter|2
+King of Fighters '96 (Neo Geo Collection)|1997||||
+King of Fighters '98 - Dream Match Never Ends (Boss Chinese Edition, Hack)|2023|hack||Fighting|2
+King of Fighters '98 - Dream Match Never Ends (Plus Chinese Edition, Hack)|2023|hack||Fighting|2
+King of Fighters '98|1998|SNK|SNK|Fighting|
+King of Fighters 2002|2002|SNK|SNK|Fighting|
+King of Fighters 94 HBHame|1994|SNK||Fighting|2
+King of Fighters 95 HBHame|1995|SNK||Fighting|2
+King of Fighters 96 HBHame|1996|SNK||Fighting|2
+King of Gladiator (The King of Fighters '97 bootleg)|1997|bootleg|||
+King of Gladiator (bootleg of The King of Fighters '97)|1997|bootleg||Fighting|2
+King of Gladiator Plus (The King of Fighters '97 bootleg)|1997|bootleg||Fighting|2
+King of the Monsters ()|||SNK||
+King of the Monsters (set 1)|1991|SNK||Beat'em up|2
+King of the Monsters (set 2)|1991|SNK||Beat'em up|2
+King of the Monsters 2 - The Next Thing (NGM-039 ~ NGH-039)|1992|SNK||Beat'em up|2
+King of the Monsters 2 - The Next Thing (NGM-039)(NGH-039)|1992|SNK|||
+King of the Monsters 2 - The Next Thing (older)|1992|SNK||Beat'em up|2
+King of the Monsters 2 - The Next Thing (prototype)|1992|SNK||Beat'em up|2
+King of the Monsters 2 - The Next Thing|1992|SNK|||
+King of the Monsters 2|1992|SNK|SNK|Fighting|
+King of the Monsters|1991|SNK|||
+Kizuna Encounter - Super Tag Battle / Fu'un Super Tag Battle|1996|SNK||Fighting|2
+Kizuna Encounter - Super Tag Battle 4 Way Battle Version / Fu'un Super Tag Battle Special Version|1996|SNK||Fighting|4
+Kizuna Encounter: Super Tag Battle|1996|SNK|SNK|Fighting|
+Knight's Chance (HB)|2014|Neobitz||Board and cards|1
+Kuizu Kingu obu Faitāzu|1995|SNK|Saurus Co., Ltd.||
+Lansquenet 2004 (Shock Troopers - 2nd Squad bootleg)|1998|bootleg|||
+Lansquenet 2004 (bootleg of Shock Troopers - 2nd Squad)|1998|bootleg||Shooter|2
+Last Blade / Bakumatsu Roman - Gekka no Kenshi, The (set 1)|1997|SNK|||
+Last Blade 2 / Bakumatsu Roman - Dai Ni Maku Gekka no Kenshi, The|1998|SNK|||
+Last Blade 2|1998|SNK|SNK|Fighting|
+Last Blade|1997|SNK|SNK|Fighting|
+Last Hope (bootleg AES to MVS conversion, no coin support)|2005|NG:DEV.TEAM||Shooter|2
+Last Hope - Pink Bullets v1.40 (bootleg AES to MVS conversion, no coin support) (Hack)|2026|LoW||Shooter|2
+Last Hope CD Beta (Neo CD conversion)|2007|NG:Dev.Team||Puzzle|2
+Last Hope|||NG.DEV.TEAM||
+Last Resort ()|||SNK||
+Last Resort (prototype)|1992|SNK||Beat'em up|2
+Last Resort|1992|SNK||Shooter|2
+League Bowling ()|||SNK||
+League Bowling (NGM-019 ~ NGH-019)|1990|SNK||Sports|2
+League Bowling (NGM-019)(NGH-019)|1990|SNK|||
+League Bowling|1990|SNK|||
+Legend of Success Joe / Ashita no Joe Densetsu|1991|SNK||Beat'em up|2
+Legend of Success Joe / Ashitano Joe Densetsu|1991|SNK|||
+Legend of Success Joe|1991|SNK|Wave Corporation|Beat'em up|
+Looptris (HB, v. 20211226)|2021|Blastar||Puzzle|2
+Looptris Plus (HB, ver. 20221224)|2022|Blastar||Puzzle|2
+MagiDro|1995|Data East|Data East|Puzzle|
+Magical Drop III ()|||Data East||
+Magical Drop III (Secret Character Hack)|1997|hack||Puzzle|2
+Magical Drop III Tournament Edition|2022|hack (bankbank)||Puzzle|2
+Magical Drop III|1997|Data East Corporation||Puzzle|2
+Magical Drop II|1996|Data East Corporation||Puzzle|2
+Magical Drop|1995|Data East|Data East|Puzzle|
+Magician Lord (NGH-005)|1990|Alpha Denshi Co.||Shooter|2
+Magician Lord (NGM-005)|1990|Alpha Denshi Co.||Shooter|2
+Magician Lord (set 1)|1990|Alpha Denshi Co.|||
+Magician Lord (set 2)|1990|Alpha Denshi Co.|||
+Magician Lord - Again Changes from Hell (Hack, English v1.0.0)|2025|Boomchil||Shooter|2
+Magician Lord - Again Changes from Hell (Hack, French v1.0.0)|2025|Boomchil||Shooter|2
+Magician Lord|||ADK||
+Mahjong Kyoretsuden||SNK|SNK|Puzzle|
+Maiya: Super Nature Girl (HB, v4)|2026|Eagle Software||Shooter|1
+Mark of the Wolves|1999|SNK|SNK|Fighting|
+Matrimelee / Shin Gouketsuji Ichizoku Toukon (NGM-2660 ~ NGH-2660)|2003|Noise Factory / Atlus||Fighting|2
+Matrimelee / Shin Gouketsuji Ichizoku Toukon (NGM-2660) (NGH-2660)|2002|Noise Factory / Atlus|||
+Matrimelee / Shin Gouketsuji Ichizoku Toukon (bootleg)|2002|bootleg||Fighting|2
+Matrimelee / Shin Gouketsuji Ichizoku Toukon|2002|Noise Factory / Atlus|||
+Matrimelee ~ Shin Gouketsuji Ichizoku Toukon (Hack, Enable Hidden Characters V2)||Creamymami[EGCG]||Fighting|2
+Matrimelee|2003||Noise Factory||
+Metal Slug - Super Vehicle-001 (1v2 Mode, Hack)|2023|hack||Shooter|2
+Metal Slug - Super Vehicle-001 (Firepower Showdown, Hack)|2024|hack||Shooter|2
+Metal Slug - Super Vehicle-001 (Multifunction, Hack)|2018|hack||Shooter|2
+Metal Slug - Super Vehicle-001 (Origins Item Random v2, Hack)|2025|Alice||Shooter|2
+Metal Slug - Super Vehicle-001 (Origins Item Random, Hack)|2024|Alice||Shooter|2
+Metal Slug - Super Vehicle-001 (Origins, Hack)|2025|AKS & Sakura||Shooter|2
+Metal Slug - Super Vehicle-001 (Random Item & Powerful Enemy Defense, Hack)|2024|Alice||Shooter|2
+Metal Slug - Super Vehicle-001 (Random Item, Hack)|2024|Alice||Shooter|2
+Metal Slug - Super Vehicle-001|1996|Nazca||Shooter|2
+Metal Slug 2 - Super Vehicle-001/II (1v2 Mode, Hack)|2019|hack||Shooter|2
+Metal Slug 2 - Super Vehicle-001/II (Enemy Remix, Hack)|2014|hack||Shooter|2
+Metal Slug 2 - Super Vehicle-001/II (Extraction Green Turbo, Hack)|2021|hack||Shooter|2
+Metal Slug 2 - Super Vehicle-001/II (Friendly Fire FC2, Hack)|2021|hack||Shooter|2
+Metal Slug 2 - Super Vehicle-001/II (Multifunction, Hack)|2017|hack||Shooter|2
+Metal Slug 2 - Super Vehicle-001/II (NGM-2410 ~ NGH-2410)|1998|SNK||Shooter|2
+Metal Slug 2 - Super Vehicle-001/II (NGM-2410)(NGH-2410)|1998|SNK|||
+Metal Slug 2 - Super Vehicle-001/II (Starlight, Hack)|2022|hack||Shooter|2
+Metal Slug 2 - Super Vehicle-001/II (Survival, Hack)|2018|hack||Shooter|2
+Metal Slug 2 - Super Vehicle-001/II (Weapon Storage, Hack)|2015|hack||Shooter|2
+Metal Slug 2 - Super Vehicle-001/II Unity (Added Timer Ver. 2021-01-22)|2021|hack||Shooter|2
+Metal Slug 2 - Super Vehicle-001/II|1998|SNK|||
+Metal Slug 2 HBMame|1998|SNK||Shooter|2
+Metal Slug 2 Turbo (NGM-9410) (hack)|2015|hack (trap15)||Shooter|2
+Metal Slug 2|1998|D4 Enterprise|SNK|Shooter|
+Metal Slug 3 ()|||SNK||
+Metal Slug 3 (1v2 Mode, Hack)|2019|hack||Shooter|2
+Metal Slug 3 (Blue, Hack)|2014|hack||Shooter|2
+Metal Slug 3 (Double Enemy, Hack)|2024|hack||Shooter|2
+Metal Slug 3 (Enemy Remix, Hack)|2019|hack||Shooter|2
+Metal Slug 3 (Enhanced Violence, Hack)|2012|hack||Shooter|2
+Metal Slug 3 (Firepower Enhance, Hack)|2021|hack||Shooter|2
+Metal Slug 3 (Fully Decrypted)|2000|SNK||Shooter|2
+Metal Slug 3 (Komorebi, Hack)|2022|hack||Shooter|2
+Metal Slug 3 (Last Bullet Remix, Hack)|2023|hack||Shooter|2
+Metal Slug 3 (Legend TD v6.0, Hack)|2025|AKS & Sakura||Shooter|2
+Metal Slug 3 (Legend, Hack)|2024|hack||Shooter|2
+Metal Slug 3 (Legendary Journey v5.0, Hack)|2025|AKS & Sakura||Shooter|2
+Metal Slug 3 (Legendary Unlimited Fire v7.5, Hack)|2025|hack (AKS & Sakura)||Shooter|2
+Metal Slug 3 (Multifunction, Hack)|2022|hack||Shooter|2
+Metal Slug 3 (NGH-2560)|2000|SNK||Shooter|2
+Metal Slug 3 (NGM-2560)|2000|SNK||Shooter|2
+Metal Slug 3 (NGM-2560, earlier)|2000|SNK||Shooter|2
+Metal Slug 3 (Onimusha Samanosuke, Hack)|2018|hack||Shooter|2
+Metal Slug 3 (Pigeon Slug, Hack)|2023|hack||Shooter|2
+Metal Slug 3 (Shop, Hack)|2017|hack||Shooter|2
+Metal Slug 3 (Special, Hack)|2022|hack||Shooter|2
+Metal Slug 3 (Starlight, Hack)|2022|hack||Shooter|2
+Metal Slug 3 (Survival, Hack)|2023|hack||Shooter|2
+Metal Slug 3 (Vehicle Summon, Hack)|2017|hack||Shooter|2
+Metal Slug 3 (not encrypted)|2000|SNK|||
+Metal Slug 3 Unity (Added Timer Ver. 2021-02-13)|2021|hack||Shooter|2
+Metal Slug 3X - Complete Collection (Hack)|2022|WillNie||Shooter|1
+Metal Slug 3|2000|SNK|||
+Metal Slug 4 (1v2 Mode, Hack)|2019|hack||Shooter|2
+Metal Slug 4 (20th Anniversary, Hack)|2021|hack||Shooter|2
+Metal Slug 4 (Enemy Remix, Hack)|2020|hack||Shooter|2
+Metal Slug 4 (Fully Decrypted)|2002|Mega / Noise Factory / Playmore||Shooter|2
+Metal Slug 4 (Komorebi, Hack)|2022|hack||Shooter|2
+Metal Slug 4 (Last Bullet Remix - Without body armor, Hack)|2023|hack||Shooter|2
+Metal Slug 4 (Last Bullet Remix, Hack)|2023|hack||Shooter|2
+Metal Slug 4 (Legendary Unlimited Fire v7.0, Hack)|2025|AKS & Sakura||Shooter|2
+Metal Slug 4 (Multifunction, Hack)|2017|hack||Shooter|2
+Metal Slug 4 (NGH-2630)|2002|Mega / Playmore||Shooter|2
+Metal Slug 4 (NGM-2630)|2002|Mega / Playmore||Shooter|2
+Metal Slug 4 (Random Ammunition, Hack)|2023|hack||Shooter|2
+Metal Slug 4 (Starlight, Hack)|2022|hack||Shooter|2
+Metal Slug 4 (The Longest Battle, Hack)|2022|hack||Shooter|2
+Metal Slug 4 (set 1)|2002|Mega / Playmore|||
+Metal Slug 4 (set 2)|2002|Mega / Playmore|||
+Metal Slug 4 Plus (bootleg)|2002|bootleg||Shooter|2
+Metal Slug 4 Unity (Added Timer Ver. 2021-01-30)|2021|hack||Shooter|2
+Metal Slug 4|||Mega Enterprise||
+Metal Slug 5 ()|||Noise Factory||
+Metal Slug 5 (1v2 Mode, Hack)|2019|hack||Shooter|2
+Metal Slug 5 (20th Anniversary, Hack)|2024|hack||Shooter|2
+Metal Slug 5 (AES Cart)|2003|SNK Playmore|||
+Metal Slug 5 (Boss Battles, Hack)|2024|hack||Shooter|2
+Metal Slug 5 (Devil Enemy Remix, Hack)|2019|hack||Shooter|2
+Metal Slug 5 (Double Enemy, Hack)|2023|hack||Shooter|2
+Metal Slug 5 (Enemy Enhance, Hack)|2022|hack||Shooter|2
+Metal Slug 5 (Enemy Remix, Hack)|2019|hack||Shooter|2
+Metal Slug 5 (Extend v1.2, Hack)|2022|hack||Shooter|2
+Metal Slug 5 (Fierce Battle, Hack)|2015|hack||Shooter|2
+Metal Slug 5 (Fully Decrypted)|2003|SNK Playmore||Shooter|2
+Metal Slug 5 (JAMMA PCB)|2003|SNK Playmore||Shooter|2
+Metal Slug 5 (Komorebi, Hack)|2022|hack||Shooter|2
+Metal Slug 5 (Legendary Unlimited Fire v7.5, Hack)|2025|AKS & Sakura||Shooter|2
+Metal Slug 5 (Multifunction, Hack)|2017|hack||Shooter|2
+Metal Slug 5 (NGH-2680)|2003|SNK Playmore||Shooter|2
+Metal Slug 5 (NGM-2680)|2003|SNK Playmore||Shooter|2
+Metal Slug 5 (New Battle, Hack)|2015|hack||Shooter|2
+Metal Slug 5 (Not Encrypted)|2003|SNK Playmore||Shooter|2
+Metal Slug 5 (Plus, Hack)|2019|hack||Shooter|2
+Metal Slug 5 (Random Ammunition, Hack)|2025|hack||Shooter|2
+Metal Slug 5 (Remake FC2, Hack)|2021|hack||Shooter|2
+Metal Slug 5 (Starlight, Hack)|2022|hack||Shooter|2
+Metal Slug 5 (Stone Turtle, Hack)|2024|hack||Shooter|2
+Metal Slug 5 (Survival, Hack)|2023|hack||Shooter|2
+Metal Slug 5 (The Longest Battle, Hack)|2023|hack||Shooter|2
+Metal Slug 5 (Vehicle Summon, Hack)|2018|hack||Shooter|2
+Metal Slug 5 (X, Hack)|2022|hack||Shooter|2
+Metal Slug 5 (bootleg, set 1)|2003|bootleg||Shooter|2
+Metal Slug 5 (bootleg, set 2)|2003|bootleg||Shooter|2
+Metal Slug 5 Plus (bootleg)|2003|bootleg||Shooter|2
+Metal Slug 5 Unity (Added Timer Ver. 2021-04-23)|2021|hack||Shooter|2
+Metal Slug 5|2003|SNK Playmore|||
+Metal Slug 6 (Metal Slug 3 bootleg)|2000|bootleg|||
+Metal Slug 6 (bootleg of Metal Slug 3)|2000|bootleg||Shooter|2
+Metal Slug Blog Force: Hyper Vehicle-002|1996|SNK|Nazca Corporation|Shooter|
+Metal Slug HBMame|1996|Nazca||Shooter|2
+Metal Slug Unity (Added Timer Ver. 2021-02-05)|2021|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (1v2 Mode, Hack)|2019|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (2R 1v2 Mode, Hack)|2020|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (2R Blue, Hack)|2020|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (2R, Hack)|2020|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (AzStar Soda Remix FC2, Hack)|2021|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (Blue, Hack)|2016|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (Enemy Remix, Hack)|2013|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (Extreme Space, Hack)|2015|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (Infinite Firepower, Hack)|2021|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (Legend, Hack)|2024|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (Legendary Unlimited Fire v7.5, Hack)|2025|hack (AKS & Sakura)||Shooter|2
+Metal Slug X - Super Vehicle-001 (Multi Vehicle, Hack)|2013|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (Multifunction, Hack)|2023|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (NGM-2500 ~ NGH-2500)|1999|SNK||Shooter|2
+Metal Slug X - Super Vehicle-001 (NGM-2500)(NGH-2500)|1999|SNK|||
+Metal Slug X - Super Vehicle-001 (Soldier Version, Hack)|2025|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (Starlight, Hack)|2022|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (Survival, Hack)|2023|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (Unbounded, Hack)|2021|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 (Warriors, Hack)|2021|hack||Shooter|2
+Metal Slug X - Super Vehicle-001 Unity (Added Timer Ver. 2021-01-23)|2021|hack||Shooter|2
+Metal Slug X - Super Vehicle-001|1999|SNK|||
+Metal Slug|1996|SNK|SNK|Shooter|
+Minasan no Okagesamadesu! Dai Sugoroku Taikai (MOM-001 ~ MOH-001)|1990|Monolith Corp.||Board and cards|2
+Minasanno Okagesamadesu! Daisugorokutaikai (MOM-001)(MOH-001)|1990|Monolith Corp.|||
+Minnasanno Okagesamadesu|1990|Monolith Corp.|||
+Miracle Adventure|1994|SNK|Data East|Platform|
+Money Idol Exchanger|1997|SNK|FACE|Puzzle|
+Money Puzzle Exchanger / Money Idol Exchanger|1997|Face||Puzzle|2
+Money Puzzle Exchanger|1997|SNK|FACE|Puzzle|
+Monitor Test Patterns Tool (v1.3)|2022|M.Priewe / NeoHomeBrew||Other|2
+Musashi Ganryuki|1999|SNK|Visco Corporation|Action|
+Mutation Nation ()|||SNK||
+Mutation Nation (NGM-014 ~ NGH-014)|1992|SNK||Beat'em up|2
+Mutation Nation (NGM-014)(NGH-014)|1992|SNK|||
+Mutation Nation|1992|SNK|||
+Mājan Kyō Retsuden - Nishi Nihon-hen||SNK|SNK|Puzzle|
+NAM-1975 ()|||SNK||
+NAM-1975 (NGM-001 ~ NGH-001)|1990|SNK||Shooter|2
+NAM-1975 (NGM-001)(NGH-001)|1990|SNK|||
+NAM-1975|1990|SNK|||
+NGEM2K (HB, beta 2006-01-18)|2006|homebrew||Puzzle|2
+NGF Transparency (HB, Demo)|2012|CeL/redarmor.net||Other|1
+Neo 2048 (HB)|2021|Nicole Express||Puzzle|1
+Neo 2500 Demo|2004|blastar@gmx.net||Other|2
+Neo Black Tiger (HB, Demo)|2020|OzzyOuzo||Shooter|1
+Neo Bomberman ()|||Hudson Soft||
+Neo Bomberman|1997|Hudson||Puzzle|2
+Neo CastleVania (HB, Demo)|2004|Barf/BarfHappy||Other|1
+Neo Drift Out - New Technology|1996|Visco||Racing|2
+Neo Drift Out: New Technology|||Visco Corporation||
+Neo Frog Feast (HB)|2006|Rastersoft||Action|2
+Neo Geo (MV-1)|1990|SNK||Other|0
+Neo Geo (MV-1F)|1990|SNK||Other|0
+Neo Geo (MV-1FZ)|1990|SNK||Other|0
+Neo Geo (MV-2F)|1990|SNK||Other|0
+Neo Geo (MV-4F)|1990|SNK||Other|0
+Neo Geo CDZ system|1996|SNK||Other|2
+Neo Geo Cup '98: The Road to the Victory|||SNK||
+Neo Geo Cup '98|1998|SNK|SNK|Sports|
+Neo Geo MVS system|1990|SNK||Other|2
+Neo Geo|1990|SNK||Other|0
+Neo Mr. Do!|1996|Visco||Puzzle|2
+Neo No Panepon (HB, beta)||blastar@gmx.net||Puzzle|2
+Neo Pang (HB)|2010|CeL||Puzzle|2
+Neo Pong (HB, v1.0)|2002|Neo Dev Corporation||Puzzle|2
+Neo Pong (HB, v1.1)|2002|Neo Dev Corporation||Puzzle|2
+Neo Super Mario Bros (HB, Demo v0.01)|2020|OzzyOuzo||Platform|1
+Neo System Check (ver 1.0b)||blastar@gmx.net||Other|1
+Neo Thunder (HB)|2012|Sebastian Mihai||Shooter|1
+Neo Turf Masters / Big Tournament Golf: Scotland Course (Hack, v1.10)|2026|hack (dericmiller)||Sports|2
+Neo Turf Masters / Big Tournament Golf|1996|Nazca||Sports|2
+Neo Turf Masters Plus / Big Tournament Golf Plus (Hack, v3.0)|2026|hack (TheEnemy)||Sports|2
+Neo Turf Masters|1996|SNK|Nazca Corporation|Sports|
+Neo-Geo CD Special|1995||||
+Neo-Geo Cup '98 - The Road to the Victory|1998|SNK||Sports|2
+NeoGeo 2-Player Tetris (HB)|2013|Crim/Stephen||Puzzle|2
+NeoGeo 3D! (HB, Demo)|2012|Oxygene||Other|1
+NeoGeo/CD Jump & Run Techdemo Dez 2020 (HB, ver. 20201212)|2020|Blastar||Platform|1
+NeoTRIS (HB, Free Beta 2, ver. 202009)|2020|Chipsonsteroids||Puzzle|4
+Nettou Real Bout Garou Densetsu Special|1997|Sega|Sega|Fighting|
+Nightmare in the Dark (bootleg)|2001|bootleg||Platform|2
+Nightmare in the Dark|2000|Eleven / Gavaking||Platform|2
+Ninja Combat ()|||ADK||
+Ninja Combat (NGH-009)|1990|Alpha Denshi Co.||Beat'em up|2
+Ninja Combat (NGM-009)|1990|Alpha Denshi Co.||Beat'em up|2
+Ninja Combat (set 1)|1990|Alpha Denshi Co.|||
+Ninja Combat (set 2)|1990|Alpha Denshi Co.|||
+Ninja Combat|1990|Alpha Denshi Co.|||
+Ninja Commando ()|||ADK||
+Ninja Commando|1992|Alpha Denshi Co.||Shooter|2
+Ninja Master's - Haoh-ninpo-cho (Plus)|1996|007325||Fighting|2
+Ninja Master's - Haoh-ninpo-cho|1996|ADK / SNK||Fighting|2
+Ninja Master's - Haō ninpō chō|1996|SNK|ADK|Fighting|
+Ninja Master's - haoh-ninpo-cho|1996|ADK / SNK|||
+Ninja Masters Scrolls of the Supreme Ninja Arts|1996|SNK|ADK|Fighting|
+Ninja Masters|1996|SNK|ADK|Fighting|
+Operation Ragnagard / Shin-Oh-Ken|1996|Saurus|||
+Operation Ragnarok|1994|SNK|NMK|Shooter|
+Over Top|1996|SNK||Racing|
+Pae Wang Jeon Seol / Legend of a Warrior (Korean censored Samurai Shodown IV)|1996|SNK|||
+Paewang Jeonseol / Legend of a Warrior (Korean censored Samurai Shodown IV)|1996|SNK||Fighting|2
+Panic Bomber|1994|Eighting / Hudson||Puzzle|2
+Pleasure Goal / Futsal - 5 on 5 Mini Soccer (NGM-219)|1996|Saurus||Sports|2
+Pleasure Goal / Futsal - 5 on 5 Mini Soccer|1996|Saurus|||
+Pleasure Goal: 5 on 5 Mini Soccer|1996|SNK||Sports|
+Pleasure Goal|1996|SNK||Sports|
+Pochi and Nyaa (Ver 2.00)|2003|Aiky / Taito||Puzzle|2
+Pochi and Nyaa (Ver 2.02)|2003|Aiky / Taito||Puzzle|2
+Pochi and Nyaa|2003|Aiky / Taito|||
+Poker Night (HB)||Jeff Kurtz||Board and cards|1
+Pop 'n Bounce / Gapporin|1997|Video System Co.||Puzzle|2
+Power Instinct Matrimelee|2003||Noise Factory||
+Power Instinct|1995|Atlus|Atlus|Fighting|
+Power Spikes II|1994|SNK|Video System|Sports|
+Prehistoric Isle 2|1999|Yumekobo||Shooter|2
+Primo (HB, Demo)|2013|iocerom.com||Other|1
+Project Neon - Caravan Edition (HB, pre-alpha v0.4.19)|2019|FULLSET||Shooter|2
+Pulstar ()|||Aicom||
+Pulstar (alternate board)|1995|Aicom||Shooter|2
+Pulstar Aegis (Hack, v1.0.0)|2026|Boomchil||Shooter|2
+Pulstar|1995|Aicom||Shooter|2
+Puzzle Bobble / Bust-A-Move (Neo-Geo) (NGM-083)|1994|Taito|||
+Puzzle Bobble / Bust-A-Move (Neo-Geo) (bootleg)|1994|bootleg|||
+Puzzle Bobble / Bust-A-Move (Neo-Geo) (set 1)|1994|Taito|||
+Puzzle Bobble / Bust-A-Move (Neo-Geo, NGM-083)|1994|Taito||Puzzle|2
+Puzzle Bobble / Bust-A-Move (Neo-Geo, bootleg)|1994|bootleg||Puzzle|2
+Puzzle Bobble 2 / Bust-A-Move Again (Neo-Geo)|1999|Taito (SNK license)||Puzzle|2
+Puzzle Bobble 2|1996|Acclaim Entertainment|Taito|Puzzle|
+Puzzle Bobble|1994|Taito|Taito|Puzzle|2
+Puzzle De Pon ()|||Visco Corporation||
+Puzzle De Pon R|1997|Taito (Visco license)|||
+Puzzle De Pon! R!|1997|Taito (Visco license)||Puzzle|2
+Puzzle De Pon!|1995|Taito (Visco license)||Puzzle|2
+Puzzle De Pon|1995|Taito (Visco license)|||
+Puzzled / Joy Joy Kid (NGM-021 ~ NGH-021)|1990|SNK||Puzzle|2
+Puzzled / Joy Joy Kid (NGM-021)(NGH-021)|1990|SNK|||
+Puzzled / Joy Joy Kid|1990|SNK|||
+Puzzled||||Puzzle|
+Quiz Daisousa Sen - The Last Count Down (Korean release)|1991|SNK|||
+Quiz Daisousa Sen - The Last Count Down (NGM-023 ~ NGH-023)|1991|SNK||Board and cards|2
+Quiz Daisousa Sen - The Last Count Down (NGM-023)(NGH-023)|1991|SNK|||
+Quiz Daisousa Sen - The Last Count Down|1991|SNK|||
+Quiz KOF|1995|SNK|Saurus Co., Ltd.||
+Quiz King of Fighters|1995|SNK|Saurus Co., Ltd.||
+Quiz Meintantei Neo Geo - Quiz Daisousa Sen Part 2|1992|SNK|||
+Quiz Meitantei Neo & Geo - Quiz Daisousa Sen part 2 (NGM-042 ~ NGH-042)|1992|SNK||Board and cards|2
+Quiz Meitantei Neo _ Geo - Quiz Daisousa Sen part 2 (NGM-042)(NGH-042)|1992|SNK|||
+Quiz Meitantei Neo _ Geo - Quiz Daisousa Sen part 2|1992|SNK|||
+Quiz Salibtamjeong - The Last Count Down (Korean localized Quiz Daisousa Sen)|1995|SNK / Viccom||Board and cards|2
+Quiz meitantei Neo & Geo - Quiz daisousasen Part 2|||SNK||
+Rage of the Dragons ()|||SNK||
+Rage of the Dragons (Boss Hack)|2002|hack||Fighting|2
+Rage of the Dragons (NGH-2640?)|2002|Evoga / Playmore||Fighting|2
+Rage of the Dragons (NGM-2640?)|2002|Evoga / Playmore||Fighting|2
+Rage of the Dragons (NGM-264?)|2002|Evoga / Playmore|||
+Rage of the Dragons (Portuguese edition v2.0, Hack)|2005|hack (NeoGeo BR Team)||Fighting|2
+Rage of the Dragons|2002|Evoga / Playmore|||
+Ragnagard / Shin-Oh-Ken|1996|Saurus||Fighting|2
+Ragnagard|1996|SNK||Fighting|
+Raguy||SNK|ADK|Platform|
+Rally Chase (Neo CD conversion)|1991|hack||Racing|2
+Razion|2014||NG.DEV.TEAM|Shooter|
+Real Bout Fatal Fury / Real Bout Garou Densetsu (Korean release)|1995|SNK||Fighting|2
+Real Bout Fatal Fury / Real Bout Garou Densetsu (Korean release, bug fix revision)|1995|SNK||Fighting|2
+Real Bout Fatal Fury / Real Bout Garou Densetsu (NGM-095 ~ NGH-095)|1995|SNK||Fighting|2
+Real Bout Fatal Fury / Real Bout Garou Densetsu (NGM-095)(NGH-095)|1995|SNK|||
+Real Bout Fatal Fury / Real Bout Garou Densetsu (bug fix revision)|1995|SNK||Fighting|2
+Real Bout Fatal Fury / Real Bout Garou Densetsu|1995|SNK|||
+Real Bout Fatal Fury 2 - The Newcomers / Real Bout Garou Densetsu 2 - The Newcomers (NGH-2400)|1998|SNK||Fighting|2
+Real Bout Fatal Fury 2 - The Newcomers / Real Bout Garou Densetsu 2 - The Newcomers (NGM-2400)|1998|SNK||Fighting|2
+Real Bout Fatal Fury 2 - The Newcomers / Real Bout Garou Densetsu 2 - The Newcomers (Secret Character, Hack)|1998|hack||Fighting|2
+Real Bout Fatal Fury 2 - The Newcomers / Real Bout Garou Densetsu 2 - the newcomers (NGH-2400)|1998|SNK|||
+Real Bout Fatal Fury 2 - The Newcomers / Real Bout Garou Densetsu 2 - the newcomers (NGM-2400)|1998|SNK|||
+Real Bout Fatal Fury 2 - The Newcomers / Real Bout Garou Densetsu 2 - the newcomers (set 1)|1998|SNK|||
+Real Bout Fatal Fury 2 - The Newcomers / Real Bout Garou Densetsu 2 - the newcomers (set 2)|1998|SNK|||
+Real Bout Fatal Fury 2 - The Newcomers / Real Bout Garou Densetsu 2 - the newcomers|1998|SNK|||
+Real Bout Fatal Fury 2: The Newcomers|1998|Sega|Sega|Fighting|
+Real Bout Fatal Fury Special / Real Bout Garou Densetsu Special (Boss, Hack)|1996|hack||Fighting|2
+Real Bout Fatal Fury Special / Real Bout Garou Densetsu Special (Korean release)|1996|SNK||Fighting|2
+Real Bout Fatal Fury Special / Real Bout Garou Densetsu Special|1996|SNK||Fighting|2
+Real Bout Fatal Fury Special|1997|Sega|Sega|Fighting|
+Real Bout Fatal Fury|1995|Sega|Sega|Fighting|
+Real Bout Garou Densetsu 2: The Newcomers|1998|Sega|Sega|Fighting|
+Real Bout Garou Densetsu 2|1998|Sega|Sega|Fighting|
+Real Bout Garou Densetsu Special|1997|Sega|Sega|Fighting|
+Real Bout Garou Densetsu|1995|Sega|Sega|Fighting|
+Real Bout Garō Densetsu 2: The Newcomers|1998|Sega|Sega|Fighting|
+Real Bout Garō Densetsu 2|1998|Sega|Sega|Fighting|
+Real Bout Garō Densetsu Special|1997|Sega|Sega|Fighting|
+Real Bout Garō Densetsu|1995|Sega|Sega|Fighting|
+Rick Astley - Never Gonna Give You Up (Demo)|2026|Hoffman||Platform|1
+Rick Dangerous DX (HB)|2026|Z-Team||Platform|1
+Riding Hero||SNK|SNK|Racing|
+Robo Army||SNK|SNK|Beat'em up|
+Robocop (FMV Demo)|2009|Sergi||Other|1
+Robocop - Neo Geo Conversion (HB, Beta 9)|2026|Teo Tormo||Shooter|2
+Ryuuko no Ken 2|1994|SNK|SNK|Fighting|
+Ryuuko no Ken||SNK|SNK|Fighting|
+Ryūko no Ken 2|1994|SNK|SNK|Fighting|
+Ryūko no Ken||SNK|SNK|Fighting|
+SNK vs. Capcom - SVC Chaos (Fully Decrypted)|2003|Playmore / Capcom||Fighting|2
+SNK vs. Capcom - SVC Chaos (JAMMA PCB, NEO-MVH MVO PCB)|2003|Playmore / Capcom||Fighting|2
+SNK vs. Capcom - SVC Chaos (JAMMA PCB, NEO-MVH MVOB PCB)|2003|Playmore / Capcom||Fighting|2
+SNK vs. Capcom - SVC Chaos (NGM-2690 ~ NGH-2690)|2003|Playmore / Capcom||Fighting|2
+SNK vs. Capcom - SVC Chaos (NGM-2690)(NGH-2690)|2003|SNK Playmore|||
+SNK vs. Capcom - SVC Chaos (bootleg)|2003|bootleg||Fighting|2
+SNK vs. Capcom - SVC Chaos Plus (bootleg set 1)|2003|bootleg||Fighting|2
+SNK vs. Capcom - SVC Chaos Plus (bootleg set 2)|2003|bootleg||Fighting|2
+SNK vs. Capcom - SVC Chaos Super Plus (Enhanced, Hack)|2023|hack||Fighting|2
+SNK vs. Capcom - SVC Chaos Super Plus (bootleg)|2003|bootleg||Fighting|2
+SNK vs. Capcom - SVC Chaos|2003|SNK Playmore|||
+SNK vs. Capcom: SVC Chaos|||SNK||
+Sakusen-mei Ragnarok|1994|SNK|NMK|Shooter|
+SamSho RPG|1997|SNK|SNK|Role-playing|
+Samurai Shodown / Samurai Spirits (Boss, Hack)|2003|hack||Fighting|2
+Samurai Shodown / Samurai Spirits (NGH-045)|1993|SNK||Fighting|2
+Samurai Shodown / Samurai Spirits (NGM-045)|1993|SNK||Fighting|2
+Samurai Shodown / Samurai Spirits (NGM-045, alt board)|1993|SNK||Fighting|2
+Samurai Shodown / Samurai Spirits (set 1)|1993|SNK|||
+Samurai Shodown / Samurai Spirits (set 2)|1993|SNK|||
+Samurai Shodown / Samurai Spirits|1993|SNK|||
+Samurai Shodown I-IV HBMame|1993|SNK||Fighting|2
+Samurai Shodown II / Shin Samurai Spirits - Haohmaru Jigokuhen (Infinite Power, Hack)|2023|hack||Fighting|2
+Samurai Shodown II / Shin Samurai Spirits - Haohmaru Jigokuhen (Move Modeasy Special Attacks V4, Hack)|2009|hack||Fighting|2
+Samurai Shodown II / Shin Samurai Spirits - Haohmaru Jigokuhen (NGM-063 ~ NGH-063)|1994|SNK||Fighting|2
+Samurai Shodown II / Shin Samurai Spirits - Haohmaru Jigokuhen (Optimized, Hack)|2020|hack||Fighting|2
+Samurai Shodown II / Shin Samurai Spirits - Haohmaru Jigokuhen (Perfect V. 3.2, Hack)|2023|Bear||Fighting|2
+Samurai Shodown II / Shin Samurai Spirits - Haohmaru Jigokuhen (Special 2017, Hack)|2023|hack||Fighting|2
+Samurai Shodown II / Shin Samurai Spirits - Haohmaru jigokuhen (NGM-063)(NGH-063)|1994|SNK|||
+Samurai Shodown II / Shin Samurai Spirits - Haohmaru jigokuhen|1994|SNK|||
+Samurai Shodown III / Samurai Spirits - Zankurou Musouken (Boss, Hack)|2003|hack||Fighting|2
+Samurai Shodown III / Samurai Spirits - Zankurou Musouken (NGH-087)|1995|SNK||Fighting|2
+Samurai Shodown III / Samurai Spirits - Zankurou Musouken (NGM-087)|1995|SNK||Fighting|2
+Samurai Shodown III / Samurai Spirits - Zankurou Musouken (set 1)|1995|SNK|||
+Samurai Shodown III / Samurai Spirits - Zankurou Musouken (set 2)|1995|SNK|||
+Samurai Shodown III / Samurai Spirits - Zankurou Musouken|1995|SNK|||
+Samurai Shodown III Enhanced (bootleg)|2010|bootleg||Fighting|2
+Samurai Shodown III: Blades of Blood|1995|SNK|SNK|Fighting|
+Samurai Shodown III|1995|SNK|SNK|Fighting|
+Samurai Shodown II|1994|SNK|SNK|Fighting|
+Samurai Shodown IV - Amakusa's Revenge / Samurai Spirits - Amakusa Kourin (Boss, Hack)|2004|hack||Fighting|2
+Samurai Shodown IV - Amakusa's Revenge / Samurai Spirits - Amakusa Kourin (NGM-222 ~ NGH-222)|1996|SNK||Fighting|2
+Samurai Shodown IV - Amakusa's Revenge / Samurai Spirits - Amakusa Kourin (NGM-222)(NGH-222)|1996|SNK|||
+Samurai Shodown IV - Amakusa's Revenge / Samurai Spirits - Amakusa Kourin (Special 2017, Hack)|2017|hack||Fighting|2
+Samurai Shodown IV - Amakusa's Revenge / Samurai Spirits - Amakusa Kourin|1996|SNK|||
+Samurai Shodown IV: Amakusa's Revenge|1996|SNK|SNK|Fighting|
+Samurai Shodown V / Samurai Spirits Zero (Boss, Hack)|2004|hack||Fighting|2
+Samurai Shodown V / Samurai Spirits Zero (Fully Decrypted)|2003|Yuki Enterprise / SNK Playmore||Fighting|2
+Samurai Shodown V / Samurai Spirits Zero (NGH-2700)|2003|Yuki Enterprise / SNK Playmore||Fighting|2
+Samurai Shodown V / Samurai Spirits Zero (NGM-2700)|2003|Yuki Enterprise / SNK Playmore|||
+Samurai Shodown V / Samurai Spirits Zero (NGM-2700, set 1)|2003|Yuki Enterprise / SNK Playmore||Fighting|2
+Samurai Shodown V / Samurai Spirits Zero (NGM-2700, set 2)|2003|Yuki Enterprise / SNK Playmore||Fighting|2
+Samurai Shodown V / Samurai Spirits Zero (bootleg)|2003|bootleg||Fighting|2
+Samurai Shodown V / Samurai Spirits Zero (hack of XBOX version)|2013|hack||Fighting|2
+Samurai Shodown V / Samurai Spirits Zero (set 1)|2003|Yuki Enterprise / SNK Playmore|||
+Samurai Shodown V / Samurai Spirits Zero (set 2)|2003|Yuki Enterprise / SNK Playmore|||
+Samurai Shodown V Perfect / Samurai Spirits Zero Perfect (bootleg, hack)|2020|bootleg||Fighting|2
+Samurai Shodown V Special / Samurai Spirits Zero Special (Fully Decrypted)|2004|Yuki Enterprise / SNK Playmore||Fighting|2
+Samurai Shodown V Special / Samurai Spirits Zero Special (NGH-2720) (1st release, censored)|2004|Yuki Enterprise / SNK Playmore|||
+Samurai Shodown V Special / Samurai Spirits Zero Special (NGH-2720) (2nd release, less censored)|2004|Yuki Enterprise / SNK Playmore|||
+Samurai Shodown V Special / Samurai Spirits Zero Special (NGH-2720, 1st release, censored)|2004|Yuki Enterprise / SNK Playmore||Fighting|2
+Samurai Shodown V Special / Samurai Spirits Zero Special (NGH-2720, 2nd release, less censored)|2004|Yuki Enterprise / SNK Playmore||Fighting|2
+Samurai Shodown V Special / Samurai Spirits Zero Special (NGM-272) (NGH-272) (Final Edition, location test version)|2004|Yuki Enterprise / SNK Playmore||Fighting|2
+Samurai Shodown V Special / Samurai Spirits Zero Special (NGM-2720)|2004|Yuki Enterprise / SNK Playmore||Fighting|2
+Samurai Shodown V Special / Samurai Spirits Zero Special (set 1, uncensored)|2004|Yuki Enterprise / SNK Playmore|||
+Samurai Shodown V Special / Samurai Spirits Zero Special (set 2, censored)|2004|Yuki Enterprise / SNK Playmore|||
+Samurai Shodown V Special|2004|SNK|Yuki Enterprise|Fighting|
+Samurai Shodown V|2003|SNK|Yuki Enterprise|Fighting|
+Samurai Shodown|1993|SNK|SNK|Fighting|2
+Samurai Spirits Zero Special|2004|SNK|Yuki Enterprise|Fighting|
+Samurai Spirits Zero|2003|SNK|Yuki Enterprise|Fighting|
+Samurai Spirits: Amakusa Kourin|1996|SNK|SNK|Fighting|
+Samurai Spirits: Amakusa Kōrin|1996|SNK|SNK|Fighting|
+Samurai Spirits: Zankurou Musouken|1995|SNK|SNK|Fighting|
+Samurai Spirits: Zankurō Musōken|1995|SNK|SNK|Fighting|
+Samurai Spirits|1993|SNK|SNK|Fighting|2
+SantaBall - Christmas Tennis Game (HB)|2012|M.Priewe, NeoHomeBrew||Other|2
+Saulabi Spirits / Jin Saulabi Tu Hon (Korean release of Samurai Shodown II)|1994|SNK|||
+Saulabi Spirits / Jin Saulabi Tu Hon (Korean release of Samurai Shodown II, set 1)|1994|SNK||Fighting|2
+Saulabi Spirits / Jin Saulabi Tu Hon (Korean release of Samurai Shodown II, set 2)|1994|SNK||Fighting|2
+Savage Reign / Fu'un Mokushiroku - Kakutou Sousei (Boss Hack)|1995|Yumeji, Dodowang[EGCG]||Fighting|2
+Savage Reign / Fu'un Mokushiroku - Kakutou Sousei (Plus, Hack)|2015|hack||Fighting|2
+Savage Reign / Fu'un Mokushiroku - Kakutou Sousei|1995|SNK||Fighting|2
+Savage Reign|1995|SNK|SNK|Fighting|
+Sengoku / Sengoku Denshou (NGH-017)(US)|1991|SNK|||
+Sengoku / Sengoku Denshou (NGH-017, US)|1991|SNK||Beat'em up|2
+Sengoku / Sengoku Denshou (NGM-017 ~ NGH-017)|1991|SNK||Beat'em up|2
+Sengoku / Sengoku Denshou (NGM-017)(NGH-017)|1991|SNK|||
+Sengoku / Sengoku Denshou (set 1)|1991|SNK|||
+Sengoku 2 / Sengoku Denshou 2 (Hack, Red Blood v1.18)|2026|Raphael-Boichot||Beat'em up|2
+Sengoku 2 / Sengoku Denshou 2|1993|SNK||Beat'em up|2
+Sengoku 2||SNK|SNK|Beat'em up|
+Sengoku 3 / Sengoku Densho 2001 (Demeanor, Hack)|2020|hack||Beat'em up|2
+Sengoku 3 / Sengoku Densho 2001 (Evolution 1.0, FCHT hack)|2001|hack||Beat'em up|2
+Sengoku 3 / Sengoku Densho 2001 (Fully Decrypted)|2001|Noise Factory / SNK||Beat'em up|2
+Sengoku 3 / Sengoku Densho 2001 (Green Blue, Hack)|2010|hack||Beat'em up|2
+Sengoku 3 / Sengoku Densho 2001 (Infinite Power, Hack)|2020|hack||Beat'em up|2
+Sengoku 3 / Sengoku Densho 2001 (set 1)|2001|Noise Factory / SNK||Beat'em up|2
+Sengoku 3 / Sengoku Densho 2001 (set 2)|2001|Noise Factory / SNK||Beat'em up|2
+Sengoku 3 / Sengoku Densho 2001|2001|Noise Factory / SNK|||
+Sengoku 3|||Noise Factory||
+Sengoku Denshou 2||SNK|SNK|Beat'em up|
+Sengoku Denshou|1991|SNK|SNK|Beat'em up|
+Sengoku Denshō 2||SNK|SNK|Beat'em up|
+Sengoku Denshō|1991|SNK|SNK|Beat'em up|
+Sengoku|||SNK||
+Shadow Gangs Zero (Backers Demo V1.0)|2026|JKM Corp.||Beat'em up|1
+Shadow League Fighting (HB, v3)|2026|Eagle Software||Fighting|2
+Shadow of the Beast (Neo Geo demo)||Jeff Kurtz||Platform|2
+Shin Samurai Spirits: Haōmaru Jigokuhen|1994|SNK|SNK|Fighting|
+Shin'ouken|1996|SNK||Fighting|
+Shin'ōken|1996|SNK||Fighting|
+Shinobi Neo Geo (HB, v1.1)|2024|Hoffman||Beat'em up|2
+Shinsetsu Samurai Spirits Bushidouretsuden|1997|SNK|SNK|Role-playing|
+Shinsetsu Samurai Spirits Bushidō Retsuden|1997|SNK|SNK|Role-playing|
+Shock Troopers ()|||Saurus||
+Shock Troopers (set 1)|1997|Saurus||Shooter|2
+Shock Troopers (set 2)|1997|Saurus||Shooter|2
+Shock Troopers - 2nd Squad|1998|Saurus||Shooter|2
+Shock Troopers|1997|Saurus|||
+Shougi no Tatsujin - Master of Shougi|1995|ADK / SNK||Puzzle|2
+Sky Lance (HB, v2)|2026|Eagle Software||Shooter|1
+Soccer Brawl||SNK|SNK|Sports|
+Soldier Girl Amazon Neo (HB)|2023|IQ_132||Other|2
+Sonic Wings 2|1994|SNK|Video System|Shooter|
+Sonic Wings 3|1995|SNK|Video System|Shooter|
+Spiderman (FMV Demo)|2009|Sergi||Other|1
+Spin Master / Miracle Adventure|1993|Data East Corporation||Shooter|2
+Spinmaster / Miracle Adventure|1993|Data East Corporation|||
+Spinmaster|1994|SNK|Data East|Platform|
+Stakes Winner / Stakes Winner - GI Kinzen Seiha e no Michi|1995|Saurus||Racing|2
+Stakes Winner / Stakes Winner - GI kinzen seiha e no michi|1995|Saurus|||
+Stakes Winner / Stakes Winner - GI kinzen seihae no michi|1995|Saurus|||
+Stakes Winner 2|1996|Saurus||Racing|2
+Stakes Winner: GI Road to Complete Conquest|1995|||Racing|
+Stakes Winner|1995|||Racing|
+Street Hoop / Street Slam / Dunk Dream (DEM-004 ~ DEH-004)|1994|Data East Corporation||Sports|2
+Street Hoop / Street Slam / Dunk Dream (DEM-004)(DEH-004)|1994|Data East Corporation|||
+Street Hoop / Street Slam / Dunk Dream|1994|Data East Corporation|||
+Street Hoop|1994|D4 Enterprise|Data East|Sports|
+Street Slam|1994|D4 Enterprise|Data East|Sports|
+Strikers 1945 Plus ()|||Psikyo||
+Strikers 1945 Plus|1999|Psikyo||Shooter|2
+Super Baseball 2020||SNK|SNK|Sports|
+Super Bubble Pop|2004|Vektorlogic||Sports|2
+Super Dodge Ball / Kunio no Nekketsu Toukyuu Densetsu (Secret Character Hack)|1996|hack||Sports|2
+Super Dodge Ball / Kunio no Nekketsu Toukyuu Densetsu|1996|Technos Japan||Sports|2
+Super Dodge Ball|1996|SNK|Technōs Japan||
+Super Mario Bros. Neo (HB)|2026|sabino||Platform|2
+Super Sidekicks / Tokuten Ou|1992|SNK||Sports|2
+Super Sidekicks 2 - The World Championship / Tokuten Ou 2 - Real Fight Football (NGM-061 ~ NGH-061)|1994|SNK||Sports|2
+Super Sidekicks 2 - The World Championship / Tokuten Ou 2 - real fight football (NGM-061)(NGH-061)|1994|SNK|||
+Super Sidekicks 2 - The World Championship / Tokuten Ou 2 - real fight football|1994|SNK|||
+Super Sidekicks 2: The World Championship|1994|SNK|SNK|Sports|
+Super Sidekicks 2|1994|SNK|SNK|Sports|
+Super Sidekicks 3 - The Next Glory / Tokuten Ou 3 - Eikou e no Chousen|1995|SNK||Sports|2
+Super Sidekicks 3 - The Next Glory / Tokuten Ou 3 - eikou e no michi|1995|SNK|||
+Super Sidekicks 3 - The Next Glory / Tokuten Ou 3 - eikoue no michi|1995|SNK|||
+Super Sidekicks 3: The Next Glory|1995|SNK|SNK|Sports|
+Super Sidekicks 3|1995|SNK|SNK|Sports|
+Super Sidekicks||SNK|SNK|Sports|
+Super Spy||SNK|SNK|Shooter|
+Super Vehicle-001: Metal Slug Bloc Force|1996|SNK|Nazca Corporation|Shooter|
+Sword of Sodan (HB, Beta v0.5)|2026|BenDk97||Beat'em up|1
+THE KING OF FIGHTERS '96 ネオジオコレクション|1997||||
+Taisen Idol-Mahjong: Final Romance 2|1995||Video System||
+Tecmo World Soccer '96 ()|||Tecmo||
+Tecmo World Soccer '96|1996|Tecmo||Sports|2
+Teenage Mutant Ninja Turtles (FMV Demo)|2009|Sergi||Other|1
+Teenage Mutant Ninja Turtles (FMV Demo, alt)|2009|Sergi||Other|1
+The Eye of Typhoon (HB, Beta 7 Version)|2022|OzzyOuzo||Fighting|2
+The Irritating Maze / Ultra Denryu Iraira Bou|1997|SNK / Saurus||Puzzle|1
+The King of Fighters '94 ()|||SNK||
+The King of Fighters '94 (Boss, Hack)|2015|hack||Fighting|2
+The King of Fighters '94 (Hack Boss Remixed)|1994|ZKW||Fighting|2
+The King of Fighters '94 (NGM-055 ~ NGH-055)|1994|SNK||Fighting|2
+The King of Fighters '94 (NGM-055)(NGH-055)|1994|SNK|||
+The King of Fighters '94 (New Remix 2018 Rev.2, Hack)|2018|hack||Fighting|2
+The King of Fighters '94 (Portuguese edition, Hack)|2006|SNK||Fighting|2
+The King of Fighters '94 (Team Edit Edition: KOF94 style portraits v1.4.2, Hack)|2024|hack (Matt Greer)||Fighting|2
+The King of Fighters '94 (Team Edit Edition: KOF95 style portraits v1.4.2, Hack)|2024|hack (Matt Greer)||Fighting|2
+The King of Fighters '94|1994|SNK|||
+The King of Fighters '95 ()|||SNK||
+The King of Fighters '95 (Boss, Hack)|2022|hack||Fighting|2
+The King of Fighters '95 (Enable Hidden Characters V.[?])|1995|Ydmis & Creamymami[EGCG]||Fighting|2
+The King of Fighters '95 (Infinite Energy, Hack)|2023|hack||Fighting|2
+The King of Fighters '95 (NGH-084)|1995|SNK||Fighting|2
+The King of Fighters '95 (NGM-084), alternate board|1995|SNK|||
+The King of Fighters '95 (NGM-084)|1995|SNK||Fighting|2
+The King of Fighters '95 (NGM-084, alt board)|1995|SNK||Fighting|2
+The King of Fighters '95 (Optimized, Hack)|2024|hack||Fighting|2
+The King of Fighters '95 (Special 2017, Hack)|2020|hack||Fighting|2
+The King of Fighters '95 (Super Remix V3, Hack)|2018|hack||Fighting|2
+The King of Fighters '95 (set 1)|1995|SNK|||
+The King of Fighters '95 (set 2)|1995|SNK|||
+The King of Fighters '95|1995|SNK|||
+The King of Fighters '96 ()|||SNK||
+The King of Fighters '96 (Anniversary, Hack)|2007|hack||Fighting|2
+The King of Fighters '96 (Chinese Edition, ver 1.0, Hack)||hack||Fighting|2
+The King of Fighters '96 (NGH-214)|1996|SNK||Fighting|2
+The King of Fighters '96 (NGM-214)|1996|SNK||Fighting|2
+The King of Fighters '96 (Plus, Hack)|2003|hack||Fighting|2
+The King of Fighters '96 (Remix Plus 08 SP, Hack)|2008|hack||Fighting|2
+The King of Fighters '96 (Remix Spring Special, Version 1.5, Hack)|2005|hack||Fighting|2
+The King of Fighters '96 (Revised, Hack)|2008|hack||Fighting|2
+The King of Fighters '96 (bootleg / hack)|1996|bootleg||Fighting|2
+The King of Fighters '96 (bug fix revision)|1996|SNK||Fighting|2
+The King of Fighters '96 (set 1)|1996|SNK|||
+The King of Fighters '96 (set 2)|1996|SNK|||
+The King of Fighters '96|1996|SNK|||
+The King of Fighters '97 ()|||SNK||
+The King of Fighters '97 (10th Anniversary Chinese Edition, Hack)|2007|hack||Fighting|2
+The King of Fighters '97 (Anniversary 2.3.0625, Hack)|2020|EGHT||Fighting|2
+The King of Fighters '97 (Anniversary, Hack)|2018|EGHT||Fighting|2
+The King of Fighters '97 (Balanced & Optimized, Hack)|2023|hack||Fighting|2
+The King of Fighters '97 (Battle with Orochi, v1.2, Hack)|2019|hack||Fighting|2
+The King of Fighters '97 (Boss, Hack)|2023|hack||Fighting|2
+The King of Fighters '97 (Champion  Edition, Hack)|2024|hack||Fighting|2
+The King of Fighters '97 (Combo Training, Hack, Ver. 2018)|2019|hack||Fighting|2
+The King of Fighters '97 (Combo, Hack)|2018|hack||Fighting|2
+The King of Fighters '97 (Dream Back, Hack)|2013|hack||Fighting|2
+The King of Fighters '97 (Evolution & Balance, Hack)|2023|hack||Fighting|2
+The King of Fighters '97 (Evolution FC2, Hack)|2011|hack||Fighting|2
+The King of Fighters '97 (Evolution New, Hack)||hack||Fighting|2
+The King of Fighters '97 (Final Battle, Hack)|2007|hack||Fighting|2
+The King of Fighters '97 (Imitation Playstation final improved version 2016-10-29)|1997|Eddids||Fighting|2
+The King of Fighters '97 (Invincible Plus!, B2.1.2107, Hack)|2021|hack||Fighting|2
+The King of Fighters '97 (Korean release)|1997|SNK||Fighting|2
+The King of Fighters '97 (NGH-2320)|1997|SNK||Fighting|2
+The King of Fighters '97 (NGM-2320)|1997|SNK||Fighting|2
+The King of Fighters '97 (Optimized, Hack)|2014|hack||Fighting|2
+The King of Fighters '97 (Practice Mode, Hack)|1997|hack||Fighting|2
+The King of Fighters '97 (Random Combo, Hack, Ver. 2010)|2019|hack||Fighting|2
+The King of Fighters '97 (Randomized, Hack)|2022|hack||Fighting|2
+The King of Fighters '97 (Special, Hack)|2015|hack||Fighting|2
+The King of Fighters '97 (Strengthen Innovation, Hack)|2023|hack||Fighting|2
+The King of Fighters '97 (Ultimate Battle Plus, Hack)|2020|hack||Fighting|2
+The King of Fighters '97 (set 1)|1997|SNK|||
+The King of Fighters '97 (set 2)|1997|SNK|||
+The King of Fighters '97 Chongchu Jianghu Plus 2003 (bootleg, set 1)|1997|bootleg||Fighting|2
+The King of Fighters '97 Chongchu Jianghu Plus 2003 (bootleg, set 2)|2003|bootleg||Fighting|2
+The King of Fighters '97 Oroshi Plus 2003 (bootleg)|1997|bootleg|||
+The King of Fighters '97 Plus (Enhanced, Hack)|2023|hack||Fighting|2
+The King of Fighters '97 Plus (Hack)|2014|hack||Fighting|2
+The King of Fighters '97 Plus (bootleg)|1997|bootleg||Fighting|2
+The King of Fighters '97|1997|SNK|||
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (Anniversary, Hack)|2007|hack||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (BC 2nd Impact Edition, Hack, Ver.2020-07-29)|2020|hack||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (BC Style 2002, Hack) (Unknown Author)||hack||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (Combo Plus, Hack)|2020|hack||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (Combo, Hack)|2018|hack||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (Easy Combo Edition, Hack)|2024|hack||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (Evolution, Hack)||hack||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (Korean board, set 1)|1998|SNK||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (Korean board, set 2)|1998|SNK||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (NGH-2420)|1998|SNK||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (NGM-2420)|1998|SNK||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (NGM-2420, alt board)|1998|SNK||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (Plus Final Edition, Hack)|2019|hack||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (Ratio, Hack)|2021|hack (bankbank)||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (Ultimate Match, Hack)|2020|hack||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (Unlimited, Hack)|2011|hack||Fighting|2
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - dream match never ends (AES cart)|1998|SNK|||
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - dream match never ends (Korean board 2)|1998|SNK|||
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - dream match never ends (Korean board)|1998|SNK|||
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - dream match never ends (NGH-2420)|1998|SNK|||
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - dream match never ends (NGM-2420)|1998|SNK|||
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - dream match never ends (NGM-2420, alternate board)|1998|SNK|||
+The King of Fighters '98 - The Slugfest / King of Fighters '98 - dream match never ends|1998|SNK|||
+The King of Fighters '98: The Slugfest|1998|SNK|SNK|Fighting|
+The King of Fighters '98|1998|SNK|SNK|Fighting|
+The King of Fighters '99: Millennium Battle|1999|SNK|SNK|Fighting|
+The King of Fighters '99|1999|SNK|SNK|Fighting|
+The King of Fighters 10th Anniversary (Optimized 2020, Hack)|2020|hack||Fighting|2
+The King of Fighters 10th Anniversary (Optimized 2023, Hack)|2025|hack||Fighting|2
+The King of Fighters 10th Anniversary (The King of Fighters 2002 bootleg / Fully Decrypted)||hack||Fighting|2
+The King of Fighters 10th Anniversary (The King of Fighters 2002 bootleg)|2002|bootleg|||
+The King of Fighters 10th Anniversary (bootleg of The King of Fighters 2002)|2002|bootleg||Fighting|2
+The King of Fighters 10th Anniversary 2005 Unique (The King of Fighters 2002 bootleg)|2004|bootleg|||
+The King of Fighters 10th Anniversary 2005 Unique (bootleg of The King of Fighters 2002)|2004|bootleg||Fighting|2
+The King of Fighters 10th Anniversary Extra Plus (The King of Fighters 2002 bootleg)|2005|bootleg|||
+The King of Fighters 10th Anniversary Extra Plus (bootleg of The King of Fighters 2002)|2005|bootleg||Fighting|2
+The King of Fighters 2000 ()|||SNK||
+The King of Fighters 2000 (Fully Decrypted)|2000|SNK||Fighting|2
+The King of Fighters 2000 (Imitate BC 14 System, Hack By Aillis)|2021|hack||Fighting|2
+The King of Fighters 2000 (NGM-2570 ~ NGH-2570)|2000|SNK||Fighting|2
+The King of Fighters 2000 (NGM-2570) (NGH-2570)|2000|SNK|||
+The King of Fighters 2000 (OTC, Hack)|2022|hack||Fighting|2
+The King of Fighters 2000 (Optimized, Hack)|2013|hack||Fighting|2
+The King of Fighters 2000 (Playstation 2, Hack)|2013|hack||Fighting|2
+The King of Fighters 2000 (Plus Blue, Hack)|2018|hack||Fighting|2
+The King of Fighters 2000 (Special, Hack)|2023|hack||Fighting|2
+The King of Fighters 2000 (not encrypted)|2000|SNK||Fighting|2
+The King of Fighters 2000 SP XXX (Hack, Ver. 2016-01-04)|2016|hack||Fighting|2
+The King of Fighters 2000|2000|SNK|||
+The King of Fighters 2001 (All Boss Plus, Hack)|2026|hack||Fighting|2
+The King of Fighters 2001 (Boss, Hack)|2010|hack||Fighting|2
+The King of Fighters 2001 (Fully Decrypted)|2001|Eolith / SNK||Fighting|2
+The King of Fighters 2001 (NGH-2621)|2001|Eolith / SNK||Fighting|2
+The King of Fighters 2001 (NGM-262?)|2001|Eolith / SNK||Fighting|2
+The King of Fighters 2001 (PS2 Krizalid, Hack)|2021|hack||Fighting|2
+The King of Fighters 2001 (Remix Pro v1.02 Final, Hack)|2004|hack||Fighting|2
+The King of Fighters 2001 (Remix Ultra 2.3, Hack)|2004|hack||Fighting|2
+The King of Fighters 2001 (set 1)|2001|Eolith / SNK|||
+The King of Fighters 2001 (set 2)|2001|Eolith / SNK|||
+The King of Fighters 2001 Boss Hack (bootleg / hack)|2001|bootleg||Fighting|2
+The King of Fighters 2001 Plus (set 1, bootleg / hack)|2002|bootleg||Fighting|2
+The King of Fighters 2001 Plus (set 2, bootleg / hack)|2002|bootleg||Fighting|2
+The King of Fighters 2001|||SNK||
+The King of Fighters 2002 ()|||SNK||
+The King of Fighters 2002 (3rd Strike of Orochi, Hack)|2020|hack||Fighting|2
+The King of Fighters 2002 (Battle with Orochi, Hack)|2021|hack||Fighting|2
+The King of Fighters 2002 (Climax, Hack)|2016|hack||Fighting|2
+The King of Fighters 2002 (Fully Decrypted)|2002|Eolith / Playmore||Fighting|2
+The King of Fighters 2002 (Infinite Energy, Hack)|2022|hack||Fighting|2
+The King of Fighters 2002 (Mugen, Hack)|2023|hack||Fighting|2
+The King of Fighters 2002 (NGM-2650 ~ NGH-2650)|2002|Eolith / Playmore||Fighting|2
+The King of Fighters 2002 (NGM-2650)(NGH-2650)|2002|Eolith / Playmore|||
+The King of Fighters 2002 (Omega v.0?)|2002|hack||Fighting|2
+The King of Fighters 2002 (Omega v0.8)|2010|hack||Fighting|2
+The King of Fighters 2002 (Omega v0.9 beta)|2011|hack||Fighting|2
+The King of Fighters 2002 (Omega v0.9)|2012|hack||Fighting|2
+The King of Fighters 2002 (PlayStation 2 Plus 2025 ver 1.0, Hack)|2025|GSC2007, Dream||Fighting|2
+The King of Fighters 2002 (Plus 2017, Hack)|2020|hack||Fighting|2
+The King of Fighters 2002 (Portuguese edition v2.0, Hack)|2005|hack (NeoGeo BR Team)||Fighting|2
+The King of Fighters 2002 (Remix Ultra 3.5, Hack)|2006|hack||Fighting|2
+The King of Fighters 2002 (Remix, Hack)|2015|hack||Fighting|2
+The King of Fighters 2002 (bootleg)|2002|bootleg||Fighting|2
+The King of Fighters 2002 Magic Plus (bootleg)|2002|bootleg|||
+The King of Fighters 2002 Magic Plus (bootleg, set 1)|2002|bootleg||Fighting|2
+The King of Fighters 2002 Magic Plus (bootleg, set 2)|2002|bootleg||Fighting|2
+The King of Fighters 2002 Magic Plus II (bootleg)|2002|bootleg||Fighting|2
+The King of Fighters 2002 Magic Plus III (Hack)|2010|hack||Fighting|2
+The King of Fighters 2002 Plus (Hack)|2022|hack||Fighting|2
+The King of Fighters 2002 Plus (Optimised, Hack)|2014|hack||Fighting|2
+The King of Fighters 2002 Plus (bootleg set 1)|2002|bootleg||Fighting|2
+The King of Fighters 2002 Plus (bootleg set 2)|2002|bootleg||Fighting|2
+The King of Fighters 2002 Plus (bootleg set 3)|2002|bootleg||Fighting|2
+The King of Fighters 2002 Plus (bootleg set 4)|2002|bootleg||Fighting|2
+The King of Fighters 2002 Super (bootleg)|2002|bootleg||Fighting|2
+The King of Fighters 2002|2002|Eolith / Playmore|||
+The King of Fighters 2003 ()|||SNK||
+The King of Fighters 2003 (AES cart)|2003|SNK Playmore|||
+The King of Fighters 2003 (Fully Decrypted)|2003|SNK Playmore||Fighting|2
+The King of Fighters 2003 (Japan, JAMMA PCB)|2003|SNK Playmore||Fighting|2
+The King of Fighters 2003 (NGH-2710)|2003|SNK Playmore||Fighting|2
+The King of Fighters 2003 (NGM-2710)|2003|SNK Playmore|||
+The King of Fighters 2003 (NGM-2710, Export)|2003|SNK Playmore||Fighting|2
+The King of Fighters 2003 (PS2 Style Portraits, Hack)||hack||Fighting|2
+The King of Fighters 2003 (PlayStation 2, Hack)|2006|hack||Fighting|2
+The King of Fighters 2003 (Plus, Hack)|2014|SNK Playmore||Fighting|2
+The King of Fighters 2003 (Portuguese edition v1.0, Hack)|2005|hack (NeoGeo BR Team)||Fighting|2
+The King of Fighters 2003 (bootleg set 1)|2003|bootleg||Fighting|2
+The King of Fighters 2003 (bootleg set 2)|2003|bootleg||Fighting|2
+The King of Fighters 2003|2003|SNK Playmore|||
+The King of Fighters 2004 Plus / Hero (The King of Fighters 2003 bootleg)|2003|bootleg|||
+The King of Fighters 2004 Plus / Hero (bootleg of The King of Fighters 2003)|2003|bootleg||Fighting|2
+The King of Fighters 2004 Ultra Plus (The King of Fighters 2003 bootleg)|2003|bootleg|||
+The King of Fighters 2004 Ultra Plus (bootleg of The King of Fighters 2003)|2003|bootleg||Fighting|2
+The King of Fighters Ninety Fibe|1995|SNK|SNK|Fighting|
+The King of Fighters Ninety Four|1994|SNK|SNK|Fighting|
+The King of Fighters Special Edition 2004 (The King of Fighters 2002 bootleg)|2004|bootleg|||
+The King of Fighters Special Edition 2004 (bootleg of The King of Fighters 2002)|2004|bootleg||Fighting|2
+The King of Fighters Special Edition 2004 Plus (bootleg)|2004|bootleg||Fighting|2
+The King of Fighters|1994|SNK|SNK|Fighting|
+The Last Blade / Bakumatsu Roman - Gekka no Kenshi (Infinite Energy, Hack)|2023|hack||Fighting|2
+The Last Blade / Bakumatsu Roman - Gekka no Kenshi (NGH-2340)|1997|SNK||Fighting|2
+The Last Blade / Bakumatsu Roman - Gekka no Kenshi (NGM-2340)|1997|SNK||Fighting|2
+The Last Blade / Bakumatsu Roman - Gekka no Kenshi (NGM-2340, alt board)|1997|SNK||Fighting|2
+The Last Blade / Bakumatsu Roman - Gekka no Kenshi (Plus, Hack)|2014|hack||Fighting|2
+The Last Blade / Bakumatsu Roman - Gekka no Kenshi (Special 2017 v2.5 FINAL, Hack)|2025|GSC2007||Fighting|2
+The Last Blade / Bakumatsu Roman - Gekka no Kenshi (set 1)|1997|SNK|||
+The Last Blade / Bakumatsu Roman - Gekka no Kenshi (set 2)|1997|SNK|||
+The Last Blade / Bakumatsu Roman - Gekkano Kenshi|1997|SNK|||
+The Last Blade 2 / Bakumatsu Roman - Dai Ni Maku Gekka no Kenshi (Enable Hidden Characters V4)|1998|Dodowang[EGCG]||Fighting|2
+The Last Blade 2 / Bakumatsu Roman - Dai Ni Maku Gekka no Kenshi (Enhanced, Hack)|1998|hack||Fighting|2
+The Last Blade 2 / Bakumatsu Roman - Dai Ni Maku Gekka no Kenshi (Infinite Energy, Hack)|2023|hack||Fighting|2
+The Last Blade 2 / Bakumatsu Roman - Dai Ni Maku Gekka no Kenshi (NGM-2430 ~ NGH-2430)|1998|SNK||Fighting|2
+The Last Blade 2 / Bakumatsu Roman - Dai Ni Maku Gekka no Kenshi (NGM-2430)(NGH-2430)|1998|SNK|||
+The Last Blade 2 / Bakumatsu Roman - Dai Ni Maku Gekka no Kenshi (Plus, Hack)|2014|hack||Fighting|2
+The Last Blade 2 / Bakumatsu Roman - Dai Ni Maku Gekka no Kenshi (Team, Hack)|2015|hack||Fighting|2
+The Last Blade 2 / Bakumatsu Roman - Dai Ni Maku Gekka no Kenshi|1998|SNK|||
+The Last Blade 2 / Bakumatsu Roman - Dai Ni Maku Gekkano Kenshi|1998|SNK|||
+The Last Blade 2|1998|SNK|SNK|Fighting|
+The Last Blade|1997|SNK|SNK|Fighting|
+The Last Soldier (Korean release of The Last Blade)|1997|SNK||Fighting|2
+The Super Spy||SNK|SNK|Shooter|
+The Ultimate 11 - The SNK Football Championship / Tokuten Ou - Honoo no Libero|1996|SNK||Sports|2
+The Ultimate 11 / Tokuten Ou - Honoo no Libero|1996|SNK|||
+The Ultimate 11: SNK Football Championship|1996|SNK|SNK|Sports|
+The Ultimate 11|1996|SNK|SNK|Sports|
+Thrash Rally||SNK|ADK|Racing|
+Time's UP! (HB)|2012|NGF Dev. Inc.||Shooter|2
+Time's UP! (HB, Demo)|2012|NGF Dev. Inc.||Shooter|2
+Tokuten Ou: Honoo no Libero|1996|SNK|SNK|Sports|
+Tokuten Ou||SNK|SNK|Sports|
+Tokuten Ō: Honō no Libero|1996|SNK|SNK|Sports|
+Tokuten Ō||SNK|SNK|Sports|
+Tomorrow's Joe Legend|1991|SNK|Wave Corporation|Beat'em up|
+Top Hunter: Roddy & Cathy|1994|SNK|SNK|Platform|
+Top Player's Golf||SNK|SNK|Sports|
+Treasure of the Caribbean|2012|||Puzzle|
+Twinkle Star Sprites|1996|SNK|ADK|Shooter|
+Ultimate 11 - The SNK Football Championship / Tokuten Ou - Honoo no Libero, The|1996|SNK|||
+V-Liner (set 1)|2001|Dyna / BrezzaSoft|||
+V-Liner (v0.53)|2001|Dyna / BrezzaSoft||Board and cards|2
+V-Liner (v0.54)|2001|Dyna / BrezzaSoft||Board and cards|2
+V-Liner (v0.6e)|2001|Dyna / BrezzaSoft||Board and cards|2
+V-Liner (v0.7a)|2001|Dyna / BrezzaSoft||Board and cards|2
+V-Liner (v0.7e)|2001|Dyna / BrezzaSoft||Board and cards|2
+Viewpoint ()|||Aicom||
+Viewpoint (prototype)|1992|Sammy / Aicom||Shooter|2
+Viewpoint|1992|Sammy / Aicom||Shooter|2
+Violent Vengeance: The Universe Hero (Beta 3.28, FEB 1 2026)|2026|Balek Corp.||Fighting|2
+Voltage Fighter - Gowcaizer / Choujin Gakuen Gowcaizer (Eternal, Hack)|2025|jlima||Fighting|2
+Voltage Fighter - Gowcaizer / Choujin Gakuen Gowcaizer|1995|Technos Japan||Fighting|2
+Voltage Fighter Gowcaizer|1995|SNK|Technōs Japan|Fighting|
+Vs. Super Mario Bros. Neo (HB)|2026|sabino||Platform|2
+WW2 - Arcade Development Project (HB, Demo)|2012|Charles DOTY/RasterSoft||Other|1
+Waku Waku 7 ()|||Sunsoft||
+Waku Waku 7 (Boss Hack)|1996|hack||Fighting|2
+Waku Waku 7 (Enhanced, Hack)|2023|hack||Fighting|2
+Waku Waku 7|1996|Sunsoft||Fighting|2
+Warrior Man (HB)|2026|NK Home Entertainment||Action|2
+Windjammers / Flying Power Disc - Endless Breeze (Hack, v1.2.0)|2025|Boomchil||Sports|2
+Windjammers / Flying Power Disc|1994|Data East Corporation||Sports|2
+Wolfenstein 3-D (HB, v1.2.0)|2026|Thibaut Lion||Shooter|1
+World Heroes ()|||ADK||
+World Heroes (ALH-005)|1992|Alpha Denshi Co.||Fighting|2
+World Heroes (ALM-005)|1992|Alpha Denshi Co.||Fighting|2
+World Heroes (set 1)|1992|Alpha Denshi Co.|||
+World Heroes (set 2)|1992|Alpha Denshi Co.|||
+World Heroes (set 3)|1992|Alpha Denshi Co.||Fighting|2
+World Heroes 2 Jet|1994|Takara|ADK|Fighting|
+World Heroes 2||SNK|ADK|Fighting|
+World Heroes Perfect|1995|SNK|ADK|Fighting|
+World Heroes|1992|Alpha Denshi Co.|||
+World Racer 32Kb (HB, 251226)|2025|Blastar||Racing|4
+World Rally Championship - Neo Geo Conversion (HB)|2026|Arkretro||Racing|2
+Xeno Crisis (HB)|2019|Bitmap Bureau||Shooter|2
+Xevious - Neo Geo Conversion (HB, Beta1)|1982|Namco - tcdev||Shooter|2
+Yo-Yo Shuriken (HB)|2023|LudoSience||Shooter|2
+Zed Blade / Operation Ragnarok|1994|NMK||Shooter|2
+Zed Blade|||NMK||
+Zetsu Xevious - Neo Geo Conversion (HB)|1982|Namco - zeroco||Shooter|2
+ZinTrick|1996|||Puzzle|
+Zintrick / Oshidashi Zentrix (Neo CD conversion)|1996|hack||Puzzle|2
+Zintrick / Oshidashi Zentrix (bootleg of CD version)|1996|bootleg||Puzzle|2
+Zintrick / Oshidashi Zentrix (bootleg of CD version, multi-V)|1996|bootleg||Puzzle|2
+Zintrick / Oshidashi Zentrix (hack)|1996|hack|||
+ZuPaPa!|||SNK||
+Zupapa!|2001|SNK||Platform|2
+abyssali|2021|Kako Eimon||Shooter|1
+adkw|1995|Alpha Denshi Co.||Other|2
+alpham2p|1991|SNK||Shooter|2
+alpham2|1991|SNK||Shooter|2
+altbeastng|2026|Teo Tormo||Beat'em up|2
+amazoneo|2023|IQ_132||Other|2
+androdun|1992|Visco||Shooter|2
+aodk|1994|ADK / SNK||Fighting|2
+aof2a|1994|SNK||Fighting|2
+aof2bhs|2018|hack||Fighting|2
+aof2bh|1994|Yumeji||Fighting|2
+aof2|1994|SNK||Fighting|2
+aof3bh|1996|Yumeji||Fighting|2
+aof3k|1996|SNK||Fighting|2
+aof3|1996|SNK||Fighting|2
+aofbr|2016|hack (NeoGeo BR Team)||Fighting|2
+aof|1992|SNK||Fighting|2
+arena2|2026|delarfab||Platform|2
+b2b2|2025|PixelHeart||Platform|1
+b2b|2010|Visco||Platform|2
+badapple|2017|Hpman||Other|1
+bakatono|1991|Monolith Corp.||Board and cards|2
+bangbead|2000|Visco||Puzzle|2
+bangbedp|2000|Visco||Puzzle|2
+bdudes|2025|Balek Corp||Beat'em up|1
+beast||Jeff Kurtz||Platform|2
+bjourneyh|1990|Alpha Denshi Co.||Platform|2
+bjourney|1990|Alpha Denshi Co.||Platform|2
+blazstarcm|2020|Clear Paper, NeoCverA, JustinG||Shooter|2
+blazstar|1998|Yumekobo||Shooter|2
+blueandr|2026|Kaiju Wasp||Platform|2
+bonusstage|2020|Totologic||Shooter|2
+bpanicdx|2025|Blastar||Puzzle|4
+breakers|1996|Visco||Fighting|2
+breakrevbh|2007|hack||Fighting|2
+breakrev|1998|Visco||Fighting|2
+brkrevext|2018|hack||Fighting|2
+brkrevjq|2022|hack||Fighting|2
+brningfh|1991|SNK||Beat'em up|2
+brningfp|1991|SNK||Beat'em up|2
+brnngfpa|1991|SNK||Beat'em up|2
+bstars2|1992|SNK||Sports|2
+bstarsh|1990|SNK||Sports|2
+bstars|1990|SNK||Sports|2
+bubbleopen|2026|neslou||Sports|2
+burningfh|1991|SNK||Beat'em up|2
+burningfpa|1991|SNK||Beat'em up|2
+burningfpb|1991|SNK||Beat'em up|2
+burningfp|1991|SNK||Beat'em up|2
+burningf|1991|SNK||Beat'em up|2
+cabalng|1988|TAD Corporation - iq_132||Shooter|2
+cakefght|2022|hack||Shooter|2
+captainbarrel|2024|Neo Byte Force||Platform|2
+cnbe2018|2018|blastar@gmx.net||Shooter|2
+cnbe|2006|blastar@gmx.net||Shooter|2
+cndi|2009|Sergi||Other|1
+columnsn||homebrew||Puzzle|2
+cphd|2013|Le Cortex||Action|2
+crswd2blp|2026|bootleg (pierpa86)||Beat'em up|2
+crswd2bl|1996|bootleg (Razoola)||Beat'em up|2
+crswd2rcm|2026|Neo-Alec||Beat'em up|2
+crsword|1991|Alpha Denshi Co.||Beat'em up|2
+ct2k3sa|2003|bootleg||Fighting|2
+ct2k3sp|2003|bootleg||Fighting|2
+cthd2003|2003|bootleg||Fighting|2
+cthd2k3a|2003|bootleg||Fighting|2
+ctomaday|1999|Visco||Shooter|2
+cyberlip|1990|SNK||Shooter|2
+cyborgforce|2023|Neo Byte Force||Shooter|2
+diggerma|2000|Kyle Hodgetts||Puzzle|2
+doomgeo|2026|Sabino||Shooter|1
+doubldsp|2023|hack||Fighting|2
+doubled1ed|2025|OzzyOuzo||Beat'em up|2
+doubled1|2025|OzzyOuzo||Beat'em up|2
+doubledp|2015|hack||Fighting|2
+doubledrbh|1995|hack||Fighting|2
+doubledr|1995|Technos||Fighting|2
+doubledt|2014|hack||Fighting|2
+dragonsh|1997|Face||Sports|2
+ducki|2009|Sergi||Other|1
+dwia|2009|Sergi||Other|1
+dwi|2009|Sergi||Other|1
+eightman|1991|SNK / Pallas||Beat'em up|2
+eswatng|2026|Teo Tormo||Shooter|2
+fatfurspa|1993|SNK||Fighting|2
+fatfursp|1993|SNK||Fighting|2
+fatfury1|1991|SNK||Fighting|2
+fatfury2a|1992|SNK||Fighting|2
+fatfury2|1992|SNK||Fighting|2
+fatfury3a|1995|SNK||Fighting|2
+fatfury3|1995|SNK||Fighting|2
+fbfrenzy|1992|SNK||Sports|2
+ffurspbs|1993|hack||Fighting|2
+ffurspbt|1993|hack||Fighting|2
+ffury1bs|1992|hack||Fighting|2
+ffury2es|1992|hack||Fighting|2
+ffury3bs|2015|hack||Fighting|2
+ffury3eh|1995|hack||Fighting|2
+fghtfeva|1994|Viccom||Fighting|2
+fightfeva|1994|Viccom||Fighting|2
+fightfev|1994|Viccom||Fighting|2
+flapchck|2023|Blastar||Platform|1
+flipshot|1998|Visco||Puzzle|2
+foodfight|2025|iq_132||Action|1
+freedoom|2026|Sabino||Shooter|1
+froman2bp|1995|bootleg||Board and cards|2
+froman2b|1995|bootleg||Board and cards|2
+fswords|1995|SNK||Fighting|2
+ftfurspa|1993|SNK||Fighting|2
+galaxianng|1979|Namco - tcdev||Shooter|1
+galaxyfg03|2014|Yumeji||Fighting|2
+galaxyfg|1995|Sunsoft||Fighting|2
+ganryu|1999|Visco||Beat'em up|2
+garoubl|1999|bootleg||Fighting|2
+garoubs|1999|Ydmis||Fighting|2
+garouha|1999|SNK||Fighting|2
+garouh|1999|SNK||Fighting|2
+garoujq|2023|hack||Fighting|2
+garoup|1999|SNK||Fighting|2
+garou|1999|SNK||Fighting|2
+ghostbi|2009|Sergi||Other|1
+ghostlop|1996|Data East Corporation||Puzzle|2
+gladmortcm|2025|PixelHeart||Shooter|1
+gladmort|2025|PixelHeart||Shooter|1
+goalx3|1995|Visco||Sports|2
+goldnaxeng|2025|h0ffman||Beat'em up|2
+gowcaiet|2025|jlima||Fighting|2
+gowcaizr|1995|Technos||Fighting|2
+gpilotsh|1991|SNK||Shooter|2
+gpilotsp|1991|SNK||Shooter|2
+gpilots|1991|SNK||Shooter|2
+gururin|1994|Face||Puzzle|2
+halozero|2025|earok - misentropy||Shooter|1
+hangonng|2026|ShinobiZ||Racing|1
+horekidb3|1987|Nichibutsu - iq_132||Shooter|2
+hypernoid|2022|NeoHomeBrew||Puzzle|1
+inthehunt|2025|OzzyOuzo||Shooter|1
+irnclado|1996|Saurus||Shooter|2
+ironclado|1996|bootleg||Shooter|2
+ironclad|1996|Saurus||Shooter|2
+irrmaze|1997|SNK / Saurus||Puzzle|1
+janshin|1994|Aicom||Board and cards|2
+jockeygpa|2001|Sun Amusement / BrezzaSoft||Racing|2
+jockeygp|2001|Sun Amusement / BrezzaSoft||Racing|2
+joyjoy|1990|SNK||Puzzle|2
+jurl|2025|Tonsomo Entertainment||Action|1
+kabukijq|2023|hack||Fighting|2
+kabukiklb|2008|Ydmis / Creamymami[EGCG]||Fighting|2
+kabukikl|1995|Hudson||Fighting|2
+karnovng|2025|iq_132||Shooter|2
+karnovre|2024|GameHackFan||Fighting|2
+karnovr|1994|Data East Corporation||Fighting|2
+kf10thep|2005|bootleg||Fighting|2
+kf10thuo|2020|hack||Fighting|2
+kf10thup|2025|hack||Fighting|2
+kf2k1bh|2001|bootleg||Fighting|2
+kf2k1pkz|2021|hack||Fighting|2
+kf2k1pla|2002|bootleg||Fighting|2
+kf2k1pls|2002|bootleg||Fighting|2
+kf2k1ult|2026|hack||Fighting|2
+kf2k23rd|2020|hack||Fighting|2
+kf2k2mix|2016|hack||Fighting|2
+kf2k2mp2|2002|bootleg||Fighting|2
+kf2k2mp3|2010|hack||Fighting|2
+kf2k2mpl|2002|bootleg||Fighting|2
+kf2k2mp|2002|bootleg||Fighting|2
+kf2k2p17|2020|hack||Fighting|2
+kf2k2pla|2002|bootleg||Fighting|2
+kf2k2plb|2002|bootleg||Fighting|2
+kf2k2plc|2002|bootleg||Fighting|2
+kf2k2plh|2022|hack||Fighting|2
+kf2k2pls|2002|bootleg||Fighting|2
+kf2k2pl|2002|bootleg||Fighting|2
+kf2k2ps2re|2025|GSC2007, Dream||Fighting|2
+kf2k3bla|2003|bootleg||Fighting|2
+kf2k3bl|2003|bootleg||Fighting|2
+kf2k3p2s||hack||Fighting|2
+kf2k3pcb|2003|SNK Playmore||Fighting|2
+kf2k3pl|2003|bootleg||Fighting|2
+kf2k3ps2|2006|hack||Fighting|2
+kf2k3upl|2003|bootleg||Fighting|2
+kf2k4pls|2004|bootleg||Fighting|2
+kf2k5uni|2004|bootleg||Fighting|2
+kizuna4p|1996|SNK||Fighting|4
+kizuna|1996|SNK||Fighting|2
+knightsch|2014|Neobitz||Board and cards|1
+kof10thd||hack||Fighting|2
+kof10th|2002|bootleg||Fighting|2
+kof2000bc|2021|hack||Fighting|2
+kof2000n|2000|SNK||Fighting|2
+kof2000t|2013|hack||Fighting|2
+kof2000|2000|SNK||Fighting|2
+kof2001h|2001|Eolith / SNK||Fighting|2
+kof2001|2001|Eolith / SNK||Fighting|2
+kof2002b|2002|bootleg||Fighting|2
+kof2002m|2023|hack||Fighting|2
+kof2002t|2014|hack||Fighting|2
+kof2002|2002|Eolith / Playmore||Fighting|2
+kof2003h|2003|SNK Playmore||Fighting|2
+kof2003t|2014|SNK Playmore||Fighting|2
+kof2003|2003|SNK Playmore||Fighting|2
+kof2k1bs|2010|hack||Fighting|2
+kof2k1fd|2001|Eolith / SNK||Fighting|2
+kof2k1rp|2004|hack||Fighting|2
+kof2k1ru|2004|hack||Fighting|2
+kof2k2br|2005|hack (NeoGeo BR Team)||Fighting|2
+kof2k2fd|2002|Eolith / Playmore||Fighting|2
+kof2k2jq|2022|hack||Fighting|2
+kof2k2ly|2015|hack||Fighting|2
+kof2k2omg8|2010|hack||Fighting|2
+kof2k2omg9b|2011|hack||Fighting|2
+kof2k2omg9|2012|hack||Fighting|2
+kof2k2omg|2002|hack||Fighting|2
+kof2k2ru|2006|hack||Fighting|2
+kof2k2ts|2021|hack||Fighting|2
+kof2k3br|2005|hack (NeoGeo BR Team)||Fighting|2
+kof2k3fd|2003|SNK Playmore||Fighting|2
+kof2k4se|2004|bootleg||Fighting|2
+kof2kfd|2000|SNK||Fighting|2
+kof2kotc|2022|hack||Fighting|2
+kof2kpls|2018|hack||Fighting|2
+kof2kps2|2013|hack||Fighting|2
+kof2ksp|2023|hack||Fighting|2
+kof2kxxx|2016|hack||Fighting|2
+kof94br|2006|SNK||Fighting|2
+kof94bs|2015|hack||Fighting|2
+kof94nr2|2018|hack||Fighting|2
+kof94rz|1994|ZKW||Fighting|2
+kof94tea|2024|hack (Matt Greer)||Fighting|2
+kof94te|2024|hack (Matt Greer)||Fighting|2
+kof94|1994|SNK||Fighting|2
+kof95a|1995|SNK||Fighting|2
+kof95bs|2022|hack||Fighting|2
+kof95b|1995|Ydmis & Creamymami[EGCG]||Fighting|2
+kof95h|1995|SNK||Fighting|2
+kof95jq|2023|hack||Fighting|2
+kof95sp|2020|hack||Fighting|2
+kof95sr3|2018|hack||Fighting|2
+kof95t|2024|hack||Fighting|2
+kof95|1995|SNK||Fighting|2
+kof96ae|2007|hack||Fighting|2
+kof96a|1996|SNK||Fighting|2
+kof96cn||hack||Fighting|2
+kof96ep|1996|bootleg||Fighting|2
+kof96h|1996|SNK||Fighting|2
+kof96pls|2003|hack||Fighting|2
+kof96rp|2008|hack||Fighting|2
+kof96rss|2005|hack||Fighting|2
+kof96r|2008|hack||Fighting|2
+kof96|1996|SNK||Fighting|2
+kof97ae230625|2020|EGHT||Fighting|2
+kof97ae|2018|EGHT||Fighting|2
+kof97bs|2023|hack||Fighting|2
+kof97bt|2023|hack||Fighting|2
+kof97cbt|2019|hack||Fighting|2
+kof97cb|2018|hack||Fighting|2
+kof97ce|2024|hack||Fighting|2
+kof97cn|2007|hack||Fighting|2
+kof97eb|2023|hack||Fighting|2
+kof97evf|2011|hack||Fighting|2
+kof97evn||hack||Fighting|2
+kof97h|1997|SNK||Fighting|2
+kof97inv|2021|hack||Fighting|2
+kof97k|1997|SNK||Fighting|2
+kof97m|2013|hack||Fighting|2
+kof97oro|1997|bootleg||Fighting|2
+kof97pla|2003|bootleg||Fighting|2
+kof97plc|2023|hack||Fighting|2
+kof97plh|2014|hack||Fighting|2
+kof97pls|1997|bootleg||Fighting|2
+kof97pm|1997|hack||Fighting|2
+kof97ps|1997|Eddids||Fighting|2
+kof97rc|2019|hack||Fighting|2
+kof97rm|2022|hack||Fighting|2
+kof97sp|2015|hack||Fighting|2
+kof97st|2023|hack||Fighting|2
+kof97ts|2019|hack||Fighting|2
+kof97t|2014|hack||Fighting|2
+kof97ubp|2020|hack||Fighting|2
+kof97xt|2007|hack||Fighting|2
+kof97|1997|SNK||Fighting|2
+kof98ae|2007|hack||Fighting|2
+kof98a|1998|SNK||Fighting|2
+kof98bc2k2||hack||Fighting|2
+kof98bc2nd|2020|hack||Fighting|2
+kof98bsc|2023|hack||Fighting|2
+kof98cb|2018|hack||Fighting|2
+kof98cp|2020|hack||Fighting|2
+kof98eck|2024|hack||Fighting|2
+kof98evo||hack||Fighting|2
+kof98h|1998|SNK||Fighting|2
+kof98ka|1998|SNK||Fighting|2
+kof98k|1998|SNK||Fighting|2
+kof98mix|2011|hack||Fighting|2
+kof98pfe|2019|hack||Fighting|2
+kof98plc|2023|hack||Fighting|2
+kof98rat|2021|hack (bankbank)||Fighting|2
+kof98ult|2020|hack||Fighting|2
+kof98|1998|SNK||Fighting|2
+kof99ae|2020|hack||Fighting|2
+kof99cb|2008|hack||Fighting|2
+kof99eur||hack||Fighting|2
+kof99e|1999|SNK||Fighting|2
+kof99fd|1999|SNK||Fighting|2
+kof99h|1999|SNK||Fighting|2
+kof99jh|2023|hack||Fighting|2
+kof99jq|2024|hack||Fighting|2
+kof99ka|1999|SNK||Fighting|2
+kof99k|1999|SNK||Fighting|2
+kof99pls|2024|hack||Fighting|2
+kof99p|1999|SNK||Fighting|2
+kof99rp|2022|hack||Fighting|2
+kof99sk|2025|LIY||Fighting|2
+kof99sr|2007|hack||Fighting|2
+kof99t|2014|hack||Fighting|2
+kogplus|1997|bootleg||Fighting|2
+kog|1997|bootleg||Fighting|2
+kotm2a|1992|SNK||Beat'em up|2
+kotm2p|1992|SNK||Beat'em up|2
+kotm2|1992|SNK||Beat'em up|2
+kotmh|1991|SNK||Beat'em up|2
+kotm|1991|SNK||Beat'em up|2
+lans2004|1998|bootleg||Shooter|2
+lastbd2b|1998|Dodowang[EGCG]||Fighting|2
+lastbd2e|1998|hack||Fighting|2
+lastbd2i|2023|hack||Fighting|2
+lastbd2p|2014|hack||Fighting|2
+lastbd2t|2015|hack||Fighting|2
+lastblada|1997|SNK||Fighting|2
+lastbladh|1997|SNK||Fighting|2
+lastblad|1997|SNK||Fighting|2
+lastbld2|1998|SNK||Fighting|2
+lastbldi|2023|hack||Fighting|2
+lastbldp|2014|hack||Fighting|2
+lastblsp|2025|GSC2007||Fighting|2
+lasthopepb|2026|LoW||Shooter|2
+lasthope|2005|NG:DEV.TEAM||Shooter|2
+lastsold|1997|SNK||Fighting|2
+lbowling|1990|SNK||Sports|2
+legendos|1991|SNK||Beat'em up|2
+lhcdb|2007|NG:Dev.Team||Puzzle|2
+looptris|2021|Blastar||Puzzle|2
+looptrsp|2022|Blastar||Puzzle|2
+lresortp|1992|SNK||Beat'em up|2
+lresort|1992|SNK||Shooter|2
+lstbladh|1997|SNK||Fighting|2
+ltorb|2005|blastar@gmx.net||Platform|2
+magdrop2|1996|Data East Corporation||Puzzle|2
+magdrop3bh|1997|hack||Puzzle|2
+magdrop3te|2022|hack (bankbank)||Puzzle|2
+magdrop3|1997|Data East Corporation||Puzzle|2
+maglordacfh|2025|Boomchil||Shooter|2
+maglordfacfh|2025|Boomchil||Shooter|2
+maglordh|1990|Alpha Denshi Co.||Shooter|2
+maglord|1990|Alpha Denshi Co.||Shooter|2
+mahretsu|1990|SNK||Board and cards|2
+maiya|2026|Eagle Software||Shooter|1
+marukodq|1995|Takara||Board and cards|2
+matrimbh||Creamymami[EGCG]||Fighting|2
+matrimbl|2002|bootleg||Fighting|2
+matrim|2002|Noise Factory / Atlus||Fighting|2
+miexchng|1997|Face||Puzzle|2
+minasan|1990|Monolith Corp.||Board and cards|2
+moshougi|1995|ADK / SNK||Puzzle|2
+ms21v2|2019|hack||Shooter|2
+ms31v2|2019|hack||Shooter|2
+ms3dbpls|2024|hack||Shooter|2
+ms41v2|2019|hack||Shooter|2
+ms4plus|2002|bootleg||Shooter|2
+ms51v2|2019|hack||Shooter|2
+ms5esr|2023|hack||Shooter|2
+ms5pcb|2003|SNK Playmore||Shooter|2
+ms5plush|2019|hack||Shooter|2
+ms5plus|2003|bootleg||Shooter|2
+ms5sgf|2021|hack||Shooter|2
+mslug1v2|2023|hack||Shooter|2
+mslug2ct|2018|hack||Shooter|2
+mslug2dd|2022|hack||Shooter|2
+mslug2dg|2017|hack||Shooter|2
+mslug2eg|2021|hack||Shooter|2
+mslug2fm|2021|hack||Shooter|2
+mslug2p|2015|hack||Shooter|2
+mslug2r|2014|hack||Shooter|2
+mslug2t|2015|hack (trap15)||Shooter|2
+mslug2unity|2021|hack||Shooter|2
+mslug2|1998|SNK||Shooter|2
+mslug3a|2000|SNK||Shooter|2
+mslug3b6|2000|bootleg||Shooter|2
+mslug3cqi|2025|hack (AKS & Sakura)||Shooter|2
+mslug3cqt|2025|AKS & Sakura||Shooter|2
+mslug3cqz|2025|AKS & Sakura||Shooter|2
+mslug3cq|2024|hack||Shooter|2
+mslug3c|2019|hack||Shooter|2
+mslug3dd|2022|hack||Shooter|2
+mslug3eb|2014|hack||Shooter|2
+mslug3fd|2000|SNK||Shooter|2
+mslug3gw|2018|hack||Shooter|2
+mslug3g|2022|hack||Shooter|2
+mslug3h|2000|SNK||Shooter|2
+mslug3i|2021|hack||Shooter|2
+mslug3ki|2022|hack||Shooter|2
+mslug3lw|2023|hack||Shooter|2
+mslug3ps|2023|hack||Shooter|2
+mslug3sc|2023|hack||Shooter|2
+mslug3sd|2017|hack||Shooter|2
+mslug3se|2022|hack||Shooter|2
+mslug3unity|2021|hack||Shooter|2
+mslug3v|2012|hack||Shooter|2
+mslug3x|2022|WillNie||Shooter|1
+mslug3zh|2017|hack||Shooter|2
+mslug3|2000|SNK||Shooter|2
+mslug4ar|2023|hack||Shooter|2
+mslug4a|2021|hack||Shooter|2
+mslug4cqi|2025|AKS & Sakura||Shooter|2
+mslug4c|2020|hack||Shooter|2
+mslug4dd|2022|hack||Shooter|2
+mslug4dg|2017|hack||Shooter|2
+mslug4fd|2002|Mega / Noise Factory / Playmore||Shooter|2
+mslug4h|2002|Mega / Playmore||Shooter|2
+mslug4ki|2022|hack||Shooter|2
+mslug4lq|2023|hack||Shooter|2
+mslug4lw|2023|hack||Shooter|2
+mslug4q|2022|hack||Shooter|2
+mslug4unity|2021|hack||Shooter|2
+mslug4|2002|Mega / Playmore||Shooter|2
+mslug5ae|2024|hack||Shooter|2
+mslug5ar|2025|hack||Shooter|2
+mslug5b2|2003|bootleg||Shooter|2
+mslug5bs|2024|hack||Shooter|2
+mslug5b|2003|bootleg||Shooter|2
+mslug5cqi|2025|AKS & Sakura||Shooter|2
+mslug5c|2019|hack||Shooter|2
+mslug5db|2022|hack||Shooter|2
+mslug5dd|2022|hack||Shooter|2
+mslug5dg|2017|hack||Shooter|2
+mslug5es|2023|hack||Shooter|2
+mslug5ex|2022|hack||Shooter|2
+mslug5fd|2003|SNK Playmore||Shooter|2
+mslug5f|2015|hack||Shooter|2
+mslug5h|2003|SNK Playmore||Shooter|2
+mslug5ki|2022|hack||Shooter|2
+mslug5mg|2019|hack||Shooter|2
+mslug5nd|2003|SNK Playmore||Shooter|2
+mslug5sc|2023|hack||Shooter|2
+mslug5sg|2024|hack||Shooter|2
+mslug5unity|2021|hack||Shooter|2
+mslug5w|2015|hack||Shooter|2
+mslug5x|2022|hack||Shooter|2
+mslug5zh|2018|hack||Shooter|2
+mslug5|2003|SNK Playmore||Shooter|2
+mslugdg|2018|hack||Shooter|2
+mslugdyf2|2025|Alice||Shooter|2
+mslugfc1|2024|Alice||Shooter|2
+mslugfc2|2024|Alice||Shooter|2
+mslugfs|2024|hack||Shooter|2
+mslugqy|2025|AKS & Sakura||Shooter|2
+mslugunity|2021|hack||Shooter|2
+mslugx2r|2020|hack||Shooter|2
+mslugxc1|2013|hack||Shooter|2
+mslugxc2|2013|hack||Shooter|2
+mslugxcqi|2025|hack (AKS & Sakura)||Shooter|2
+mslugxcq|2024|hack||Shooter|2
+mslugxdd|2022|hack||Shooter|2
+mslugxdg|2023|hack||Shooter|2
+mslugxeb|2016|hack||Shooter|2
+mslugxif|2021|hack||Shooter|2
+mslugxlb|2015|hack||Shooter|2
+mslugxsc|2023|hack||Shooter|2
+mslugxsv|2021|hack||Shooter|2
+mslugxunity|2021|hack||Shooter|2
+mslugxxb|2025|hack||Shooter|2
+mslugxxr|2021|hack||Shooter|2
+mslugx|1999|SNK||Shooter|2
+mslug|1996|Nazca||Shooter|2
+msqyfc1|2024|Alice||Shooter|2
+msx1v2|2019|hack||Shooter|2
+msx2r1v2|2020|hack||Shooter|2
+msx2reb|2020|hack||Shooter|2
+msxsrf|2021|hack||Shooter|2
+mutnat|1992|SNK||Beat'em up|2
+nam1975|1990|SNK||Shooter|2
+nblktiger|2020|OzzyOuzo||Shooter|1
+ncombath|1990|Alpha Denshi Co.||Beat'em up|2
+ncombat|1990|Alpha Denshi Co.||Beat'em up|2
+ncommand|1992|Alpha Denshi Co.||Shooter|2
+neo2048|2021|Nicole Express||Puzzle|1
+neo2500|2004|blastar@gmx.net||Other|2
+neo3ddmo|2012|Oxygene||Other|1
+neobombe|1997|Hudson||Puzzle|2
+neocdz|1996|SNK||Other|2
+neocstlv|2004|Barf/BarfHappy||Other|1
+neocup98|1998|SNK||Sports|2
+neodemo|2002|Chaos||Other|2
+neodrift|1996|Visco||Racing|2
+neogalaga|2013|Cristiano Bei/www.iocerom.com||Other|1
+neogalag|2013|Cristiano Bei/www.iocerom.com||Other|1
+neogeo|1990|SNK||Other|2
+neomrdo|1996|Visco||Puzzle|2
+neonopon||blastar@gmx.net||Puzzle|2
+neopang|2010|CeL||Puzzle|2
+neoponga|2002|Neo Dev Corporation||Puzzle|2
+neopong|2002|Neo Dev Corporation||Puzzle|2
+neoprimo|2013|iocerom.com||Other|1
+neotet|2013|Crim/Stephen||Puzzle|2
+neothndr|2012|Sebastian Mihai||Shooter|1
+neotris|2020|Chipsonsteroids||Puzzle|4
+neoww2|2012|Charles DOTY/RasterSoft||Other|1
+ng_mv1fz|1990|SNK||Other|0
+ng_mv1f|1990|SNK||Other|0
+ng_mv1|1990|SNK||Other|0
+ng_mv2f|1990|SNK||Other|0
+ng_mv4f|1990|SNK||Other|0
+ngcdtdd0|2020|Blastar||Platform|1
+ngem2k|2006|homebrew||Puzzle|2
+ngfrog|2006|Rastersoft||Action|2
+ngftdemo|2012|CeL/redarmor.net||Other|1
+ngmontst|2022|M.Priewe / NeoHomeBrew||Other|2
+ninjamasha|1996|007325||Fighting|2
+ninjamas|1996|ADK / SNK||Fighting|2
+nitdbl|2001|bootleg||Platform|2
+nitd|2000|Eleven / Gavaking||Platform|2
+nsmb|2020|OzzyOuzo||Platform|1
+panicbom|1994|Eighting / Hudson||Puzzle|2
+pbbblenb|1994|Taito||Puzzle|2
+pbobbl2n|1999|Taito (SNK license)||Puzzle|2
+pbobblenb|1994|bootleg||Puzzle|2
+pbobblen|1994|Taito||Puzzle|2
+pgoal|1996|Saurus||Sports|2
+pnyaaa|2003|Aiky / Taito||Puzzle|2
+pnyaa|2003|Aiky / Taito||Puzzle|2
+poknight||Jeff Kurtz||Board and cards|1
+popbounc|1997|Video System Co.||Puzzle|2
+preisle2|1999|Yumekobo||Shooter|2
+proneon|2019|FULLSET||Shooter|2
+pspikes2|1994|Video System Co.||Sports|2
+pulstarae|2026|Boomchil||Shooter|2
+pulstara|1995|Aicom||Shooter|2
+pulstar|1995|Aicom||Shooter|2
+puzzldpr|1997|Taito (Visco license)||Puzzle|2
+puzzledp|1995|Taito (Visco license)||Puzzle|2
+quizdai2|1992|SNK||Board and cards|2
+quizdaisk|1991|SNK||Board and cards|2
+quizdais|1991|SNK||Board and cards|2
+quizkofk|1995|Saurus||Board and cards|2
+ragnagrd|1996|Saurus||Fighting|2
+rallych|1991|hack||Racing|2
+ranggyu|2026|Hoffman||Platform|1
+rbff1a|1995|SNK||Fighting|2
+rbff1ka|1995|SNK||Fighting|2
+rbff1k|1995|SNK||Fighting|2
+rbff1|1995|SNK||Fighting|2
+rbff2bs|1998|hack||Fighting|2
+rbff2h|1998|SNK||Fighting|2
+rbff2k|1998|SNK||Fighting|2
+rbff2|1998|SNK||Fighting|2
+rbffspbs|1996|hack||Fighting|2
+rbffspck|1996|SNK||Fighting|2
+rbffspeck|1996|SNK||Fighting|2
+rbffspec|1996|SNK||Fighting|2
+rickdangdx|2026|Z-Team||Platform|1
+ridheroh|1990|SNK||Racing|2
+ridhero|1990|SNK||Racing|2
+roboarma|1991|SNK||Beat'em up|2
+roboarmya|1991|SNK||Beat'em up|2
+robocopi|2009|Sergi||Other|1
+robocopng|2026|Teo Tormo||Shooter|2
+rotdbr|2005|hack (NeoGeo BR Team)||Fighting|2
+rotddh|2002|hack||Fighting|2
+rotdh|2002|Evoga / Playmore||Fighting|2
+rotd|2002|Evoga / Playmore||Fighting|2
+s1945p|1999|Psikyo||Shooter|2
+samsh2jq|2023|hack||Fighting|2
+samsh2sp|2023|hack||Fighting|2
+samsh3bs|2003|hack||Fighting|2
+samsh4bs|2004|hack||Fighting|2
+samsh4sp|2017|hack||Fighting|2
+samsh5bs|2004|hack||Fighting|2
+samsh5fd|2003|Yuki Enterprise / SNK Playmore||Fighting|2
+samsh5fe|2004|Yuki Enterprise / SNK Playmore||Fighting|2
+samsh5pf|2020|bootleg||Fighting|2
+samsh5spho|2004|Yuki Enterprise / SNK Playmore||Fighting|2
+samsh5sph|2004|Yuki Enterprise / SNK Playmore||Fighting|2
+samsh5sp|2004|Yuki Enterprise / SNK Playmore||Fighting|2
+samsho2ka|1994|SNK||Fighting|2
+samsho2k|1994|SNK||Fighting|2
+samsho2pe|2023|Bear||Fighting|2
+samsho2t|2020|hack||Fighting|2
+samsho2|1994|SNK||Fighting|2
+samsho3en|2010|bootleg||Fighting|2
+samsho3h|1995|SNK||Fighting|2
+samsho3|1995|SNK||Fighting|2
+samsho4k|1996|SNK||Fighting|2
+samsho4|1996|SNK||Fighting|2
+samsho5a|2003|Yuki Enterprise / SNK Playmore||Fighting|2
+samsho5b|2003|bootleg||Fighting|2
+samsho5h|2003|Yuki Enterprise / SNK Playmore||Fighting|2
+samsho5x|2013|hack||Fighting|2
+samsho5|2003|Yuki Enterprise / SNK Playmore||Fighting|2
+samshoa|1993|SNK||Fighting|2
+samshobs|2003|hack||Fighting|2
+samshoh|1993|SNK||Fighting|2
+samsho|1993|SNK||Fighting|2
+santaball|2012|M.Priewe, NeoHomeBrew||Other|2
+savagereb|1995|Yumeji, Dodowang[EGCG]||Fighting|2
+savagere|1995|SNK||Fighting|2
+savagerp|2015|hack||Fighting|2
+sbp|2004|Vektorlogic||Sports|2
+scbrawlh|1991|SNK||Sports|2
+sdodgebh|1996|hack||Sports|2
+sdodgeb|1996|Technos Japan||Sports|2
+sengk3eb|2010|hack||Beat'em up|2
+sengk3fd|2001|Noise Factory / SNK||Beat'em up|2
+sengk3fs|2020|hack||Beat'em up|2
+sengok3i|2020|hack||Beat'em up|2
+sengoku2rb|2026|Raphael-Boichot||Beat'em up|2
+sengoku3a|2001|Noise Factory / SNK||Beat'em up|2
+sengoku3s|2001|hack||Beat'em up|2
+sengoku3|2001|Noise Factory / SNK||Beat'em up|2
+sengokuh|1991|SNK||Beat'em up|2
+sengoku|1991|SNK||Beat'em up|2
+sgz|2026|JKM Corp.||Beat'em up|1
+shadowlf|2026|Eagle Software||Fighting|2
+shcktroa|1997|Saurus||Shooter|2
+shinobing|2024|Hoffman||Beat'em up|2
+shocktr2|1998|Saurus||Shooter|2
+shocktroa|1997|Saurus||Shooter|2
+shocktro|1997|Saurus||Shooter|2
+skylance|2026|Eagle Software||Shooter|1
+smbneo|2026|sabino||Platform|2
+smsh5sph|2004|Yuki Enterprise / SNK Playmore||Fighting|2
+smsho2k2|1994|SNK||Fighting|2
+socbrawlh|1991|SNK||Sports|2
+socbrawl|1991|SNK||Sports|2
+sonicwi2|1994|Video System Co.||Shooter|2
+sonicwi3|1995|Video System Co.||Shooter|2
+spidermi|2009|Sergi||Other|1
+spinmast|1993|Data East Corporation||Shooter|2
+ss5spfd|2004|Yuki Enterprise / SNK Playmore||Fighting|2
+ssho2emb|2009|hack||Fighting|2
+ssideki2|1994|SNK||Sports|2
+ssideki3|1995|SNK||Sports|2
+ssideki4|1996|SNK||Sports|2
+ssideki|1992|SNK||Sports|2
+stakwin2|1996|Saurus||Racing|2
+stakwin|1995|Saurus||Racing|2
+strhoop|1994|Data East Corporation||Sports|2
+svcboot|2003|bootleg||Fighting|2
+svcfd|2003|Playmore / Capcom||Fighting|2
+svcpcba|2003|Playmore / Capcom||Fighting|2
+svcpcb|2003|Playmore / Capcom||Fighting|2
+svcplusa|2003|bootleg||Fighting|2
+svcplus|2003|bootleg||Fighting|2
+svcsplse|2023|hack||Fighting|2
+svcsplus|2003|bootleg||Fighting|2
+svc|2003|SNK Playmore||Fighting|2
+swsodan|2026|BenDk97||Beat'em up|1
+syscheck||blastar@gmx.net||Other|1
+teot|2022|OzzyOuzo||Fighting|2
+test240p|2023|Artemio||Other|2
+timesupd|2012|NGF Dev. Inc.||Shooter|2
+timesup|2012|NGF Dev. Inc.||Shooter|2
+tmntia|2009|Sergi||Other|1
+tmnti|2009|Sergi||Other|1
+tophuntrh|1994|SNK||Beat'em up|2
+tophuntr|1994|SNK||Beat'em up|2
+totc|2011|FACE Corporation / N.C.I - Le Cortex||Platform|2
+tpgolf|1990|SNK||Sports|2
+tphuntrh|1994|SNK||Beat'em up|2
+trally|1991|Alpha Denshi Co.||Racing|2
+turfmastplus|2026|hack (TheEnemy)||Sports|2
+turfmastsc|2026|hack (dericmiller)||Sports|2
+turfmast|1996|Nazca||Sports|2
+twinspri|1996|ADK||Shooter|2
+tws96|1996|Tecmo||Sports|2
+twsoc96|1996|Tecmo||Sports|2
+viewpoinp|1992|Sammy / Aicom||Shooter|2
+viewpoin|1992|Sammy||Shooter|2
+violentv|2026|Balek Corp.||Fighting|2
+vliner53|2001|Dyna / BrezzaSoft||Board and cards|2
+vliner54|2001|Dyna / BrezzaSoft||Board and cards|2
+vliner6e|2001|Dyna / BrezzaSoft||Board and cards|2
+vliner7e|2001|Dyna / BrezzaSoft||Board and cards|2
+vliner|2001|Dyna / BrezzaSoft||Board and cards|2
+vssmbneo|2026|sabino||Platform|2
+wakuw7jq|2023|hack||Fighting|2
+wakuwak7bh|1996|hack||Fighting|2
+wakuwak7|1996|Sunsoft||Fighting|2
+warriorman|2026|NK Home Entertainment||Action|2
+wh1ha|1992|Alpha Denshi Co.||Fighting|2
+wh1h|1992|Alpha Denshi Co.||Fighting|2
+wh1|1992|Alpha Denshi Co.||Fighting|2
+wh2es|1993|hack||Fighting|2
+wh2h|1993|ADK||Fighting|2
+wh2ja|1994|ADK / SNK||Fighting|2
+wh2jes|1994|hack||Fighting|2
+wh2j|1994|ADK / SNK||Fighting|2
+wh2|1993|ADK||Fighting|2
+whpjq|2023|hack||Fighting|2
+whp|1995|ADK / SNK||Fighting|2
+wjammeb|2025|Boomchil||Sports|2
+wjammers|1994|Data East Corporation||Sports|2
+wolfn3d|2026|Thibaut Lion||Shooter|1
+wrallyng|2026|Arkretro||Racing|2
+wrldrc32|2025|Blastar||Racing|4
+xenocrisis|2019|Bitmap Bureau||Shooter|2
+xeviousng|1982|Namco - tcdev||Shooter|2
+yoyoshkn|2023|LudoSience||Shooter|2
+zedblade|1994|NMK||Shooter|2
+zetsuxeving|1982|Namco - zeroco||Shooter|2
+zintrckbp|1996|bootleg||Puzzle|2
+zintrckb|1996|hack||Puzzle|2
+zintrkcd|1996|hack||Puzzle|2
+zupapa|2001|SNK||Platform|2
+ボンバーマン ぱにっくボンバー|1994|SNK|Hudson Soft|Puzzle|

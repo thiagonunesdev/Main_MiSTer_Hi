@@ -1,104 +1,175 @@
+1981 Frogger||Konami|Konami|Action|
+1982 Popeye|1982|Nintendo|Nintendo Research & Development 1|Platform|
+1983 Star Trek|1982|Sega|Sega|Simulation|
 A.E. (USA) (Proto)|1984|Brøderbund Software|Programmers-3|Shooter|1
 Activision Decathlon, The (USA)||Activision|Activision|Sports|4
+Arcade Popeye|1982|Nintendo|Nintendo Research & Development 1|Platform|
 Asteroids (USA) (Proto)||Atari|Atari|Shooter|4
 Astro Chase (USA)||Parker Brothers|First Star Software|Action|1
+Astro Chase|1982||||
 Ballblazer (USA)||Atari|Lucasfilm Games|Sports|2
+Ballblazer|1984||||
 Barroom Baseball (USA) (Proto)||Atari|Atari|Sports|2
 Battlezone (USA) (Proto) (Alt)||Atari|Atari|Action|1
 Battlezone (USA) (Proto)||Atari|Atari|Action|1
 Beamrider (USA)||Activision|Activision|Shoot'em Up|4
+Beamrider|1983||||
 BerZerk (USA)||Atari|Stern Electronics, Inc.|Action|2
+Berzerk Model CX5221|1983|Atari||Shooter|
 Black Belt (USA) (Proto)||Atari|Atari|Fighting|1
 Blaster (USA) (Proto)||Williams|Vid Kidz|Shooter|1
 Blue Print (USA)||CBS Software|Zilec Electronics|Action|2
 Boogie (USA) (Demo)||Atari|Atari||1
 Bounty Bob Strikes Back! (USA)||Big Five Software|Big Five Software|Action|2
+Bounty Bob Strikes Back!|1984||||
+Breakout||Atari, Inc.|Atari, Inc.|Action|
 Buck Rogers - Planet of Zoom (USA)||SEGA|SEGA|Action|1
+Buck Rogers: Planet of Zoom|1982||||
 Carol Shaw's River Raid (USA)||Activision|Activision|Action|2
 Castle Blast (USA) (Unl)||Self Published|Ronen Habot|Action|1
 Castle Crisis (USA) (Unl)||AtariAge||Action|4
 Centipede (USA)||Atari|Atari|Shooter|2
 Choplifter! (USA)||Atari|Brøderbund Software|Shooter|1
+Choplifter|1982||||
+Cloak & Dagger|1984|Atari|Atari|Shooter|
 Congo Bongo (USA)||SEGA|SEGA|Action|2
+Congo Bongo|1983||||
 Countermeasure (USA)||Atari|Atari|Action|2
+Countermeasure|1982||||
 David Crane's Pitfall II - Lost Caverns (USA)||Activision|Activision|Action|1
+Decathlon|1983|Activision|Activision||
 Defender (USA)||Atari|Williams|Action|2
+Defender|1982||||
 Dig Dug (USA)||Atari|Namco|Action|2
+Dig Dug|1982||||
 Dreadnaught Factor, The (USA)||Activision|Cheshire Engineering|Action|1
 Final Legacy (USA) (Proto)||Atari|Atari|Simulation|1
+Football|1983|Atari, Inc.|Atari, Inc.|Sports|
 Frisky Tom (USA) (Proto)||Atari|Atari|Action|1
 Frogger (USA)||Parker Brothers|Konami|Action|2
 Frogger II - Threeedeep! (USA)||Parker Brothers|Parker Brothers|Action|1
+Frogger II: ThreeeDeep!|1984||||
 Galaxian (USA)||Atari|Namco|Shoot'em Up|2
 Gorf (USA)||CBS Software|Bally Midway|Shoot'em Up|2
 Gremlins (USA)||Atari|Atari|Action|2
+Gremlins|1984||||
 Gyruss (USA)||Parker Brothers|Konami|Shoot'em Up|2
+Gyruss|1988||||
 H.E.R.O. (USA)||Activision|Activision|Action|1
+H.E.R.O.: Helicopter Emergency Rescue Operation|1984|Activision|Activision|Platform|
+H.E.R.O.|1984||||
 James Bond 007 (USA)||Parker Brothers|Parker Brothers|Shoot'em Up|2
+James Bond 007|1983||||
 Joust (USA)||Atari|Williams|Action|2
+Joust|1982||||
 Jr. Pac-Man (USA) (Proto)||Atari|General Computer Corporation|Action|
 Jungle Hunt (USA)||Atari|Taito|Action|2
+Jungle Hunt|1982||||
+Jungle King|1982|Taito|Taito|Action|
 K-Razy Shoot-Out (USA)||CBS Software|K-Byte|Shoot'em Up|1
 Kaboom! (USA)||Activision|Activision|Action|2
 Kangaroo (USA)||Atari|Sunsoft|Platform|2
+Kangaroo|1982||||
 Keystone Kapers (USA)||Activision|Activision|Action|1
+Keystone Kapers|1983||||
+Klax|1989|Atari Games|Atari Games|Puzzle|
 Koffi - Yellow Kopter (USA) (Unl)||Self Published||Action|1
 Last Starfighter, The (USA) (Proto)||Atari|Atari|Shooter|
 Looney Tunes Hotel (USA) (Proto)||Atari||Platform|1
 Mario Bros. (USA)||Atari|Nintendo|Action|2
+Mario||Nintendo|Nintendo|Adventure|
 Meebzork (USA) (Proto)||Atari|||
 MegaMania (USA)||Activision|Activision|Action|2
+Megamania|1982||||
 Meteorites (USA)||Electra Concepts|Electra Concepts International Corp.|Action|2
 Microgammon SB (USA) (Proto)||Atari|||
 Millipede (USA) (Proto)||Atari||Shooter|
 Miner 2049er Starring Bounty Bob (USA)||Big Five Software|Big Five Software|Action|2
+Miner 2049er|1982|Big Five Software|Big Five Software|Platform|
 Miniature Golf (USA) (Proto)||Atari||Sports|
 Missile Command (USA)||Atari|Atari|Action|2
 Montezuma's Revenge - Featuring Panama Joe (USA)||Parker Brothers|Parker Brothers|Action|1
+Montezuma's Revenge|1984|Parker Brothers|||
 Moon Patrol (USA)||Atari|Irem|Action|2
+Moon Patrol|1982||||
 Mountain King (USA)||CBS Software|E.F. Dreyer|Action|1
+Mountain King|1983||||
+Mr. Do! vs. Unicorns|1983||Universal Entertainment|Platform|
 Mr. Do!'s Castle (USA)||Parker Brothers|Universal|Action|1
+Mr. Do's Castle|1983||||
 Ms. Pac-Man (USA)||Atari|General Computer Corporation|Action|2
+Ms. Pac-Man|1982||||
 Pac-Man (USA)||Atari|Namco|Action|2
 Pengo (USA)||Atari|SEGA|Action|2
+Pengo|1982||||
+Pirate Pete|1982|Taito|Taito|Action|
+Pitfall 2: Lost Caverns|1984|Activision|Activision|Platform|
+Pitfall 2|1984|Activision|Activision|Platform|
+Pitfall II: Lost Caverns|1984|Activision|Activision|Platform|
+Pitfall II|1984|Activision|Activision|Platform|
 Pitfall! (USA)||Activision|Activision|Action|1
+Pitfall!|1982||||
 Pole Position (USA) (Proto)||Atari|Namco|Racing|1
 Pole Position (USA)||Atari|Namco|Racing|1
+Pole Position|1982||||
 Popeye (USA)||Parker Brothers|Nintendo|Action|2
+Popeye|1982||||
+Puck Man||Midway Games|Namco|Action|
+Q*bert|1982||||
 Q-bert (USA)||Parker Brothers|D. Gottlieb & Co.|Action|2
 QIX (USA)||Atari|Taito|Puzzle|2
 Quest for Quintana Roo (USA)||Sunrise Software|VSS, Inc.|Action|1
 RealSports Baseball (USA)||Atari|Atari|Sports|2
+RealSports Baseball|1983||||
 RealSports Basketball (USA) (Proto) (1982-11-05)||Atari|Atari|Sports|2
 RealSports Basketball (USA) (Proto) (1983-10-31)||Atari|Atari|Sports|2
 RealSports Basketball (USA)||Atari|Atari|Sports|2
 RealSports Football (USA)||Atari|Atari|Sports|2
+RealSports Football|1982||||
 RealSports Soccer (USA)||Atari|Atari|Sports|2
+RealSports Soccer|1983||||
 RealSports Tennis (USA)||Atari|Atari|Sports|2
+RealSports Tennis|1983||||
 Rescue on Fractalus! (USA)||Atari|Lucasfilm Games|Action|1
+Rescue on Fractalus!|1984||||
+Return of the Jedi: Death Star Battle|1983|Parker Brothers|Parker Brothers|Shooter|
+River Raid|1982|Activision|Activision|Shooter|
 Road Runner (USA) (Proto)||Atari|||
 Robotron 2084 (USA)||Atari|Williams|Action|2
+Robotron: 2084|1982||||
+Soccer|1983|Atari, Inc.|Atari, Inc.|Sports|
 Space Dungeon (USA)||Atari|Taito|Action|2
 Space Invaders (USA)||Atari|Taito|Shoot'em Up|2
 Space Shuttle - A Journey Into Space (USA)||Activision|Activision|Simulation|1
+Space Shuttle: A Journey into Space|1983||||
 Spitfire (USA) (Proto)||Atari|||
 Sport Goofy (USA) (Proto)||Atari|||
 Star Raiders (USA)||Atari|Atari|Action|1
 Star Trek - Strategic Operations Simulator (USA)||SEGA|SEGA|Action|1
+Star Trek|1982|Sega|Sega|Simulation|
 Star Wars - Return of the Jedi - Death Star Battle (USA)||Parker Brothers|Parker Brothers|Action|2
 Star Wars - The Arcade Game (USA)||Parker Brothers|Atari|Action|1
+Star Wars: Return of the Jedi - Death Star Battle|1983||||
+Star Wars|1983|Parker Brothers|Vektor Grafix|Shooter|
 Stargate (USA) (Proto)||Atari||Shoot'em Up|
 Super Breakout (USA)||Atari|Atari|Action|4
 Super Cobra (USA)||Parker Brothers|Konami|Shoot'em Up|2
 Super Pac-Man (USA) (Proto)||Atari|Namco|Action|2
 Super Pacman (USA) (Proto) (Alt)||Atari|Namco|Action|2
 Tempest (USA) (Proto)||Atari|||
+The Activision Decathlon|1983||||
+The Dreadnaught Factor|1983||||
+Tip Top|1983|Sega|Sega|Platform|
 Track and Field (USA) (Proto)||Atari|||
 Vanguard (USA)||Atari|SNK|Action|2
+Vexed|2023|||Puzzle|
 Wizard of Wor (USA)||CBS Software|Dave Nutting Associates|Action|2
 Xari Arena (USA) (Proto)||Atari|Atari|Action|2
 Xevious (USA) (Proto)||Atari|Atari|Shooter|2
 Yellow Submarine (USA) (Demo)||Atari|Atari|Action|1
 Zaxxon (USA)||SEGA|SEGA|Shoot'em Up|2
+Zaxxon|1982||||
 Zenji (USA)||Activision|Activision|Action|2
+Zenji|1984||||
 Zone Ranger (USA)||Activision|Activision|Shoot'em Up|2
+Zone Ranger|1984||||

@@ -12,6 +12,7 @@ Brain Quiz (USA, Europe)||Emerson Radio Corp||Various|2
 Breakaway (USA, Europe)||Emerson Radio Corp||Action|2
 Capture (USA, Europe)||Emerson Radio Corp||Action|2
 Cat Trax (USA, Europe)||Emerson Radio Corp||Action|2
+Choujikuu Yousai Macross|1983|Bandai|Bandai||
 Circus (Europe)||Emerson Radio Corp||Action|2
 Combat (Europe)||Emerson Radio Corp||Action|2
 Crazy Climber (Europe)||Emerson Radio Corp||Action|1
@@ -25,6 +26,7 @@ Horse Racing (Europe)||Emerson Radio Corp||Sports|8
 Jump Bug (Europe)||Emerson Radio Corp||Action|2
 Jungler (USA, Europe)||Emerson Radio Corp||Action|2
 Missile War (USA, Europe)||Emerson Radio Corp||Action|1
+Mobile Soldier Gundam|1983|Bandai|Bandai|Action|
 Monaco Grand Prix (Europe)||Emerson Radio Corp||Racing|2
 Nibblemen (Europe)||Emerson Radio Corp||Action|1
 Ocean Battle (USA, Europe)||Emerson Radio Corp||Strategy|2
@@ -42,6 +44,7 @@ Space Squadron (Europe)||Emerson Radio Corp||Action|1
 Space Vultures (USA, Europe)||Emerson Radio Corp||Action|1
 Spiders (USA, Europe)||Emerson Radio Corp||Action|1
 Star Chess (USA, Europe)||Emerson Radio Corp||Action|2
+Super Dimension Fortress Macross|1983|Bandai|Bandai||
 Super Gobbler (Europe)||Emerson Radio Corp||Action|2
 Tanks a Lot (USA, Europe)||Emerson Radio Corp||Action|1
 The End (Europe)||Emerson Radio Corp||Action|1

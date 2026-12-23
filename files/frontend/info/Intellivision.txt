@@ -1,43 +1,73 @@
+1979 NHL Hockey|1980|Mattel Electronics|APh Technological Consulting|Sports|
+1980 Baseball|1980|Mattel Electronics|APh Technological Consulting|Sports|
+1980 Basketball|1980|Mattel Electronics|APh Technological Consulting|Sports|
+1980 Golf|1980|Mattel Electronics|APh Technological Consulting|Sports|
+1980 Tennis|1980|Mattel Electronics|APh Technological Consulting|Sports|
+1981 Bowling|1981|Mattel Electronics|Mattel Electronics||
+1981 Boxing|1981|Mattel Electronics|Mattel Electronics|Sports|
+1981 Donkey Kong|1981|Nintendo|Nintendo|Platform|
+1982 Empire Strikes Back|1982|Parker Brothers|Parker Brothers|Shooter|
 ABPA Backgammon (World)||Mattel Electronics|APh Technological Consulting|Strategy|2
+ABPA Backgammon|1979||||
 Advanced Dungeons & Dragons (USA, Europe)|1982|Mattel Electronics|Mattel Electronics|Action|2
 Advanced Dungeons & Dragons - Treasure of Tarmin (USA, Europe)|1983|Mattel Electronics|APh Technological Consulting|Role-playing (RPG)|1
+Advanced Dungeons & Dragons: Cloudy Mountain|1982|Mattel Electronics|APh Technological Consulting|Adventure|
+Advanced Dungeons and Dragons: Tower of Mystery|1987|INTV|Realtime Associates||
 Adventure (USA, Europe) (Intellivision Lives!)||Mattel Electronics|APh Technological Consulting|Action|2
 Air Strike (USA) (Proto)||Mattel Electronics|Mattel Electronics|Shooter|2
 All-Star Major League Baseball (USA) (Beta)||Mattel Electronics|Mattel Electronics|Sports|1
+Armor Ambush|1980|Mattel Electronics|APh Technological Consulting|Shooter|
 Armor Battle (USA, Europe) (Intellivision Lives!) (Gamecube)||Mattel Electronics|APh Technological Consulting|Racing|2
 Armor Battle (USA, Europe)||Mattel Electronics|APh Technological Consulting|Racing|2
+Armor Battle|1980||||
+Astromusic|||Mattel Electronics||
 Astrosmash (USA, Europe)||Mattel Electronics|Mattel Electronics|Action|1
 Atlantis (USA, Europe)|1981|Imagic|Imagic|Action|2
 Auto Racing (World)||Mattel Electronics|APh Technological Consulting|Racing|2
+Auto Racing|1980||||
 B-17 Bomber (USA, Europe)|1981|Mattel Electronics|Mattel Electronics|Simulation|1
+Baseball|1980|Mattel Electronics|APh Technological Consulting|Sports|
+Basketball|1980|Mattel Electronics|APh Technological Consulting|Sports|
 Beamrider (USA, Europe)|1983|Activision|Activision|Action|4
 Beauty & the Beast (USA, Europe)|1982|Imagic|Imagic|Action|1
+Beauty and the Beast|1982|Imagic|Imagic|Platform|
 Biplanes (USA, Europe) (Intellivision Lives!)||Mattel Electronics|||2
 Blockade Runner (USA)||Interphase Technologies Inc.|Interphase Technologies Inc.|Action|1
+Blockade Runner|1983||||
 Body Slam! - Super Pro Wrestling (USA)||Intv Corp|Realtime Associates|Sports|1
+Body Slam|1988|||Sports|
 Bomb Squad (USA, Europe)|1982|Mattel Electronics|Mattel Electronics|Action|1
 Boxing (World)||Mattel Electronics|APh Technological Consulting|Sports|2
+Boxing|1981||||
 Brickout! (USA) (Proto)||Mattel Electronics|Mattel Electronics|Action|1
 Bump 'n' Jump (USA, Europe)||Mattel Electronics|Data East|Racing|2
 BurgerTime (USA, Europe)||Mattel Electronics|Data East|Action|2
+BurgerTime|1982||||
 Buzz Bombers (USA, Europe) (Intellivision Lives!)||Mattel Electronics|Mattel Electronics|Action|1
 Buzz Bombers (USA, Europe)||Mattel Electronics|Mattel Electronics|Action|1
+Buzz Bombers|1982||||
 Carnival (USA, Europe)||Coleco Industries, Inc.|SEGA|Action|2
 Centipede (USA)||Atari|Atari|Action|2
 Championship Tennis (USA, Europe)|1986|Intv Corp|Nice  Ideas|Sports|2
 Checkers (USA, Europe)||Mattel Electronics|APh Technological Consulting|Strategy|2
+Checker||Mattel Electronics|APh Technological Consulting||
 Chip Shot - Super Pro Golf (USA)||Intv Corp|Realtime Associates|Sports|2
+Chip Shot|1987|INTV|Realtime Associates|Sports|
 Commando (USA)||Intv Corp|Capcom|Action|2
 Congo Bongo (USA)||SEGA|SEGA|Action|2
+Congo Bongo|1983||||
 Crazy Clones (USA) (Proto)||||Action|2
+Dark Cavern|1982|Mattel Electronics|Mattel Electronics|Action|
 Deadly Dogs (USA, Europe) (Beta)||Intv Corp|Mattel Electronics||2
 Deep Pockets - Super Pro Pool & Billiards (USA) (Proto)|1990|Realtime Associates|Realtime Associates||2
 Defender (USA)||Atari|Atari|Action|1
+Defender|1983||||
 Demon Attack (USA, Europe)|1982|Imagic|Imagic|Action|2
 Demonstration Cartridge - Green (USA)||Mattel Electronics|Mattel Electronics||1
 Demonstration Cartridge - Red (USA)||Mattel Electronics|Mattel Electronics||1
 Dig Dug (USA)||Intv Corp|Namco|Action|2
 Diner (USA)||Intv Corp|Realtime Associates|Action|2
+Diner|1987||||
 Donkey Kong (USA, Europe)|2018|Coleco Industries, Inc.|Nintendo|Platform|2
 Donkey Kong Junior (USA, Europe)||Coleco Industries, Inc.|Nintendo|Action|2
 Dracula (USA, Europe)|1982|Imagic|Imagic|Action|2
@@ -50,36 +80,61 @@ Electric Company, The - Word Fun (USA, Europe)|1980|Mattel Electronics|APh Techn
 Factor Fun (USA, Europe) (Intellivision Lives!)||Intv Corp|Realtime Associates|Educational|2
 Fathom (USA, Europe)|1983|Imagic|Imagic|Action|1
 Frog Bog (World)||Mattel Electronics|APh Technological Consulting|Action|2
+Frog Bog|1982||||
 Frogger (USA, Europe)||Parker Brothers|Konami|Action|2
+Frogs and Flies|1982|Mattel Electronics|APh Technological Consulting|Platform|
 Game Factory (USA) (Proto)||Mattel Electronics|Mattel Electronics|Various|2
 Go for the Gold (USA) (Proto)||Mattel Electronics|Mattel Electronics|Sports|2
+Golf|1980|Mattel Electronics|APh Technological Consulting|Sports|
 Grid Shock (USA) (Proto)|1982|Mattel Electronics|Mattel Electronics|Shooter|1
 Happy Holidays - Santa's Helper (USA) (Proto)||Mattel Electronics|Mattel Electronics|Demo|1
 Happy Holidays - Trick or Treat (USA) (Proto)||Mattel Electronics|Mattel Electronics|Demo|1
+Happy Holidays|1981||||
 Happy Trails (USA, Europe)||Activision|Activision|Strategy|2
+Happy Trails|1983||||
 Horse Racing (World)||Mattel Electronics|APh Technological Consulting|Sports|6
+Horse Racing|1980||||
 Hover Force (USA)||Intv Corp|Realtime Associates|Action|1
+Hover Force|1986||||
 Hypnotic Lights (USA) (Proto)||Mattel Electronics|Mattel Electronics|Puzzle|1
 Ice Trek (USA, Europe)|1983|Imagic|Imagic|Action|1
+Intellivision Baseball|1980|Mattel Electronics|APh Technological Consulting|Sports|
+Intellivision Basketball|1980|Mattel Electronics|APh Technological Consulting|Sports|
+Intellivision Boxing|1981|Mattel Electronics|Mattel Electronics|Sports|
+Intellivision Golf|1980|Mattel Electronics|APh Technological Consulting|Sports|
+Intellivision NHL Hockey|1980|Mattel Electronics|APh Technological Consulting|Sports|
+Intellivision Tennis|1980|Mattel Electronics|APh Technological Consulting|Sports|
+Intellivision World Series Baseball|1983|Mattel||Sports|
 International Demonstration Cartridge (USA, Europe)||Mattel Electronics|Mattel Electronics||1
 Jetsons' Ways with Words, The (USA)||Mattel Electronics|Mattel Electronics|Educational|1
 King of the Mountain (USA) (Proto)||Mattel Electronics|Mattel Electronics|Adventure|1
 Kool-Aid Man (USA)||Mattel Electronics|Mattel Electronics|Action|1
+Kool-Aid Man|1983||||
 Lady Bug (USA, Europe)||Coleco Industries, Inc.|Universal|Action|2
+Lady Bug|1983||||
 Land Battle (USA) (Proto)|1982|Mattel Electronics|Mattel Electronics|Strategy|2
 Las Vegas Poker & Blackjack (World)|1979|Mattel Electronics|APh Technological Consulting|Simulation|2
+Las Vegas Poker and Blackjack|1979|Mattel Electronics|APh Technological Consulting|Simulation|
 Las Vegas Roulette (World)||Mattel Electronics|APh Technological Consulting|Simulation|2
 League of Light (USA) (Proto)|1983|Activision|Activision|Action|1
+Learning Fun 1|1987|INTV|Realtime Associates||
 Learning Fun I - Math Master, Factor Fun (USA)|1987|Intv Corp|Realtime Associates|Educational|2
 Learning Fun II - Word Wizard, Memory Fun (USA)|1987|Intv Corp|Realtime Associates|Educational|2
+Learning Fun II|1987|INTV|Realtime Associates||
+Learning Fun I|1987|INTV|Realtime Associates||
 Lock 'N' Chase (USA, Europe) (v1.1)||Mattel Electronics|Data East|Action|2
 Lock 'N' Chase (USA, Europe)||Mattel Electronics|Data East|Action|2
 Loco-Motion (USA)||Mattel Electronics|Mattel Electronics|Action|2
 Magic Carousel (USA) (Intellivision Lives!)||Intv Corp|Realtime Associates||1
 Magic Carousel (USA) (Proto)|1983|Intv Corp|Realtime Associates||1
 Major League Baseball (World)|1979|Mattel Electronics|APh Technological Consulting|Sports|2
+Mario||Nintendo|Nintendo|Adventure|
 Masters of the Universe - The Power of He-Man (USA, Europe)||Mattel Electronics|Mattel Electronics|Action|1
+Masters of the Universe: The Power of He-Man|1983||||
+Masters of the Universe||Mattel||Shooter|
 Math Master (USA, Europe) (Intellivision Lives!)||Intv Corp|Realtime Associates|Educational|2
+Mazatron|1982|Mattel Electronics|Mattel Electronics||
+Maze-A-Tron|1982|Mattel Electronics|Mattel Electronics||
 Melody Blaster (USA, Europe)|1983|Mattel Electronics|Mattel Electronics|Music / Dancing|1
 Memory Fun (USA, Europe) (Intellivision Lives!)||Intv Corp|Realtime Associates|Educational|2
 Meteor (USA, Europe) (Beta)||Mattel Electronics|Mattel Electronics|Shooter|1
@@ -87,29 +142,42 @@ Microsurgeon (USA, Europe)|1982|Imagic|Imagic|Action|2
 Mind Strike (USA, Europe)|1982|Mattel Electronics|Mattel Electronics|Action|1
 Minotaur (USA)||Mattel Electronics|APh Technological Consulting||1
 Mission X (USA, Europe)||Mattel Electronics|Data East|Action|1
+Monster Truck Rally|1991|INTV|Realtime Associates|Racing|
 Motocross (USA, Europe)||Mattel Electronics|Mattel Electronics|Racing|2
+Motocross|1983||||
 Mountain Madness - Super Pro Skiing (USA)|1988|Intv Corp|Realtime Associates|Sports|2
 Mouse Trap (USA, Europe)||Coleco Industries, Inc.|Exidy, Inc.|Action|2
 Mr. BASIC Meets Bits 'N Bytes (USA, Europe)||Mattel Electronics|Mattel Electronics|Various|2
 NASL Soccer (World)||Mattel Electronics|APh Technological Consulting|Sports|2
+NASL Soccer|1979||||
 NBA Basketball (USA, Europe)||Mattel Electronics|APh Technological Consulting|Sports|2
 NFL Football (World)||Mattel Electronics|APh Technological Consulting|Sports|2
+NFL Football|1979||||
 NHL Hockey (World)||Mattel Electronics|APh Technological Consulting|Sports|2
+NHL Hockey|1980||||
 Night Stalker (World)||Mattel Electronics|Mattel Electronics|Action|1
+Night Stalker|1982||||
 Nova Blast (USA, Europe)|1983|Imagic|Imagic|Action|1
 Number Jumble (USA) (Proto) (Intellivision Lives!)||Mattel Electronics|Mattel Electronics|Various|1
 Number Jumble (USA) (Proto)|1983|Mattel Electronics|Mattel Electronics|Various|1
 PBA Bowling (World)||Mattel Electronics|Mattel Electronics|Sports|4
+PBA Bowling|1981||||
 PGA Golf (World)||Mattel Electronics|APh Technological Consulting|Sports|4
+PGA Golf|1980||||
 Pac-Man (USA) (Atarisoft)||Atari|Namco|Action|2
 Pac-Man (USA) (INTV Corp.)||Atari|Namco|Action|2
+Pac-Man|1980||||
 Party Line - Hard Hat (USA) (Proto)|1979|Mattel Electronics|Mattel Electronics||2
 Party Line - Space Cadet (USA) (Proto) (Intellivision Lives!)||Mattel Electronics|Mattel Electronics|Action|2
 Party Line - Space Cadet (USA) (Proto)|1982|Mattel Electronics|Mattel Electronics|Action|2
+Party Line|2021||Mattel Electronics||
 Pinball (USA)||Mattel Electronics|Mattel Electronics|Pinball|2
+Pinball|1983||||
 Pitfall! (USA, Europe)|1982|Activision|Activision|Action|1
 Pole Position (USA)||Intv Corp|Namco|Racing|1
 Popeye (USA, Europe)||Parker Brothers|Nintendo|Action|2
+Puck Man|1980|Midway Games|Namco|Action|
+Q*bert|1982||||
 Q-bert (USA, Europe)||Parker Brothers|D. Gottlieb & Co.|Action|2
 Racing Cars (USA, Europe) (Intellivision Lives!)||Mattel Electronics|||2
 Reversi (USA, Europe)||Mattel Electronics|Mattel Electronics|Strategy|2
@@ -123,54 +191,85 @@ SNAFU (World)||Mattel Electronics|Mattel Electronics|Action|2
 Safecracker (USA, Europe)|1983|Imagic|Imagic|Action|2
 Scooby Doo's Maze Chase (USA, Europe)||Mattel Electronics|Mattel Electronics|Action|2
 Sea Battle (World)||Mattel Electronics|APh Technological Consulting|Strategy|2
+Sea Battle|1980||||
 Sewer Sam (USA)||Interphase Technologies Inc.|Interphase Technologies Inc.|Action|2
+Sewer Sam|1983||||
 Shark! Shark! (USA, Europe)|1982|Mattel Electronics|Mattel Electronics|Action|2
 Sharp Shot (USA, Europe)||Mattel Electronics|APh Technological Consulting|Sports|2
+Sharp Shot|1982||||
+Skiing|1980|Mattel Electronics|APh Technological Consulting||
 Slam Dunk - Super Pro Basketball (USA)|1987|Intv Corp|Realtime Associates|Sports|2
 Slap Shot - Super Pro Hockey (USA)||Intv Corp|Realtime Associates|Sports|2
+Slap Shot: Super Pro Hockey|1987||||
+Snafu|1981||||
 Space Armada (World)||Mattel Electronics|APh Technological Consulting|Action|2
+Space Armada|1981||||
 Space Battle (World)||Mattel Electronics|APh Technological Consulting|Action|2
+Space Battle|1979||||
 Space Hawk (USA, Europe)||Mattel Electronics|Mattel Electronics|Action|2
+Space Hawk|1982||||
 Space Spartans (USA, Europe)|1981|Mattel Electronics|Mattel Electronics|Strategy|1
 Spiker - Super Pro Volleyball (USA)|1989|Intv Corp|Realtime Associates|Sports|1
 Stadium Mud Buggies (USA)|1988|Intv Corp|Realtime Associates|Racing|1
 Stampede (USA, Europe)|1982|Activision|Activision|Action|1
 Star Strike (World)||Mattel Electronics|APh Technological Consulting|Action|1
+Star Strike|1981||||
 Star Wars - The Empire Strikes Back (USA, Europe)||Parker Brothers|Parker Brothers|Action|2
+Star Wars: The Empire Strikes Back|1982||||
 Sub Hunt (USA, Europe)||Mattel Electronics|APh Technological Consulting|Strategy|1
+Sub Hunt|1982||||
 Super Cobra (USA, Europe)||Parker Brothers|Konami|Shoot'em Up|2
+Super Demon Attack|1982|Imagic|Imagic|Action|
 Super Masters! (USA) (Proto)||Mattel Electronics|Mattel Electronics|Platform|1
 Super Pro Decathlon (USA)|1988|Intv Corp|Realtime Associates|Sports|4
 Super Pro Football (USA) (Revision)||Intv Corp|Realtime Associates|Sports|2
 Super Pro Football (USA)||Intv Corp|Realtime Associates|Sports|2
 Super Soccer (USA) (Proto)||Mattel Electronics|APh Technological Consulting|Sports|4
+Super Soccer|1983||||
 Swords & Serpents (USA, Europe)|1982|Imagic|Imagic|Action|2
+Swords and Serpents||Imagic|Imagic||
 TRON Deadly Discs (USA, Europe)|1981|Mattel Electronics|Mattel Electronics|Action|1
 TRON Maze-A-Tron (USA, Europe)||Mattel Electronics|Mattel Electronics|Action|1
 TRON Solar Sailer (USA, Europe)||Mattel Electronics|Mattel Electronics|Action|1
 Takeover (USA) (Proto)|1982|Mattel Electronics|Mattel Electronics|Strategy|2
 Tennis (World)||Mattel Electronics|APh Technological Consulting|Sports|2
+Tennis|1980||||
 Thin Ice (USA) (Beta)||Mattel Electronics|Quicksilva|Action|2
 Thin Ice (USA)||Mattel Electronics|Quicksilva|Action|2
+Thin Ice|1986||||
 Thunder Castle (USA)||Intv Corp|Quicksilva|Adventure|2
+Tip Top|1983|Sega|Sega|Platform|
 Tower of Doom (USA)||Intv Corp|Realtime Associates|Action|2
+Tower of Doom|1987||||
 Triple Action (World)||Mattel Electronics|APh Technological Consulting|Racing|2
+Triple Action|1981||||
 Triple Challenge - Chess, Checkers, Backgammon (USA)||Intv Corp|Realtime Associates|Strategy|2
+Tron II|1982|Mattel Electronics|Mattel Electronics||
+Tron: Maze-A-Tron|1982||||
+Tron: Solar Sailer|1982||||
 Tropical Trouble (USA, Europe)|1982|Imagic|Imagic|Action|2
 Truckin' (USA)||Imagic|Imagic|Racing|1
 Turbo (USA, Europe)||Coleco Industries, Inc.|SEGA|Racing|1
 Tutankham (USA, Europe)||Parker Brothers|Konami|Action|2
 US Ski Team Skiing (World)||Mattel Electronics|APh Technological Consulting|Sports|6
+US governing body for chess competition which screwed fischer, reshevsky, fein, steriev|1982|Mattel Electronics|Mattel Electronics|Sports|
 USCF Chess (USA, Europe)||Mattel Electronics|APh Technological Consulting|Strategy|2
+USCF Chess|1982||||
 Utopia (USA, Europe)||Mattel Electronics|Mattel Electronics|Strategy|2
+Utopia|1981||||
 Vectron (USA, Europe) (Intellivision Lives!)||Mattel Electronics|Mattel Electronics|Action|2
 Vectron (USA, Europe)||Mattel Electronics|Mattel Electronics|Action|2
+Vectron|1983||||
 Venture (USA, Europe)||Coleco Industries, Inc.|Exidy, Inc.|Action|2
+Venture|1981||||
 White Water! (USA, Europe)|1983|Imagic|Imagic|Action|1
 Word Rockets (USA, Europe) (Intellivision Lives!)||Intv Corp|||2
 World Championship Baseball (USA)||Mattel Electronics|APh Technological Consulting|Sports|2
 World Cup Soccer (USA, Europe)|1985|Intv Corp|Nice  Ideas|Sports|2
 World Series Major League Baseball (USA)||Mattel Electronics|Mattel Electronics|Sports|1
+World Series Major League Baseball|1983||||
 Worm Whomper (USA, Europe)|1983|Activision|Cheshire Engineering|Shooter|2
 Yogi's Frustration (USA) (Proto)||Mattel Electronics|||2
 Zaxxon (USA, Europe)||Coleco Industries, Inc.|SEGA|Shoot'em Up|2
+Zaxxon|1982||||
+Zoar||Data East||Shooter|

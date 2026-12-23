@@ -1,0 +1,4 @@
+Lady Bug|1983|Casio|Universal Entertainment|Action|
+Pooyan||Konami|Konami|Action|
+Super Cobra|||Konami|Shooter|
+Tutankham|1983|Casio|Konami|Action|

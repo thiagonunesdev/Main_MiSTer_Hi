@@ -1,16 +1,34 @@
 #!/bin/bash
 # Removes the MiSTer Hi and goes back to the official menu.
-# Favorites, covers, screenshots and saves stay on the card.
+# Asks whether the downloaded covers, and the collections and play times, go too. Favorites,
+# screenshots, saves and the covers of the user are never touched.
 set -u
 FAT=${FAT:-/media/fat}
 INI=$FAT/MiSTer.ini
 DIR=$FAT/frontend
+ID=thiagonunesdev/Main_MiSTer_Hi
 
 CORE=$(cat /tmp/CORENAME 2>/dev/null)
 if [ -z "${TEST:-}" ] && [ -n "$CORE" ] && [ "$CORE" != MENU ]; then
 	echo "A game is running. Go back to the main menu and start this script again."
 	exit 1
 fi
+
+# yes or no; no without an answer
+ask() {
+	[ -n "${TEST:-}" ] && { [ "$2" = yes ]; return; }
+	dialog --title "MiSTer Hi" --defaultno --yesno "$1" 10 60
+}
+LOG=$DIR/covers_downloaded.txt
+COVERS= DATA=
+if [ -s "$LOG" ]; then
+	MB=$(awk '{ n += $1 } END { print int(n / 1048576 + 1) }' "$LOG")
+	ask "Delete the $(grep -c . "$LOG") pictures of games that were downloaded ($MB MB)?\n\nThose you have added yourself stay.\n\nApagar as imagens baixadas? As suas continuam." "${DEL_COVERS:-no}" && COVERS=1
+fi
+if [ -e "$DIR/playtime.txt" ] || [ -d "$DIR/collections" ]; then
+	ask "Delete your collections and play times?\n\nThey are of use if you install the MiSTer Hi again.\n\nApagar suas colecoes e tempos de jogo?" "${DEL_DATA:-no}" && DATA=1
+fi
+[ -z "${TEST:-}" ] && clear
 
 echo "Removing the MiSTer Hi"
 if [ -e "$INI" ]; then
@@ -22,6 +40,24 @@ if [ -e "$INI" ]; then
 		echo "ERROR: cannot change MiSTer.ini. Nothing was removed."; rm -f "$INI.new"; exit 1; }
 fi
 rm -f "$FAT/downloader_mister_hi.ini"
+# or the next update would bring everything back
+if grep -qsF "[$ID]" "$FAT/downloader.ini"; then
+	awk -v id="[$ID]" '/^[ \t]*\[/ { off = index($0, id) > 0 } !off' "$FAT/downloader.ini" > "$FAT/downloader.ini.new" && mv -f "$FAT/downloader.ini.new" "$FAT/downloader.ini" || {
+		echo "Take the section [$ID] out of downloader.ini yourself."; rm -f "$FAT/downloader.ini.new"; }
+fi
+cmp -s "$INI" "$INI.before_mister_hi" && rm -f "$INI.before_mister_hi"
+
+if [ -n "$COVERS" ]; then
+	while read -r SIZE FILE; do
+		case $FILE in ''|*..*|/*) continue ;; esac
+		# a cover changed since then belongs to the user
+		[ "$(stat -c %s "$FAT/covers/$FILE" 2>/dev/null)" = "$SIZE" ] && rm -f "$FAT/covers/$FILE"
+	done < "$LOG"
+	cut -d' ' -f2- "$LOG" | sed 's,/[^/]*$,,' | sort -u | while read -r SYSTEM; do rmdir "$FAT/covers/$SYSTEM" 2>/dev/null; done
+	rmdir "$FAT/covers/screens" "$FAT/covers" 2>/dev/null
+	rm -f "$LOG"
+fi
+[ -n "$DATA" ] && { rm -f "$DIR/playtime.txt" "$DIR"/collections/*.txt; rmdir "$DIR/collections" 2>/dev/null; }
 
 # Only what was installed: a file changed by the user stays
 if [ -e "$DIR/files.txt" ]; then
@@ -30,9 +66,9 @@ if [ -e "$DIR/files.txt" ]; then
 		[ "$(md5sum "$FAT/$FILE" 2>/dev/null | cut -d' ' -f1)" = "$MD5" ] && rm -f "$FAT/$FILE"
 	done < "$DIR/files.txt"
 fi
-rm -f "$DIR"/MiSTer_Frontend* "$DIR/files.txt" "$DIR/library.txt" "$DIR/last.txt" "$DIR/crash.txt" "$DIR/disabled"
+rm -f "$DIR"/MiSTer_Frontend* "$DIR/files.txt" "$DIR/library.txt" "$DIR/last.txt" "$DIR/arcade.txt" "$DIR/options.txt" "$DIR/crash.txt" "$DIR/disabled"
 rmdir "$DIR/info" "$DIR/systems" "$DIR" 2>/dev/null
-rm -f "$FAT/Scripts/mister_hi_install.sh" "$FAT/Scripts/mister_hi_uninstall.sh"
+rm -f "$FAT/Scripts/mister_hi_install_update.sh" "$FAT/Scripts/mister_hi_install.sh" "$FAT/Scripts/mister_hi_uninstall.sh"
 sync
 
 echo "Done. The official menu is back."

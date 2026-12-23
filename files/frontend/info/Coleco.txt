@@ -1,55 +1,82 @@
+1981 Donkey Kong||Nintendo|Nintendo|Platform|
+1981 Frogger||Konami|Konami|Action|
+1982 Popeye|1982|Nintendo|Nintendo Research & Development 1|Platform|
+1983 Star Trek|1982|Sega|Sega|Simulation|
 2010 - The Graphic Action Game (USA) (Beta)||Coleco Industries, Inc.|Coleco Industries|Strategy|1
 2010 - The Graphic Action Game (USA)||Coleco Industries, Inc.|Coleco Industries|Strategy|1
 A.E. (USA) (Proto)||CollectorVision Games|Programmers-3|Shoot'em Up|2
 Activision Decathlon, The (USA)||Activision|Activision|Sports|1
 Adam's Musicbox Demo (USA) (Demo)||Coleco Industries, Inc.|Coleco Industries|Various|1
 Alcazar - The Forgotten Fortress (USA)||Activision|Activision|Adventure|1
+Alcazar: The Forgotten Fortress|1985||||
 Alphabet Zoo (USA)||Spinnaker Software Corporation|Spinnaker Software Corporation|Educational|2
 Amazing Bumpman (USA)||Telegames|VSS|Action|1
 Antarctic Adventure (USA, Europe) (Beta)||Coleco Industries, Inc.|Konami|Action|1
 Antarctic Adventure (USA, Europe)||Coleco Industries, Inc.|Konami|Action|1
+Antarctic Adventure|1983||||
 Aquattack (USA)||Interphase Technologies Inc.|Interphase Technologies|Action|1
+Arcade Popeye|1982|Nintendo|Nintendo Research & Development 1|Platform|
 Artillery Duel (USA)||Xonox|Xonox|Strategy|2
+Artillery Duel|1983||||
+B.C. II: Grog's Revenge|1984|Sierra Entertainment|Aackosoft|Action|
+B.C.'s Quest for Tires|1983||||
 BC's Quest for Tires (Canada)||Sierra On-Line|Sydney Development|Action|1
 BC's Quest for Tires (USA)||Sierra On-Line|Sydney Development|Action|1
 BC's Quest for Tires II - Grog's Revenge (Canada)||Sierra On-Line|Sydney Development|Action|2
 BC's Quest for Tires II - Grog's Revenge (USA)||Sierra On-Line|Sydney Development|Action|2
 Beamrider (USA)||Activision|Activision|Action|4
+Beamrider|1983||||
 Blockade Runner (USA)||Interphase Technologies Inc.|Interphase Technologies|Action|1
+Blockade Runner|1983||||
 Boulder Dash (USA) (Beta)||Micro Fun|First Star Software|Puzzle|1
 Boulder Dash (USA)||Micro Fun|First Star Software|Puzzle|1
+Boulder Dash|1984||||
 Brain Strainers (USA)||Coleco Industries, Inc.|Carousel Software|Music / Dancing|2
+Brain Strainers|1984||||
 Buck Rogers - Planet of Zoom (USA, Europe)||Coleco Industries, Inc.|Sega|Action|2
+Buck Rogers: Planet of Zoom|1982||||
 Bump 'n' Jump (USA, Europe) (Beta)||Coleco Industries, Inc.|Data East|Racing|2
 Bump 'n' Jump (USA, Europe)||Coleco Industries, Inc.|Data East|Racing|2
+Bump 'n' Jump|1982||||
 BurgerTime (USA, Europe) (Beta)||Coleco Industries, Inc.|Data East|Action|2
 BurgerTime (USA, Europe)||Coleco Industries, Inc.|Data East|Action|2
+BurgerTime|1982||||
 CAT S.O.S. Game, The (USA) (Promo)|||Nuvatec||
 Cabbage Patch Kids - Adventures in the Park (USA, Europe) (Beta 1)||Coleco Industries, Inc.|Konami|Action|2
 Cabbage Patch Kids - Adventures in the Park (USA, Europe) (Beta 2)||Coleco Industries, Inc.|Konami|Action|2
 Cabbage Patch Kids - Adventures in the Park (USA, Europe)||Coleco Industries, Inc.|Konami|Action|2
 Cabbage Patch Kids - Picture Show (USA)||Coleco Industries, Inc.|Coleco Industries|Various|2
+Cabbage Patch Kids: Adventures in the Park|1984||||
 Campaign '84 (USA)||Sunrise Software|Sunrise Software|Simulation|2
 Carnival (USA, Europe)||Coleco Industries, Inc.|Sega|Action|2
 Centipede (USA)||Atari|Atari|Shooter|1
 Choplifter! (USA)||Coleco Industries, Inc.|Brøderbund Software|Shoot'em Up|1
+Choplifter|1982||||
 Chuck Norris - Superkicks (USA)||Xonox|Xonox|Action|1
+Chuck Norris Superkicks|1983||||
 ColecoVision Monitor Test (USA, Europe)||Coleco Industries, Inc.|Coleco Industries|Various|1
 Congo Bongo (USA)||Coleco Industries, Inc.|Sega|Action|2
+Congo Bongo|1983||||
 Cosmic Avenger (USA, Europe)||Coleco Industries, Inc.|Gordon Martin & Associates|Action|2
 Cosmic Crisis (Europe)||Bit Corp.|Bit|Platform|2
 Dam Busters, The (Canada)||Coleco Industries, Inc.|Sydney Development|Strategy|1
 Dam Busters, The (USA)||Coleco Industries, Inc.|Sydney Development|Strategy|1
+Dam Busters|1984|U.S. Gold||Simulation|
 Dance Fantasy (USA)||Fisher-Price|Fisher-Price|Music / Dancing|1
+Decathlon|1983|Activision|Activision||
 Defender (USA) (BUG Fixed)|1983|Atari|Williams|Shoot'em Up|2
 Defender (USA)||Atari|Williams|Shoot'em Up|2
 Destructor (USA, Europe)||Coleco Industries, Inc.|Coleco Industries|Racing|1
 Dig Dug (USA) (Proto)||Atari|Namco|Action|2
 Donkey Kong (USA)||Coleco Industries, Inc.|Nintendo|Action|2
 Donkey Kong (USA, Europe) (v1.1)||Coleco Industries, Inc.|Nintendo|Action|2
+Donkey Kong 2|1982|Nintendo|Nintendo|Platform|
+Donkey Kong Jr.|1982|Nintendo|Nintendo|Platform|
 Donkey Kong Junior (USA, Europe)||Coleco Industries, Inc.|Nintendo|Action|2
 Dr. Seuss - Fix-Up the Mix-Up Puzzler (USA)||Coleco Industries, Inc.|Coleco Industries|Puzzle|1
+Dr. Seuss' Fix-Up the Mix-Up Puzzler|1984||||
 Dragonfire (USA)||Imagic|Imagic|Action|2
+Dragonfire|1982||||
 Dukes of Hazzard, The (USA)||Coleco Industries, Inc.|Coleco Industries|Racing|2
 Escape from the Mindmaster (USA) (Proto)|||Starpath Corporation|Adventure|1
 Evolution (Canada)||Sydney Development Corp.|Sydney Development||1
@@ -61,94 +88,152 @@ Flipper Slipper (USA) (Unl)||Spectravision|Spectravision|Action|1
 Flipper Slipper (USA, Europe)||Spectravision|Spectravision|Action|1
 Fortune Builder (USA)||Coleco Industries, Inc.|Coleco Industries|Simulation|2
 Fraction Fever (USA)||Spinnaker Software Corporation|Spinnaker Software Corporation|Educational|1
+Fraction Fever|1983||||
 Frantic Freddy (USA)||Spectravideo|Spectravideo|Shooter|2
 Frenzy (USA, Europe)||Coleco Industries, Inc.|Stern Electronics|Action|2
+Frenzy|1982||||
 Frogger (USA)||Parker Brothers|Konami|Action|2
 Frogger II - ThreeeDeep! (USA)||Parker Brothers|Parker Brothers|Action|1
+Frogger II: ThreeeDeep!|1984||||
 Front Line (USA, Europe) (Standard Controller)||Coleco Industries, Inc.|Taito|Action|2
 Front Line (USA, Europe) (Super Action Controller)||Coleco Industries, Inc.|Taito|Action|2
+Front Line|1982||||
 Galaxian (USA)||Atari|Namco|Shoot'em Up|2
 Gateway to Apshai (USA, Europe)||Epyx|The Connelley Group|Role-playing (RPG)|1
+Gateway to Apshai|1983||||
 Gorf (USA, Europe)||CBS Software|Bally Midway|Action|2
 Gust Buster (USA)||Sunrise Software|Sunrise Software|Action|1
+Gust Buster|1984||||
 Gyruss (USA) (Beta)||Parker Brothers|Konami|Shooter|2
 Gyruss (USA)||Parker Brothers|Konami|Shooter|2
+Gyruss|1988||||
 H.E.R.O. - Helicopter Emergency Rescue Operation (USA)||Activision|Activision|Action|2
+H.E.R.O.|1984|Activision|Activision|Platform|
 Heist, The (USA)||Micro Fun|Livesay Computer Games|Action|2
 Illusions (USA)||Coleco Industries, Inc.|Nice  Ideas|Puzzle|2
+Illusions|1984||||
 It's Only Rock 'N' Roll (USA)||Xonox|Xonox|Simulation|1
+It's Only Rock 'n' Roll|1983||||
 James Bond 007 (USA)||Parker Brothers|Parker Brothers|Action|2
+James Bond 007|1983||||
 Joust (USA) (Proto)||Team Pixelboy|Team Pixelboy||
 Jukebox (USA)||Spinnaker Software Corporation|Spinnaker Software Corporation|Strategy|2
 Julius Erving and Larry Bird Go - One-on-One (USA)||Micro Fun|Micro Fun|Sports|2
 Jumpman Junior (USA, Europe)||Epyx|Epyx|Action|4
+Jumpman Junior|1983||||
 Jungle Hunt (USA)||Atari|Taito|Action|2
+Jungle Hunt|1982||||
+Jungle King|1982|Taito|Taito|Action|
 Ken Uston Blackjack-Poker (USA, Europe)||Coleco Industries, Inc.|Coleco Industries|Strategy|4
 Keystone Kapers (USA)||Activision|Activision|Action|2
+Keystone Kapers|1983||||
 Lady Bug (USA, Europe)||Coleco Industries, Inc.|Universal|Action|2
+Lady Bug|1982||||
 Learning with Leeper (USA)||Sierra On-Line|Sierra|Action|1
+Learning with Leeper|1983||||
 Linking Logic (USA)||Fisher-Price|Fisher-Price|Puzzle|1
 Logic Levels (USA)||Fisher-Price|Fisher-Price|Educational|1
 Looping (USA, Europe)||Coleco Industries, Inc.|Venture Line|Action|2
 M.A.S.H (Europe) (Proto)||20th Century Fox|20th Century Fox||
+Mario||Nintendo|Nintendo|Puzzle|
+Match Point|1984|Imagic|D&L Research|Sports|
 Matt Patrol (USA) (Proto) (Alt)||Coleco Industries, Inc.|Irata|Platform|1
 Matt Patrol (USA) (Proto)||Coleco Industries, Inc.|Irata|Platform|1
 Memory Manor (USA)||Fisher-Price|Frieda Lekkerkerker|Educational|1
 Meteoric Shower (Europe)||Bit Corp.|Bit|Shooter|2
 Miner 2049er Starring Bounty Bob (USA, Europe) (v1.1)||Micro Fun|Big Five Software|Action|2
 Miner 2049er Starring Bounty Bob (USA, Europe)||Micro Fun|Big Five Software|Action|2
+Miner 2049er|1982|Big Five Software|Big Five Software|Platform|
 Monkey Academy (USA) (Beta)||Coleco Industries, Inc.|Konami|Educational|2
 Monkey Academy (USA)||Coleco Industries, Inc.|Konami|Educational|2
+Monkey Academy|1984||||
+Monta-kun-no Ichi-Ni-Sansuu|1984|||Action|
 Montezuma's Revenge (USA)||Parker Brothers|Parker Brothers|Action|1
+Montezuma's Revenge|1984||||
 Moonsweeper (USA, Europe)||Imagic|Imagic|Action|1
+Moonsweeper|1983||||
 Motocross Racer (USA)||Xonox|Xonox|Racing|1
 Mountain King (USA)||Sunrise Software|E.F. Dreyer|Action|1
+Mountain King|1983||||
 Mouse Trap (USA, Europe)||Coleco Industries, Inc.|Exidy|Action|2
 Mr. Do! (USA, Europe)||Coleco Industries, Inc.|Universal|Action|2
+Mr. Do! vs. Unicorns|1983||Universal Entertainment|Platform|
 Mr. Do!'s Castle (USA)||Parker Brothers|Universal|Action|1
+Mr. Do!|1995||||
+Mr. Do's Castle|1983||||
 Nova Blast (USA, Europe)||Imagic|Imagic|Action|1
+Nova Blast|1983||||
 Oil's Well (USA)||Sierra On-Line|Sierra|Action|1
+Oil's Well|1983||||
 Omega Race (USA, Europe)||Coleco Industries, Inc.|Bally Midway|Action|2
+Omega Race|1982||||
 Pac-Man (USA) (Proto)||Atari|Atari|Action|2
 Pepper II (USA, Europe)||Coleco Industries, Inc.|Exidy|Action|2
+Pepper II|1982||||
+Pirate Pete|1982|Taito|Taito|Action|
+Pitfall 2: Lost Caverns|1984|Activision|Activision|Platform|
+Pitfall 2|1984|Activision|Activision|Platform|
 Pitfall II - Lost Caverns (USA)||Activision|Activision|Adventure|1
+Pitfall II: Lost Caverns|1984||||
+Pitfall II|1984|Activision|Activision|Platform|
 Pitfall! (USA)||Activision|Activision|Action|1
+Pitfall!|1982||||
 Pitstop (USA)||Epyx|Epyx|Simulation|4
 Pitstop (USA, Europe) (v1.1)||Epyx|Epyx|Simulation|4
+Pitstop|1983||||
 Popeye (USA)||Parker Brothers|Nintendo|Action|2
+Popeye|1982||||
 Porky's (USA) (Proto)||Coleco Industries, Inc.|20th Century Fox|Action|1
 Power Lords - Quest for Volcan (USA) (Proto 1)||NAP Consumer Electronics Corp.|NAP Consumer Electronics|Action|1
 Power Lords - Quest for Volcan (USA) (Proto 2)||NAP Consumer Electronics Corp.|NAP Consumer Electronics|Action|1
+Q*bert|1982||||
 Q-bert (USA)||Parker Brothers|D. Gottlieb & Co.|Action|2
 Q-bert's Qubes (USA)||Parker Brothers|Mylstar Electronics|Action|2
 Quest for Quintana Roo (USA)||Sunrise Software|VSS|Adventure|1
+Quest for Quintana Roo|1983||||
+Quest for Tires|1983|Sierra Entertainment|Aackosoft|Action|
 River Raid (USA)||Activision|Activision|Action|2
+River Raid|1982||||
 Robin Hood (USA)||Xonox|Xonox|Action|2
+Robin Hood|1983||||
 Roc 'N Rope (USA, Europe)||Coleco Industries, Inc.|Konami|Action|2
+Roc'n Rope|1983||||
 Rock n' Bolt (USA)||Telegames|Activision|Action|2
+Rock n' Bolt|1984||||
 Rocky - Super Action Boxing (USA, Europe)||Coleco Industries, Inc.|Coleco Industries|Sports|2
+Rocky Super Action Boxing|1983||||
 Rolloverture (USA)||Sunrise Software|Sunrise Software|Strategy|1
 Root Beer Tapper (USA)||Coleco Industries, Inc.|Bally Midway|Sports|2
 Sammy Lightfoot (USA)||Sierra On-Line|Sierra|Action|2
+Sammy Lightfoot|1983||||
 Sector Alpha (USA)||Spectravision|Spectravision|Action|1
 Sewer Sam (USA)||Interphase Technologies Inc.|Interphase Technologies|Action|2
+Sewer Sam|1983||||
 Sir Lancelot (USA)||Xonox|Xonox|Action|2
+Sir Lancelot|1983||||
 Skiing (USA)||Telegames|Telegames|Sports|4
+Skiing|1986||||
 Slither (USA, Europe)||Coleco Industries, Inc.|Coleco Industries|Action|1
 Slurpy (USA)||Xonox|Emag|Action|1
 Smurf - Paint 'n' Play WORKSHOP (USA, Europe)||Coleco Industries, Inc.|Coleco Industries|Educational|2
 Smurf - Rescue in Gargamel's Castle (USA, Europe)||Coleco Industries, Inc.|Coleco Industries|Action|2
+Smurf: Rescue in Gargamel's Castle|1982||||
 Space Fury (USA, Europe)||Coleco Industries, Inc.|Sega|Action|2
 Space Panic (USA, Europe)||Coleco Industries, Inc.|Universal|Action|2
 Spectron (USA)||Spectravideo|Spectravideo|Shooter|2
 Spy Hunter (USA) (Beta)||Coleco Industries, Inc.|Bally Midway|Racing|2
 Spy Hunter (USA)||Coleco Industries, Inc.|Bally Midway|Racing|2
+Spy Hunter|1983||||
+Squish 'em|1983|Sirius Software||Action|
 Squish'em Featuring Sam (USA)||Sirius|Sirius|Action|1
 Star Fire (USA) (Proto)|||Chris Oberth||1
 Star Trek - Strategic Operations Simulator (USA)||Coleco Industries, Inc.|Sega|Action|2
+Star Trek|1982|Sega|Sega|Simulation|
 Star Wars - The Arcade Game (USA)||Parker Brothers|Atari|Action|1
+Star Wars|1983|Parker Brothers|Atari, Inc.|Shooter|
 Steamroller (USA) (Proto)||Retrotopia|Cheshire Engineering|Strategy|2
 Strike It! (Europe)||Telegames|Telegames|Action|1
+SubRoc-3D|1982|Sega|Sega|Shooter|
 Subroc (USA, Europe)||Coleco Industries, Inc.|Coleco Industries|Shoot'em Up|1
 Super Action Baseball (USA)||Coleco Industries, Inc.|Coleco Industries|Sports|2
 Super Action Football (Europe)||Coleco Industries, Inc.|Coleco Industries|Sports|2
@@ -157,28 +242,47 @@ Super Cobra (USA)||Parker Brothers|Konami|Shoot'em Up|1
 Super Cross Force (USA, Europe)||Spectravideo|Spectravideo|Shoot'em Up|1
 Super DK! (USA) (Proto)||Coleco Industries, Inc.|Nintendo||
 Super DK! Junior (USA) (Proto)||Nintendo|Nintendo|Action|2
+Super Zaxxon (Coleco)|1984|Coleco|Sega|Action|
 TOMARC the Barbarian (USA)||Xonox|Xonox|Action|1
 Tank Wars (Europe)||Telegames|Telegames|Shooter|2
+Tank Wars|1983||||
 Tarzan (USA, Europe)||Coleco Industries, Inc.|Coleco Industries|Action|1
 Telly Turtle (USA)||Coleco Industries, Inc.|Carousel Software|Educational|1
+The Activision Decathlon|1983||||
+The Dam Busters|1984||||
+The Dukes of Hazzard|1985||||
+The Heist|1983||||
 Threshold (USA)||Sierra On-Line|Sierra|Action|1
+Threshold|1984||||
 Time Pilot (USA, Europe)||Coleco Industries, Inc.|Konami|Action|1
+Time Pilot|1982||||
+Tip Top|1983|Sega|Sega|Platform|
 Tournament Tennis (USA)||Imagic|D&L Research|Sports|1
 Tunnels & Trolls (USA) (Demo)||Flying Buffalo|Flying Buffalo|Action|1
 Turbo (USA, Europe)||Coleco Industries, Inc.|Sega|Racing|2
 Tutankham (USA)||Parker Brothers|Konami|Action|2
+Tutankham|1982||||
 Up 'n Down (USA)||SEGA|Sega|Racing|2
+Up'n Down|1983||||
 Venture (USA, Europe)||Coleco Industries, Inc.|Exidy|Action|2
+Vexed|2023|||Puzzle|
 Victory (Europe)||Coleco Industries, Inc.|Exidy|Action|1
 Victory (USA)||Coleco Industries, Inc.|Exidy|Action|1
+Victory|1983||||
 Video Hustler (USA) (Proto 1)||Coleco Industries, Inc.|Konami|Sports|1
 Video Hustler (USA) (Proto 2)||Coleco Industries, Inc.|Konami|Sports|1
 War Room (USA)||Probe 2000|Probe 2000|Strategy|1
+War Room|1983||||
 WarGames (USA, Europe)||Coleco Industries, Inc.|Coleco Industries|Strategy|1
+WarGames|1984||||
 Wing War (USA)||Imagic|Imagic|Action|1
+Wing War|1983||||
 Wizard of Id's - WizMath (USA)||Sierra On-Line|Sydney Development|Educational|2
 Word Feud (USA)||Xonox|Xonox|Educational|2
 Yolk's on you, The (Europe) (Proto)||20th Century Fox|20th Century Fox|Action|
 Zaxxon (Taiwan) (En) (Unl)||Coleco Industries, Inc.|Sega|Shoot'em Up|2
 Zaxxon (USA, Europe)||Coleco Industries, Inc.|Sega|Shoot'em Up|2
+Zaxxon Super Game|1984|Coleco|Sega|Action|
+Zaxxon|1982||||
 Zenji (USA)||Activision|Activision|Strategy|2
+Zenji|1984||||

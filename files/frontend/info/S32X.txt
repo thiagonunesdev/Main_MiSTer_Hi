@@ -1,10 +1,15 @@
+1993 Doom|1994|Sega|id Software|Shooter|1
 After Burner Complete (Europe)|1995|SEGA|Rutubo Games|Shooter|1
 After Burner Complete (Japan, USA) (En)||SEGA|Rutubo Games|Shooter|1
+After Burner||Sega|Sega AM2|Shooter|
 Amazing Spider-Man, The - Web of Fire (USA)|1996|SEGA|BlueSky Software|Platform|1
 BC Racers (USA)|1995|Front Street Publishing|Core Design|Racing|2
+Blackhawk|1994|Interplay Entertainment|Blizzard Entertainment|Action|
 Blackthorne (USA)|1995|SEGA|Interplay|Action|1
 Brutal - Above the Claw (USA)|1995|GameTek|GameTek|Fighting|2
+Chaotix|1995|Sega||Platform|
 ClayFighter 2 (USA) (Proto) (1995-04-28)||Interplay|Interplay|Fighting|2
+Corpse Killer|1995|Digital Pictures|Digital Pictures|Action|1
 Cosmic Carnage (Europe)|1995|SEGA|Givro|Action|2
 Cosmic Carnage (Japan, USA) (En) (Beta) (1994-09-06)||SEGA|Givro|Action|2
 Cosmic Carnage (Japan, USA) (En) (Beta) (1994-09-21)||SEGA|Givro|Action|2
@@ -15,6 +20,8 @@ Cosmic Carnage (Japan, USA) (En) (Beta) (1994-10-05)||SEGA|Givro|Action|2
 Cosmic Carnage (Japan, USA) (En) (Beta) (1994-10-07)||SEGA|Givro|Action|2
 Cosmic Carnage (Japan, USA) (En) (Beta) (1994-10-11)||SEGA|Givro|Action|2
 Cosmic Carnage (Japan, USA) (En)||SEGA|Givro|Action|2
+DOOM + DOOM II|1994|Sega|id Software|Shooter|1
+DOOM 32X: Resurrection||||Shooter|
 Darxide (Europe) (En,Fr,De,Es)|1996|SEGA|Frontier Developments|Shooter|1
 Doom (Europe) (Beta) (1994-10-02)|1994|SEGA|id Software|Shooter|1
 Doom (Europe)|1994|SEGA|id Software|Shooter|1
@@ -28,11 +35,20 @@ Doom (Japan, USA) (En) (Beta) (1994-09-25)||SEGA|id Software|Shooter|1
 Doom (Japan, USA) (En) (Beta) (1994-09-27)||SEGA|id Software|Shooter|1
 Doom (Japan, USA) (En) (Beta) (1994-12-01)||SEGA|id Software|Shooter|1
 Doom (Japan, USA) (En)||SEGA|id Software|Shooter|1
+Doom 1993|1994|Sega|id Software|Shooter|1
+Doom 1|1994|Sega|id Software|Shooter|1
 Doom RR (Japan, USA) (En) (Beta) (1995-02-15)||SEGA|id Software|Shooter|1
 Doom RR (Japan, USA) (En) (Beta) (1995-02-21)||SEGA|id Software|Shooter|1
 Doom RR (Japan, USA) (En) (Beta) (1995-03-07)||SEGA|id Software|Shooter|1
+EA FIFA||Electronic Arts|EA Sports|Sports|
 Ecco the Dolphin (USA) (Demo) (Developer Cart)||SEGA|Novotrade|Action|1
+FIFA 96: Virtual Soccer Stadium|1995|EA Sports|Acclaim Studios London|Sports|
+FIFA Football||Electronic Arts|EA Sports|Sports|
 FIFA Soccer 96 (Europe) (En,Fr,De,Es,It,Sv)||Electronic Arts|Extended Play Productions|Sports|4
+FIFA Soccer 96|1995||||
+FIFA Soccer||Electronic Arts|EA Sports|Sports|
+FIFA||Electronic Arts|EA Sports|Sports|
+Fahrenheit|1994|Sega|Sega|Adventure|
 Golf Magazine Presents - 36 Great Holes Starring Fred Couples (Europe) (Beta) (1994-12-14)|1995|SEGA|Flashpoint Productions|Sports|8
 Golf Magazine Presents - 36 Great Holes Starring Fred Couples (Europe) (Beta) (1994-12-21)|1995|SEGA|Flashpoint Productions|Sports|8
 Golf Magazine Presents - 36 Great Holes Starring Fred Couples (Europe)|1995|SEGA|Flashpoint Productions|Sports|8
@@ -69,6 +85,7 @@ Golf Magazine Presents - 36 Great Holes Starring Fred Couples (Japan, USA) (En) 
 Golf Magazine Presents - 36 Great Holes Starring Fred Couples (Japan, USA) (En) (Beta) (1994-12-19)||SEGA|Flashpoint Productions|Sports|8
 Golf Magazine Presents - 36 Great Holes Starring Fred Couples (Japan, USA) (En) (Beta) (1994-12-21)||SEGA|Flashpoint Productions|Sports|8
 Golf Magazine Presents - 36 Great Holes Starring Fred Couples (Japan, USA) (En)||SEGA|Flashpoint Productions|Sports|8
+Golf Magazine: 36 Great Holes Starring Fred Couples|1994|Sega|Sega|Sports|
 Knuckles' Chaotix (Europe)|1995|SEGA|Sonic Team|Platform|2
 Knuckles' Chaotix (Japan, USA) (En) (Beta) (1994-12-07)||SEGA|Sonic Team|Platform|2
 Knuckles' Chaotix (Japan, USA) (En) (Beta) (1994-12-27)||SEGA|Sonic Team|Platform|2
@@ -83,7 +100,10 @@ Knuckles' Chaotix (Japan, USA) (En) (Beta) (1995-02-13) (Alt)||SEGA|Sonic Team|P
 Knuckles' Chaotix (Japan, USA) (En) (Beta) (1995-02-13)||SEGA|Sonic Team|Platform|2
 Knuckles' Chaotix (Japan, USA) (En) (Beta) (1995-02-14)||SEGA|Sonic Team|Platform|2
 Knuckles' Chaotix (Japan, USA) (En)||SEGA|Sonic Team|Platform|2
+Knuckles’ Chaotix|1995|Sega||Platform|
 Kolibri (USA, Europe)||SEGA|Novotrade|Action|2
+Kolibri|1995||||
+MKII||Acclaim Entertainment|Midway Games|Fighting|
 Metal Head (Europe) (En,Ja)|1995|SEGA|SEGA|Simulation|1
 Metal Head (Japan, USA) (En) (Beta) (1994-11-14)||SEGA|SEGA|Simulation|1
 Metal Head (Japan, USA) (En) (Beta) (1994-11-18)||SEGA|SEGA|Simulation|1
@@ -95,6 +115,7 @@ Metal Head (Japan, USA) (En) (Beta) (1994-12-09)||SEGA|SEGA|Simulation|1
 Metal Head (Japan, USA) (En) (Beta) (1994-12-13)||SEGA|SEGA|Simulation|1
 Metal Head (Japan, USA) (En) (Beta) (1994-12-20)||SEGA|SEGA|Simulation|1
 Metal Head (Japan, USA) (En,Ja)||SEGA|SEGA|Simulation|1
+Mortal Kombat 2||Acclaim Entertainment|Midway Games|Fighting|
 Mortal Kombat II (Europe)||Acclaim|Probe Software|Fighting|2
 Mortal Kombat II (Japan, USA) (En)||Acclaim|Probe Software|Fighting|2
 Motherbase (Europe) (Sample)||SEGA|CSK Research Institute Corp.|Action|2
@@ -116,19 +137,34 @@ Motocross Championship (Japan, USA) (En) (Beta) (1994-11-07)||SEGA|Artech Studio
 Motocross Championship (Japan, USA) (En) (Beta) (1994-11-08)||SEGA|Artech Studios|Sports|2
 Motocross Championship (Japan, USA) (En) (Beta) (1994-11-11)||SEGA|Artech Studios|Sports|2
 Motocross Championship (USA)|1995|SEGA|Artech Studios|Sports|2
+NBA Action '96||Sega||Sports|
+NBA Action||Sega||Sports|
 NBA Jam - Tournament Edition (World)||Acclaim|Iguana Entertainment|Sports|4
 NFL Quarterback Club (World)||Acclaim|Iguana Entertainment|Simulation|4
+Night Trap: 25th Anniversary Edition||Sega|Digital Pictures|Adventure|1
+Night Trap||Sega|Digital Pictures|Adventure|1
+Parasquad|1995|Sega|Sega|Action|
 Pinocchio (Europe) (Proto) (1995-06-12)||Virgin|Virgin|Action|1
 Pitfall - The Mayan Adventure (USA)|1995|Activision|Activision|Platform|1
 Primal Rage (USA, Europe)||SEGA|Time Warner Interactive|Action|2
+Primal Rage|1995||||
 RBI Baseball '95 (USA)|1995|Time Warner Interactive|Atari|Sports|2
+Romance of the Three Kingdoms IV: Wall of Fire|1994|Koei|Koei|Strategy|
 Sangokushi IV (Japan)|1995|Koei|Koei|Action|1
+Shadow Squadron|1995|Sega|Sega|Simulation|
+Slam City with Scottie Pippen|1994|Digital Pictures|Digital Pictures|Adventure|
+Sonic franchise||Sega|||
+Sonic series||Sega|||
+Sonic the Hedgehog series||Sega|||
+Sonic the Hedgehog||Sega|||
+Sonic||Sega|||
 Soulstar X (USA) (Proto)||Core Design|Core Design|Shooter|1
 Space Harrier (Europe)|1995|SEGA|SEGA|Shooter|1
 Space Harrier (Japan, USA) (En) (Beta) (1994-09-20)||SEGA|SEGA|Shooter|1
 Space Harrier (Japan, USA) (En)||SEGA|SEGA|Shooter|1
 Spot Goes to Hollywood (USA) (Proto)||Virgin|Eurocom|Platform|1
 Star Trek - Starfleet Academy - Starship Bridge Simulator (USA)|1995|SEGA|High Voltage|Simulation|2
+Star Trek: Starfleet Academy – Starship Bridge Simulator|1994|Interplay Entertainment|High Voltage Software|Simulation|
 Star Wars Arcade (Europe) (Beta) (1994-09-23)|1994|SEGA|LucasArts|Shooter|2
 Star Wars Arcade (Europe) (Beta) (1994-09-29)|1994|SEGA|LucasArts|Shooter|2
 Star Wars Arcade (Europe) (Beta) (1994-10-06)|1994|SEGA|LucasArts|Shooter|2
@@ -150,6 +186,7 @@ Star Wars Arcade (USA) (Beta) (1994-09-15)|1994|SEGA|LucasArts|Shooter|2
 Star Wars Arcade (USA) (Beta) (1994-09-16)|1994|SEGA|LucasArts|Shooter|2
 Star Wars Arcade (USA) (Beta) (1994-09-18)|1994|SEGA|LucasArts|Shooter|2
 Star Wars Arcade (USA)|1994|SEGA|LucasArts|Shooter|2
+Starfleet Academy Starship Bridge Simulator)|1994|Interplay Entertainment|High Voltage Software|Simulation|
 Stellar Assault (Japan) (En) (Beta) (1995-02-06)|1995|SEGA|SEGA|Shoot'em Up|2
 Stellar Assault (Japan) (En) (Beta) (1995-02-13)|1995|SEGA|SEGA|Shoot'em Up|2
 Stellar Assault (Japan)|1995|SEGA|SEGA|Shoot'em Up|2
@@ -159,7 +196,11 @@ Stellar Assault (USA, Europe) (Beta) (1995-03-06)||SEGA|SEGA|Shoot'em Up|2
 Stellar Assault (USA, Europe) (Beta) (1995-03-13) (Alt)||SEGA|SEGA|Shoot'em Up|2
 Stellar Assault (USA, Europe) (Beta) (1995-03-13)||SEGA|SEGA|Shoot'em Up|2
 Stellar Assault (USA, Europe)||SEGA|SEGA|Shoot'em Up|2
+Super Space Harrier||Sega|Sega AM2|Shooter|
+Supreme Warrior|1994|Digital Pictures|Digital Pictures|Action|1
+Surgical Strike||Sega|The Code Monkeys|Action|
 T-MEK (USA, Europe)||SEGA|Time Warner Interactive|Shooter|2
+T-MEK|1994||||
 Tempo (Japan, USA) (En) (Beta) (1994-12-21)||SEGA|SEGA|Action|1
 Tempo (Japan, USA) (En) (Beta) (1995-01-19)||SEGA|SEGA|Action|1
 Tempo (Japan, USA) (En) (Beta) (1995-01-24)||SEGA|SEGA|Action|1
@@ -169,7 +210,11 @@ Tempo (Japan, USA) (En) (Beta) (1995-02-06) (Alt)||SEGA|SEGA|Action|1
 Tempo (Japan, USA) (En) (Beta) (1995-02-06)||SEGA|SEGA|Action|1
 Tempo (Japan, USA) (En) (Beta) (1995-02-07)||SEGA|SEGA|Action|1
 Tempo (Japan, USA) (En)||SEGA|SEGA|Action|1
+Tempo|1995||||
+The Scottish Open: Virtual Golf|||Core Design|Sports|
 Toughman Contest (USA, Europe)||Electronic Arts|Visual Concepts|Sports|8
+Tournament Leader|||Core Design|Sports|
+V.R. Virtua Racing Deluxe|1994|Sega|Sega|Racing|
 Virtua Fighter (Europe)|1995|SEGA|SEGA|Fighting|2
 Virtua Fighter (Japan, USA) (En) (Beta) (1995-05-30)||SEGA|SEGA|Fighting|2
 Virtua Fighter (Japan, USA) (En) (Beta) (1995-06-15)||SEGA|SEGA|Fighting|2
@@ -186,9 +231,15 @@ Virtua Racing Deluxe (USA) (Beta) (1994-08-22)|1994|SEGA|SEGA|Racing|2
 Virtua Racing Deluxe (USA) (Beta) (1994-08-29)|1994|SEGA|SEGA|Racing|2
 Virtua Racing Deluxe (USA) (Beta) (1994-09-05)|1994|SEGA|SEGA|Racing|2
 Virtua Racing Deluxe (USA)|1994|SEGA|SEGA|Racing|2
+Virtua Racing||Sega|Sega AM2|Racing|
+Virtua Star Wars|1994|Sega|Sega AM3|Action|
+Virtual Golf|||Core Design|Sports|
+Virtual Racing||Sega||Racing|
 WWF Raw (World)||Acclaim|Sculptured Software|Sports|4
+WWF Raw|1994||||
 WWF WrestleMania - The Arcade Game (USA)|1995|Acclaim|Sculptured Software|Sports|2
 World Series Baseball Starring Deion Sanders (USA)|1995|SEGA|Blue Sky Software|Sports|2
+World Series Baseball||Sega||Sports|
 X-Men (USA) (Proto)||SEGA|Western Technologies|Action|
 Zaxxon's Motherbase (Japan, USA) (En) (Beta) (1995-02-10)||SEGA|CSK Research Institute Corp.|Action|2
 Zaxxon's Motherbase (Japan, USA) (En) (Beta) (1995-02-21)||SEGA|CSK Research Institute Corp.|Action|2
@@ -200,3 +251,6 @@ Zaxxon's Motherbase (Japan, USA) (En) (Beta) (1995-03-10)||SEGA|CSK Research Ins
 Zaxxon's Motherbase (Japan, USA) (En) (Beta) (1995-03-15)||SEGA|CSK Research Institute Corp.|Action|2
 Zaxxon's Motherbase (Japan, USA) (En) (Beta) (1995-03-31)||SEGA|CSK Research Institute Corp.|Action|2
 Zaxxon's Motherbase 2000 (Japan, USA) (En)||SEGA|CSK Research Institute Corp.|Action|2
+Zaxxon's Motherbase 2000|1995||||
+Zaxxon||Sega|Sega|Action|
+d32xr||||Shooter|
