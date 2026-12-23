@@ -1,0 +1,1302 @@
+# More games of the day: their texts are in stories/
+SNES|Super Mario All-Stars / Super Mario World;Super Mario All-Stars + Super Mario World|Super Mario All-Stars / Super Mario World|1994|Platform|2|5||
+SNES|Super Mario All-Stars|Super Mario All-Stars|1993|Platform|2|5||
+TGFX16-CD|Akumajou Dracula X: Chi no Rondo;Akumajou Dracula X - Chi No Rondo|Akumajou Dracula X: Chi no Rondo|1993|Action|1|5||
+MegaDrive|Sonic & Knuckles / Sonic the Hedgehog 3;Sonic & Knuckles + Sonic The Hedgehog 3|Sonic & Knuckles / Sonic the Hedgehog 3|1994|Platform|2|5||
+Arcade|Street Fighter II': Champion Edition;Street Fighter II' Champion Edition|Street Fighter II': Champion Edition|1992|Fighting|2|5||
+PSX|Xenogears|Xenogears|1998|Role-playing|1|4||
+Arcade|Street Fighter II: The World Warrior;Street Fighter II The World Warrior|Street Fighter II: The World Warrior|1991|Fighting|2|4||
+PSX|Gran Turismo 2|Gran Turismo 2|1999|Racing|2|4||
+NEOGEO|Metal Slug X: Super Vehicle-001|Metal Slug X: Super Vehicle-001|1999|Platform|2|4||
+MegaDrive|Sonic & Knuckles|Sonic & Knuckles|1994|Platform|1|4||
+SNES|Teenage Mutant Ninja Turtles IV: Turtles in Time;Teenage Mutant Ninja Turtles IV - Turtles in Time|Teenage Mutant Ninja Turtles IV: Turtles in Time|1992|Beat'em up|2|4||
+N64|The Legend of Zelda: Ocarina of Time Master Quest;Legend of Zelda, The - Ocarina of Time - Master Quest|The Legend of Zelda: Ocarina of Time Master Quest|2002|Action|1|4||
+Arcade|Street Fighter II': Hyper Fighting;Street Fighter II' Hyper Fighting|Street Fighter II': Hyper Fighting|1992|Fighting|2|4||
+NES|Super Mario Bros. / Duck Hunt;Super Mario Bros. + Duck Hunt|Super Mario Bros. / Duck Hunt|1988|Platform|2|4||
+SNES|Super Street Fighter II|Super Street Fighter II|1994|Fighting|2|4||
+N64|Conker's Bad Fur Day|Conker's Bad Fur Day|2001|Action|4|4||
+MegaDrive|Super Street Fighter II|Super Street Fighter II|1994|Fighting|2|4||
+Arcade|Super Street Fighter II: The New Challengers;Super Street Fighter II The New Challengers|Super Street Fighter II: The New Challengers|1993|Fighting|2|4||
+NEOGEO|Metal Slug 2: Super Vehicle - 001/II;Metal Slug 2: Super Vehicle-001/II|Metal Slug 2: Super Vehicle - 001/II|1998|Platform|2|4||
+Arcade|Street Fighter Alpha 2|Street Fighter Alpha 2|1996|Fighting|2|4||
+Arcade|Progear|Progear|2001|Shooter|2|4||
+Arcade|Super Street Fighter II Turbo|Super Street Fighter II Turbo|1994|Fighting|2|4||
+Arcade|Marvel Super Heroes vs. Street Fighter;Marvel Super Heroes Vs. Street Fighter|Marvel Super Heroes vs. Street Fighter|1997|Fighting|2|4||
+Arcade|Ghosts'n Goblins|Ghosts'n Goblins|1985|Platform|2|4||
+PSX|The Legend of Dragoon|The Legend of Dragoon|2000|Role-playing|1|4||
+NES|Tecmo Super Bowl|Tecmo Super Bowl|1991|Sports|2|4||
+PSX|Parasite Eve II|Parasite Eve II|2000|Survival Horror|1|4||
+SNES|Final Fantasy II|Final Fantasy II|1991|Role-playing|1|4||
+N64|Banjo-Tooie|Banjo-Tooie|2000|Adventure|4|4||
+Arcade|1944: The Loop Master;1944 The Loop Master|1944: The Loop Master|2000|Shooter|2|4||
+SNES|Mega Man X2|Mega Man X2|1995|Platform|1|4||
+MegaDrive|Earthworm Jim 2|Earthworm Jim 2|1995|Platform|1|4||
+SNES|Street Fighter II|Street Fighter II|1992|Fighting|2|4||
+Arcade|Marvel Super Heroes|Marvel Super Heroes|1995|Fighting|2|4||
+MegaDrive|Thunder Force III|Thunder Force III|1990|Shooter|1|4||
+Arcade|Guwange|Guwange|1999|Shooter|2|4||
+MegaDrive|Teenage Mutant Ninja Turtles: The Hyperstone Heist;Teenage Mutant Ninja Turtles - The Hyperstone Heist|Teenage Mutant Ninja Turtles: The Hyperstone Heist|1992|Beat'em up|2|4||
+NES|Super C|Super C|1990|Platform|2|4||
+Saturn|Resident Evil|Resident Evil|1997|Action|1|4||
+NES|Double Dragon II: The Revenge;Double Dragon II - The Revenge|Double Dragon II: The Revenge|1989|Beat'em up|2|4||
+N64|Donkey Kong 64|Donkey Kong 64|1999|Action|4|4||
+MegaDrive|Street Fighter II': Special Champion Edition;Street Fighter II' - Special Champion Edition|Street Fighter II': Special Champion Edition|1993|Fighting|2|4||
+NES|Castlevania|Castlevania|1986|Platform|1|4||
+Arcade|Hyper Street Fighter II: The Anniversary Edition;Hyper Street Fighter II The Anniversary Edition|Hyper Street Fighter II: The Anniversary Edition|2003|Fighting|2|4||
+PSX|Valkyrie Profile|Valkyrie Profile|1999|Role-playing|1|4||
+MegaDrive|Shining Force|Shining Force|1992|Role-playing|1|4||
+MegaDrive|Lightening Force: Quest for the Darkstar;Lightening Force - Quest for the Darkstar|Lightening Force: Quest for the Darkstar|1992|Shooter|1|4||
+MegaDrive|Sonic & Knuckles / Sonic the Hedgehog 2;Sonic & Knuckles + Sonic The Hedgehog 2|Sonic & Knuckles / Sonic the Hedgehog 2|1994|Platform|1|4||
+N64|Resident Evil 2|Resident Evil 2|1999|Action|1|4||
+NES|Mega Man 3|Mega Man 3|1990|Platform|1|4||
+Arcade|R-Type II|R-Type II|1989|Shooter|2|4||
+TGFX16|Street Fighter II': Champion Edition;Street Fighter II' - Champion Edition|Street Fighter II': Champion Edition|1993|Fighting|2|4||
+MegaDrive|Micro Machines: Turbo Tournament 96;Micro Machines - Turbo Tournament 96|Micro Machines: Turbo Tournament 96|1995|Racing|16|4||
+MegaDrive|The Revenge of Shinobi;Revenge of Shinobi, The|The Revenge of Shinobi|1989|Action|1|4||
+SNES|Sunset Riders|Sunset Riders|1993|Shooter|2|4||
+NES|Super Mario Bros. 2|Super Mario Bros. 2|1988|Platform|1|4||
+SNES|Breath of Fire II|Breath of Fire II|1995|Role-playing|1|4||
+SMS|Sonic the Hedgehog|Sonic the Hedgehog|1991|Platform|1|4||
+MegaDrive|Streets of Rage 3|Streets of Rage 3|1994|Beat'em up|2|4||
+Arcade|R-Type Leo|R-Type Leo|1992|Shooter|2|4||
+SNES|Mega Man X3|Mega Man X3|1995|Platform|1|4||
+Saturn|Sonic Jam|Sonic Jam|1997|Compilation|2|4||
+NEOGEO|Metal Slug 5|Metal Slug 5|2004|Platform|2|4||
+Arcade|Golden Axe: The Revenge of Death Adder;Golden Axe - The Revenge of Death Adder|Golden Axe: The Revenge of Death Adder|1992|Beat'em up|4|4||
+SNES|Secret of Evermore|Secret of Evermore|1995|Action|1|4||
+Arcade|Ketsui: Kizuna Jigoku Tachi;Ketsui - Kizuna Jigoku Tachi|Ketsui: Kizuna Jigoku Tachi|2003|Shooter|2|4||
+Saturn|Street Fighter Alpha 2|Street Fighter Alpha 2|1996|Fighting|2|4||
+Arcade|Dungeons & Dragons: Tower of Doom;Dungeons & Dragons Tower of Doom|Dungeons & Dragons: Tower of Doom|1994|Beat'em up|4|4||
+Arcade|Time Pilot|Time Pilot|1982|Shooter|2|4||
+SMS|Castle of Illusion Starring Mickey Mouse|Castle of Illusion Starring Mickey Mouse|1991|Platform|1|4||
+Saturn|Shining Force III|Shining Force III|1997|Role-playing|1|4||
+MegaDrive|Mega Bomberman|Mega Bomberman|1994|Action|4|4||
+Arcade|Raiden DX|Raiden DX|1994|Shooter|2|4||
+Arcade|Wonder Boy|Wonder Boy|1986|Platform|2|4||
+Arcade|Raiden|Raiden|1990|Shooter|2|4||
+Arcade|Vendetta|Vendetta|1991|Beat'em up|4|4||
+NES|Teenage Mutant Ninja Turtles III: The Manhattan Project;Teenage Mutant Ninja Turtles III - The Manhattan Project|Teenage Mutant Ninja Turtles III: The Manhattan Project|1991|Beat'em up|2|4||
+PSX|Soul Blade|Soul Blade|1997|Fighting|2|4||
+Arcade|Super Gem Fighter: Mini Mix;Super Gem Fighter Mini Mix|Super Gem Fighter: Mini Mix|1997|Fighting|2|4||
+NES|Super Mario Bros. / Duck Hunt / World Class Track Meet;Super Mario Bros. + Duck Hunt + World Class Track Meet|Super Mario Bros. / Duck Hunt / World Class Track Meet|1990|Compilation|2|4||
+Arcade|Street Fighter III: 2nd Impact: Giant Attack;Street Fighter III 2nd Impact Giant Attack|Street Fighter III: 2nd Impact: Giant Attack|1997|Fighting|2|4||
+Arcade|Killer Instinct 2|Killer Instinct 2|1996|Fighting|2|4||
+Arcade|DonPachi|DonPachi|1995|Shooter|2|4||
+Arcade|Dragon's Lair|Dragon's Lair|1983|Action|2|4||
+NES|Ninja Gaiden|Ninja Gaiden|1988|Platform|1|4||
+3DO|Wolfenstein 3D|Wolfenstein 3D|1995|Shooter|1|4||
+MegaDrive|Mortal Kombat II|Mortal Kombat II|1994|Fighting|2|4||
+SNES|Super Smash T.V.|Super Smash T.V.|1992|Shooter|2|4||
+SNES|Killer Instinct|Killer Instinct|1995|Fighting|2|4||
+MegaDrive|XenoCrisis;Xeno Crisis|XenoCrisis|2019|Shooter|2|4||
+Arcade|Rygar|Rygar|1986|Action|2|4||
+Arcade|Space Ace|Space Ace|1984|Action|2|4||
+MegaDrive|Micro Machines 2: Turbo Tournament;Micro Machines 2 - Turbo Tournament|Micro Machines 2: Turbo Tournament|1994|Racing|16|4||
+PSX|Harmful Park|Harmful Park|1997|Shooter|4|4||
+SNES|NBA Jam Tournament Edition;NBA Jam - Tournament Edition|NBA Jam Tournament Edition|1995|Sports|4|4||
+MegaDrive|Crusader of Centy|Crusader of Centy|1994|Action|1|4||
+NEOGEO|Metal Slug 4|Metal Slug 4|2002|Platform|2|4||
+3DO|Super Street Fighter II Turbo|Super Street Fighter II Turbo|1994|Fighting|2|4||
+Arcade|ESP Ra.De.|ESP Ra.De.|1998|Shooter|2|4||
+Saturn|Tomb Raider|Tomb Raider|1996|Action|1|4||
+NES|Dragon Warrior IV|Dragon Warrior IV|1990|Role-playing|1|4||
+Arcade|Black Tiger|Black Tiger|1987|Beat'em up|2|4||
+NES|DuckTales 2|DuckTales 2|1993|Platform|1|4||
+PSX|Harvest Moon: Back to Nature;Harvest Moon - Back to Nature|Harvest Moon: Back to Nature|1999|Simulation|1|4||
+NES|Teenage Mutant Ninja Turtles II: The Arcade Game;Teenage Mutant Ninja Turtles II - The Arcade Game|Teenage Mutant Ninja Turtles II: The Arcade Game|1990|Beat'em up|2|4||
+SNES|Mortal Kombat II|Mortal Kombat II|1994|Fighting|2|4||
+MegaDrive|World of Illusion Starring Mickey Mouse and Donald Duck;World of Illusion starring Mickey Mouse & Donald Duck|World of Illusion Starring Mickey Mouse and Donald Duck|1992|Platform|2|4||
+SNES|R-Type III|R-Type III|1993|Shooter|2|4||
+Arcade|Three Wonders|Three Wonders|1991|Compilation|2|4||
+Arcade|Battle Garegga|Battle Garegga|1996|Shooter|2|4||
+PSX|Spider-Man|Spider-Man|2000|Action|1|4||
+Arcade|Batsugun|Batsugun|1993|Shooter|2|4||
+Arcade|Street Fighter Alpha: Warriors' Dreams;Street Fighter Alpha Warriors' Dreams|Street Fighter Alpha: Warriors' Dreams|1995|Fighting|2|4||
+Saturn|Street Fighter Collection|Street Fighter Collection|1997|Compilation|2|4||
+MegaDrive|Ghouls'n Ghosts|Ghouls'n Ghosts|1989|Action|1|4||
+Saturn|Fighters Megamix|Fighters Megamix|1996|Fighting|2|4||
+Arcade|Bomb Jack|Bomb Jack|1984|Platform|2|4||
+SNES|Wild Guns|Wild Guns|1994|Shooter|2|4||
+Arcade|Vampire Savior: The Lord of Vampire;Vampire Savior The Lord of Vampire|Vampire Savior: The Lord of Vampire|1997|Fighting|2|4||
+SMS|Wonder Boy in Monster Land|Wonder Boy in Monster Land|1988|Action|1|4||
+Arcade|19XX: The War Against Destiny;19XX The War Against Destiny|19XX: The War Against Destiny|1995|Shooter|2|4||
+Arcade|Strikers 1945|Strikers 1945|1995|Shooter|2|4||
+Arcade|Street Fighter Zero 2 Alpha|Street Fighter Zero 2 Alpha|1996|Fighting|2|4||
+N64|Mario Tennis|Mario Tennis|2000|Sports|4|4||
+MegaDrive|Shadow Dancer: The Secret of Shinobi;Shadow Dancer - The Secret of Shinobi|Shadow Dancer: The Secret of Shinobi|1990|Action|1|4||
+MegaDrive|Dragon's Fury|Dragon's Fury|1991|Pinball|2|4||
+PSX|Alundra|Alundra|1997|Action|1|4||
+Arcade|Demon Front|Demon Front|2002|Platform|2|4||
+MegaDrive|X-Men 2: Clone Wars;X-Men 2 - Clone Wars|X-Men 2: Clone Wars|1995|Action|2|4||
+Arcade|Gyruss|Gyruss|1983|Shooter|2|4||
+MegaDrive|Vectorman 2|Vectorman 2|1996|Action|1|4||
+PSX|Marvel vs. Capcom: Clash of Super Heroes;Marvel vs. Capcom - Clash of Super Heroes|Marvel vs. Capcom: Clash of Super Heroes|2000|Fighting|2|4||
+N64|Mario Party 3|Mario Party 3|2000|Party|4|4||
+MegaDrive|Zombies Ate My Neighbors|Zombies Ate My Neighbors|1993|Survival Horror|2|4||
+Arcade|Double Dragon|Double Dragon|1987|Beat'em up|2|4||
+PSX|Wild Arms|Wild Arms|1996|Role-playing|1|4||
+NEOGEO|Real Bout Fatal Fury 2: The Newcomers|Real Bout Fatal Fury 2: The Newcomers|1998|Fighting|2|4||
+Arcade|Galaga '88|Galaga '88|1987|Shooter|2|4||
+NEOGEO|SNK vs. Capcom: SVC Chaos|SNK vs. Capcom: SVC Chaos|2003|Fighting|2|4||
+SNES|Kirby's Dream Land 3|Kirby's Dream Land 3|1997|Action|2|4||
+NES|Jackal|Jackal|1988|Shooter|2|4||
+TGFX16|Super Star Soldier|Super Star Soldier|1990|Shooter|1|4||
+MegaDrive|Monster World IV|Monster World IV|1994|Action|1|4||
+MegaDrive|Rock n' Roll Racing|Rock n' Roll Racing|1994|Racing|2|4||
+MegaDrive|Mortal Kombat 3|Mortal Kombat 3|1995|Fighting|2|4||
+MegaDrive|SunsetRiders;Sunset Riders|SunsetRiders|1992|Platform|2|4||
+Arcade|Tetris|Tetris|1988|Puzzle|2|4||
+NEOGEO|Tetris|Tetris|1988|Puzzle|2|4||
+MegaDrive|Ultimate Mortal Kombat 3|Ultimate Mortal Kombat 3|1996|Fighting|2|4||
+SMS|Shinobi|Shinobi|1988|Beat'em up|1|4||
+Arcade|Armored Warriors|Armored Warriors|1994|Beat'em up|3|4||
+SNES|Ogre Battle: The March of the Black Queen;Ogre Battle - The March of the Black Queen|Ogre Battle: The March of the Black Queen|1993|Role-playing|1|4||
+NES|Final Fantasy|Final Fantasy|1987|Role-playing|1|4||
+MegaDrive|Mega Turrican|Mega Turrican|1994|Platform|1|4||
+SNES|Joe & Mac 2: Lost in the Tropics;Joe & Mac 2 - Lost in the Tropics|Joe & Mac 2: Lost in the Tropics|1994|Action|2|4||
+NES|Gun-Nac;Gun Nac|Gun-Nac|1990|Shooter|1|4||
+MegaDrive|Mega Man: The Wily Wars;Mega Man - The Wily Wars|Mega Man: The Wily Wars|1994|Platform|1|4||
+Arcade|Strikers 1945 II|Strikers 1945 II|1997|Shooter|2|4||
+NEOGEO|The King of Fighters 2002;King of Fighters 2002, The|The King of Fighters 2002|2002|Fighting|2|4||
+MegaDrive|Splatterhouse 3|Splatterhouse 3|1993|Beat'em up|1|4||
+Arcade|Tempest|Tempest|1981|Shooter|2|4||
+Arcade|Paperboy|Paperboy|1984|Action|2|4||
+Arcade|Michael Jackson's Moonwalker|Michael Jackson's Moonwalker|1990|Beat'em up|3|4||
+NEOGEO|Garou: Mark of the Wolves|Garou: Mark of the Wolves|2000|Fighting|2|4||
+Arcade|Super Hang-On|Super Hang-On|1987|Racing|1|4||
+MegaDrive|Road Rash II|Road Rash II|1992|Racing|2|4||
+PSX|Star Ocean: The Second Story;Star Ocean - The Second Story|Star Ocean: The Second Story|1999|Role-playing|1|4||
+N64|Rayman 2: The Great Escape;Rayman 2 - The Great Escape|Rayman 2: The Great Escape|1999|Platform|1|4||
+SNES|Batman Returns|Batman Returns|1993|Beat'em up|1|4||
+MegaDrive|NHLPA Hockey 93|NHLPA Hockey 93|1992|Sports|2|4||
+MegaDrive|NBA Jam: Tournament Edition;NBA Jam - Tournament Edition|NBA Jam: Tournament Edition|1995|Sports|4|4||
+SMS|Deep Duck Trouble Starring Donald Duck|Deep Duck Trouble Starring Donald Duck|1994|Action|1|4||
+Arcade|Donkey Kong Junior|Donkey Kong Junior|1982|Platform|2|4||
+SMS|Ninja Gaiden|Ninja Gaiden|1992|Action|1|4||
+Arcade|Defender|Defender|1981|Shooter|2|4||
+Arcade|Kung-Fu Master|Kung-Fu Master|1984|Beat'em up|2|4||
+Arcade|Moon Patrol|Moon Patrol|1982|Shooter|2|4||
+TGFX16|Ninja Spirit|Ninja Spirit|1990|Action|2|4||
+Arcade|Contra|Contra|1987|Platform|2|4||
+MegaDrive|Phantasy Star II|Phantasy Star II|1989|Role-playing|1|4||
+Arcade|Gunbird 2|Gunbird 2|1998|Shooter|2|4||
+SNES|Tetris & Dr. Mario|Tetris & Dr. Mario|1994|Compilation|2|4||
+Arcade|Operation Wolf|Operation Wolf|1987|Shooter|1|4||
+SNES|Super Bomberman 2|Super Bomberman 2|1994|Action|4|4||
+SNES|The Magical Quest Starring Mickey Mouse;Magical Quest Starring Mickey Mouse, The|The Magical Quest Starring Mickey Mouse|1992|Platform|2|4||
+MegaDrive|Golden Axe|Golden Axe|1989|Beat'em up|2|4||
+MegaDrive|Mortal Kombat|Mortal Kombat|1993|Fighting|2|4||
+Arcade|Rampage|Rampage|1986|Action|3|4||
+Arcade|Asteroids|Asteroids|1979|Shooter|2|4||
+Arcade|Armed Police Batrider|Armed Police Batrider|1998|Shooter|2|4||
+N64|Mario Golf|Mario Golf|1999|Sports|4|4||
+SNES|Earthworm Jim|Earthworm Jim|1994|Platform|1|4||
+Arcade|Dragon Blaze|Dragon Blaze|2000|Shooter|2|4||
+NES|Bubble Bobble|Bubble Bobble|1988|Platform|2|4||
+TGFX16|Bonk's Revenge|Bonk's Revenge|1991|Platform|1|4||
+SNES|U.N. Squadron|U.N. Squadron|1991|Shooter|1|4||
+Saturn|Earthworm Jim 2|Earthworm Jim 2|1996|Platform|1|4||
+Saturn|The Legend of Oasis;Legend of Oasis, The|The Legend of Oasis|1996|Action|1|4||
+Arcade|The King of Dragons|The King of Dragons|1991|Beat'em up|3|4||
+TGFX16|Dragon's Curse|Dragon's Curse|1990|Action|1|4||
+MegaDrive|Scooby-Doo Mystery|Scooby-Doo Mystery|1995|Adventure|1|4||
+Arcade|DoDonPachi III|DoDonPachi III|2002|Shooter|2|4||
+N64|Kirby 64: The Crystal Shards;Kirby 64 - The Crystal Shards|Kirby 64: The Crystal Shards|2000|Action|4|4||
+SNES|Super Star Wars: The Empire Strikes Back;Super Star Wars - The Empire Strikes Back|Super Star Wars: The Empire Strikes Back|1993|Platform|1|4||
+N64|Mario Party|Mario Party|1998|Party|4|4||
+NES|Power Blade 2|Power Blade 2|1992|Platform|1|4||
+SNES|Pocky & Rocky|Pocky & Rocky|1992|Shooter|2|4||
+SNES|The Legend of the Mystical Ninja;Legend of the Mystical Ninja, The|The Legend of the Mystical Ninja|1991|Action|2|4||
+SNES|Super Buster Bros.|Super Buster Bros.|1992|Action|1|4||
+Arcade|Dimahoo|Dimahoo|2000|Shooter|2|4||
+NES|Shatterhand|Shatterhand|1991|Action|1|4||
+NES|Life Force|Life Force|1987|Shooter|2|4||
+N64|Mystical Ninja Starring Goemon|Mystical Ninja Starring Goemon|1997|Action|2|4||
+Arcade|Galaxian|Galaxian|1979|Shooter|2|4||
+MegaDrive|Shadowrun|Shadowrun|1994|Action|1|4||
+NES|StarTropics|StarTropics|1990|Action|1|4||
+Arcade|Tumblepop;Tumble Pop|Tumblepop|1991|Action|2|4||
+MegaDrive|NBA Jam|NBA Jam|1994|Sports|4|4||
+SNES|Blackthorne|Blackthorne|1994|Action|1|4||
+Arcade|Strikers 1945 III|Strikers 1945 III|1999|Shooter|2|4||
+MegaDrive|Dune: The Battle for Arrakis;Dune - The Battle for Arrakis|Dune: The Battle for Arrakis|1994|Strategy|1|4||
+Saturn|Virtua Cop 2|Virtua Cop 2|1996|Shooter|2|4||
+SNES|Final Fight 3|Final Fight 3|1995|Beat'em up|2|4||
+Arcade|Giga Wing|Giga Wing|1999|Shooter|2|4||
+NES|Mega Man 5|Mega Man 5|1992|Platform|1|4||
+Saturn|Policenauts|Policenauts|1996|Adventure|1|4||
+MegaDrive|RoboCop Versus The Terminator;RoboCop versus The Terminator|RoboCop Versus The Terminator|1993|Action|1|4||
+N64|Doubutsu no Mori|Doubutsu no Mori|2001|Simulation|1|4||
+SNES|The Lost Vikings;Lost Vikings, The|The Lost Vikings|1993|Platform|2|4||
+SNES|Mega Man 7|Mega Man 7|1995|Platform|2|4||
+NES|Bionic Commando|Bionic Commando|1988|Platform|1|4||
+Arcade|Phoenix|Phoenix|1980|Shooter|2|4||
+Arcade|Fever S.O.S.;Fever SOS|Fever S.O.S.|1998|Shooter|2|4||
+Arcade|Rastan|Rastan|1987|Action|2|4||
+SNES|Ultimate Mortal Kombat 3|Ultimate Mortal Kombat 3|1996|Fighting|8|4||
+N64|Snowboard Kids 2|Snowboard Kids 2|1999|Racing|4|4||
+MegaDrive|Battletoads Double Dragon;Battletoads-Double Dragon|Battletoads Double Dragon|1993|Beat'em up|2|4||
+TGFX16|Bomberman '94|Bomberman '94|1993|Action|5|4||
+NEOGEO|Samurai Shodown II|Samurai Shodown II|1994|Fighting|2|4||
+Arcade|Battle Bakraid: Unlimited Version;Battle Bakraid - Unlimited Version|Battle Bakraid: Unlimited Version|1999|Shooter|2|4||
+Arcade|Dragon's Lair II: Time Warp;Dragon's Lair II - Time Warp|Dragon's Lair II: Time Warp|1991|Action|2|4||
+SNES|Prehistorik Man|Prehistorik Man|1995|Action|1|4||
+MegaDrive|Desert Strike: Return to the Gulf;Desert Strike - Return to the Gulf|Desert Strike: Return to the Gulf|1992|Shooter|1|4||
+Arcade|X-Men: Children of the Atom;X-Men Children of the Atom|X-Men: Children of the Atom|1994|Fighting|2|4||
+MegaDrive|Mutant League Hockey|Mutant League Hockey|1994|Sports|4|4||
+SNES|Earthworm Jim 2|Earthworm Jim 2|1995|Platform|1|4||
+SNES|King of Dragons|King of Dragons|1994|Beat'em up|2|4||
+MegaDrive|The Lion King;Lion King, The|The Lion King|1994|Action|1|4||
+TGFX16|Blazing Lazers|Blazing Lazers|1989|Shooter|1|4||
+MegaDrive|Tiny Toon Adventures: Buster's Hidden Treasure;Tiny Toon Adventures - Buster's Hidden Treasure|Tiny Toon Adventures: Buster's Hidden Treasure|1993|Action|1|4||
+Saturn|Virtua Fighter 2|Virtua Fighter 2|1995|Fighting|10|4||
+NES|Mighty Final Fight|Mighty Final Fight|1993|Beat'em up|1|4||
+MegaDrive|Alien Soldier|Alien Soldier|1995|Shooter|1|4||
+N64|Ogre Battle 64: Person of Lordly Caliber;Ogre Battle 64 - Person of Lordly Caliber|Ogre Battle 64: Person of Lordly Caliber|1999|Role-playing|1|4||
+NES|Kabuki Quantum Fighter;Kabuki - Quantum Fighter|Kabuki Quantum Fighter|1990|Action|1|4||
+N64|DOOM 64;Doom 64|DOOM 64|1997|Shooter|1|4||
+SNES|Ninja Gaiden Trilogy|Ninja Gaiden Trilogy|1995|Action|1|4||
+SNES|Super R-Type|Super R-Type|1991|Shooter|1|4||
+Arcade|Street Fighter III: New Generation;Street Fighter III New Generation|Street Fighter III: New Generation|1997|Fighting|2|4||
+NES|Felix the Cat|Felix the Cat|1992|Platform|1|4||
+NEOGEO|Pulstar|Pulstar|1995|Shooter|2|4||
+Saturn|Virtua Cop|Virtua Cop|1995|Shooter|2|4||
+MegaDrive|Golden Axe III|Golden Axe III|1993|Beat'em up|2|4||
+Arcade|Darkstalkers: The Night Warriors;Darkstalkers The Night Warriors|Darkstalkers: The Night Warriors|1994|Fighting|2|4||
+SMS|Land of Illusion Starring Mickey Mouse|Land of Illusion Starring Mickey Mouse|1992|Platform|1|4||
+MegaDrive|Golden Axe II|Golden Axe II|1991|Beat'em up|2|4||
+SNES|Super Turrican|Super Turrican|1993|Platform|1|4||
+Arcade|Espgaluda|Espgaluda|2003|Shooter|2|4||
+NES|Faxanadu|Faxanadu|1987|Platform|1|4||
+NES|Dragon Warrior|Dragon Warrior|1986|Role-playing|1|4||
+Arcade|Vampire Savior 2: The Lord of Vampire;Vampire Savior 2 The Lord of Vampire|Vampire Savior 2: The Lord of Vampire|1997|Fighting|2|4||
+SNES|Prince of Persia|Prince of Persia|1992|Action|1|4||
+NES|Dragon Warrior III|Dragon Warrior III|1988|Role-playing|1|4||
+Arcade|Snow Bros.: Nick & Tom;Snow Bros. - Nick & Tom|Snow Bros.: Nick & Tom|1990|Platform|2|4||
+Arcade|Gauntlet|Gauntlet|1985|Shooter|4|4||
+N64|Pokémon Stadium 2;Pokemon Stadium 2|Pokémon Stadium 2|2000|Strategy|4|4||
+Saturn|Albert Odyssey: Legend of Eldean;Albert Odyssey - Legend of Eldean|Albert Odyssey: Legend of Eldean|1997|Role-playing|1|4||
+NES|Tecmo Bowl|Tecmo Bowl|1989|Sports|2|4||
+PSX|Tales of Phantasia|Tales of Phantasia|1998|Role-playing|1|4||
+Arcade|Thunder Dragon 2|Thunder Dragon 2|1993|Shooter|2|4||
+Saturn|Batsugun|Batsugun|1996|Shooter|2|4||
+NES|Little Samson|Little Samson|1992|Platform|1|4||
+Arcade|Battle Circuit|Battle Circuit|1997|Beat'em up|4|4||
+NES|Ninja Gaiden III: The Ancient Ship of Doom;Ninja Gaiden III - The Ancient Ship of Doom|Ninja Gaiden III: The Ancient Ship of Doom|1991|Platform|1|4||
+SNES|Bust-A-Move|Bust-A-Move|1995|Puzzle|2|4||
+SMS|R-Type|R-Type|1988|Shooter|1|4||
+N64|Fighting Force 64|Fighting Force 64|1999|Beat'em up|2|4||
+Arcade|In the Hunt;In The Hunt|In the Hunt|1993|Shooter|2|4||
+Arcade|Wonder Boy: Monster Land;Wonder Boy Monster Land|Wonder Boy: Monster Land|1987|Action|2|4||
+SMS|Streets of Rage 2|Streets of Rage 2|1993|Beat'em up|2|4||
+SNES|Ken Griffey Jr. Presents Major League Baseball|Ken Griffey Jr. Presents Major League Baseball|1994|Sports|2|4||
+Arcade|Night Warriors: Darkstalkers' Revenge;Night Warriors Darkstalkers' Revenge|Night Warriors: Darkstalkers' Revenge|1995|Fighting|2|4||
+MegaDrive|Ranger X|Ranger X|1993|Shooter|1|4||
+PSX|Koudelka|Koudelka|1999|Survival Horror|1|4||
+NES|The Guardian Legend;Guardian Legend, The|The Guardian Legend|1988|Shooter|1|4||
+NEOGEO|Shock Troopers|Shock Troopers|1997|Shooter|2|4||
+Arcade|Sorcer Striker|Sorcer Striker|1993|Shooter|2|4||
+Arcade|Popeye|Popeye|1982|Platform|2|4||
+SNES|Top Gear 2|Top Gear 2|1993|Racing|2|4||
+Arcade|Turbo Out Run|Turbo Out Run|1989|Racing|1|4||
+PSX|Mega Man X5;Megaman X5|Mega Man X5|2001|Platform|1|4||
+MegaDrive|OutRun|OutRun|1991|Racing|1|4||
+SNES|P.T.O.: Pacific Theater of Operations;P.T.O. - Pacific Theater of Operations|P.T.O.: Pacific Theater of Operations|1992|Strategy|2|4||
+NES|Kickle Cubicle|Kickle Cubicle|1988|Puzzle|1|4||
+N64|Pilotwings 64|Pilotwings 64|1996|Simulation|1|4||
+N64|Hydro Thunder|Hydro Thunder|2000|Racing|4|4||
+NES|Metal Storm|Metal Storm|1991|Shooter|1|4||
+NEOGEO|Real Bout Fatal Fury Special|Real Bout Fatal Fury Special|1997|Fighting|2|4||
+NES|Gun.Smoke|Gun.Smoke|1988|Shooter|1|4||
+NES|Ivan "Ironman" Stewart's Super Off Road;Ivan 'Ironman' Stewart's Super Off Road|Ivan "Ironman" Stewart's Super Off Road|1990|Racing|4|4||
+TGFX16|Final Lap Twin|Final Lap Twin|1989|Racing|2|4||
+SNES|Castlevania: Dracula X;Castlevania - Dracula X|Castlevania: Dracula X|1995|Action|1|4||
+NEOGEO|The King of Fighters '99: Millennium Battle;King of Fighters '99, The: Millennium Battle|The King of Fighters '99: Millennium Battle|1999|Fighting|2|4||
+N64|Pokémon Stadium;Pokemon Stadium|Pokémon Stadium|1999|Strategy|4|4||
+NES|Jackie Chan's Action Kung Fu|Jackie Chan's Action Kung Fu|1990|Action|1|4||
+NES|R.C. Pro-Am|R.C. Pro-Am|1988|Racing|1|4||
+SNES|Super Star Wars|Super Star Wars|1992|Action|1|4||
+Arcade|Mercs|Mercs|1990|Shooter|3|4||
+MegaDrive|Bio Hazard Battle|Bio Hazard Battle|1992|Shooter|2|4||
+SNES|Shadowrun|Shadowrun|1993|Action|1|4||
+Arcade|Air Gallet|Air Gallet|1996|Shooter|2|4||
+Arcade|Mario Bros.|Mario Bros.|1983|Action|2|4||
+Arcade|Carrier Air Wing|Carrier Air Wing|1990|Shooter|2|4||
+SNES|Cybernator|Cybernator|1992|Action|1|4||
+Arcade|Star Wars|Star Wars|1983|Simulation|1|4||
+Arcade|Shienryu|Shienryu|1997|Shooter|2|4||
+NES|Adventure Island II|Adventure Island II|1991|Platform|1|4||
+Saturn|Die Hard Arcade|Die Hard Arcade|1997|Beat'em up|2|4||
+SNES|Tecmo Super Bowl|Tecmo Super Bowl|1993|Sports|2|4||
+Arcade|Asteroids Deluxe|Asteroids Deluxe|1981|Shooter|2|4||
+Arcade|Captain America and the Avengers;Captain America and The Avengers|Captain America and the Avengers|1991|Beat'em up|4|4||
+NES|Super Dodge Ball|Super Dodge Ball|1988|Sports|4|4||
+SNES|Hagane: The Final Conflict;Hagane - The Final Conflict|Hagane: The Final Conflict|1994|Action|1|4||
+Arcade|Elevator Action|Elevator Action|1983|Platform|2|4||
+NEOGEO|Waku Waku 7|Waku Waku 7|1996|Fighting|2|4||
+NES|Mega Man 4|Mega Man 4|1991|Platform|1|4||
+NES|Fire 'n Ice|Fire 'n Ice|1992|Action|1|4||
+NEOGEO|Windjammers|Windjammers|1994|Action|2|4||
+MegaDrive|Road Rash|Road Rash|1991|Action|2|4||
+SMS|Astérix;Asterix|Astérix|1991|Platform|2|4||
+MegaDrive|Wings of Wor|Wings of Wor|1991|Shooter|1|4||
+Arcade|1942|1942|1984|Shooter|2|4||
+SNES|Maui Mallard in Cold Shadow|Maui Mallard in Cold Shadow|1995|Platform|1|4||
+SNES|The Adventures of Batman & Robin;Adventures of Batman & Robin, The|The Adventures of Batman & Robin|1994|Action|1|4||
+SNES|Super Star Wars: Return of the Jedi;Super Star Wars - Return of the Jedi|Super Star Wars: Return of the Jedi|1994|Action|1|4||
+SNES|Lost Vikings 2|Lost Vikings 2|1997|Platform|2|4||
+SMS|The Lucky Dime Caper starring Donald Duck;Lucky Dime Caper Starring Donald Duck, The|The Lucky Dime Caper starring Donald Duck|1991|Platform|1|4||
+Arcade|Toki|Toki|1989|Platform|2|4||
+N64|Goemon's Great Adventure|Goemon's Great Adventure|1998|Action|2|4||
+NEOGEO|The Last Blade 2;Last Blade 2, The|The Last Blade 2|1999|Fighting|2|4||
+MegaDrive|Two Tribes: Populous II;Two Tribes - Populous II|Two Tribes: Populous II|1993|Simulation|1|4||
+SNES|Axelay|Axelay|1992|Shooter|1|4||
+N64|Pokémon Snap;Pokemon Snap|Pokémon Snap|1999|Shooter|1|4||
+Arcade|Radiant Silvergun|Radiant Silvergun|1998|Shooter|2|4||
+Saturn|Quake|Quake|1997|Shooter|1|4||
+Arcade|Gunbird|Gunbird|1994|Shooter|2|4||
+NES|Little Nemo: The Dream Master;Little Nemo - The Dream Master|Little Nemo: The Dream Master|1990|Action|1|4||
+MegaDrive|The Punisher;Punisher, The|The Punisher|1995|Beat'em up|2|4||
+SNES|Mortal Kombat 3|Mortal Kombat 3|1995|Fighting|2|4||
+NES|Double Dragon|Double Dragon|1988|Beat'em up|2|4||
+Saturn|Darius Gaiden|Darius Gaiden|1995|Shooter|2|4||
+Arcade|Aliens|Aliens|1990|Shooter|2|4||
+SMS|Sonic the Hedgehog 2|Sonic the Hedgehog 2|1992|Platform|1|4||
+Saturn|Elevator Action 2 -Returns-;Elevator Action^2 - Returns|Elevator Action 2 -Returns-|1997|Action|2|4||
+PSX|Heart of Darkness|Heart of Darkness|1998|Platform|1|4||
+NES|Darkwing Duck|Darkwing Duck|1992|Platform|1|4||
+NES|Shadow of the Ninja|Shadow of the Ninja|1990|Action|2|4||
+MegaDrive|WeaponLord|WeaponLord|1995|Fighting|2|4||
+MegaDrive|Ys III|Ys III|1991|Action|1|4||
+Arcade|Caveman Ninja|Caveman Ninja|1991|Action|2|4||
+SNES|Soul Blazer|Soul Blazer|1992|Action|1|4||
+MegaDrive|Formula One|Formula One|1993|Racing|2|4||
+Arcade|1943: The Battle of Midway;1943 The Battle of Midway|1943: The Battle of Midway|1987|Shooter|2|4||
+NES|Dragon Spirit: The New Legend;Dragon Spirit - The New Legend|Dragon Spirit: The New Legend|1989|Shooter|1|4||
+NES|Mr. Gimmick|Mr. Gimmick|1992|Platform|1|4||
+SMS|James Pond II: Codename RoboCod;James Pond II - Codename RoboCod|James Pond II: Codename RoboCod|1993|Action|1|4||
+MegaDrive|Vectorman|Vectorman|1995|Action|1|4||
+SNES|Street Fighter Alpha 2|Street Fighter Alpha 2|1996|Fighting|2|4||
+NES|Excitebike|Excitebike|1984|Racing|1|4||
+SNES|Ninja Warriors;Ninjawarriors|Ninja Warriors|1994|Beat'em up|1|4||
+Arcade|Scramble|Scramble|1981|Shooter|2|4||
+SNES|Phalanx|Phalanx|1992|Shooter|1|4||
+SNES|Flashback: The Quest for Identity;Flashback - The Quest for Identity|Flashback: The Quest for Identity|1993|Action|1|4||
+Arcade|Splatterhouse;Splatter House )|Splatterhouse|1988|Beat'em up|2|4||
+MegaDrive|Sub-Terrania|Sub-Terrania|1994|Shooter|1|4||
+Arcade|RoboCop;Robocop|RoboCop|1988|Beat'em up|2|4||
+NES|Gargoyle's Quest II|Gargoyle's Quest II|1992|Action|1|4||
+Arcade|Martial Masters|Martial Masters|1999|Fighting|2|4||
+TGFX16|R-Type|R-Type|1988|Shooter|1|4||
+Arcade|Red Earth|Red Earth|1996|Fighting|2|4||
+SNES|Harvest Moon|Harvest Moon|1996|Simulation|1|4||
+SNES|NHL '94|NHL '94|1993|Sports|5|4||
+Arcade|Alien 3: The Gun;Alien3 - The Gun|Alien 3: The Gun|1993|Shooter|2|4||
+NEOGEO|Fatal Fury Special|Fatal Fury Special|1993|Fighting|2|4||
+NES|Vice: Project Doom;Vice - Project Doom|Vice: Project Doom|1991|Platform|1|4||
+SNES|E.V.O.: Search for Eden;E.V.O. - Search for Eden|E.V.O.: Search for Eden|1992|Action|1|4||
+MegaDrive|Road Rash 3|Road Rash 3|1995|Action|2|4||
+Arcade|Jr. Pac-Man|Jr. Pac-Man|1983|Action|2|4||
+Arcade|Shadow Dancer|Shadow Dancer|1989|Action|2|4||
+Arcade|New Rally-X|New Rally-X|1981|Racing|2|4||
+SNES|Out of This World;Out of this World|Out of This World|1992|Adventure|1|4||
+MegaDrive|Wonder Boy in Monster World|Wonder Boy in Monster World|1991|Action|1|4||
+SNES|Sparkster|Sparkster|1994|Action|1|4||
+TGFX16|Air Zonk|Air Zonk|1992|Shooter|1|4||
+MegaDrive|Steel Empire|Steel Empire|1992|Shooter|1|4||
+NEOGEO|Samurai Shodown IV: Amakusa's Revenge|Samurai Shodown IV: Amakusa's Revenge|1996|Fighting|2|4||
+Arcade|Tetris the Absolute: The Grand Master 2;Tetris The Absolute - The Grand Master 2|Tetris the Absolute: The Grand Master 2|2000|Puzzle|2|4||
+SNES|Saturday Night Slam Masters|Saturday Night Slam Masters|1993|Fighting|4|4||
+Arcade|1941: Counter Attack;1941 Counter Attack|1941: Counter Attack|1990|Shooter|2|4||
+NEOGEO|Real Bout Fatal Fury|Real Bout Fatal Fury|1996|Fighting|2|4||
+Arcade|Gun.Smoke|Gun.Smoke|1985|Shooter|2|4||
+SMS|Golden Axe Warrior|Golden Axe Warrior|1991|Action|1|4||
+MegaDrive|Sonic & Knuckles / Sonic the Hedgehog;Sonic & Knuckles + Sonic The Hedgehog|Sonic & Knuckles / Sonic the Hedgehog|1994|Compilation|1|4||
+Arcade|After Burner II|After Burner II|1987|Simulation|1|4||
+SNES|Final Fight 2|Final Fight 2|1993|Beat'em up|2|4||
+NEOGEO|Samurai Shodown V|Samurai Shodown V|2003|Fighting|2|4||
+TGFX16|Soldier Blade|Soldier Blade|1992|Shooter|1|4||
+NEOGEO|Galaga 3;galaga3|Galaga 3|1984|Shooter|2|4||
+Arcade|Missile Command|Missile Command|1980|Shooter|2|4||
+PSX|Mickey's Wild Adventure|Mickey's Wild Adventure|1996|Platform|1|4||
+Arcade|Marble Madness|Marble Madness|1984|Platform|2|4||
+Arcade|U.N. Squadron|U.N. Squadron|1989|Shooter|2|4||
+MegaDrive|Out of This World;Out of this World|Out of This World|1993|Action|1|4||
+Arcade|Die Hard Arcade|Die Hard Arcade|1996|Beat'em up|2|4||
+SNES|Final Fight|Final Fight|1990|Beat'em up|1|4||
+MegaDrive|Wiz 'n' Liz;Wiz 'N' Liz|Wiz 'n' Liz|1994|Action|2|4||
+Arcade|Pang! 3|Pang! 3|1995|Action|2|4||
+SNES|Top Gear 3000|Top Gear 3000|1995|Racing|4|4||
+Arcade|Night Slashers|Night Slashers|1993|Beat'em up|3|4||
+SNES|Micro Machines|Micro Machines|1994|Racing|4|4||
+SNES|Aero Fighters|Aero Fighters|1993|Shooter|2|4||
+Arcade|Boogie Wings|Boogie Wings|1992|Shooter|2|4||
+Arcade|Twin Cobra|Twin Cobra|1987|Shooter|2|4||
+MegaDrive|Michael Jackson's Moonwalker|Michael Jackson's Moonwalker|1990|Action|2|4||
+Saturn|Astal|Astal|1995|Action|2|4||
+MegaDrive|Wardner|Wardner|1991|Action|1|4||
+NEOGEO|Samurai Shodown|Samurai Shodown|1993|Fighting|2|4||
+Arcade|Rolling Thunder|Rolling Thunder|1986|Platform|2|4||
+NES|Mega Man 6|Mega Man 6|1993|Platform|1|4||
+SNES|Teenage Mutant Ninja Turtles: Tournament Fighters;Teenage Mutant Ninja Turtles - Tournament Fighters|Teenage Mutant Ninja Turtles: Tournament Fighters|1993|Fighting|2|4||
+Arcade|Out Zone|Out Zone|1990|Shooter|2|4||
+Saturn|Galactic Attack|Galactic Attack|1995|Shooter|2|4||
+SNES|Pilotwings|Pilotwings|1990|Simulation|1|4||
+NES|Bucky O'Hare|Bucky O'Hare|1992|Platform|1|4||
+NES|KickMaster|KickMaster|1992|Beat'em up|1|4||
+SNES|Pocky & Rocky 2|Pocky & Rocky 2|1994|Shooter|2|4||
+Arcade|Warriors of Fate|Warriors of Fate|1992|Beat'em up|3|4||
+TGFX16|Bonk's Adventure|Bonk's Adventure|1989|Platform|1|4||
+MegaDrive|Rolling Thunder 3|Rolling Thunder 3|1993|Shooter|1|4||
+N64|Harvest Moon 64|Harvest Moon 64|1999|Simulation|1|4||
+MegaDrive|General Chaos|General Chaos|1993|Action|4|4||
+PSX|Tobal 2|Tobal 2|1997|Fighting|2|4||
+Arcade|Gaia Crusaders|Gaia Crusaders|1999|Beat'em up|2|4||
+SNES|Mickey Mania: The Timeless Adventures of Mickey Mouse;Mickey Mania - The Timeless Adventures of Mickey Mouse|Mickey Mania: The Timeless Adventures of Mickey Mouse|1994|Platform|1|4||
+NES|Tecmo Cup: Soccer Game;Tecmo Cup - Soccer Game|Tecmo Cup: Soccer Game|1988|Role-playing|1|4||
+N64|Jet Force Gemini|Jet Force Gemini|1999|Adventure|4|4||
+SNES|SimCity|SimCity|1991|Simulation|1|4||
+SNES|Operation Logic Bomb: The Ultimate Search & Destroy;Operation Logic Bomb - The Ultimate Search & Destroy|Operation Logic Bomb: The Ultimate Search & Destroy|1993|Shooter|1|4||
+NEOGEO|Last Resort|Last Resort|1992|Shooter|2|4||
+PSX|NBA Jam: Tournament Edition;NBA Jam - Tournament Edition|NBA Jam: Tournament Edition|1995|Sports|4|4||
+MegaDrive|Battletoads|Battletoads|1993|Beat'em up|2|4||
+SMS|Master of Darkness|Master of Darkness|1993|Action|1|4||
+MegaDrive|Alisia Dragoon|Alisia Dragoon|1992|Platform|1|4||
+NES|Tiny Toon Adventures|Tiny Toon Adventures|1991|Platform|1|4||
+NES|Power Blade|Power Blade|1991|Action|1|4||
+Arcade|Asura Blade: Sword of Dynasty;Asura Blade - Sword of Dynasty|Asura Blade: Sword of Dynasty|1998|Fighting|2|4||
+NES|Blades of Steel|Blades of Steel|1988|Sports|2|4||
+MegaDrive|The Adventures of Batman & Robin;Adventures of Batman & Robin, The|The Adventures of Batman & Robin|1995|Beat'em up|2|4||
+MegaDrive|NHL Hockey|NHL Hockey|1991|Sports|2|4||
+MegaDrive|NBA Hang Time|NBA Hang Time|1996|Sports|4|4||
+SMS|Mercs|Mercs|1992|Shooter|1|4||
+NES|Journey to Silius|Journey to Silius|1990|Action|1|4||
+NES|Galaga: Demons of Death;Galaga - Demons of Death|Galaga: Demons of Death|1985|Shooter|2|4||
+Arcade|Samurai Aces|Samurai Aces|1993|Shooter|2|4||
+MegaDrive|ToeJam & Earl in Panic on Funkotron|ToeJam & Earl in Panic on Funkotron|1993|Action|2|4||
+TGFX16|Galaga '90|Galaga '90|1988|Shooter|1|4||
+SNES|Breath of Fire|Breath of Fire|1993|Role-playing|1|4||
+NES|Solstice: The Quest for the Staff of Demnos;Solstice - The Quest for the Staff of Demnos|Solstice: The Quest for the Staff of Demnos|1990|Action|1|4||
+Arcade|Varth: Operation Thunderstorm;Varth Operation Thunderstorm|Varth: Operation Thunderstorm|1992|Shooter|2|4||
+N64|Killer Instinct Gold|Killer Instinct Gold|1996|Fighting|8|4||
+SNES|Super Turrican 2|Super Turrican 2|1995|Platform|1|4||
+SNES|NBA Jam|NBA Jam|1994|Sports|4|4||
+NES|Dragon Warrior II|Dragon Warrior II|1987|Role-playing|1|4||
+NES|Castlevania II: Simon's Quest;Castlevania II - Simon's Quest|Castlevania II: Simon's Quest|1987|Adventure|1|4||
+Arcade|Spider-Man: The Video Game;Spider-Man - The Videogame|Spider-Man: The Video Game|1991|Beat'em up|4|4||
+Arcade|DoDonPachi II: Bee Storm;DoDonPachi II - Bee Storm|DoDonPachi II: Bee Storm|2001|Shooter|2|4||
+NES|G.I. Joe: A Real American Hero;G.I. Joe - A Real American Hero|G.I. Joe: A Real American Hero|1991|Platform|1|4||
+N64|Blast Corps|Blast Corps|1997|Action|1|4||
+TGFX16|Bomberman '93|Bomberman '93|1992|Action|5|4||
+SNES|X-Men: Mutant Apocalypse;X-Men - Mutant Apocalypse|X-Men: Mutant Apocalypse|1994|Beat'em up|1|4||
+MegaDrive|Super Baseball 2020|Super Baseball 2020|1993|Sports|2|4||
+SNES|Lemmings|Lemmings|1991|Puzzle|2|4||
+Arcade|Gunbarich|Gunbarich|2001|Action|1|4||
+N64|Snowboard Kids|Snowboard Kids|1997|Racing|4|4||
+MegaDrive|Kid Chameleon|Kid Chameleon|1992|Platform|2|4||
+Arcade|Rampart|Rampart|1990|Shooter|3|4||
+SNES|Sonic Blast Man II|Sonic Blast Man II|1994|Beat'em up|2|4||
+SNES|The Lion King;Lion King, The|The Lion King|1994|Action|1|4||
+Arcade|Willow|Willow|1989|Platform|2|4||
+SNES|Metal Warriors|Metal Warriors|1995|Platform|2|4||
+Arcade|Saturday Night Slam Masters|Saturday Night Slam Masters|1993|Fighting|4|4||
+TGFX16|Final Soldier|Final Soldier|1991|Shooter|1|4||
+TGFX16|Salamander|Salamander|1991|Shooter|2|4||
+MegaDrive|Ecco the Dolphin|Ecco the Dolphin|1992|Action|1|4||
+Arcade|Bank Panic;BankPanic|Bank Panic|1984|Shooter|2|4||
+Jaguar|Raiden|Raiden|1994|Shooter|2|4||
+Saturn|X-Men: Children of the Atom;X-Men - Children of the Atom|X-Men: Children of the Atom|1995|Fighting|2|4||
+Saturn|Magic Knight Rayearth|Magic Knight Rayearth|1995|Action|1|4||
+Saturn|Mortal Kombat II|Mortal Kombat II|1996|Fighting|2|4||
+NES|Adventure Island 3|Adventure Island 3|1992|Platform|1|4||
+MegaDrive|Dynamite Headdy|Dynamite Headdy|1994|Platform|1|4||
+Arcade|Prehistoric Isle in 1930|Prehistoric Isle in 1930|1989|Shooter|2|4||
+Arcade|Super Contra|Super Contra|1988|Platform|2|4||
+MegaDrive|Sonic the Hedgehog Spinball;Sonic The Hedgehog Spinball|Sonic the Hedgehog Spinball|1993|Pinball|4|4||
+MegaDrive|Boogerman: A Pick and Flick Adventure;Boogerman - A Pick and Flick Adventure|Boogerman: A Pick and Flick Adventure|1994|Platform|1|4||
+MegaDrive|Phelios|Phelios|1990|Shooter|1|4||
+Saturn|Assault Suit Leynos 2|Assault Suit Leynos 2|1997|Shooter|2|4||
+N64|Pokémon Puzzle League;Pokemon Puzzle League|Pokémon Puzzle League|2000|Puzzle|2|4||
+SNES|Uniracers|Uniracers|1994|Racing|2|4||
+SNES|Super Double Dragon|Super Double Dragon|1992|Beat'em up|2|4||
+SNES|Super Bonk|Super Bonk|1994|Action|1|4||
+Arcade|Liquid Kids|Liquid Kids|1990|Platform|2|4||
+Arcade|Cyberbots: Full Metal Madness;Cyberbots Fullmetal Madness|Cyberbots: Full Metal Madness|1995|Fighting|2|4||
+Arcade|Nemesis|Nemesis|1985|Shooter|2|4||
+Arcade|Racing Hero|Racing Hero|1989|Racing|1|4||
+MegaDrive|Yu Yu Hakusho: Makyou Toitsusen;Yu Yu Hakusho - Makyou Toitsusen|Yu Yu Hakusho: Makyou Toitsusen|1994|Fighting|4|4||
+MegaDrive|Micro Machines|Micro Machines|1993|Racing|2|4||
+NEOGEO|Shock Troopers: 2nd Squad|Shock Troopers: 2nd Squad|1999|Shooter|2|4||
+SMS|Jurassic Park|Jurassic Park|1993|Platform|1|4||
+MegaDrive|Strider|Strider|1990|Action|1|4||
+MegaDrive|Gaiares|Gaiares|1990|Shooter|1|4||
+MegaDrive|The Disney Collection: Quackshot Starring Donald Duck + Castle of Illusion Starring Mickey Mouse;Disney Collection, The - QuackShot Starring Donald Duck + Castle of Illusion Starring Mickey Mouse|The Disney Collection: Quackshot Starring Donald Duck + Castle of Illusion Starring Mickey Mouse|1996|Platform|1|4||
+PSX|Darkstalkers 3|Darkstalkers 3|1998|Fighting|2|4||
+Arcade|Klax|Klax|1990|Puzzle|2|4||
+Arcade|Qix|Qix|1981|Action|2|4||
+Arcade|Championship Sprint|Championship Sprint|1986|Racing|2|4||
+MegaDrive|The Lost World: Jurassic Park;Lost World, The - Jurassic Park|The Lost World: Jurassic Park|1997|Action|2|4||
+Arcade|Tengai|Tengai|1996|Shooter|2|4||
+NEOGEO|Art of Fighting 3: The Path of the Warrior|Art of Fighting 3: The Path of the Warrior|1996|Fighting|2|4||
+Saturn|Tenchi o Kurau II: Sekiheki no Tatakai;Tenchi o Kurau II - Sekiheki no Tatakai|Tenchi o Kurau II: Sekiheki no Tatakai|1996|Beat'em up|2|4||
+N64|Beetle Adventure Racing!|Beetle Adventure Racing!|1999|Racing|4|4||
+SMS|Bubble Bobble|Bubble Bobble|1988|Platform|2|4||
+N64|Duke Nukem: Zero Hour;Duke Nukem - Zero Hour|Duke Nukem: Zero Hour|1999|Shooter|4|4||
+SNES|Joe & Mac|Joe & Mac|1991|Action|2|4||
+NES|Adventures of Lolo 2|Adventures of Lolo 2|1990|Action|1|4||
+Arcade|Hyper Sports|Hyper Sports|1984|Sports|4|4||
+Arcade|Ghox|Ghox|1991|Action|2|4||
+SNES|Nosferatu|Nosferatu|1994|Action|1|4||
+Saturn|DonPachi|DonPachi|1996|Shooter|2|4||
+Arcade|Gauntlet II|Gauntlet II|1986|Adventure|4|4||
+NEOGEO|The Ultimate 11: The SNK Football Championship;Ultimate 11, The: The SNK Football Championship|The Ultimate 11: The SNK Football Championship|1996|Sports|2|4||
+SNES|Battletoads in Battlemaniacs|Battletoads in Battlemaniacs|1993|Beat'em up|2|4||
+NES|Gradius|Gradius|1986|Shooter|2|4||
+N64|Gauntlet Legends|Gauntlet Legends|1999|Action|4|4||
+SNES|Samurai Shodown|Samurai Shodown|1994|Fighting|2|4||
+SMS|Alex Kidd in Shinobi World|Alex Kidd in Shinobi World|1990|Platform|1|4||
+NES|Snake Rattle n Roll|Snake Rattle n Roll|1990|Action|2|4||
+MegaDrive|NBA Live 98|NBA Live 98|1997|Sports|4|4||
+NEOGEO|Cabal|Cabal|1988|Shooter|2|4||
+Arcade|Cabal|Cabal|1988|Shooter|2|4||
+MegaDrive|Fantastic Dizzy|Fantastic Dizzy|1993|Platform|1|4||
+N64|Mortal Kombat Trilogy|Mortal Kombat Trilogy|1996|Fighting|2|4||
+NES|Pac-Man|Pac-Man|1984|Action|2|4||
+MegaDrive|King's Bounty: The Conqueror's Quest;King's Bounty - The Conqueror's Quest|King's Bounty: The Conqueror's Quest|1991|Strategy|1|4||
+MegaDrive|Mutant League Football|Mutant League Football|1993|Sports|2|4||
+MegaDrive|Ecco: The Tides of Time;Ecco - The Tides of Time|Ecco: The Tides of Time|1994|Action|1|4||
+NES|Gremlins 2: The New Batch;Gremlins 2 - The New Batch|Gremlins 2: The New Batch|1990|Action|1|4||
+NES|Batman: Return of the Joker;Batman - Return of the Joker|Batman: Return of the Joker|1991|Platform|1|4||
+NEOGEO|The Last Blade;Last Blade, The|The Last Blade|1998|Fighting|2|4||
+NEOGEO|Samurai Shodown III|Samurai Shodown III|1995|Fighting|2|4||
+SNES|Looney Tunes B-Ball|Looney Tunes B-Ball|1995|Sports|4|4||
+SNES|Skyblazer|Skyblazer|1994|Action|1|4||
+NES|Ufouria: The Saga;Ufouria - The Saga|Ufouria: The Saga|1991|Platform|1|4||
+Arcade|Hang-On|Hang-On|1985|Racing|1|4||
+SNES|Knights of the Round|Knights of the Round|1994|Beat'em up|2|4||
+TGFX16|Legendary Axe II;Legendary Axe II, The|Legendary Axe II|1990|Action|1|4||
+Arcade|Capcom Sports Club|Capcom Sports Club|1997|Sports|2|4||
+SMS|Micro Machines|Micro Machines|1994|Racing|2|4||
+MegaDrive|R.B.I. Baseball 4|R.B.I. Baseball 4|1992|Sports|2|4||
+Saturn|Dead or Alive|Dead or Alive|1997|Fighting|2|4||
+MegaDrive|Pier Solar and the Great Architects|Pier Solar and the Great Architects|2010|Role-playing|1|4||
+Arcade|SegaSonic the Hedgehog;SegaSonic The Hedgehog|SegaSonic the Hedgehog|1993|Platform|3|4||
+PSX|Disney's Aladdin in Nasira's Revenge|Disney's Aladdin in Nasira's Revenge|2000|Action|1|4||
+Arcade|Knights of Valour 2|Knights of Valour 2|2000|Beat'em up|2|4||
+NES|Bubble Bobble Part 2|Bubble Bobble Part 2|1993|Action|2|4||
+MegaDrive|The Lost Vikings;Lost Vikings, The|The Lost Vikings|1994|Puzzle|3|4||
+SMS|Ultima IV: Quest of the Avatar;Ultima IV - Quest of the Avatar|Ultima IV: Quest of the Avatar|1990|Role-playing|1|4||
+NEOGEO|Power Instinct: Matrimelee;Power Instinct Matrimelee|Power Instinct: Matrimelee|2003|Fighting|2|4||
+Arcade|Pooyan|Pooyan|1982|Shooter|2|4||
+MegaDrive|Side Pocket|Side Pocket|1992|Sports|2|4||
+NEOGEO|Sengoku 3|Sengoku 3|2001|Beat'em up|2|4||
+N64|The New Tetris;New Tetris, The|The New Tetris|1999|Puzzle|4|4||
+NES|Zoda's Revenge: StarTropics II;Zoda's Revenge - StarTropics II|Zoda's Revenge: StarTropics II|1994|Action|1|4||
+Arcade|Bad Dudes vs. Dragon Ninja;Bad Dudes vs. Dragonninja|Bad Dudes vs. Dragon Ninja|1988|Beat'em up|2|4||
+MegaDrive|Trouble Shooter|Trouble Shooter|1991|Shooter|1|4||
+NES|Baseball Stars|Baseball Stars|1989|Sports|2|4||
+Arcade|Run and Gun|Run and Gun|1993|Sports|2|4||
+Arcade|After Burner|After Burner|1987|Shooter|1|4||
+SNES|Lufia & the Fortress of Doom|Lufia & the Fortress of Doom|1993|Role-playing|1|4||
+MegaDrive|Snow Bros.: Nick & Tom;Snow Bros. - Nick & Tom|Snow Bros.: Nick & Tom|1993|Action|2|4||
+NEOGEO|Aero Fighters 2|Aero Fighters 2|1994|Shooter|2|4||
+NEOGEO|The King of Fighters '96;King of Fighters '96, The|The King of Fighters '96|1996|Fighting|2|4||
+PSX|Mega Man X6|Mega Man X6|2001|Platform|1|4||
+SNES|Super Adventure Island II|Super Adventure Island II|1994|Action|1|4||
+NES|Gyruss|Gyruss|1989|Shooter|1|4||
+Saturn|Fighting Vipers|Fighting Vipers|1996|Fighting|2|4||
+NES|Wizards & Warriors III: Kuros ...Visions of Power;Wizards & Warriors III - Kuros...Visions of Power|Wizards & Warriors III: Kuros ...Visions of Power|1992|Action|1|4||
+SNES|Mighty Morphin Power Rangers: The Fighting Edition;Mighty Morphin Power Rangers - The Fighting Edition|Mighty Morphin Power Rangers: The Fighting Edition|1995|Fighting|2|4||
+TGFX16|Splatterhouse|Splatterhouse|1990|Beat'em up|1|4||
+NES|Mega Man|Mega Man|1987|Platform|1|4||
+NES|Ice Hockey|Ice Hockey|1988|Sports|2|4||
+Arcade|GunForce II;Gun Force II|GunForce II|1994|Platform|2|4||
+Arcade|Golden Axe: The Duel;Golden Axe - The Duel|Golden Axe: The Duel|1994|Fighting|2|4||
+Arcade|Super Pac-Man|Super Pac-Man|1982|Action|2|4||
+Arcade|The Gladiator|The Gladiator|2003|Beat'em up|4|4||
+NES|Guerrilla War|Guerrilla War|1988|Shooter|2|4||
+SMS|Wonder Boy in Monster World|Wonder Boy in Monster World|1993|Action|1|4||
+Arcade|Xevious|Xevious|1982|Shooter|2|4||
+MegaDrive|Herzog Zwei|Herzog Zwei|1989|Strategy|2|4||
+MegaDrive|Darius|Darius|2019|Shooter|1|4||
+Arcade|Vampire Hunter 2: Darkstalkers Revenge;Vampire Hunter 2 Darkstalkers Revenge|Vampire Hunter 2: Darkstalkers Revenge|1997|Fighting|2|4||
+Arcade|Undercover Cops|Undercover Cops|1992|Beat'em up|3|4||
+MegaDrive|The Immortal;Immortal, The|The Immortal|1991|Action|1|4||
+Arcade|Zero Wing|Zero Wing|1989|Shooter|2|4||
+SNES|Wario's Woods|Wario's Woods|1994|Puzzle|2|4||
+Arcade|Hook|Hook|1992|Beat'em up|4|4||
+MegaDrive|Ms. Pac-Man|Ms. Pac-Man|1991|Action|2|4||
+SNES|Tiny Toon Adventures: Wacky Sports Challenge;Tiny Toon Adventures - Wacky Sports Challenge|Tiny Toon Adventures: Wacky Sports Challenge|1994|Party|4|4||
+Saturn|Deep Fear|Deep Fear|1998|Action|1|4||
+MegaDrive|Haunting Starring Polterguy|Haunting Starring Polterguy|1993|Action|1|4||
+MegaDrive|Ayrton Senna's Super Monaco GP II|Ayrton Senna's Super Monaco GP II|1992|Racing|1|4||
+SNES|Todd McFarlane's Spawn: The Video Game;Todd McFarlane's Spawn - The Video Game|Todd McFarlane's Spawn: The Video Game|1995|Action|1|4||
+Arcade|Space Invaders Part II|Space Invaders Part II|1979|Shooter|2|4||
+NEOGEO|Puzzle Bobble|Puzzle Bobble|1994|Puzzle|2|4||
+NES|R.C. Pro-Am II|R.C. Pro-Am II|1992|Racing|4|4||
+NES|North and South|North and South|1990|Action|2|4||
+SNES|Magic Sword|Magic Sword|1992|Platform|1|4||
+NES|The Flintstones: The Rescue of Dino & Hoppy;Flintstones, The - The Rescue of Dino & Hoppy|The Flintstones: The Rescue of Dino & Hoppy|1991|Platform|1|4||
+Arcade|Asura Buster: Eternal Warriors;Asura Buster - Eternal Warriors|Asura Buster: Eternal Warriors|2000|Fighting|2|4||
+MegaDrive|Starflight|Starflight|1991|Role-playing|1|4||
+MegaDrive|Lotus II|Lotus II|1993|Racing|2|4||
+MegaDrive|The Jungle Book;Jungle Book, The|The Jungle Book|1994|Platform|1|4||
+N64|Knockout Kings 2000|Knockout Kings 2000|1999|Sports|2|4||
+N64|Bust-A-Move '99|Bust-A-Move '99|1999|Puzzle|4|4||
+Arcade|Mappy|Mappy|1983|Action|2|4||
+NES|Panic Restaurant|Panic Restaurant|1992|Platform|1|4||
+MegaDrive|Phantasy Star III: Generations of Doom;Phantasy Star III - Generations of Doom|Phantasy Star III: Generations of Doom|1990|Role-playing|1|4||
+NEOGEO|Fatal Fury 2|Fatal Fury 2|1993|Fighting|2|4||
+SMS|Golvellius: Valley of Doom;Golvellius - Valley of Doom|Golvellius: Valley of Doom|1988|Action|1|4||
+Arcade|Juno First|Juno First|1983|Shooter|2|4||
+N64|Shadow Man|Shadow Man|1999|Action|1|4||
+SNES|Final Fantasy: Mystic Quest;Final Fantasy - Mystic Quest|Final Fantasy: Mystic Quest|1992|Role-playing|1|4||
+Arcade|Mars Matrix: Hyper Solid Shooting;Mars Matrix Hyper Solid Shooting|Mars Matrix: Hyper Solid Shooting|2000|Shooter|2|4||
+MegaDrive|BattleTech: A Game of Armored Combat;BattleTech - A Game of Armored Combat|BattleTech: A Game of Armored Combat|1994|Shooter|2|4||
+N64|Indiana Jones and the Infernal Machine|Indiana Jones and the Infernal Machine|2000|Action|1|4||
+Saturn|Alien Trilogy|Alien Trilogy|1996|Shooter|1|4||
+MegaDrive|Jerry Glanville's Pigskin Footbrawl|Jerry Glanville's Pigskin Footbrawl|1992|Sports|2|4||
+Arcade|BadLands;Badlands|BadLands|1989|Racing|2|4||
+Arcade|Wonder Boy III: Monster Lair;Wonder Boy III - Monster Lair|Wonder Boy III: Monster Lair|1988|Platform|2|4||
+SMS|Wonder Boy|Wonder Boy|1987|Platform|2|4||
+Arcade|Ninja Spirit|Ninja Spirit|1988|Action|1|4||
+Arcade|Metamoqester|Metamoqester|1995|Fighting|2|4||
+MegaDrive|6-Pak|6-Pak|1995|Compilation|2|4||
+N64|International Superstar Soccer 64|International Superstar Soccer 64|1997|Sports|4|4||
+Saturn|Rayman|Rayman|1995|Platform|1|4||
+SNES|Ms. Pac-Man|Ms. Pac-Man|1996|Action|2|4||
+Arcade|1943: The Battle of Midway: Mark II;1943 The Battle of Midway Mark II|1943: The Battle of Midway: Mark II|1987|Shooter|2|4||
+SNES|Spider-Man Venom: Maximum Carnage;Spider-Man - Venom - Maximum Carnage|Spider-Man Venom: Maximum Carnage|1994|Beat'em up|1|4||
+SNES|Tiny Toon Adventures: Buster Busts Loose!;Tiny Toon Adventures - Buster Busts Loose!|Tiny Toon Adventures: Buster Busts Loose!|1992|Platform|1|4||
+SNES|Gradius III|Gradius III|1990|Shooter|2|4||
+NES|Freedom Force|Freedom Force|1988|Shooter|2|4||
+NES|Déjà Vu;Deja Vu|Déjà Vu|1990|Adventure|1|4||
+Arcade|Double Dragon II: The Revenge;Double Dragon II The Revenge|Double Dragon II: The Revenge|1988|Beat'em up|2|4||
+SNES|International Superstar Soccer|International Superstar Soccer|1994|Sports|2|4||
+Arcade|Cadash|Cadash|1989|Platform|4|4||
+Arcade|Ikari Warriors|Ikari Warriors|1986|Shooter|2|4||
+SNES|Lemmings 2: The Tribes;Lemmings 2 - The Tribes|Lemmings 2: The Tribes|1994|Puzzle|1|4||
+Arcade|Air Assault|Air Assault|1993|Shooter|2|4||
+MegaDrive|Alien Storm|Alien Storm|1991|Beat'em up|2|4||
+NES|Bomberman II|Bomberman II|1991|Action|3|4||
+Arcade|Knights of Valour: Super Heroes;Knights of Valour Super Heroes|Knights of Valour: Super Heroes|1999|Beat'em up|4|4||
+MegaDrive|Virtua Racing|Virtua Racing|1994|Racing|2|4||
+NES|Monster in My Pocket|Monster in My Pocket|1992|Platform|2|4||
+MegaDrive|The Pagemaster;Pagemaster, The|The Pagemaster|1994|Action|1|4||
+N64|Bomberman 64: The Second Attack!;Bomberman 64 - The Second Attack!|Bomberman 64: The Second Attack!|1999|Action|4|4||
+Arcade|Darius|Darius|1986|Shooter|2|4||
+MegaDrive|Tom Mason's Dinosaurs for Hire|Tom Mason's Dinosaurs for Hire|1993|Platform|2|4||
+TGFX16|Shinobi|Shinobi|1989|Beat'em up|1|4||
+TGFX16|Neutopia|Neutopia|1989|Action|1|4||
+MegaDrive|Lethal Enforcers|Lethal Enforcers|1993|Shooter|2|4||
+Arcade|Stargate|Stargate|1981|Shooter|2|4||
+N64|F1 Racing Championship|F1 Racing Championship|2000|Racing|2|4||
+SNES|Mario Paint|Mario Paint|1992|Educational|1|4||
+Arcade|Choplifter|Choplifter|1985|Shooter|2|4||
+NES|Dino Hockey|Dino Hockey||Sports|2|4||
+MegaDrive|Mickey Mania: The Timeless Adventures of Mickey Mouse;Mickey Mania - The Timeless Adventures of Mickey Mouse|Mickey Mania: The Timeless Adventures of Mickey Mouse|1994|Action|1|4||
+MegaDrive|Rolling Thunder 2|Rolling Thunder 2|1991|Platform|2|4||
+MegaDrive|Light Crusader|Light Crusader|1995|Action|1|4||
+N64|Hexen|Hexen|1997|Shooter|4|4||
+Saturn|Burning Rangers|Burning Rangers|1998|Shooter|1|4||
+MegaDrive|Super Hang-On|Super Hang-On|1989|Racing|1|4||
+MegaDrive|The Faery Tale Adventure;Faery Tale Adventure, The|The Faery Tale Adventure|1991|Action|1|4||
+Arcade|Grind Stormer|Grind Stormer|1992|Shooter|2|4||
+MegaDrive|Exo Squad|Exo Squad|1995|Fighting|2|4||
+SMS|Prince of Persia|Prince of Persia|1992|Platform|1|4||
+MegaDrive|Gauntlet IV|Gauntlet IV|1993|Action|4|4||
+MegaDrive|Cool Spot|Cool Spot|1993|Action|1|4||
+NES|Shadowgate|Shadowgate|1989|Adventure|1|4||
+TGFX16|Bomberman|Bomberman|1990|Action|5|4||
+MegaDrive|DEcapAttack|DEcapAttack|1991|Action|1|4||
+NES|The Jetsons: Cogswell's Caper;Jetsons, The - Cogswell's Caper|The Jetsons: Cogswell's Caper|1992|Platform|1|4||
+Arcade|Yie Ar Kung-Fu|Yie Ar Kung-Fu|1984|Fighting|2|4||
+SMS|Michael Jackson's Moonwalker|Michael Jackson's Moonwalker|1991|Action|1|4||
+Arcade|Mighty! Pang|Mighty! Pang|2000|Shooter|2|4||
+SNES|Pitfall: The Mayan Adventure;Pitfall - The Mayan Adventure|Pitfall: The Mayan Adventure|1994|Action|1|4||
+NES|Titan Warriors|Titan Warriors||Shooter|1|4||
+Arcade|Pole Position|Pole Position|1982|Racing|1|4||
+NES|Isolated Warrior|Isolated Warrior|1991|Shooter|1|4||
+Arcade|S.V.G.: Spectral vs Generation;S.V.G. - Spectral vs Generation|S.V.G.: Spectral vs Generation|2005|Fighting|2|4||
+PSX|Nekketsu Oyako|Nekketsu Oyako|1994|Beat'em up|2|4||
+MegaDrive|Donald in Maui Mallard|Donald in Maui Mallard|1995|Action|1|4||
+N64|Rush 2: Extreme Racing USA;Rush 2 - Extreme Racing USA|Rush 2: Extreme Racing USA|1998|Racing|2|4||
+SMS|WWF WrestleMania: Steel Cage Challenge;WWF WrestleMania Steel Cage Challenge|WWF WrestleMania: Steel Cage Challenge|1993|Fighting|2|4||
+SNES|Run Saber|Run Saber|1993|Action|2|4||
+NES|Rygar|Rygar|1987|Platform|1|4||
+Arcade|Cameltry|Cameltry|1990|Puzzle|2|4||
+NES|Balloon Fight|Balloon Fight|1985|Action|2|4||
+N64|007: The World Is Not Enough;007 - The World Is Not Enough|007: The World Is Not Enough|2000|Shooter|4|4||
+Saturn|Hyper Duel|Hyper Duel|1996|Shooter|2|4||
+MegaDrive|Sparkster|Sparkster|1994|Action|1|4||
+N64|Castlevania: Legacy of Darkness;Castlevania - Legacy of Darkness|Castlevania: Legacy of Darkness|1999|Action|1|4||
+TGFX16|New Adventure Island|New Adventure Island|1992|Platform|1|4||
+SNES|NHL '95;NHL 95|NHL '95|1994|Sports|2|4||
+NES|Trog!|Trog!|1991|Action|2|4||
+N64|Mischief Makers|Mischief Makers|1997|Platform|1|4||
+TGFX16|Alien Crush|Alien Crush|1988|Pinball|1|4||
+MegaDrive|GRIND Stormer;Grind Stormer|GRIND Stormer|1994|Shooter|1|4||
+Arcade|Atomic Robo-Kid|Atomic Robo-Kid|1988|Shooter|2|4||
+NES|Ultima: Quest of the Avatar;Ultima - Quest of the Avatar|Ultima: Quest of the Avatar|1989|Role-playing|1|4||
+SNES|Indiana Jones' Greatest Adventures|Indiana Jones' Greatest Adventures|1994|Action|1|4||
+NEOGEO|Baseball Stars 2|Baseball Stars 2|1992|Sports|2|4||
+SNES|Stone Protectors|Stone Protectors|1994|Beat'em up|2|4||
+Arcade|Mat Mania|Mat Mania|1985|Fighting|2|4||
+MegaDrive|Garfield: Caught in the Act;Garfield - Caught in the Act|Garfield: Caught in the Act|1995|Platform|1|4||
+NES|Super Spike V'Ball|Super Spike V'Ball|1989|Sports|4|4||
+NES|Star Force|Star Force|1985|Shooter|1|4||
+Arcade|Pac-Land|Pac-Land|1984|Platform|2|4||
+NES|Capcom's Gold Medal Challenge '92|Capcom's Gold Medal Challenge '92|1992|Sports|8|4||
+NES|Uninvited|Uninvited|1991|Adventure|1|4||
+PSX|Panzer Bandit|Panzer Bandit|1997|Action|2|4||
+NES|Teenage Mutant Ninja Turtles|Teenage Mutant Ninja Turtles|1989|Platform|1|4||
+MegaDrive|Soldiers of Fortune|Soldiers of Fortune|1993|Shooter|2|4||
+Arcade|Forgotten Worlds|Forgotten Worlds|1988|Shooter|2|4||
+SNES|Desert Strike: Return to the Gulf;Desert Strike - Return to the Gulf|Desert Strike: Return to the Gulf|1992|Action|1|4||
+MegaDrive|Hellfire|Hellfire|1990|Shooter|1|4||
+MegaDrive|Valis|Valis|1991|Action|1|4||
+SMS|Zillion|Zillion|1987|Platform|1|4||
+PSX|Mortal Kombat 4|Mortal Kombat 4|1998|Fighting|8|4||
+MegaDrive|Pitfall: The Mayan Adventure;Pitfall - The Mayan Adventure|Pitfall: The Mayan Adventure|1994|Adventure|1|4||
+Arcade|Altered Beast|Altered Beast|1988|Beat'em up|2|4||
+MegaDrive|Desert Demolition Starring Road Runner and Wile E. Coyote|Desert Demolition Starring Road Runner and Wile E. Coyote|1995|Action|1|4||
+TGFX16|Magical Chase|Magical Chase|1991|Shooter|1|4||
+MegaDrive|Valis III|Valis III|1991|Action|1|4||
+MegaDrive|Lemmings 2: The Tribes;Lemmings 2 - The Tribes|Lemmings 2: The Tribes|1994|Puzzle|1|4||
+Arcade|Jurassic Park|Jurassic Park|1994|Shooter|2|4||
+NES|Adventures of Lolo|Adventures of Lolo|1989|Action|1|4||
+N64|Bomberman 64|Bomberman 64|1997|Action|4|4||
+SNES|Kirby's Avalanche|Kirby's Avalanche|1995|Puzzle|2|4||
+SNES|NBA Live '95;NBA Live 95|NBA Live '95|1994|Sports|5|4||
+PSX|Captain Commando|Captain Commando|1998|Beat'em up|2|4||
+MegaDrive|McDonald's Treasure Land Adventure|McDonald's Treasure Land Adventure|1993|Action|1|4||
+N64|Cruis'n World|Cruis'n World|1998|Racing|4|4||
+N64|Duke Nukem 64|Duke Nukem 64|1997|Shooter|4|4||
+NES|New Ghostbusters II|New Ghostbusters II|1990|Action|1|4||
+NES|Wizards & Warriors|Wizards & Warriors|1987|Action|1|4||
+MegaDrive|Tyrants: Fight Through Time;Tyrants - Fight through Time|Tyrants: Fight Through Time|1993|Strategy|1|4||
+MegaDrive|Chiki Chiki Boys|Chiki Chiki Boys|1992|Action|1|4||
+NEOGEO|NAM-1975|NAM-1975|1990|Shooter|2|4||
+SNES|Mighty Morphin Power Rangers|Mighty Morphin Power Rangers|1994|Beat'em up|1|4||
+Arcade|Burnin' Rubber;Burnin Rubber|Burnin' Rubber|1982|Racing|2|4||
+SMS|Montezuma's Revenge Featuring Panama Joe|Montezuma's Revenge Featuring Panama Joe|1989|Action|1|4||
+MegaDrive|NBA Live 95|NBA Live 95|1994|Sports|4|4||
+MegaDrive|Twinkle Tale|Twinkle Tale|1992|Shooter|1|4||
+NEOGEO|The King of Fighters '95;King of Fighters '95, The|The King of Fighters '95|1995|Fighting|2|4||
+SNES|Battletoads / Double Dragon;Battletoads-Double Dragon|Battletoads / Double Dragon|1993|Beat'em up|2|4||
+NES|Twin Cobra|Twin Cobra|1989|Shooter|1|4||
+Arcade|Slipstream;Slip Stream|Slipstream|1995|Racing|1|4||
+NEOGEO|Double Dragon|Double Dragon|1995|Fighting|2|4||
+NES|Maniac Mansion|Maniac Mansion|1990|Adventure|1|4||
+Arcade|Son Son;SonSon|Son Son|1984|Platform|2|4||
+MegaDrive|John Madden Football '92|John Madden Football '92|1991|Sports|2|4||
+NES|TaleSpin|TaleSpin|1991|Shooter|1|4||
+NES|1943: The Battle of Midway;1943 - The Battle of Midway|1943: The Battle of Midway|1988|Shooter|1|4||
+NES|Adventures of Lolo 3|Adventures of Lolo 3|1990|Action|1|4||
+SNES|Arkanoid: Doh It Again;Arkanoid - Doh It Again|Arkanoid: Doh It Again|1997|Action|2|4||
+SNES|Mortal Kombat|Mortal Kombat|1993|Fighting|2|4||
+MegaDrive|Jewel Master|Jewel Master|1991|Action|1|4||
+NES|Danny Sullivan's Indy Heat|Danny Sullivan's Indy Heat|1992|Racing|4|4||
+N64|Ready 2 Rumble Boxing|Ready 2 Rumble Boxing|1999|Fighting|2|4||
+MegaDrive|Greatest Heavyweights|Greatest Heavyweights|1993|Sports|2|4||
+NES|Baseball Stars II|Baseball Stars II|1992|Sports|2|4||
+MegaDrive|Skitchin'|Skitchin'|1994|Racing|2|4||
+SNES|Firepower 2000|Firepower 2000|1992|Shooter|2|4||
+Arcade|Zaxxon|Zaxxon|1981|Shooter|2|4||
+MegaDrive|Splatterhouse 2|Splatterhouse 2|1992|Beat'em up|1|4||
+MegaDrive|Stargate|Stargate|1994|Platform|1|4||
+Arcade|Donkey Kong 3|Donkey Kong 3|1983|Platform|2|4||
+Arcade|Space Bomber|Space Bomber|1998|Shooter|2|4||
+Arcade|Bomb Jack Twin;Bombjack Twin|Bomb Jack Twin|1993|Platform|2|4||
+NES|Dig Dug II: Trouble in Paradise;Dig Dug II - Trouble in Paradise|Dig Dug II: Trouble in Paradise|1986|Puzzle|2|4||
+TGFX16|Final Match Tennis|Final Match Tennis|1991|Sports|4|4||
+SNES|Nigel Mansell's World Championship Racing|Nigel Mansell's World Championship Racing|1993|Racing|1|4||
+Arcade|Thunder Dragon|Thunder Dragon|1991|Shooter|2|4||
+MegaDrive|Eternal Champions|Eternal Champions|1993|Fighting|2|4||
+Arcade|Puzzle Uo Poko|Puzzle Uo Poko|1998|Puzzle|2|4||
+Arcade|Primal Rage|Primal Rage|1994|Fighting|2|4||
+MegaDrive|Gain Ground|Gain Ground|1991|Action|2|4||
+NES|Strider|Strider|1989|Action|1|4||
+Arcade|Commando|Commando|1985|Shooter|2|4||
+Arcade|Dead Connection|Dead Connection|1992|Shooter|2|4||
+SNES|Total Carnage|Total Carnage|1993|Shooter|2|4||
+MegaDrive|Super Monaco GP|Super Monaco GP|1990|Racing|1|4||
+MegaDrive|Top Gear 2|Top Gear 2|1994|Racing|2|4||
+N64|Mickey's Speedway USA|Mickey's Speedway USA|2000|Racing|4|4||
+Arcade|Astra Superstars;Astra SuperStars|Astra Superstars|1998|Fighting|2|4||
+MegaDrive|Double Dragon|Double Dragon|1992|Beat'em up|2|4||
+PSX|Goemon: Shin Sedai Shuumei;Goemon - Shin Sedai Shuumei|Goemon: Shin Sedai Shuumei|2001|Action|1|4||
+Arcade|Tron|Tron|1982|Action|2|4||
+SNES|Speedy Gonzales: Los Gatos Bandidos;Speedy Gonzales - Los Gatos Bandidos|Speedy Gonzales: Los Gatos Bandidos|1995|Platform|1|4||
+MegaDrive|El.Viento;El. Viento|El.Viento|1991|Action|1|4||
+N64|Extreme-G: XG2;Extreme-G XG2|Extreme-G: XG2|1998|Racing|4|4||
+MegaDrive|Mazin Saga: Mutant Fighter;Mazin Saga - Mutant Fighter|Mazin Saga: Mutant Fighter|1993|Beat'em up|1|4||
+NES|Ghosts 'n Goblins;Ghosts'n Goblins|Ghosts 'n Goblins|1986|Platform|2|4||
+Saturn|Shining Wisdom|Shining Wisdom|1995|Action|1|4||
+SNES|Captain Commando|Captain Commando|1995|Beat'em up|2|4||
+Arcade|Power Instinct 2|Power Instinct 2|1994|Fighting|2|4||
+SNES|Dragon View|Dragon View|1994|Action|1|4||
+Saturn|Lunar: Silver Star Story;Lunar - Silver Star Story|Lunar: Silver Star Story|1996|Role-playing|1|4||
+NEOGEO|Super Dodge Ball|Super Dodge Ball|1996|Sports|2|4||
+MegaDrive|Batman: The Video Game;Batman - The Video Game|Batman: The Video Game|1990|Platform|1|4||
+MegaDrive|Blades of Vengeance|Blades of Vengeance|1993|Action|2|4||
+NES|Chris Evert & Ivan Lendl in Top Players' Tennis|Chris Evert & Ivan Lendl in Top Players' Tennis|1989|Sports|4|4||
+NES|S.C.A.T.: Special Cybernetic Attack Team;S.C.A.T. - Special Cybernetic Attack Team|S.C.A.T.: Special Cybernetic Attack Team|1990|Shooter|2|4||
+MegaDrive|Nobunaga's Ambition|Nobunaga's Ambition|1993|Strategy|8|4||
+3DO|Policenauts|Policenauts|1995|Adventure|1|4||
+MegaDrive|Dr. Robotnik's Mean Bean Machine|Dr. Robotnik's Mean Bean Machine|1993|Puzzle|2|4||
+NEOGEO|Breakers Revenge|Breakers Revenge|1997|Fighting|2|4||
+Arcade|Circus Charlie|Circus Charlie|1984|Action|2|4||
+Arcade|Mazinger Z|Mazinger Z|1994|Shooter|2|4||
+Arcade|Fantasy Zone|Fantasy Zone|1986|Shooter|2|4||
+Arcade|Thunder Blade|Thunder Blade|1987|Shooter|1|4||
+SNES|Thunder Spirits|Thunder Spirits|1991|Shooter|1|4||
+SNES|Wings 2: Aces High;Wings 2 - Aces High|Wings 2: Aces High|1992|Simulation|1|4||
+N64|NBA Hangtime|NBA Hangtime|1997|Sports|4|4||
+SNES|Super Tennis|Super Tennis|1991|Sports|2|4||
+NEOGEO|Super Sidekicks 3: The Next Glory|Super Sidekicks 3: The Next Glory|1995|Sports|2|4||
+N64|Quake II|Quake II|1999|Shooter|4|4||
+NES|Arkanoid|Arkanoid|1986|Action|2|4||
+Arcade|Air Duel|Air Duel|1990|Shooter|2|4||
+TGFX16|Coryoon: Child of Dragon;Coryoon - Child of Dragon|Coryoon: Child of Dragon|1991|Shooter|1|4||
+MegaDrive|True Lies|True Lies|1994|Action|1|4||
+Arcade|Eco Fighters|Eco Fighters|1994|Shooter|2|4||
+Arcade|Pole Position II|Pole Position II|1983|Racing|1|4||
+Arcade|Pengo|Pengo|1982|Action|2|4||
+NES|Metal Gear|Metal Gear|1987|Action|1|4||
+Arcade|Berzerk|Berzerk|1980|Shooter|2|4||
+MegaDrive|PGA Tour Golf II|PGA Tour Golf II|1993|Sports|4|4||
+Arcade|Jungle King|Jungle King|1982|Platform|2|4||
+PSX|Racing Lagoon|Racing Lagoon|1999|Racing|2|4||
+N64|Bomberman Hero|Bomberman Hero|1998|Action|1|4||
+MegaDrive|Wonder Boy III: Monster Lair;Wonder Boy III - Monster Lair|Wonder Boy III: Monster Lair|1990|Platform|2|4||
+Arcade|SD Gundam Sangokushi Rainbow Tairiku Senki|SD Gundam Sangokushi Rainbow Tairiku Senki|1993|Platform|2|4||
+SNES|Biker Mice from Mars|Biker Mice from Mars|1994|Action|2|4||
+NES|Tecmo World Wrestling|Tecmo World Wrestling|1989|Fighting|2|4||
+Arcade|X Multiply|X Multiply|1989|Shooter|2|4||
+MegaDrive|Elemental Master|Elemental Master|1990|Shooter|1|4||
+Arcade|Metal Black|Metal Black|1991|Shooter|2|4||
+SNES|Brawl Brothers|Brawl Brothers|1992|Beat'em up|2|4||
+Arcade|Lode Runner: The Dig Fight;Lode Runner - The Dig Fight|Lode Runner: The Dig Fight|2000|Platform|2|4||
+NES|Marble Madness|Marble Madness|1989|Action|2|4||
+MegaDrive|FIFA International Soccer|FIFA International Soccer|1993|Sports|4|4||
+Arcade|Gradius|Gradius|1985|Shooter|2|4||
+TGFX16|Parasol Stars: The Story of Bubble Bobble III;Parasol Stars - The Story of Bubble Bobble III|Parasol Stars: The Story of Bubble Bobble III|1991|Platform|2|4||
+Arcade|Wizard of Wor|Wizard of Wor|1980|Shooter|2|4||
+Arcade|Cotton Boomerang|Cotton Boomerang|1998|Shooter|4|4||
+N64|Cruis'n Exotica|Cruis'n Exotica|2000|Racing|4|4||
+MegaDrive|Alien 3|Alien 3|1992|Platform|1|4||
+NES|IronSword: Wizards & Warriors II;IronSword - Wizards & Warriors II|IronSword: Wizards & Warriors II|1989|Action|1|4||
+N64|Micro Machines 64 Turbo|Micro Machines 64 Turbo|1999|Racing|8|4||
+NEOGEO|The King of Fighters '97;King of Fighters '97, The|The King of Fighters '97|1997|Fighting|2|4||
+Arcade|Tecmo World Cup '98|Tecmo World Cup '98|1998|Sports|4|4||
+N64|International Superstar Soccer '98|International Superstar Soccer '98|1998|Sports|4|4||
+N64|Ms. Pac-Man Maze Madness;Ms. Pac-Man - Maze Madness|Ms. Pac-Man Maze Madness|2000|Action|4|4||
+NES|Clash at Demonhead|Clash at Demonhead|1989|Action|1|4||
+NES|Prince of Persia|Prince of Persia|1992|Platform|1|4||
+MegaDrive|Power Monger|Power Monger|1993|Strategy|1|4||
+SNES|Tin Star|Tin Star|1994|Action|1|4||
+Arcade|Spy Hunter|Spy Hunter|1983|Racing|1|4||
+Arcade|Ring of Destruction: Slam Masters II;Ring of Destruction Slammasters II|Ring of Destruction: Slam Masters II|1994|Fighting|2|4||
+MegaDrive|Ghostbusters|Ghostbusters|1990|Platform|1|4||
+SNES|Super Adventure Island|Super Adventure Island|1992|Action|1|4||
+PSX|Fantastic Night Dreams: Cotton Original;Fantastic Night Dreams - Cotton Original|Fantastic Night Dreams: Cotton Original|1999|Shooter|1|4||
+Saturn|Keio Flying Squadron 2|Keio Flying Squadron 2|1996|Platform|1|4||
+MegaDrive|Warsong|Warsong|1991|Role-playing|1|4||
+NES|The Goonies II;Goonies II, The|The Goonies II|1987|Action|1|4||
+NEOGEO|Strikers 1945 Plus|Strikers 1945 Plus|1999|Shooter|2|4||
+MegaDrive|Columns|Columns|1990|Puzzle|2|4||
+TGFX16|Ninja Ryuukenden;Ninja Ryuuken Den|Ninja Ryuukenden|1992|Action|1|4||
+NES|Willow|Willow|1989|Action|1|4||
+Arcade|Rainbow Islands: Extra Version;Rainbow Islands - Extra Version|Rainbow Islands: Extra Version|1988|Platform|2|4||
+N64|F-1 World Grand Prix II|F-1 World Grand Prix II|1999|Racing|2|4||
+N64|Forsaken 64|Forsaken 64|1998|Shooter|4|4||
+N64|Namco Museum 64|Namco Museum 64|1999|Compilation|2|4||
+SNES|Power Instinct|Power Instinct|1993|Fighting|2|4||
+MegaDrive|Air Buster|Air Buster|1991|Shooter|2|4||
+NES|Nintendo World Cup|Nintendo World Cup|1990|Sports|4|4||
+Arcade|Xybots|Xybots|1987|Shooter|2|4||
+Arcade|Cosmic Cop|Cosmic Cop|1991|Shooter|2|4||
+MegaDrive|Demolition Man|Demolition Man|1995|Platform|1|4||
+NES|Toki|Toki|1991|Platform|2|4||
+N64|Cruis'n USA|Cruis'n USA|1996|Racing|2|4||
+MegaDrive|Fire Shark|Fire Shark|1989|Shooter|1|4||
+NEOGEO|Twinkle Star Sprites|Twinkle Star Sprites|1996|Shooter|2|4||
+TGFX16|Tatsujin|Tatsujin|1992|Shooter|1|4||
+NES|Pipe Dream|Pipe Dream|1990|Puzzle|2|4||
+SNES|Mr. Nutz|Mr. Nutz|1994|Action|1|4||
+TGFX16|Gradius|Gradius|1991|Shooter|2|4||
+NES|Sword Master|Sword Master|1990|Platform|1|4||
+NES|Iron Tank: The Invasion of Normandy;Iron Tank - The Invasion of Normandy|Iron Tank: The Invasion of Normandy|1988|Shooter|1|4||
+Arcade|Dragon Breed|Dragon Breed|1989|Shooter|2|4||
+Arcade|Alien Syndrome|Alien Syndrome|1987|Shooter|2|4||
+Arcade|Vulcan Venture|Vulcan Venture|1988|Shooter|2|4||
+Arcade|Rally-X|Rally-X|1980|Racing|2|4||
+MegaDrive|Dino Dini's Soccer|Dino Dini's Soccer|1994|Sports|4|4||
+Arcade|Faster, Harder, More Challenging Q*bert;Faster, Harder, More Challenging Q`Bert|Faster, Harder, More Challenging Q*bert|1983|Platform|2|4||
+SNES|Ys III: Wanderers from Ys;Ys III - Wanderers from Ys|Ys III: Wanderers from Ys|1991|Action|1|4||
+NES|Kung-Fu Heroes|Kung-Fu Heroes|1986|Beat'em up|2|4||
+Arcade|Kingdom Grand Prix;Kingdom Grandprix|Kingdom Grand Prix|1994|Racing|2|4||
+MegaDrive|Samurai Shodown|Samurai Shodown|1994|Fighting|2|4||
+NEOGEO|Baseball Stars Professional|Baseball Stars Professional|1990|Sports|2|4||
+Arcade|Astyanax;The Astyanax|Astyanax|1989|Beat'em up|2|4||
+Arcade|Lode Runner|Lode Runner|1984|Platform|2|4||
+SNES|Final Fight Guy|Final Fight Guy|1992|Beat'em up|1|4||
+Arcade|Flicky|Flicky|1984|Platform|2|4||
+Arcade|Fantasy Zone II: The Tears of Opa-Opa;Fantasy Zone II - The Tears of Opa-Opa|Fantasy Zone II: The Tears of Opa-Opa|2008|Shooter|2|4||
+MegaDrive|Pac-Mania|Pac-Mania|1991|Action|2|4||
+MegaDrive|Altered Beast|Altered Beast|1988|Beat'em up|2|4||
+SNES|Extra Innings|Extra Innings|1991|Sports|6|4||
+Arcade|Raiga: Strato Fighter;Raiga - Strato Fighter|Raiga: Strato Fighter|1991|Shooter|2|4||
+N64|Doraemon 3: Nobita no Machi SOS!;Doraemon 3 - Nobita no Machi SOS!|Doraemon 3: Nobita no Machi SOS!|2000|Action|1|4||
+MegaDrive|Astérix and the Power of the Gods;Asterix and the Power of the Gods|Astérix and the Power of the Gods|1995|Action|1|4||
+SNES|Jurassic Park|Jurassic Park|1993|Action|1|4||
+Arcade|Rad Rally|Rad Rally|1991|Racing|2|4||
+SNES|The Great Circus Mystery Starring Mickey & Minnie;Great Circus Mystery Starring Mickey & Minnie, The|The Great Circus Mystery Starring Mickey & Minnie|1994|Platform|2|4||
+NES|Chip's Challenge|Chip's Challenge||Puzzle|1|4||
+NES|Donkey Kong: Original Edition;Donkey Kong - Original Edition|Donkey Kong: Original Edition|2010|Action|2|4||
+MegaDrive|NBA Live 96|NBA Live 96|1995|Sports|4|4||
+N64|Mortal Kombat 4|Mortal Kombat 4|1998|Fighting|2|4||
+NES|Batman Returns|Batman Returns|1993|Beat'em up|1|4||
+NES|The Battle of Olympus;Battle of Olympus, The|The Battle of Olympus|1988|Action|1|4||
+MegaDrive|Daze Before Christmas|Daze Before Christmas|1994|Action|2|4||
+SNES|Mighty Morphin Power Rangers: The Movie;Mighty Morphin Power Rangers - The Movie|Mighty Morphin Power Rangers: The Movie|1995|Beat'em up|2|4||
+MegaDrive|Animaniacs|Animaniacs|1994|Platform|1|4||
+MegaDrive|Chakan|Chakan|1992|Action|1|4||
+MegaDrive|Pirates! Gold|Pirates! Gold|1993|Action|1|4||
+SMS|Kenseiden|Kenseiden|1988|Action|1|4||
+MegaDrive|Mystic Defender|Mystic Defender|1989|Action|1|4||
+Arcade|Mega Twins|Mega Twins|1990|Action|2|4||
+NES|Ms. Pac-Man|Ms. Pac-Man|1993|Action|2|4||
+SNES|Tecmo Super NBA Basketball|Tecmo Super NBA Basketball|1992|Sports|2|4||
+SMS|Power Strike II|Power Strike II|1993|Shooter|1|4||
+SMS|Streets of Rage|Streets of Rage|1993|Beat'em up|1|4||
+SNES|Plok|Plok|1993|Action|1|4||
+NEOGEO|Top Hunter: Roddy & Cathy|Top Hunter: Roddy & Cathy|1994|Action|2|4||
+Arcade|Punk Shot|Punk Shot|1990|Sports|4|4||
+MegaDrive|The Great Circus Mystery Starring Mickey & Minnie;Great Circus Mystery Starring Mickey & Minnie, The|The Great Circus Mystery Starring Mickey & Minnie|1994|Platform|2|4||
+MegaDrive|Sagaia|Sagaia|1990|Shooter|1|4||
+SMS|Fantasy Zone|Fantasy Zone|1986|Shooter|2|4||
+SMS|Rastan|Rastan|1989|Action|1|4||
+SNES|B.O.B.|B.O.B.|1993|Platform|1|4||
+MegaDrive|Venom • Spider-Man: Separation Anxiety;Venom . Spider-Man - Separation Anxiety|Venom • Spider-Man: Separation Anxiety|1995|Beat'em up|2|4||
+Arcade|Biomechanical Toy|Biomechanical Toy|1995|Platform|1|4||
+NEOGEO|Neo Drift Out: New Technology|Neo Drift Out: New Technology|1996|Racing|1|4||
+Arcade|Super Xevious|Super Xevious|1984|Shooter|2|4||
+NES|Terra Cresta|Terra Cresta|1986|Shooter|2|4||
+Arcade|Risky Challenge|Risky Challenge|1993|Puzzle|2|4||
+NES|Spot: The Video Game;Spot - The Video Game|Spot: The Video Game|1990|Puzzle|4|4||
+NES|Little League Baseball: Championship Series;Little League Baseball - Championship Series|Little League Baseball: Championship Series|1989|Sports|2|4||
+Arcade|Sky Smasher|Sky Smasher|1990|Shooter|2|4||
+Arcade|Thayer's Quest|Thayer's Quest|1984|Adventure|1|4||
+Arcade|Nitro Ball|Nitro Ball|1992|Shooter|2|4||
+SNES|Venom • Spider-Man: Separation Anxiety;Venom - Spider-Man - Separation Anxiety|Venom • Spider-Man: Separation Anxiety|1995|Beat'em up|2|4||
+NES|Desert Commander|Desert Commander|1988|Strategy|2|4||
+MegaDrive|Spot Goes to Hollywood|Spot Goes to Hollywood|1995|Action|1|4||
+NES|Rampart|Rampart|1992|Action|2|4||
+MegaDrive|High Seas Havoc|High Seas Havoc|1994|Action|1|4||
+NES|Snow Brothers|Snow Brothers|1991|Action|2|4||
+NEOGEO|Spin Master;Spinmaster|Spin Master|1994|Platform|2|4||
+NES|Track & Field|Track & Field|1985|Sports|2|4||
+MegaDrive|International Superstar Soccer Deluxe|International Superstar Soccer Deluxe|1996|Sports|8|4||
+SMS|Ghouls 'n Ghosts|Ghouls 'n Ghosts|1991|Action|1|4||
+NES|Adventure Island|Adventure Island|1986|Platform|1|4||
+Arcade|Hammerin' Harry|Hammerin' Harry|1990|Action|2|4||
+SNES|The Mask;Mask, The|The Mask|1995|Action|1|4||
+Arcade|Vimana|Vimana|1991|Shooter|2|4||
+Arcade|Block Block|Block Block|1991|Action|2|4||
+Arcade|Ikari III: The Rescue;Ikari III - The Rescue|Ikari III: The Rescue|1989|Shooter|2|4||
+TGFX16|The Legendary Axe;Legendary Axe, The|The Legendary Axe|1988|Beat'em up|1|4||
+SNES|Rocky Rodent|Rocky Rodent|1993|Platform|1|4||
+SNES|Congo's Caper|Congo's Caper|1992|Action|1|4||
+MegaDrive|Fatal Fury 2|Fatal Fury 2|1994|Fighting|2|4||
+NES|Cyber Stadium Series: Base Wars;Cyber Stadium Series - Base Wars|Cyber Stadium Series: Base Wars|1991|Sports|2|4||
+Arcade|G.I. Joe|G.I. Joe|1992|Shooter|4|4||
+NEOGEO|Alpha Mission II|Alpha Mission II|1991|Shooter|2|4||
+NEOGEO|Fatal Fury 3: Road to the Final Victory|Fatal Fury 3: Road to the Final Victory|1995|Fighting|2|4||
+SNES|Star Fox: Super Weekend;Star Fox - Super Weekend|Star Fox: Super Weekend|1993|Action|1|4||
+N64|San Francisco Rush: Extreme Racing;San Francisco Rush - Extreme Racing|San Francisco Rush: Extreme Racing|1997|Racing|2|4||
+SNES|Fatal Fury Special|Fatal Fury Special|1994|Fighting|2|4||
+MegaDrive|Joe & Mac|Joe & Mac|1994|Action|2|4||
+MegaDrive|Tanglewood|Tanglewood|2018|Platform|1|4||
+Arcade|RoadBlasters;Road Blasters|RoadBlasters|1987|Racing|1|4||
+SNES|Street Racer|Street Racer|1994|Racing|4|4||
+MegaDrive|X-Men|X-Men|1993|Action|2|4||
+Arcade|Arkanoid: Revenge of DOH;Arkanoid - Revenge of DOH|Arkanoid: Revenge of DOH|1987|Action|2|4||
+SNES|Animaniacs|Animaniacs|1994|Platform|1|4||
+NEOGEO|Viewpoint|Viewpoint|1992|Shooter|2|4||
+PSX|Clock Tower: The First Fear;Clock Tower - The First Fear|Clock Tower: The First Fear|1997|Survival Horror|1|4||
+NES|Rockin' Kats|Rockin' Kats|1991|Platform|1|4||
+Arcade|APB: All Points Bulletin;APB - All Points Bulletin|APB: All Points Bulletin|1987|Action|1|4||
+N64|Magical Tetris Challenge|Magical Tetris Challenge|1998|Puzzle|2|4||
+Arcade|Up'n Down|Up'n Down|1983|Action|2|4||
+NEOGEO|Over Top;OverTop|Over Top|1996|Racing|1|4||
+TGFX16|Jackie Chan's Action Kung Fu|Jackie Chan's Action Kung Fu|1991|Action|1|4||
+N64|Dr. Mario 64|Dr. Mario 64|2001|Puzzle|4|4||
+NES|Bomberman|Bomberman|1985|Action|1|4||
+NEOGEO|Sengoku 2|Sengoku 2|1993|Beat'em up|2|4||
+Arcade|Lunar Lander|Lunar Lander|1979|Action|1|4||
+MegaDrive|World Series Baseball 98|World Series Baseball 98|1997|Sports|2|4||
+NES|Smash T.V.|Smash T.V.|1991|Shooter|2|4||
+TGFX16|Silent Debuggers|Silent Debuggers|1991|Shooter|1|4||
+MegaDrive|Target Earth|Target Earth|1990|Shooter|1|4||
+Arcade|PuLiRuLa|PuLiRuLa|1991|Beat'em up|2|4||
+SMS|Sagaia|Sagaia|1992|Shooter|1|4||
+SNES|King Arthur's World|King Arthur's World|1993|Strategy|1|4||
+SMS|Slap Shot|Slap Shot|1990|Sports|2|4||
+Arcade|SAR: Search and Rescue;SAR - Search And Rescue|SAR: Search and Rescue|1989|Shooter|2|4||
+Arcade|Pac-Man Plus|Pac-Man Plus|1982|Action|2|4||
+SNES|The Peace Keepers;Peace Keepers, The|The Peace Keepers|1993|Beat'em up|4|4||
+TGFX16|Neutopia II|Neutopia II|1991|Role-playing|1|4||
+SMS|Bonanza Bros.|Bonanza Bros.|1991|Action|1|4||
+NES|Bram Stoker's Dracula|Bram Stoker's Dracula|1993|Platform|1|4||
+N64|Flying Dragon|Flying Dragon|1997|Fighting|2|4||
+SNES|PowerFest '94: Super Mario Bros.: The Lost Levels;PowerFest 94 - Super Mario Bros. - The Lost Levels|PowerFest '94: Super Mario Bros.: The Lost Levels|1994|Platform|2|4||
+NES|Formula One: Built to Win;Formula One - Built to Win|Formula One: Built to Win|1990|Racing|1|4||
+Arcade|Denjin Makai|Denjin Makai|1994|Beat'em up|2|4||
+NES|Donkey Kong|Donkey Kong|1983|Action|2|4||
+SNES|Super Ninja Boy|Super Ninja Boy|1991|Action|2|4||
+NES|The Legend of Robin Hood;Legend of Robin Hood, The|The Legend of Robin Hood||Action|2|4||
+SMS|Marble Madness|Marble Madness|1992|Action|1|4||
+MegaDrive|The Flintstones;Flintstones, The|The Flintstones|1996|Platform|1|4||
+NES|Eliminator Boat Duel|Eliminator Boat Duel|1991|Racing|2|4||
+SNES|Rampart|Rampart|1992|Strategy|2|4||
+SNES|Dig & Spike Volleyball|Dig & Spike Volleyball|1992|Sports|2|4||
+TGFX16|Military Madness|Military Madness|1989|Strategy|2|4||
+Arcade|Solomon's Key|Solomon's Key|1986|Action|2|4||
+NES|Bonk's Adventure|Bonk's Adventure|1993|Platform|1|4||
+NES|Captain Skyhawk|Captain Skyhawk|1990|Shooter|1|4||
+Arcade|NARC;Narc|NARC|1988|Shooter|2|4||
+N64|FIFA 99|FIFA 99|1998|Sports|4|4||
+SNES|NBA Hang Time|NBA Hang Time|1996|Sports|2|4||
+Arcade|Pac-Mania|Pac-Mania|1987|Action|2|4||
+MegaDrive|FIFA Soccer 95|FIFA Soccer 95|1994|Sports|4|4||
+SNES|Super Off Road|Super Off Road|1991|Racing|2|4||
+PSX|Arc the Lad II|Arc the Lad II|1996|Adventure|1|4||
+N64|Dance Dance Revolution: Disney Dancing Museum;Dance Dance Revolution - Disney Dancing Museum|Dance Dance Revolution: Disney Dancing Museum|2000|Music|2|4||
+NES|G.I. Joe: The Atlantis Factor;G.I. Joe - The Atlantis Factor|G.I. Joe: The Atlantis Factor|1992|Platform|1|4||
+NES|The Flintstones: The Surprise at Dinosaur Peak!;Flintstones, The - The Surprise at Dinosaur Peak!|The Flintstones: The Surprise at Dinosaur Peak!|1994|Platform|1|4||
+NEOGEO|League Bowling|League Bowling|1990|Sports|2|4||
+NES|Yoshi's Cookie|Yoshi's Cookie|1992|Puzzle|2|4||
+NES|Rampage|Rampage|1988|Action|2|4||
+Saturn|Real Bout Garou Densetsu|Real Bout Garou Densetsu|1996|Fighting|2|4||
+SMS|OutRun|OutRun|1987|Racing|1|4||
+MegaDrive|Paperboy|Paperboy|1992|Action|2|4||
+NES|Mario Bros.|Mario Bros.|1983|Action|2|4||
+NES|Arkista's Ring|Arkista's Ring|1990|Action|1|4||
+MegaDrive|Shining in the Darkness|Shining in the Darkness|1991|Role-playing|1|4||
+SMS|Astérix and the Secret Mission;Asterix and the Secret Mission|Astérix and the Secret Mission|1993|Platform|2|4||
+MegaDrive|Mario Lemieux Hockey|Mario Lemieux Hockey|1991|Sports|2|4||
+Arcade|FixEight|FixEight|1992|Shooter|2|4||
+MegaDrive|Tiny Toon Adventures: ACME All-Stars;Tiny Toon Adventures - Acme All-Stars|Tiny Toon Adventures: ACME All-Stars|1994|Sports|4|4||
+MegaDrive|Cyborg Justice|Cyborg Justice|1993|Beat'em up|2|4||
+NES|M.C. Kids|M.C. Kids|1992|Action|2|4||
+SMS|Space Harrier|Space Harrier|1986|Shooter|1|4||
+TGFX16|Legend of Hero Tonma|Legend of Hero Tonma|1991|Action|2|4||
+N64|Excitebike 64|Excitebike 64|2000|Racing|4|4||
+SMS|Golden Axe|Golden Axe|1990|Beat'em up|1|4||
+Arcade|The Cliffhanger: Edward Randy;The Cliffhanger - Edward Randy|The Cliffhanger: Edward Randy|1990|Beat'em up|2|4||
+SNES|PGA Tour Golf|PGA Tour Golf|1992|Sports|4|4||
+Arcade|Mystic Riders|Mystic Riders|1992|Shooter|2|4||
+SNES|World Heroes|World Heroes|1993|Fighting|2|4||
+TGFX16|Out Run|Out Run|1990|Racing|1|4||
+SMS|Rambo: First Blood Part II;Rambo - First Blood Part II|Rambo: First Blood Part II|1986|Shooter|2|4||
+Arcade|Lightning Fighters|Lightning Fighters|1990|Shooter|2|4||
+Arcade|Mega Man: The Power Battle;Mega Man The Power Battle|Mega Man: The Power Battle|1995|Fighting|2|4||
+Arcade|Amidar|Amidar|1982|Action|2|4||
+SMS|Pac-Mania|Pac-Mania|1991|Action|1|4||
+PSX|Community Pom|Community Pom|1997|Role-playing|1|4||
+SNES|The Irem Skins Game;Irem Skins Game, The|The Irem Skins Game|1992|Sports|4|4||
+NES|Kings of the Beach: Professional Beach Volleyball;Kings of the Beach - Professional Beach Volleyball|Kings of the Beach: Professional Beach Volleyball|1989|Sports|4|4||
+N64|Robotron 64|Robotron 64|1998|Shooter|2|4||
+NES|Might & Magic: Secret of the Inner Sanctum;Might & Magic - Secret of the Inner Sanctum|Might & Magic: Secret of the Inner Sanctum|1990|Role-playing|1|4||
+PSX|Ganbare Goemon: Uchuu Kaizoku Akogingu;Ganbare Goemon - Uchuu Kaizoku Akogingu|Ganbare Goemon: Uchuu Kaizoku Akogingu|1996|Action|2|4||
+MegaDrive|Jurassic Park: Rampage Edition;Jurassic Park - Rampage Edition|Jurassic Park: Rampage Edition|1994|Action|1|4||
+Arcade|Sky Adventure|Sky Adventure|1989|Shooter|2|4||
+Arcade|Oriental Legend|Oriental Legend|1997|Action|4|4||
+NES|Code Name: Viper;Code Name - Viper|Code Name: Viper|1990|Platform|1|4||
+NES|Sky Shark|Sky Shark|1987|Shooter|2|4||
+N64|International Superstar Soccer 2000|International Superstar Soccer 2000|1999|Sports|4|4||
+MegaDrive|Forgotten Worlds|Forgotten Worlds|1989|Shooter|2|4||
+NEOGEO|World Heroes 2|World Heroes 2|1993|Fighting|2|4||
+NES|Cobra Triangle|Cobra Triangle|1989|Racing|1|4||
+Arcade|Karate Champ|Karate Champ|1984|Fighting|2|4||
+SMS|Desert Strike: Return to the Gulf;Desert Strike - Return to the Gulf|Desert Strike: Return to the Gulf|1994|Shooter|1|4||
+SNES|Robotrek|Robotrek|1994|Role-playing|1|4||
+MegaDrive|John Madden Football '93|John Madden Football '93|1992|Sports|2|4||
+SMS|Ms. Pac-Man|Ms. Pac-Man|1991|Action|2|4||
+Arcade|Crazy Kong|Crazy Kong|1981|Platform|2|4||
+MegaDrive|Psycho Pinball|Psycho Pinball|1994|Pinball|4|4||
+MegaDrive|Prince of Persia|Prince of Persia|1994|Action|1|4||
+SNES|Cool Spot|Cool Spot|1993|Platform|1|4||
+TGFX16|Raiden|Raiden|1991|Shooter|1|4||
+MegaDrive|Taz in Escape from Mars|Taz in Escape from Mars|1994|Action|1|4||
+Arcade|Puyo Puyo Sun|Puyo Puyo Sun|1996|Puzzle|2|4||
+Arcade|Growl|Growl|1990|Beat'em up|4|4||
+Arcade|Zoo Keeper|Zoo Keeper|1982|Action|2|4||
+N64|F-1 World Grand Prix|F-1 World Grand Prix|1998|Racing|2|4||
+SMS|Ys: The Vanished Omens;Ys - The Vanished Omens|Ys: The Vanished Omens|1988|Action|1|4||
+Arcade|Tank Force|Tank Force|1991|Shooter|4|4||
+Arcade|JoJo's Venture|JoJo's Venture|1998|Fighting|2|4||
+NES|Solomon's Key|Solomon's Key|1986|Action|1|4||
+SMS|Masters of Combat|Masters of Combat|1993|Fighting|2|4||
+MegaDrive|Vapor Trail|Vapor Trail|1991|Shooter|2|4||
+NES|Yoshi|Yoshi|1991|Puzzle|2|4||
+TGFX16|Cadash|Cadash|1991|Action|2|4||
+MegaDrive|James Pond II: Codename: RoboCod;James Pond II - Codename - Robocod|James Pond II: Codename: RoboCod|1991|Action|1|4||
+PSX|Tales of Destiny|Tales of Destiny|1997|Action|1|4||
+MegaDrive|Minnesota Fats: Pool Legend;Minnesota Fats - Pool Legend|Minnesota Fats: Pool Legend|1995|Sports|2|4||
+SNES|Rival Turf!|Rival Turf!|1992|Beat'em up|2|4||
+MegaDrive|Master of Monsters|Master of Monsters|1991|Strategy|4|4||
+SNES|Equinox|Equinox|1993|Action|1|4||
+N64|Gex 64: Enter the Gecko;Gex 64 - Enter the Gecko|Gex 64: Enter the Gecko|1998|Action|1|4||
+SNES|New Horizons|New Horizons|1994|Strategy|1|4||
+TGFX16|Bouken Danshaku Don: The Lost Sunheart;Bouken Danshaku Don - The Lost Sunheart|Bouken Danshaku Don: The Lost Sunheart|1992|Shooter|1|4||
+Arcade|Dogyuun|Dogyuun|1992|Shooter|2|4||
+NES|Ghost Lion|Ghost Lion|1989|Role-playing|1|4||
+NES|Wario's Woods|Wario's Woods|1994|Puzzle|2|4||
+Jaguar|Alien vs Predator|Alien vs Predator|1994|Survival Horror|1|4||
+MegaDrive|Chuck Rock II: Son of Chuck;Chuck Rock II - Son of Chuck|Chuck Rock II: Son of Chuck|1993|Platform|1|4||
+MegaDrive|Super Smash T.V.|Super Smash T.V.|1992|Shooter|2|4||
+MegaDrive|Two Crude Dudes|Two Crude Dudes|1992|Beat'em up|2|4||
+NEOGEO|Magician Lord|Magician Lord|1991|Platform|2|4||
+Arcade|Terra Cresta|Terra Cresta|1985|Shooter|2|4||
+Arcade|Peter Pack Rat|Peter Pack Rat|1985|Platform|2|4||
+Arcade|BanBam|BanBam|1984|Action|2|4||
+SMS|Legend of Illusion Starring Mickey Mouse|Legend of Illusion Starring Mickey Mouse|1998|Platform|1|4||
+NES|Whomp 'Em|Whomp 'Em|1991|Platform|1|4||
+MegaDrive|Marvel Land|Marvel Land|1991|Action|1|4||
+N64|Army Men: Sarge's Heroes 2;Army Men - Sarge's Heroes 2|Army Men: Sarge's Heroes 2|2000|Shooter|4|4||
+MegaDrive|Tecmo Super Bowl|Tecmo Super Bowl|1993|Sports|2|4||
+NES|Lemmings|Lemmings|1992|Platform|1|4||
+MegaDrive|World Series Baseball|World Series Baseball|1994|Sports|2|4||
+N64|San Francisco Rush 2049|San Francisco Rush 2049|2000|Racing|4|4||
+NES|Tom & Jerry: The Ultimate Game of Cat and Mouse!;Tom & Jerry - The Ultimate Game of Cat and Mouse!|Tom & Jerry: The Ultimate Game of Cat and Mouse!|1991|Action|1|4||
+3DO|Alone in the Dark|Alone in the Dark|1994|Action|1|4||
+Arcade|Toobin';Toobin|Toobin'|1988|Action|2|4||
+Arcade|Nemo|Nemo|1990|Beat'em up|2|4||
+MegaDrive|Jennifer Capriati Tennis|Jennifer Capriati Tennis|1992|Sports|2|4||
+MegaDrive|Star Control|Star Control|1991|Action|2|4||
+Arcade|Black Heart|Black Heart|1991|Shooter|1|4||
+SNES|Madden NFL '98;Madden NFL 98|Madden NFL '98|1997|Sports|5|4||
+SNES|Gemfire|Gemfire|1992|Strategy|2|4||
+NES|Mendel Palace|Mendel Palace|1989|Action|2|4||
+SMS|Mortal Kombat II|Mortal Kombat II|1994|Fighting|2|4||
+Arcade|Gradius III|Gradius III|1989|Shooter|2|4||
+Arcade|Moon Cresta|Moon Cresta|1980|Shooter|2|4||
+Arcade|Ring King|Ring King|1985|Fighting|2|4||
+Arcade|Silk Worm;Silkworm|Silk Worm|1988|Shooter|2|4||
+SMS|The Smurfs;Smurfs, The|The Smurfs|1995|Platform|1|4||
+NES|Jurassic Park|Jurassic Park|1993|Action|2|4||
+MegaDrive|PGA Tour Golf III|PGA Tour Golf III|1994|Sports|4|4||
+NES|Super Spy Hunter|Super Spy Hunter|1991|Racing|1|4||
+SMS|Gain Ground|Gain Ground|1991|Shooter|2|4||
+SMS|Gauntlet|Gauntlet|1990|Action|2|4||
+SNES|Ken Griffey Jr.'s Winning Run|Ken Griffey Jr.'s Winning Run|1996|Sports|2|4||
+Arcade|WWF Superstars|WWF Superstars|1989|Fighting|2|4||
+N64|BattleTanx: Global Assault;BattleTanx - Global Assault|BattleTanx: Global Assault|1999|Shooter|4|4||
+NEOGEO|World Heroes Perfect|World Heroes Perfect|1995|Fighting|2|4||
+NES|Legacy of the Wizard|Legacy of the Wizard|1987|Action|1|4||
+Arcade|Tiger-Heli|Tiger-Heli|1985|Shooter|2|4||
+MegaDrive|Mighty Morphin Power Rangers: The Movie;Mighty Morphin Power Rangers - The Movie|Mighty Morphin Power Rangers: The Movie|1995|Beat'em up|2|4||
+MegaDrive|Red Zone|Red Zone|1994|Shooter|1|4||
+NES|The Bugs Bunny Crazy Castle;Bugs Bunny Crazy Castle, The|The Bugs Bunny Crazy Castle|1989|Action|1|4||
+MegaDrive|Super Skidmarks|Super Skidmarks|1995|Racing|4|4||
+TGFX16|Dungeon Explorer|Dungeon Explorer|1989|Action|5|4||
+MegaDrive|Super Off Road|Super Off Road|1992|Racing|2|4||
+SNES|Tecmo Super Bowl III: Final Edition;Tecmo Super Bowl III - Final Edition|Tecmo Super Bowl III: Final Edition|1995|Sports|2|4||
+TGFX16|Cyber-Core;Cyber Core|Cyber-Core|1990|Shooter|1|4||
+NES|Nobunaga's Ambition II|Nobunaga's Ambition II|1990|Strategy|4|4||
+NES|Contra Force|Contra Force|1992|Platform|2|4||
+N64|Castlevania|Castlevania|1999|Action|1|4||
+Arcade|The Ninja Warriors|The Ninja Warriors|1987|Beat'em up|2|4||
+SNES|MechWarrior|MechWarrior|1993|Shooter|1|4||
+Arcade|Sinistar|Sinistar|1982|Shooter|2|4||
+SNES|Daffy Duck: The Marvin Missions;Daffy Duck - The Marvin Missions|Daffy Duck: The Marvin Missions|1993|Action|1|4||
+NES|Air Fortress|Air Fortress|1987|Shooter|1|4||
+NES|Gauntlet II|Gauntlet II|1990|Action|4|4||
+SMS|Earthworm Jim|Earthworm Jim|1997|Platform|1|4||
+SNES|Mickey's Ultimate Challenge|Mickey's Ultimate Challenge|1994|Platform|1|4||
+NEOGEO|Breakers|Breakers|1996|Fighting|2|4||
+NES|Bad News Baseball|Bad News Baseball|1989|Sports|2|4||
+Arcade|Mega Man 2: The Power Fighters;Mega Man 2 The Power Fighters|Mega Man 2: The Power Fighters|1996|Fighting|2|4||
+NES|Heavy Barrel|Heavy Barrel|1990|Shooter|2|4||
+SNES|College Slam|College Slam|1996|Sports|4|4||
+TGFX16|Kyuukyoku Tiger|Kyuukyoku Tiger|1989|Shooter|1|4||
+MegaDrive|Worms|Worms|1996|Strategy|4|4||
+NES|Rush'n Attack|Rush'n Attack|1989|Platform|2|4||
+Arcade|Attack Force|Attack Force|1979|Shooter|1|4||
+TGFX16|Dragon Spirit|Dragon Spirit|1988|Shooter|1|4||
+NES|Hoppin' Mad|Hoppin' Mad||Platform|1|4||
+Saturn|Gex|Gex|1995|Action|1|4||
+Arcade|Alcon|Alcon|1986|Shooter|2|4||
+SNES|NBA Showdown|NBA Showdown|1993|Sports|2|4||
+SNES|Zero the Kamikaze Squirrel|Zero the Kamikaze Squirrel|1994|Action|1|4||
+MegaDrive|Outlander|Outlander|1993|Action|1|4||
+SNES|Soldiers of Fortune|Soldiers of Fortune|1993|Shooter|2|4||
+NES|Faria: A World of Mystery & Danger!;Faria - A World of Mystery & Danger!|Faria: A World of Mystery & Danger!|1989|Action|1|4||
+MegaDrive|The Death and Return of Superman;Death and Return of Superman, The|The Death and Return of Superman|1995|Beat'em up|1|4||
+Arcade|Alien Storm|Alien Storm|1990|Beat'em up|3|4||
+NEOGEO|2020 Super Baseball|2020 Super Baseball|1991|Sports|2|4||
+Arcade|Pepper II|Pepper II|1982|Puzzle|1|4||
+Arcade|Rohga Armor Force;Rohga - Armor Force|Rohga Armor Force|1991|Platform|2|4||
+NES|Joe & Mac|Joe & Mac|1992|Action|2|4||
+Arcade|Black Widow|Black Widow|1982|Shooter|2|4||
+NES|Donkey Kong Jr.|Donkey Kong Jr.|1983|Action|2|4||
+SNES|Lamborghini American Challenge|Lamborghini American Challenge|1993|Racing|2|4||
+SNES|NBA Live '96;NBA Live 96|NBA Live '96|1995|Sports|5|4||
+SMS|The Newzealand Story;New Zealand Story, The|The Newzealand Story|1992|Platform|1|4||
+TGFX16|Bikkuriman World|Bikkuriman World|1987|Action|1|4||
+Arcade|Dig Dug II|Dig Dug II|1985|Action|2|4||
+NES|Tecmo NBA Basketball|Tecmo NBA Basketball|1992|Sports|2|4||
+N64|Bust-A-Move 2: Arcade Edition;Bust-A-Move 2 - Arcade Edition|Bust-A-Move 2: Arcade Edition|1998|Puzzle|2|4||
+SNES|Tom and Jerry|Tom and Jerry|1993|Platform|2|4||
+PSX|Brave Prove|Brave Prove|1998|Action|1|4||
+N64|Space Invaders|Space Invaders|1999|Shooter|2|4||
+SMS|Choplifter|Choplifter|1986|Shooter|1|4||
+SNES|Metal Combat: Falcon's Revenge;Metal Combat - Falcon's Revenge|Metal Combat: Falcon's Revenge|1993|Shooter|2|4||
+TGFX16|Time Cruise|Time Cruise|1991|Pinball|1|4||
+SMS|The Lion King;Lion King, The|The Lion King|1994|Platform|1|4||
+SNES|Marvel Super Heroes in War of the Gems|Marvel Super Heroes in War of the Gems|1996|Action|1|4||
+Arcade|Hyper Duel|Hyper Duel|1993|Shooter|2|4||
+NEOGEO|Super Sidekicks|Super Sidekicks|1993|Sports|2|4||
+MegaDrive|Super Mario Bros.|Super Mario Bros.|1996|Platform|2|4||
+SNES|First Samurai|First Samurai|1993|Action|1|4||
+MegaDrive|Beavis and Butt-Head|Beavis and Butt-Head|1994|Action|2|4||
+NEOGEO|Prehistoric Isle 2|Prehistoric Isle 2|1999|Shooter|2|4||
+MegaDrive|Toki: Going Ape Spit;Toki - Going Ape Spit|Toki: Going Ape Spit|1992|Action|2|4||
+NES|The Krion Conquest;Krion Conquest, The|The Krion Conquest|1990|Action|1|4||
+NES|Burai Fighter|Burai Fighter|1990|Shooter|1|4||
+NEOGEO|Robo Army|Robo Army|1991|Beat'em up|2|4||
+SNES|The Addams Family;Addams Family, The|The Addams Family|1992|Platform|1|4||
+SNES|Choplifter III: Rescue-Survive;Choplifter III - Rescue-Survive|Choplifter III: Rescue-Survive|1994|Shooter|1|4||
+Arcade|The Speed Rumbler|The Speed Rumbler|1986|Racing|1|4||
+N64|Roadsters|Roadsters|1999|Racing|4|4||
+NES|High Speed|High Speed|1991|Pinball|4|4||
+Arcade|Star Castle|Star Castle|1980|Shooter|2|4||
+NEOGEO|Bang Bang Busters|Bang Bang Busters|2011|Platform|2|4||
+NES|Rollergames|Rollergames|1990|Platform|1|4||
+Arcade|Super Sprint|Super Sprint|1986|Racing|3|4||
+N64|Rocket: Robot on Wheels;Rocket - Robot on Wheels|Rocket: Robot on Wheels|1999|Platform|1|4||
+N64|Gex 3: Deep Cover Gecko;Gex 3 - Deep Cover Gecko|Gex 3: Deep Cover Gecko|1999|Action|1|4||
+Jaguar|Pitfall: The Mayan Adventure;Pitfall - The Mayan Adventure|Pitfall: The Mayan Adventure|1995|Action|1|4||
+NES|Solar Jetman: Hunt for the Golden Warpship;Solar Jetman - Hunt for the Golden Warpship|Solar Jetman: Hunt for the Golden Warpship|1990|Shooter|1|4||
+MegaDrive|Whip Rush|Whip Rush|1990|Shooter|1|4||
+SMS|Dynamite Headdy|Dynamite Headdy|1995|Platform|1|4||
+NEOGEO|Ghostlop|Ghostlop|1996|Puzzle|2|4||
+MegaDrive|Power Drive|Power Drive|1994|Racing|8|4||
+N64|Puyo Puyo Sun 64|Puyo Puyo Sun 64|1997|Puzzle|2|4||
+Arcade|Rompers;Rompers )|Rompers|1989|Puzzle|2|4||
+NEOGEO|Soccer Brawl|Soccer Brawl|1992|Sports|2|4||
+NES|Paperboy 2|Paperboy 2|1992|Action|2|4||
+3DO|D|D|1995|Adventure|1|4||
+MegaDrive|Man Overboard!|Man Overboard!|1994|Puzzle|2|4||
+Arcade|Puzz Loop 2|Puzz Loop 2|2001|Puzzle|2|4||
+Arcade|Roc'n Rope|Roc'n Rope|1983|Platform|2|4||
+Saturn|Tactics Ogre: Let Us Cling Together;Tactics Ogre - Let Us Cling Together|Tactics Ogre: Let Us Cling Together|1996|Role-playing|1|4||
+MegaDrive|Mick & Mack as the Global Gladiators|Mick & Mack as the Global Gladiators|1992|Platform|1|4||
+Saturn|Wolf Fang SS Kuuga 2001;Wolf Fang SS - Kuuga 2001|Wolf Fang SS Kuuga 2001|1997|Shooter|2|4||
+Saturn|Crows: The Battle Action for Sega Saturn;Crows - The Battle Action for SegaSaturn|Crows: The Battle Action for Sega Saturn|1997|Beat'em up|2|4||
+Arcade|Groove on Fight: Gouketsuji Ichizoku 3;Groove on Fight - Gouketsuji Ichizoku 3|Groove on Fight: Gouketsuji Ichizoku 3|1997|Fighting|2|4||
+SNES|Hook|Hook|1992|Action|1|4||
+SNES|NHL '96;NHL 96|NHL '96|1995|Sports|2|4||

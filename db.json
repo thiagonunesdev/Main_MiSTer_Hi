@@ -1,20 +1,20 @@
 {
  "v": 1,
  "db_id": "thiagonunesdev/Main_MiSTer_Hi",
- "timestamp": 1798055879,
+ "timestamp": 1798064805,
  "base_files_url": "https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/files/",
  "files": {
   "Scripts/mister_hi_install_update.sh": {
-   "hash": "5b537a93f060bd988a28be9e8b65ecf6",
-   "size": 4386
+   "hash": "1300d866c296fd2cf76fd38e3e7a63b3",
+   "size": 6010
   },
   "Scripts/mister_hi_uninstall.sh": {
    "hash": "404b458d97e56a893fe57c0b893f1da9",
    "size": 4419
   },
   "frontend/MiSTer_Frontend": {
-   "hash": "f1b334d3e91856b723825ec1ca3d57c7",
-   "size": 2390564,
+   "hash": "eb2f14b96cedc50770bf32933b7b4beb",
+   "size": 2406980,
    "reboot": true
   },
   "frontend/core_colour.dat": {
@@ -22,8 +22,8 @@
    "size": 1209356
   },
   "frontend/files.txt": {
-   "hash": "2ac5b58a8b57a2443c32ffbbc83a99f0",
-   "size": 5640
+   "hash": "ff67d8fc0e86511ff1a40d79b6250afd",
+   "size": 6557
   },
   "frontend/info/3DO.txt": {
    "hash": "6bd24d6eea4d2f78ece65053d03d14c2",
@@ -209,9 +209,69 @@
    "hash": "9cd67ed8c01c6f057507b639c6141ad6",
    "size": 64235
   },
+  "frontend/info/day_more.txt": {
+   "hash": "bd037da0e93595550e88412e73a6010e",
+   "size": 91453
+  },
   "frontend/licences.txt": {
-   "hash": "fae3f76732b56335d8531356457b7c87",
-   "size": 3137
+   "hash": "bfa5b780a815ce65080b4483b113d415",
+   "size": 3379
+  },
+  "frontend/stories/3DO.txt": {
+   "hash": "026e25698fb7647cc7ebe4d0bb62042d",
+   "size": 12948
+  },
+  "frontend/stories/Arcade.txt": {
+   "hash": "65bf4228d1f43f60b83cd9881507c970",
+   "size": 1609144
+  },
+  "frontend/stories/Jaguar.txt": {
+   "hash": "2abad6c308116e2bade15599853cc25f",
+   "size": 9812
+  },
+  "frontend/stories/MegaDrive.txt": {
+   "hash": "d3f9878a375f67c02feedbd09d62dedf",
+   "size": 1090433
+  },
+  "frontend/stories/N64.txt": {
+   "hash": "8eb06960ded45acadf0f9abe8da756ad",
+   "size": 404709
+  },
+  "frontend/stories/NEOGEO.txt": {
+   "hash": "2c126c523290fc15030e5c1ee95998a9",
+   "size": 252280
+  },
+  "frontend/stories/NES.txt": {
+   "hash": "25efd3764ed046ff80c8c86dd1d917b7",
+   "size": 975588
+  },
+  "frontend/stories/PSX.txt": {
+   "hash": "b2929cef426dc7893e4541dc072118ee",
+   "size": 134009
+  },
+  "frontend/stories/SMS.txt": {
+   "hash": "334ec3e8b0d4d07776e0556080045af5",
+   "size": 252668
+  },
+  "frontend/stories/SNES.txt": {
+   "hash": "eb21fe9ae5afd75d1f6f6de8e5b3244d",
+   "size": 1029116
+  },
+  "frontend/stories/Saturn.txt": {
+   "hash": "3f2e34fa1bca088294edfaa8b785e691",
+   "size": 106646
+  },
+  "frontend/stories/TGFX16-CD.txt": {
+   "hash": "1068e0abdb7fc4ad22761447e8d1df28",
+   "size": 6254
+  },
+  "frontend/stories/TGFX16.txt": {
+   "hash": "75f614a533cda2ab796e1f647b126d06",
+   "size": 379911
+  },
+  "frontend/stories/index.txt": {
+   "hash": "fad2ee749d5c585a99cac496ca86eb43",
+   "size": 94328
   },
   "frontend/systems/3DO.png": {
    "hash": "210cc936a2c66fb308999faaf9079c8e",
@@ -382,6 +442,7 @@
   "Scripts": {},
   "frontend": {},
   "frontend/info": {},
+  "frontend/stories": {},
   "frontend/systems": {}
  }
 }

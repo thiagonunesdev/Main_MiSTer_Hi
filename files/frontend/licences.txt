@@ -1,5 +1,9 @@
 MiSTer Hi uses the work of others. Its own code is under the licence of MiSTer Main (GPL-3.0).
 
+== stories/ and info/day_more.txt: texts, stars and facts about games from the LaunchBox Games Database, https://gamesdb.launchbox-app.com
+
+Used with their permission. The Portuguese texts were translated by a program from the English ones.
+
 == core_colour.dat: made with the Cyclone V data of Project Mistral, https://github.com/Ravenslofty/mistral
 
 BSD 3-Clause License
