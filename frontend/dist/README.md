@@ -19,7 +19,7 @@ Um menu novo para o MiSTer FPGA, com capas e informações dos jogos. Abre ao li
 
 ### Instalar
 
-O MiSTer precisa estar na internet.
+O MiSTer precisa estar na internet. O download tem **23 MB** e ocupa cerca de **30 MB** no cartão, sem contar as capas, que são opcionais. O instalador pede 50 MB livres e, se o espaço acabar no meio do download, para sem mudar nada.
 
 1. Baixe [mister_hi_install_update.sh](https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/mister_hi_install_update.sh) (botão direito, salvar link como).
 2. Copie o arquivo para a pasta `Scripts` do cartão.
@@ -120,7 +120,7 @@ A new menu for the MiSTer FPGA with artwork and game information. It opens at po
 
 ### Install
 
-The MiSTer must be online.
+The MiSTer must be online. The download is **23 MB** and takes about **30 MB** on the card, without the covers, which are optional. The installer asks for 50 MB of free space and, should the card fill up during the download, stops without changing anything.
 
 1. Download [mister_hi_install_update.sh](https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/mister_hi_install_update.sh) (right click, save link as).
 2. Copy it to the `Scripts` folder of the card.
