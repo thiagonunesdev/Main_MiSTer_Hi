@@ -18,11 +18,12 @@ struct FeOptions
 	bool top_signs = true;   // small signs in it
 	bool crt = false;        // these menus also without a screen on HDMI
 	bool icons = true;       // in the main menu
+	bool stripes = true;     // FeState::stripes
 	int  narrow = 2;         // width of the main menu: FeState::narrow. A new installation has 90%
-	int  clear = 0;          // how much of the wallpaper shows behind it: FeState::clear
+	int  clear = 1;          // how much of the wallpaper shows behind it: FeState::clear
 	int  theme = 0;          // colours of all menus: FeState::theme
 	bool last_list = false;  // open the list of the last game first
-	int  covers = 0;         // download missing pictures, FE_GET_...: only when the player asks for it
+	int  covers = 3;         // download missing pictures, FE_GET_...: those of the lists only when the player asks for them
 };
 FeOptions fe_options_load();
 bool fe_options_save(const FeOptions &o);

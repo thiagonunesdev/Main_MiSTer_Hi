@@ -364,7 +364,8 @@ static int read_list(const char *const *sources, const char *type, FeCoverList &
 static bool whole_png(const std::string &d) { return d.size() > 64 && !d.compare(0, 4, "\x89PNG") && d.find("IEND", d.size() - 32) != std::string::npos; }
 
 // 0 done, or what is wrong
-static int get_cover(const std::string &root, const std::string &folder, const std::string &game, bool scene)
+// only: this kind, whatever the player has or has chosen
+static int get_cover(const std::string &root, const std::string &folder, const std::string &game, int only)
 {
 	static FeCoverDir have, screens;
 	static std::set<std::string> ours; // downloaded, not put there by the player
@@ -375,7 +376,7 @@ static int get_cover(const std::string &root, const std::string &folder, const s
 	const std::string system = folder == "Mame" ? "Arcade" : folder;
 	for (auto &p : places) if (!strcasecmp(p.folder, system.c_str())) sources = p.sources;
 	if (!sources) return 0;
-	const bool screen = scene || kind == FE_GET_SCREENS;
+	const bool screen = (only ? only : (int)kind) == FE_GET_SCREENS;
 	const char *type = screen ? "Named_Snaps" : "Named_Boxarts";
 	const std::string dir = FE_COVERS + folder, screen_dir = FE_SCREENS + folder;
 	if (have.dir != dir) have.read(dir);
@@ -394,7 +395,7 @@ static int get_cover(const std::string &root, const std::string &folder, const s
 	const auto there = [&](const std::string &n)
 	{
 		const std::string f = have.find(n);
-		return screen ? !screens.find(n).empty() || (!scene && !f.empty() && !ours.count(folder + "/" + f)) : !f.empty();
+		return screen ? !screens.find(n).empty() || (!only && !f.empty() && !ours.count(folder + "/" + f)) : !f.empty();
 	};
 	if (there(game)) return 0;
 
@@ -460,6 +461,7 @@ static void covers_thread(std::string root)
 	setpriority(PRIO_PROCESS, syscall(SYS_gettid), 15);
 #endif
 	unsigned done = 0;
+	const auto finished = [&](unsigned n) { done = n; std::lock_guard<std::mutex> l(lock); status.asking = want_count != n; };
 	auto closed = std::chrono::steady_clock::now(); // no questions before this
 	set_state(FE_COVERS_READY);
 	while (true)
@@ -487,7 +489,8 @@ static void covers_thread(std::string root)
 				continue;
 			}
 			set_state(FE_COVERS_LOADING);
-			const int bad = get_cover(root, folder, game, scene);
+			int bad = get_cover(root, folder, game, scene ? FE_GET_SCREENS : 0);
+			if (scene && !bad) bad = get_cover(root, folder, game, FE_GET_COVERS);
 			if (bad < 0) { set_state(FE_COVERS_READY); continue; }
 			set_state(bad ? bad : (int)FE_COVERS_READY);
 			if (bad)
@@ -496,7 +499,7 @@ static void covers_thread(std::string root)
 				continue; // the same one again, if the cursor is still there
 			}
 		}
-		done = count;
+		finished(count);
 	}
 }
 
@@ -539,6 +542,7 @@ void fe_covers_want(const std::string &folder, const std::string &game, bool sce
 		want_game = game;
 		want_scene = scene;
 		want_count++;
+		status.asking = !game.empty();
 	}
 	wake.notify_all();
 }

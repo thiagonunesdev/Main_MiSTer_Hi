@@ -225,7 +225,7 @@ static void read_ahead(const std::string &file)
 }
 
 // With soon the file is only read ahead: true when there is one
-static std::shared_ptr<FeCover> load_cover(const std::string &base, bool *soon = nullptr, bool scene = false)
+static std::shared_ptr<FeCover> load_cover(const std::string &base, bool *soon = nullptr, int only = 0) // only: FE_GET_COVERS or FE_GET_SCREENS
 {
 	const size_t sl = base.find_last_of('/');
 	const std::string d = base.substr(0, sl);
@@ -236,9 +236,10 @@ static std::shared_ptr<FeCover> load_cover(const std::string &base, bool *soon =
 	}
 	const FeCoverDir &cover_dir = folder_of(d), &screen_dir = folder_of(FE_SCREENS + d.substr(std::min(d.size(), strlen(FE_COVERS))));
 	// The kind the player has chosen, or else the other one
-	const bool first = scene || cover_kind == FE_GET_SCREENS;
+	const bool first = (only ? only : (int)cover_kind) == FE_GET_SCREENS;
 	for (const bool screen : { first, !first })
 	{
+		if (only && screen != first) break;
 		const FeCoverDir &in = screen ? screen_dir : cover_dir;
 		const std::string f = in.find(base.substr(sl + 1));
 		if (soon)
@@ -724,11 +725,28 @@ static void cover_thread(bool menu, int w, int h)
 				c->art = fe_load_image((FE_DAY_ART + day.about.id + ".jpg").c_str(), c->img);
 				if (!c->art) c = nullptr;
 			}
-			if (!c && !set.empty()) c = load_cover(base.substr(0, n + 1) + set, nullptr, true);
-			if (!c) c = load_cover(base, nullptr, true);
+			if (!c)
+			{
+				const auto get = [&](int kind)
+				{
+					std::shared_ptr<FeCover> p;
+					if (!set.empty()) p = load_cover(base.substr(0, n + 1) + set, nullptr, kind);
+					if (!p) p = load_cover(base, nullptr, kind);
+					if (p && p->img.w > 1280) // more than is ever shown
+					{
+						FeImage less;
+						fe_scale(p->img, less, 1280, std::max(1, (int)((int64_t)p->img.h * 1280 / p->img.w)));
+						p->img = std::move(less);
+					}
+					return p;
+				};
+				c = get(FE_GET_SCREENS);
+				auto front = get(FE_GET_COVERS);
+				if (c) c->front = front; else c = front;
+			}
 			if (!c) { c = std::make_shared<FeCover>(); c->stand = console_photo(mra.empty() ? base.substr(d + 1, n - d - 1) : "Arcade"); }
 			view.prepare_scene(*c);
-			bytes = (c->img.px.size() + c->scaled.px.size()) * 4;
+			bytes = (c->img.px.size() + c->scaled.px.size() + (c->front ? c->front->img.px.size() : 0)) * 4;
 		}
 		else if (want[0] == '!')
 		{
@@ -1136,6 +1154,7 @@ static void render_thread(bool menu, int w, int h)
 	paper.page = video_fe_page(&paper.fast);
 	view.line_out = [](int y, int x, int n, const uint32_t *px) { paper.line(y, x, n, px); };
 	view.stop = [] { return job_new.load() || terminal.load(); };
+	if (main_menu) view.clock = [] { return (unsigned)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); };
 	bool missing = false; // a part of the last frame
 	std::string near_path; int near_was = 0; // which way the cursor goes
 	if (menu)
@@ -1154,7 +1173,8 @@ static void render_thread(bool menu, int w, int h)
 			const auto wake = [&] { return news() || (small_go && job.small); };
 			if (!(small_go && job.small && !news()))
 			{
-				if (main_menu) cv.wait(l, wake);
+				if (main_menu && view.again_in && !terminal) cv.wait_for(l, std::chrono::milliseconds(view.again_in), wake); // something moves
+				else if (main_menu) cv.wait(l, wake);
 				else for (bool full_hands = true; !cv.wait_for(l, std::chrono::milliseconds(FE_FORGET_MS), wake);)
 				{
 					if (!closed || !full_hands) continue;
@@ -1461,6 +1481,9 @@ int fe_active()
 	DisableIO();
 	if (!ok) { printf("Frontend: core has no framebuffer support, using the stock OSD\n"); return 0; }
 
+	// Some 10 seconds after the power comes on the login of Linux clears the first console, and with it what is
+	// on the screen: another one is in front meanwhile. Whoever wants the first one asks for it (F9)
+	video_chvt(3);
 	fe_crash_init();
 	fe_language_set(options.language);
 	cover_kind = options.covers;
@@ -1470,6 +1493,7 @@ int fe_active()
 	cur.st.top_signs = options.top_signs;
 	cur.st.clear = options.clear;
 	cur.st.narrow = options.narrow;
+	cur.st.stripes = options.stripes;
 	cur.st.theme = options.theme;
 	std::thread(render_thread, (bool)is_menu(), video_get_fb_width(), video_get_fb_height()).detach();
 	std::thread(cover_thread, (bool)is_menu(), video_get_fb_width(), video_get_fb_height()).detach();
@@ -2292,7 +2316,7 @@ static std::shared_ptr<const FeFacts> facts;
 static std::vector<FeCollection> collections;
 static std::vector<FeShot> shots;
 static bool full = false;
-enum { SET_VOLUME, SET_CORE_VOLUME, SET_THEME, SET_CLEAR, SET_WIDTH, SET_LOOK, SET_LANGUAGE, SET_TOP, SET_SIGNS, SET_IP, SET_FREE, SET_START, SET_COVERS, SET_STORAGE, SET_PAD, SET_KEYS, SET_MOUSE, SET_FORGET, SET_SPACE, SET_INI, SET_CRT, SET_INFO, SET_RESTART, SETS };
+enum { SET_VOLUME, SET_CORE_VOLUME, SET_THEME, SET_CLEAR, SET_WIDTH, SET_LOOK, SET_STRIPES, SET_LANGUAGE, SET_TOP, SET_SIGNS, SET_IP, SET_FREE, SET_START, SET_COVERS, SET_STORAGE, SET_PAD, SET_KEYS, SET_MOUSE, SET_FORGET, SET_SPACE, SET_INI, SET_CRT, SET_INFO, SET_RESTART, SETS };
 static const int set_first[FE_SETS + 1] = { SET_VOLUME, SET_THEME, SET_TOP, SET_START, SET_PAD, SET_SPACE, SETS }; // of each group
 static int  set_group = 0;                    // FE_SET_...
 static bool set_in = false;                   // the cursor is on the settings of the group, at panel_at
@@ -2487,7 +2511,8 @@ static void fill_settings()
 		{ "Opacity of the menu", FE_ROW_VALUE, "Less shows more of the wallpaper. More is easier to read" },
 		{ "Width of the menu", FE_ROW_VALUE, "Less shows more of the wallpaper. The least still has room for all" },
 		{ "Show icons", FE_ROW_VALUE, "Beside the entries of the main menu" },
-		{ "Language", FE_ROW_VALUE, "Of these screens. The menus of the cores stay in English" },
+		{ "Striped lists", FE_ROW_VALUE, "Every other line is a little lighter in the lists of games and files" },
+		{ "Language", FE_ROW_VALUE, "Of all screens. What a core has of its own may stay in English" },
 		{ "Style of the top", FE_ROW_VALUE, "Look of the bar with the address, the date and the time" },
 		{ "Icons at the top", FE_ROW_VALUE, "A small drawing before the address, the free space, the date and the time" },
 		{ "IP address", FE_ROW_VALUE, "The address in your network, at the top of the menu" },
@@ -2545,12 +2570,13 @@ static void fill_settings()
 		case SET_TOP:      v = tr(options.top ? "Capsules" : "Square"); break;
 		case SET_SIGNS:    v = tr(options.top_signs ? "On" : "Off"); break;
 		case SET_LOOK:     v = tr(options.icons ? "On" : "Off"); break;
+		case SET_STRIPES:  v = tr(options.stripes ? "On" : "Off"); break;
 		case SET_THEME:    { static const char *names[FE_THEMES] = { "Original", "Blue", "Green", "Purple", "Yellow", "Gray" }; v = tr(names[options.theme]); break; }
 		case SET_CLEAR:    { static const char *steps[FE_CLEARS] = { "95%", "85%", "75%", "65%", "50%" }; v = steps[options.clear]; break; }
 		case SET_WIDTH:    { static const char *steps[FE_WIDTHS] = { "100%", "95%", "90%", "85%", "80%" }; v = steps[options.narrow]; break; }
 		case SET_CRT:      v = tr(options.crt ? "On" : "Off"); break;
 		case SET_START:    v = tr(options.last_list ? "Last list" : "Main menu"); break;
-		case SET_COVERS:   v = tr(options.covers == FE_GET_COVERS ? "Cover" : options.covers == FE_GET_SCREENS ? "Game screen" : "Off"); break;
+		case SET_COVERS:   v = tr(options.covers == FE_GET_COVERS ? "Cover" : options.covers == FE_GET_SCREENS ? "Game screen" : options.covers == FE_GET_DAY ? "Game of the day" : "Off"); break;
 		case SET_STORAGE:  v = getStorage(0) ? "USB" : tr("SD card"); break;
 		case SET_RESTART:  v = tr(restart_asked ? "OK again: yes" : cold ? "Everything" : "Only the menu"); break;
 		}
@@ -2558,7 +2584,8 @@ static void fill_settings()
 	}
 	std::string note;
 	if (here) note = tr(rows[panel_at].note);
-	if (here && panel_at == SET_COVERS && !covers_text().empty()) note = covers_text();
+	if (here && panel_at == SET_COVERS && options.covers == FE_GET_DAY) note = tr("Only its cover and its screen, two small files a day. Nothing for the lists");
+	else if (here && panel_at == SET_COVERS && !covers_text().empty()) note = covers_text();
 	for (size_t p; (p = note.find("\n\n")) != std::string::npos;) note.replace(p, 2, p ? ". " : "");
 	if (here && panel_at == SET_STORAGE && !getStorage(1) && !isUSBMounted()) note = tr("No USB disk is connected");
 	if (here && panel_at == SET_RESTART) note = tr(cold ? "The whole system, as when the power comes on. Left and right to choose" : "Quick, the system stays on. Left and right to choose");
@@ -2619,6 +2646,10 @@ static void change_setting(int n, int by)
 		options.icons = !options.icons;
 		cur.st.no_icons = !options.icons;
 		break;
+	case SET_STRIPES:
+		options.stripes = !options.stripes;
+		cur.st.stripes = options.stripes;
+		break;
 	case SET_THEME:
 		options.theme = (options.theme + by + FE_THEMES) % FE_THEMES;
 		cur.st.theme = options.theme;
@@ -2635,7 +2666,12 @@ static void change_setting(int n, int by)
 	case SET_CRT: options.crt = !options.crt; break;
 	case SET_START: options.last_list = !options.last_list; break;
 	case SET_COVERS:
-		options.covers = (options.covers + by + 3) % 3;
+	{
+		static const int order[] = { FE_GET_DAY, FE_GET_COVERS, FE_GET_SCREENS, FE_GET_NOTHING };
+		int at = 0;
+		while (at < 3 && order[at] != options.covers) at++;
+		options.covers = order[(at + by + 4) % 4];
+	}
 		cover_kind = options.covers;
 		fe_covers_set(options.covers);
 		{ std::lock_guard<std::mutex> l(cmtx); ready.clear(); } // the other picture may be there
@@ -3125,6 +3161,30 @@ int fe_once(unsigned int key)
 	const bool root = is_menu() && !panel && cur.st.home && !cur.st.path[0]; // the tabs turn once
 	if ((root || (is_menu() && !panel && cur.st.home && !cur.st.games) || (is_menu() && panel == OPTIONS_PANEL)) && (key == KEY_MINUS || key == KEY_EQUAL)) return 1;
 	if (root && extra != FE_RANDOM && (key == KEY_LEFT || key == KEY_RIGHT)) return 1;
+	if ((key == KEY_DOWN || key == KEY_UP) && !day_reading) // only a new press goes round: a short list would flicker
+	{
+		const bool down = key == KEY_DOWN;
+		int at, n;
+		if (panel == OPTIONS_PANEL)
+		{
+			if (!set_in) { at = set_group - FE_SET_BACK; n = FE_SETS - FE_SET_BACK; }
+			else { at = panel_at - set_first[set_group]; n = set_first[set_group + 1] - set_first[set_group]; }
+		}
+		else if (panel)
+		{
+			if (kb >= 0) return 0;
+			at = panel_at; n = (int)found.size();
+			if (!down && (panel == SEARCH_PANEL || panel == FILTER_PANEL)) return 0; // to the letters above
+		}
+		else if (root)
+		{
+			const std::vector<int> l = tab_entries(tab_here());
+			at = (int)(std::find(l.begin(), l.end(), place_here()) - l.begin()); n = (int)l.size();
+		}
+		else if (rail_on) return 0;
+		else { at = flist_iSelectedEntry(); n = flist_nDirEntries(); }
+		return down ? at >= n - 1 : at <= 0;
+	}
 	return is_ok(key) || key == KEY_TAB || (key == KEY_F5 && !writing) || (setting && (key == KEY_LEFT || key == KEY_RIGHT));
 }
 
@@ -3966,6 +4026,7 @@ static void want_cover()
 	std::string k = side_key(cur);
 	const bool scene = k[0] == '*';
 	if (scene) k.erase(0, 1);
+	else if (options.covers == FE_GET_DAY) k.clear();
 	const size_t a = strlen(FE_COVERS), b = k.find('/', a), e = k.find('\n');
 	const bool game = !k.compare(0, a, FE_COVERS) && b != std::string::npos && e != std::string::npos && b < e;
 	if (game) fe_covers_want(k.substr(a, b - a), k.substr(b + 1, e - b - 1), scene);
@@ -3974,7 +4035,13 @@ static void want_cover()
 
 static void show_getting()
 {
-	const int now = options.covers && fe_covers_status().state == FE_COVERS_LOADING;
+	int now = options.covers && fe_covers_status().state == FE_COVERS_LOADING;
+	if (cur.st.home && !cur.st.path[0] && cur.st.extra == FE_DAY)
+	{
+		// The network comes up long after the menu. A minute is enough, there may be none
+		static unsigned long most = GetTimer(60000);
+		now = options.covers && !CheckTimer(most) && fe_covers_status().asking;
+	}
 	if (now == cur.st.getting) return;
 	cur.st.getting = now;
 	touched = true;
@@ -4013,12 +4080,16 @@ void fe_poll()
 
 	FeState &s = cur.st;
 	const bool want = want_ours();
+	static unsigned long wiped = 0;
+	if (own && video_fe_page_wiped()) wiped = GetTimer(60); // it may still be at it
+	if (wiped && CheckTimer(wiped)) { wiped = 0; force_repaint(); }
 	if (peek && !lens_kind()) peek = false;
 	if (!is_menu()) fe_covers_pause(!want); // only while the list hides the game
 	if (is_menu() && s.visible) { find_ip(); find_space(false); }
 	if (want && !own)
 	{
 		cur.session++; // the stock OSD stays until a frame is ready
+		video_fe_page_wiped(); // from now on
 		open_from = GetTimer(0);
 		memset(&cur.core_fb, 0, sizeof(cur.core_fb));
 		cur.game_w = cur.game_h = 0;

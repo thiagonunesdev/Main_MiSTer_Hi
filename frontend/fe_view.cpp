@@ -3,6 +3,7 @@
 #include "fe_signs.h"
 #include "fe_text.h"
 
+#include <math.h>
 #include <string.h>
 #include <strings.h>
 #include <algorithm>
@@ -334,6 +335,7 @@ void FeView::letters(const FeState &s, int x, int y, int h)
 
 void FeView::list(const FeState &s, int x, int y, int w, int h, int step, int left, int right)
 {
+	const int wide = w;
 	if (s.rail) w -= RAIL;
 	const int lines = h / step, k = s.selected - s.first;
 	const auto name = [&](const FeEntry &e)
@@ -356,6 +358,7 @@ void FeView::list(const FeState &s, int x, int y, int w, int h, int step, int le
 	if (s.selected < top + 1) top = s.selected - 1;
 	if (s.selected + extra > top + lines - 2) top = s.selected + extra - lines + 2;
 	top = std::max(0, std::min(top, s.total + extra - lines));
+	if (s.stripes && s.search != FE_NAMING) for (int i = 0; i < lines && i < s.total + extra; i += 2) fill(x, y + i * step - (step - 8) / 2, wide, step, SHADE);
 
 	if (!s.total)
 	{
@@ -702,14 +705,47 @@ int FeView::sign(int x, int y, int h, int id, int look)
 	return w;
 }
 
+// The cat looks around while something is loading: where its eyes are, and how far they are closed
+static const struct { int from, look, lid; } looks[] = {
+	{ 0, 0, 0 }, { 600, -3, 0 }, { 640, -6, 0 }, { 680, -9, 0 }, { 1300, -5, 0 }, { 1340, 0, 0 }, { 1380, 5, 0 }, { 1420, 9, 0 }, { 2100, 5, 0 }, { 2140, 0, 0 },
+	{ 2600, 0, 6 }, { 2640, 0, 12 }, { 2680, 0, 16 }, { 2760, 0, 8 }, { 2800, 0, 0 }, { 2950, 0, 6 }, { 2990, 0, 12 }, { 3030, 0, 16 }, { 3110, 0, 8 }, { 3150, 0, 0 } };
+enum { FE_LOOKS = sizeof(looks) / sizeof(looks[0]), FE_LOOK_MS = 4200 };
+
+template<class T> static void cat_eyes(const T &l, unsigned char *out)
+{
+	const int n = FE_CAT, eye[2] = { 40, 87 }, brow = 56, low = 72; // the middle of both, the edge above and the lowest line in them
+	memcpy(out, fe_cat[0], n * n / 2);
+	const auto put = [&](int x, int y, int v) { unsigned char &c = out[(y * n + x) / 2]; c = x & 1 ? (c & 0xF0) | v : (c & 15) | v << 4; };
+	const auto get = [&](int x, int y) { return out[(y * n + x) / 2] >> (x & 1 ? 0 : 4) & 15; };
+	for (int e : eye)
+	{
+		for (int y = brow; y < brow + 7; y++) for (int x = e - 8; x <= e + 8; x++) put(x, y, 0);
+		for (int y = brow; y < low; y++)
+		{
+			int a = e, b = e; // as far as the frame of the glasses
+			while (a > 0 && !get(a - 1, y)) a--;
+			while (b < n - 1 && !get(b + 1, y)) b++;
+			if (get(e, y)) continue;
+			for (int x = a; x <= b; x++)
+			{
+				const float dx = x - e - .5f - l.look, dy = y - brow + 1.f, d = 7 - sqrtf(dx * dx + dy * dy);
+				if (y < brow + l.lid || d >= 1) put(x, y, 15);
+				else if (d > 0) put(x, y, (int)(d * 15));
+			}
+		}
+	}
+}
+
 const uint8_t *FeView::ink_of(int id, int w, int h)
 {
 	for (auto &i : inks) if (i.id == id && i.w == w && i.h == h) return i.px.data();
 	if (inks.size() >= 64) inks.clear();
 	inks.push_back({ id, w, h, std::vector<uint8_t>((size_t)w * h) });
 	std::vector<uint8_t> &ink = inks.back().px;
-	const int n = id == SIGN_CAT ? FE_CAT : FE_SIGN;
-	const unsigned char *m = id == SIGN_CAT ? fe_cat[0] : fe_signs[id];
+	const int n = id >= SIGN_CAT ? FE_CAT : FE_SIGN;
+	unsigned char moved[FE_CAT * FE_CAT / 2];
+	const unsigned char *m = id == SIGN_CAT ? fe_cat[0] : id > SIGN_CAT ? moved : fe_signs[id];
+	if (id > SIGN_CAT) cat_eyes(looks[id - SIGN_CAT - 1], moved);
 	// the share of every pixel that is covered
 	for (int j = 0; j < h; j++) for (int i = 0; i < w; i++)
 	{
@@ -928,7 +964,6 @@ void FeView::games_menu(const FeState &s, int x, int y, int w, int h, const FeSi
 	}
 	top += 3;
 	const int lines = (h - top) / step;
-	for (int i = 0; i < lines && s.search != FE_NAMING; i += 2) fill(x, y + top + i * step - 1, lw, step, SHADE);
 	list(s, x, y + top, lw, lines * step, step, 10, 8);
 	fill(x + lw + 1, y, 1, h, INK);
 	game_box(s, x + w - box, y, box, h, side, s.search == FE_NAMING ? &s.card : nullptr);
@@ -983,6 +1018,14 @@ void FeView::tabs(int x, int y, int w, int at)
 	static const char *names[FE_TABS] = { "Systems", "Library", "MiSTer" };
 	const int from = x + 24, each = (w - 48) / FE_TABS;
 	const int to = from + each * FE_TABS, right = x + w - to;
+	const unsigned most = 180;
+	if (!clock || !slide.seen) { slide.to = at; slide.from = slide.now = at; slide.since = at_ms - most; }
+	else if (slide.to != at) { slide.from = slide.now; slide.to = at; slide.since = at_ms - 30; }
+	const float gone = clock ? std::min(1.f, (at_ms - slide.since) / (float)most) : 1;
+	slide.now = slide.from + (slide.to - slide.from) * gone * gone * (3 - 2 * gone);
+	if (gone < 1) soon(16);
+	slide.drawn = true;
+	const int lit = from + (int)(slide.now * each + .5f);
 	fill(x, y - 2, 24, 14, BLACK); // all the room beside the tabs, up to the bar on top
 	fill(to, y - 2, right, 14, BLACK);
 	text(x + 8, y + 2, "L", INK);
@@ -990,9 +1033,14 @@ void FeView::tabs(int x, int y, int w, int at)
 	for (int i = 0; i < FE_TABS; i++)
 	{
 		const std::string n = upper(T(names[i]));
-		if (i == at) fill(from + i * each, y, each, 12, INK);
-		else if (i && i - 1 != at) fill(from + i * each, y - 2, 1, 14, INK); // the chosen one has its own edges
-		text(from + i * each + (each - (int)n.size() * 8) / 2, y + 2, n, i == at ? PANEL : INK);
+		const int edge = from + i * each;
+		if (i && (edge < lit || edge > lit + each)) fill(edge, y - 2, 1, 14, INK); // the chosen one has its own edges
+		text(edge + (each - (int)n.size() * 8) / 2, y + 2, n, INK);
+	}
+	for (int j = std::max(0, y); j < std::min(rows, y + 12); j++) for (int i = lit; i < lit + each; i++) // the other way round
+	{
+		uint8_t &p = now[(size_t)j * cols + i];
+		p = p == INK ? PANEL : INK;
 	}
 	fill(x, y + 12, w, 1, INK);
 }
@@ -1083,13 +1131,45 @@ void FeView::settings(const FeState &s, int x, int y, int w, int h)
 }
 
 // The folders have the names the player gave them
-// The picture over the whole stage, going black where the letters are. One that is higher than
-// wide, or a drawing of the console, is seen in full in front of its own colours
+static void beside(const FeCover &c, int w, int h)
+{
+	// The cover and the screen of the game, one beside the other: made smaller where they do not fit, never larger
+	FeImage &o = c.scaled, tiny, part;
+	fe_scale(c.img, tiny, 14, 10);
+	fe_scale(tiny, o, w, h);
+	for (auto &p : o.px) p = 0xFF000000 | (p >> 2 & 0x3F3F3F);
+	const FeImage *two[2] = { c.front ? &c.front->img : nullptr, &c.img };
+	const int gap = std::max(2, h / 20);
+	int bw[2] = {}, bh[2] = {}, all = 0;
+	for (int i = 0; i < 2; i++) if (two[i])
+	{
+		float mw = (float)two[i]->w;
+		const float mh = (float)two[i]->h, shape = mw / mh;
+		if (i && shape > 1.7f && shape < 3) mw = mh * 4 / 3; // dots half as wide as high
+		const float k = std::min(1.f, std::min((c.front ? (w - 4 * gap) / 2.f : w - 2.f * gap) / mw, (h - 2 * gap) / mh));
+		bw[i] = std::max(1, (int)(mw * k + .5f)); bh[i] = std::max(1, (int)(mh * k + .5f));
+		all += bw[i] + (all ? gap * 2 : 0);
+	}
+	int ox = std::max(0, (w - all) / 2);
+	for (int i = 0; i < 2; i++) if (two[i])
+	{
+		const bool same = bw[i] == two[i]->w && bh[i] == two[i]->h;
+		if (!same) fe_scale(*two[i], part, bw[i], bh[i]);
+		const FeImage &from = same ? *two[i] : part;
+		const int oy = std::max(0, (h - bh[i]) / 2);
+		for (int y = 0; y < bh[i] && y + oy < h; y++) for (int x = 0; x < bw[i] && x + ox < w; x++) o.px[(size_t)(y + oy) * w + x + ox] = 0xFF000000 | from.px[(size_t)y * bw[i] + x];
+		ox += bw[i] + gap * 2;
+	}
+}
+
 static void scene(const FeCover &c, int w, int h)
 {
 	if (c.scaled.w == w && c.scaled.h == h) return;
-	const FeImage &m = c.img.ok() ? c.img : c.stand->img;
-	const bool whole = !c.img.ok() || m.w < m.h;
+	if (!c.art) { beside(c, w, h); return; }
+	// A painting over the whole stage, going black where the letters are. One that is higher than
+	// wide is seen in full in front of its own colours
+	const FeImage &m = c.img;
+	const bool whole = m.w < m.h;
 	FeImage &o = c.scaled, part;
 	if (whole)
 	{
@@ -1097,7 +1177,7 @@ static void scene(const FeCover &c, int w, int h)
 		fe_scale(m, tiny, 14, 10);
 		fe_scale(tiny, o, w, h);
 		for (auto &p : o.px) p = 0xFF000000 | (p >> 2 & 0x3F3F3F); // transparent ones are black
-		const int ph = h * 3 / 4, pw = c.img.ok() ? std::min(w, ph * 3 / 4) : std::min(w * 3 / 4, ph * m.w / m.h);
+		const int ph = h * 3 / 4, pw = std::min(w, ph * 3 / 4);
 		fe_scale(m, part, pw, ph);
 		const int ox = (w - pw) / 2, oy = h / 40;
 		for (int y = 0; y < ph; y++) for (int x = 0; x < pw; x++)
@@ -1119,8 +1199,7 @@ static void scene(const FeCover &c, int w, int h)
 		FeImage inner;
 		inner.resize(r - l, b - t);
 		for (int y = 0; y < inner.h; y++) std::copy_n(&m.px[(size_t)(y + t) * m.w + l], inner.w, &inner.px[(size_t)y * inner.w]);
-		// games were made for screens of 4:3
-		const float shape = c.art ? (float)inner.w / inner.h : 4.f / 3 * inner.w / m.w * m.h / inner.h;
+		const float shape = (float)inner.w / inner.h;
 		int fw = w, fh = std::max(1, (int)(w / shape));
 		if (fh < h) { fh = h; fw = std::max(w, (int)(h * shape)); }
 		const bool less = inner.w > fw;
@@ -1149,7 +1228,7 @@ void FeView::prepare_scene(const FeCover &c)
 {
 	int w, h;
 	{ std::lock_guard<std::mutex> l(room_lock); w = stage.w; h = stage.h; }
-	if (w && h && (c.img.ok() || (c.stand && c.stand->img.ok()))) scene(c, w, h);
+	if (w && h && c.img.ok()) scene(c, w, h);
 }
 
 // Every dot of the letters k times as large
@@ -1248,6 +1327,28 @@ void FeView::about(const FeState &s, int x, int y, int w, int h, const FeSide &s
 	story(s, tx, ty, wide, std::max(1, (hint - 1 - ty) / each), each, hint);
 }
 
+// The cat looks around until there is something to show
+bool FeView::waiting(int x, int y, int w, int h, unsigned since, int show)
+{
+	const std::string t = T("Loading...");
+	const int most = std::min(31, h - 20), cat = most >= 9 ? most : 0, all = cat ? cat + 14 : 8, top = y + (h - all) / 2;
+	if (cat)
+	{
+		int i = 0;
+		if (clock)
+		{
+			const int at = (at_ms - since) % FE_LOOK_MS;
+			while (i + 1 < FE_LOOKS && looks[i + 1].from <= at) i++;
+			if (show == 16) soon((i + 1 < FE_LOOKS ? looks[i + 1].from : FE_LOOK_MS) - at);
+		}
+		const int cw = std::max(1, (int)(cat / pixel + .5f));
+		for (int j = 0; j < i; j++) if (looks[j].look == looks[i].look && looks[j].lid == looks[i].lid) { i = j; break; } // drawn already
+		sign(x + (w - cw) / 2, top, cat, SIGN_CAT + 1 + i, ON_BLACK + show);
+	}
+	if (show > 4) text(x + (w - (int)t.size() * 8) / 2, top + all - 8, t, COLOURS + (show > 10 ? WHITE : DIM));
+	return cat > 0;
+}
+
 void FeView::game_of_the_day(const FeState &s, int x, int y, int w, int h, const FeSide &side)
 {
 	const int W = COLOURS + WHITE, D = COLOURS + DIM, tx = x + 8, wide = w - 14;
@@ -1259,7 +1360,8 @@ void FeView::game_of_the_day(const FeState &s, int x, int y, int w, int h, const
 	const int gw = (int)go.size() * 8 + 14;
 	fill(x + w - 8 - gw, y + h - 16, gw, 13, INK);
 	text(x + w - 1 - gw, y + h - 13, go, PANEL);
-	const int each = 9, most = std::max(4, std::min(8, (h - 90) / each));
+	const bool art_big = side.data && side.data->art && side.data->img.ok(); // the name reaches into it
+	const int each = 9, most = std::max(4, std::min(art_big ? 8 : 7, (h - 90) / each));
 	int n = (int)story_lines(s.day.text, wide / 8).size();
 	if (n > most + 1) n = most; // one line more is no reason for a bar
 	int sy = y + h - 19 - n * each;
@@ -1275,17 +1377,45 @@ void FeView::game_of_the_day(const FeState &s, int x, int y, int w, int h, const
 	const std::string name = plain(s.day.title);
 	std::vector<std::string> l = wrap(name, wide / 16);
 	int k = 2;
-	if (l.size() > 3 || (int)l.size() * 18 > fy - 4 - y - 16) { l = wrap(name, wide / 8); k = 1; } // always the whole name
+	if (l.size() > (art_big ? 3 : 1) || (int)l.size() * 18 > fy - 4 - y - 16) { l = wrap(name, wide / 8); k = 1; } // always the whole name
 	const int ny = fy - 4 - (int)l.size() * 9 * k;
 
-	const int ph = fy + 1 - y, pw = at_x[x + w] - at_x[x], pixels = at_y[y + ph] - at_y[y];
+	const int ph = (art_big ? fy + 1 : ny - 6) - y, pw = at_x[x + w] - at_x[x], pixels = at_y[y + ph] - at_y[y];
 	{ std::lock_guard<std::mutex> g(room_lock); stage.w = pw; stage.h = pixels; }
-	if (side.data && !side.pending && (side.data->img.ok() || (side.data->stand && side.data->stand->img.ok())))
+	if (!art_big) fill(x, y + ph + 1, w, 1, W); // between the pictures and the name
+	bool late = s.getting && !(side.data && (side.data->art || (side.data->img.ok() && side.data->front)));
+	int show = 16;
+	if (clock)
+	{
+		const unsigned out = 200, in = 200;
+		wait.drawn = true;
+		if (wait.on && side.pending) late = true; // they are here, and being read
+		if (late) { if (!wait.on) wait.since = at_ms; wait.on = true; wait.going = false; }
+		else if (wait.on)
+		{
+			if (!wait.going) { wait.going = true; wait.gone = at_ms; }
+			const unsigned t = at_ms - wait.gone;
+			if (t < out) { late = true; show = 16 - 16 * t / out; }
+			else if (t < out + in) show = 16 * (t - out) / in;
+			else wait.on = wait.going = false;
+			if (wait.on) soon(16);
+		}
+	}
+	if (late) waiting(x, y, w, ph, wait.since, show); // both pictures at once when they are here
+	else if (side.data && side.data->img.ok()) // the old one stays while there is a newer one to read
 	{
 		scene(*side.data, pw, pixels);
 		art.c = side.data;
 		art.r = { x, y, w, ph };
+		art.show = show;
 		for (int j = y; j < y + ph; j++) for (int i = x; i < x + w; i++) { uint8_t &p = now[(size_t)j * cols + i]; if (p == BLACK) p = ART; } // the stars reach into it
+	}
+	else if (side.data || !side.pending) // none, as in the lists
+	{
+		if (side.data && side.data->stand && side.data->stand->img.ok()) picture(*side.data->stand, x + 6, y + 4, w - 12, ph - 19, false);
+		art.black = true;
+		const std::string none = T("No artwork");
+		text(x + (w - (int)none.size() * 8) / 2, y + ph - 12, none, D);
 	}
 	for (int turn = 1; turn >= 0; turn--) for (size_t i = 0; i < l.size(); i++) large(tx + turn, ny + turn + (int)i * 9 * k, l[i], k, turn ? BLACK : W);
 }
@@ -1424,6 +1554,7 @@ void FeView::main_menu(const FeState &s, const FeSide &side, const FeOsdText *os
 		}
 		return;
 	}
+	folder_drawn = true;
 	if (!side.pending) folder = side.data ? side.data->info : std::vector<std::string>();
 	for (size_t i = 0; i < folder.size() && (int)i < lh / 10; i++)
 	{
@@ -1432,6 +1563,7 @@ void FeView::main_menu(const FeState &s, const FeSide &side, const FeOsdText *os
 		std::string name = plain(f.substr(0, t)), tag = t == std::string::npos ? "" : f.substr(t + 1);
 		bool more = (int)i == lh / 10 - 1 && i + 1 < folder.size();
 		if (more) { name = "..."; tag.clear(); }
+		if (s.stripes && !(i & 1)) fill(rx, ly + (int)i * 10 - 1, rw, 10, SHADE);
 		text(rx + 6, ly + (int)i * 10, fit(name, rw / 8 - 2 - (int)tag.size()));
 		text(rx + rw - 2 - (int)tag.size() * 8, ly + (int)i * 10, tag);
 	}
@@ -1530,6 +1662,13 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 	now.assign((size_t)cols * rows, BACK);
 	signs.clear();
 	art.c = nullptr;
+	art.black = false;
+	art.show = 16;
+	at_ms = clock ? clock() : 0;
+	again_in = 0;
+	slide.drawn = wait.drawn = false;
+	if (!folder_drawn) folder.clear();
+	folder_drawn = false;
 	art.r = { 0, 0, 0, 0 };
 	if (all) // dividing is slow on this processor
 	{
@@ -1584,13 +1723,24 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 		for (size_t i = 0; i < l.size(); i++) text(nx + (nw - (int)l[i].size() * 8) / 2, ny + 8 + (int)i * 10, l[i], on);
 	}
 
+	slide.seen = slide.drawn;
+	if (!wait.drawn) wait.on = wait.going = false;
+
 	// Same mix as sys/osd.v: the picture at 1/8 with a tint, letters nearly white. Behind the main
 	// menu, where lists are long and wallpapers may be white, the picture is at 1/16
 	// or as much more as the player wants
 	static const uint32_t clears[FE_CLEARS] = { 16, 38, 64, 90, 128 }; // of 256
 	const uint32_t show = s.menu_core ? clears[s.clear] : 32, dim_tint = s.menu_core ? theme.home : theme.game, ink_tint = 0xFF000000 | theme.ink;
+	// The more of the wallpaper shows, the more a line has to differ from the next one
+	static const int differs[FE_CLEARS] = { 16, 27, 34, 36, 32 }; // of 16
+	uint32_t shade_tint = 0;
+	for (int c = 0; c < 24; c += 8)
+	{
+		const int from = theme.home >> c & 255, more = (int)(theme.shade >> c & 255) - from;
+		shade_tint |= (uint32_t)std::min(255, from + more * (s.menu_core ? differs[s.clear] : 16) / 16) << c;
+	}
 	const auto behind = [&](uint32_t f, uint32_t t) { return ((((f & 0xFF00FF) * show >> 8) & 0xFF00FF) | (((f & 0xFF00) * show >> 8) & 0xFF00)) + t; };
-	std::string art_now = art.c ? (art.c == side.data ? side.key : std::to_string((size_t)art.c)) + "," + std::to_string(art.r.x) + "," + std::to_string(art.r.y) + "," + std::to_string(art.r.w) + "," + std::to_string(art.r.h) : "";
+	std::string art_now = art.c ? (art.c == side.data ? side.key + (side.data->front ? "2" : side.data->img.ok() ? "1" : "0") : std::to_string((size_t)art.c)) + "," + std::to_string(art.r.x) + "," + std::to_string(art.r.y) + "," + std::to_string(art.r.w) + "," + std::to_string(art.r.h) + "," + std::to_string(art.show) : "";
 	for (size_t i = 0; i < signs.size(); i++) // the same value may stand for another part of the drawing
 	{
 		const Sign &g = signs[i];
@@ -1625,7 +1775,7 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 				const uint32_t *f = &bg.px[(size_t)j * W];
 				uint32_t *d = row.data();
 				if (has[0]) fe_behind(f + xa, &mix[0][xa], xb - xa, show, 0xFF000000 | dim_tint);
-				if (has[1]) fe_behind(f + xa, &mix[1][xa], xb - xa, show, 0xFF000000 | theme.shade);
+				if (has[1]) fe_behind(f + xa, &mix[1][xa], xb - xa, show, 0xFF000000 | shade_tint);
 				if (has[2]) fe_behind(f + xa, &mix[2][xa], xb - xa, 32, ink_tint);
 				for (int x = a, e; x < b; x = e)
 				{
@@ -1640,7 +1790,7 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 						for (int i = x0; i < x1; i++)
 						{
 							const uint32_t dark = behind(f[i], dim_tint), light = ((f[i] >> 3) & 0x1F1F1F) + theme.ink;
-							const uint32_t v = g.look == ON_PANEL ? light : g.look == ON_YELLOW ? colours[NIGHT] : dark, u = g.look == ON_PANEL ? dark : g.look == ON_YELLOW ? colours[YELLOW] : light, k = ink[(size_t)(j - gy) * gw + i - gx];
+							const uint32_t v = g.look >= ON_BLACK ? 0x0F0F0F * (g.look - ON_BLACK) : g.look == ON_PANEL ? light : g.look == ON_YELLOW ? colours[NIGHT] : dark, u = g.look >= ON_BLACK ? 0 : g.look == ON_PANEL ? dark : g.look == ON_YELLOW ? colours[YELLOW] : light, k = ink[(size_t)(j - gy) * gw + i - gx];
 							uint32_t p = 0xFF000000;
 							for (int c = 0; c < 24; c += 8) p |= ((v >> c & 255) * k + (u >> c & 255) * (255 - k)) / 255 << c;
 							d[i] = p;
@@ -1673,10 +1823,11 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 								{
 									const uint32_t q = t[i - ax0], k = 255 - (q >> 24);
 									if (!k) { d[i] = q; continue; }
-									const uint32_t p = boxed ? under : behind(f[i], dim_tint); // what is behind shows through
+									const uint32_t p = art.black ? 0 : boxed ? under : behind(f[i], dim_tint); // what is behind shows through
 									d[i] = (0xFF000000 | (q & 0xFFFFFF)) + ((((p >> 16 & 255) * k / 255) << 16) | (((p >> 8 & 255) * k / 255) << 8) | ((p & 255) * k / 255));
 								}
 							}
+							if (art.show < 16) for (int i = x0; i < x1; i++) d[i] = 0xFF000000 | (((d[i] & 0xFF00FF) * art.show >> 4) & 0xFF00FF) | (((d[i] & 0xFF00) * art.show >> 4) & 0xFF00);
 						}
 						break;
 					default:    std::fill(d + x0, d + x1, n[x] == COLOURS + DIM ? soft : colours[n[x] - COLOURS]); break;

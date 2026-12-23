@@ -45,6 +45,10 @@ public:
 	// Asked between the lines of the box: true when there is something newer to draw. render() then returns
 	// false, and the next one goes on with what is missing
 	std::function<bool()> stop;
+	// Milliseconds. With this a few things move for a moment when something changes; again_in: render() wants
+	// to be called after so many of them, 0 when all stands still
+	std::function<unsigned()> clock;
+	int again_in = 0;
 	void again(); // the next render() draws everything
 	void forget(); // gives the memory back; the next render() draws everything
 	std::atomic<int> story_more{0}; // how many lines the text of the game of the day can be moved up
@@ -64,11 +68,12 @@ private:
 	std::vector<int> at_x, at_y; // where the OSD pixels are on the screen
 	std::vector<uint32_t> row, mix[3]; // a line, and the same one as panel, shade and letters
 	std::string bg_key, art_key;
-	std::vector<std::string> folder; // stays while the next one loads
+	std::vector<std::string> folder; // stays while the next one loads,
+	bool folder_drawn = false;       // but not when something else was there in between
 	int top = 0;
 	std::string top_path;
 	float pixel = 1;           // width / height of an OSD pixel on the display
-	struct { FeRect r; const FeCover *c; } art;
+	struct { FeRect r; const FeCover *c; bool black; /* what is behind it */ int show; /* 0 to 16: how bright it is */ } art;
 	int bar = INK, on = PANEL; // highlights and the letters on them
 	uint32_t tint = 0;         // colour of the console
 	uint32_t soft = 0;         // of the less important letters
@@ -86,11 +91,16 @@ private:
 	const uint8_t *ink_of(int id, int w, int h);
 
 	void fill(int x, int y, int w, int h, int v);
-	enum { ON_INK, ON_PANEL, ON_YELLOW };
+	enum { ON_INK, ON_PANEL, ON_YELLOW, ON_BLACK }; // and 0 to 16 more: how bright
 	int  sign(int x, int y, int h, int id, int look); // look: what it is drawn on. Returns the width
 	void text(int x, int y, const std::string &s, int v = INK);
 	void small_text(int x, int y, const std::string &s, int v = INK);
 	void tabs(int x, int y, int w, int at);
+	bool waiting(int x, int y, int w, int h, unsigned since, int show);
+	void soon(int ms) { if (ms < 1) ms = 1; if (!again_in || ms < again_in) again_in = ms; }
+	unsigned at_ms = 0;        // of this frame
+	struct { bool seen = false, drawn = false; int to = 0; float from = 0, now = 0; unsigned since = 0; } slide; // the light piece on the tabs
+	struct { bool on = false, going = false, drawn = false; unsigned since = 0, gone = 0; } wait; // for the pictures of the day
 	void strip(int x, int y, int h, const std::string &title);
 	void letters(const FeState &s, int x, int y, int h);
 	void groups(const FeState &s, int x, int y, int w, int h);

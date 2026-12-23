@@ -8,16 +8,21 @@ ID=thiagonunesdev/Main_MiSTer_Hi
 NEW=$FAT/frontend/.new
 INI=$FAT/MiSTer.ini
 
-fail() { echo; echo "ERROR: $1"; echo "Nothing was changed."; rm -rf "$NEW"; exit 1; }
+# What was downloaded goes away, and the folder too when it was not there before
+clean() { rm -rf "$NEW"; rmdir "$FAT/frontend" 2>/dev/null; sync; }
+fail() { echo; echo "ERROR: $1"; echo "Nothing was changed."; clean; exit 1; }
+trap 'trap "" INT TERM HUP; echo; echo; echo "Cancelled. Nothing was changed."; clean; exit 1' INT TERM HUP
 
 CERT=()
 for PEM in "$FAT/Scripts/.config/downloader/cacert.pem" /etc/ssl/certs/cacert.pem; do # the Downloader keeps a newer one
 	[ -s "$PEM" ] && { CERT=(--cacert "$PEM"); break; }
 done
+export RES_OPTIONS="timeout:1 attempts:5" # a name server that does not answer costs one second, not five
 get() { curl -fsSL "${CERT[@]}" --retry 3 --connect-timeout 20 -o "$2" "$URL/$1"; }
 
 [ -d "$FAT" ] || { echo "ERROR: $FAT not found. Run this on the MiSTer."; exit 1; }
 echo "MiSTer Hi: install or update"
+echo "Ctrl+C cancels while it downloads."
 echo
 FREE=$(df -Pk "$FAT" | awk 'END { print $4 }')
 [ "${FREE:-0}" -gt 51200 ] || { echo "ERROR: 50 MB of free space are needed."; exit 1; }
@@ -32,12 +37,26 @@ while read -r MD5 FILE; do
 	case $FILE in frontend/*|Scripts/mister_hi_*) ;; *) fail "unexpected file $FILE" ;; esac
 	case $FILE in *..*) fail "unexpected file $FILE" ;; esac
 	if [ "$(md5sum "$FAT/$FILE" 2>/dev/null | cut -d' ' -f1)" = "$MD5" ]; then continue; fi
-	printf '\r%d of %d  %-44s' $N $ALL "${FILE##*/}"
 	mkdir -p "$NEW/$(dirname "$FILE")"
-	get "files/$FILE" "$NEW/$FILE" </dev/null || fail "download of $FILE failed"
-	[ "$(md5sum "$NEW/$FILE" | cut -d' ' -f1)" = "$MD5" ] || fail "$FILE is damaged, try again in a few minutes"
+	printf 'url = "%s/files/%s"\noutput = "%s/%s"\n' "$URL" "$FILE" "$NEW" "$FILE" >> "$NEW/get.txt"
 	TODO+=("$FILE")
 done < "$NEW/files.txt"
+
+# All in one go: one connection for all of them, the address is asked for only once
+if [ ${#TODO[@]} -gt 0 ]; then
+	N=0; printf '0 of %d  Connecting...' ${#TODO[@]}
+	# The names come through stderr: curl keeps what goes to a pipe until it has 4 KB of it
+	curl -fsSL "${CERT[@]}" --fail-early --retry 3 --connect-timeout 20 -w '%{stderr}%{url_effective}\n' -K "$NEW/get.txt" 2>&1 >/dev/null | while read -r FILE; do
+		case $FILE in http*) ;; *) echo; echo "$FILE"; continue ;; esac
+		N=$((N + 1)); printf '\r%d of %d  %-44s' $N ${#TODO[@]} "${FILE##*/}"
+	done
+	[ "${PIPESTATUS[0]}" = 0 ] || fail "download failed, try again in a few minutes"
+	while read -r MD5 FILE; do
+		[ -e "$NEW/$FILE" ] || continue
+		[ "$(md5sum "$NEW/$FILE" | cut -d' ' -f1)" = "$MD5" ] || fail "$FILE is damaged, try again in a few minutes"
+	done < "$NEW/files.txt"
+	for FILE in "${TODO[@]}"; do [ -e "$NEW/$FILE" ] || fail "$FILE is missing, try again in a few minutes"; done
+fi
 
 # main= in the [MiSTer] section. Another main= stays as a comment, for the uninstaller
 if [ -e "$INI" ]; then SRC=$INI; else SRC=/dev/null; fi
@@ -68,6 +87,7 @@ if [ -e "$INI" ] && [ ! -e "$FAT/MiSTer.ini.before_mister_hi" ] && ! cmp -s "$NE
 fi
 sync
 
+trap '' INT TERM HUP # from here on it takes a few seconds, and is not left half done
 for FILE in ${TODO[@]+"${TODO[@]}"}; do
 	mkdir -p "$FAT/$(dirname "$FILE")"
 	mv -f "$NEW/$FILE" "$FAT/$FILE" || { echo; echo "ERROR: cannot write $FILE. Run the installer again."; exit 1; }
@@ -77,6 +97,7 @@ chmod +x "$FAT/frontend/MiSTer_Frontend" "$FAT"/Scripts/mister_hi_*.sh 2>/dev/nu
 if ! cmp -s "$NEW/MiSTer.ini" "$INI"; then
 	sync # the program is complete before the MiSTer is told to start it
 	mv -f "$NEW/MiSTer.ini" "$INI" || { echo; echo "ERROR: cannot change MiSTer.ini. The official menu stays."; exit 1; }
+	INI_NEW=1
 fi
 # Later updates come with the Downloader and update_all
 grep -qsF "[$ID]" "$FAT/downloader.ini" ||
@@ -86,4 +107,13 @@ rm -rf "$NEW"; sync
 
 echo; echo
 echo "Installed: ${#TODO[@]} new files, $((ALL - ${#TODO[@]})) were already there."
-echo "Turn the MiSTer off and on to start it."
+[ ${#TODO[@]} -gt 0 ] || [ -n "${INI_NEW:-}" ] || { echo "Everything is up to date."; exit 0; }
+CORE=$(cat /tmp/CORENAME 2>/dev/null)
+if [ -n "${TEST:-}" ] || [ "$CORE" != MENU ]; then # never while a game is running
+	echo "Turn the MiSTer off and on to start it."
+	exit 0
+fi
+echo "The MiSTer restarts in 10 seconds and opens the MiSTer Hi."
+sleep 10
+sync
+reboot

@@ -79,6 +79,7 @@ int   hasAPI1_5();
 
 void video_fb_enable(int enable, int n = 0);
 uint16_t *video_fe_page(bool *fast); // FRONTEND HOOK: its page
+bool video_fe_page_wiped();          // FRONTEND HOOK: the console has cleared its screen, and the page with it. Tells it once
 int video_hdmi_seen(); // FRONTEND HOOK: 1 a screen is connected to HDMI, 0 none, -1 unknown
 int video_fb_state();
 void video_menu_bg(int n, int idle = 0);

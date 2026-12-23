@@ -39,11 +39,12 @@ int main(int, char **v)
 	const int modes[][4] = { {1920,1080,1920,1080}, {1280,720,1280,720}, {1280,720,2560,1440}, {720,480,720,480}, {640,240,1280,240}, {2560,810,2560,810} };
 	const char *names[] = { "root", "extra", "console", "arcade", "settings", "ingame", "idle", "hidden", "up", "folder", "letter", "continue", "random", "search", "searchgame", "consoles", "favorites", "noart", "options", "lists", "collect", "name", "filter", "shots", "whole", "playcollect", "playname", "docs", "window", "game", "playgame", "day" };
 	const int screens = sizeof(names) / sizeof(*names);
-	const bool pt = getenv("VT_PT");
+	const bool pt = getenv("VT_PT"), shot_only = getenv("VT_STILL");
 	fe_language_set(pt ? FE_PORTUGUESE : FE_ENGLISH);
 	for (auto &m : modes)
 	{
 		FeView a(charfont);
+		static unsigned ms; if (!shot_only) a.clock = [] { return ms; }; // things move, and are at rest in the end
 		unsigned id = 0; int was = -1;
 		for (int step = 0; step < 100 + screens; step++)
 		{
@@ -53,12 +54,13 @@ int main(int, char **v)
 			s.visible = scr != 7; s.menu_core = !play; s.size = 16; s.idle = scr == 6 ? 3 : 0; s.wallpaper = 1;
 			set(s.core, play ? "SNES" : "MENU", 64); set(s.status, step & 1 ? " MiSTer \x1c\x04\x94  Dec 22 Tu 21:47:05" : " MiSTer \x1c    Dec 22 Tu 21:47:05", 64);
 			if (rand() % 4 || shot) set(s.ip, "192.168.0.10", 24);
+			s.stripes = shot ? !getenv("VT_PLAIN") : rand() % 2;
 			s.top = shot ? !!getenv("VT_TOP") : rand() % 2; s.top_signs = shot ? !!getenv("VT_SIGNS") : rand() % 2;
 			if (shot || rand() % 3) { set(s.space, shot ? "SD 5,1GB" : rand() % 2 ? "SD 1,8TB" : "USB 238GB", 16); s.space_low = shot ? !getenv("VT_ROOM") : rand() % 2; }
 			for (auto r : roots) { s.root_num[s.root_count] = shot ? 1204 >> s.root_count : rand() % 3 * 40; set(s.root[s.root_count++], r, 48); }
 			s.no_icons = shot ? scr == 1 : rand() % 4 == 0;
 			s.narrow = shot ? getenv("VT_NARROW") ? FE_WIDTHS - 1 : 2 : rand() % 8 ? s.narrow : rand() % FE_WIDTHS;
-			s.clear = shot ? scr == 1 ? 2 : scr == 11 ? 1 : scr == 0 ? 3 : 0 : rand() % 8 ? s.clear : rand() % FE_CLEARS;
+			s.clear = shot && getenv("VT_CLEAR") ? atoi(getenv("VT_CLEAR")) : shot ? scr == 1 ? 2 : scr == 11 ? 1 : scr == 0 ? 3 : 0 : rand() % 8 ? s.clear : rand() % FE_CLEARS;
 			s.extra_num[FE_LISTS] = 3; s.extra_num[FE_SHOTS] = 27;
 			s.home = !play && scr != 4 && scr != 28 && scr != 6 && scr != 7; FeSide side; side.pending = !shot && rand() % 3 == 0;
 			const int r = shot ? 2 : rand() % 9;
@@ -189,11 +191,11 @@ int main(int, char **v)
 					{ "Donkey Kong Country 2", "MegaDrive", "Platform", { "Donkey Kong has been kidnapped by pirates! Diddy and Dixie climb masts, ride animals and cross haunted parks to bring him back. Music to remember forever, and secrets in every corner.", "Donkey Kong foi sequestrado por piratas! Diddy e Dixie sobem mastros, montam em bichos e cruzam parques assombrados para trazê-lo de volta. Música para lembrar a vida toda e segredos em cada canto." }, 2 } };
 				fill(s, roots, 10, 10, 0, 0); for (int i = 0; i < 10; i++) s.entry[i].is_dir = 1;
 				s.has_day = 1; s.extra = FE_DAY; s.search = s.page = s.games = 0; s.path[0] = 0;
-				const auto &d = day[shot ? getenv("VT_DAY") ? atoi(getenv("VT_DAY")) : 0 : rand() % 3];
+				const auto &d = day[(shot ? getenv("VT_DAY") ? atoi(getenv("VT_DAY")) : 0 : rand()) % 3];
 				if (shot || rand() % 5) { set(s.day.title, d.title, 80); set(s.day.folder, d.folder, 24); set(s.day.year, "1995", 8); set(s.day.genre, d.genre, 24); set(s.day.text, d.text[pt], sizeof(s.day.text)); s.day.players = d.players; s.day.stars = 4; if (shot ? !!getenv("VT_LONG") : rand() % 2) { for (int i = 0; i < 4; i++) { strcat(s.day.text, "\n"); strcat(s.day.text, d.text[pt]); } s.day.reading = rand() % 2; s.day.from = shot ? 6 : rand() % 60; } }
-				static FeCover snap, high, none; if (!snap.img.ok()) { snap.img = game; high.img = cov.img; none.stand = photo; }
-				const int k = shot ? getenv("VT_DAY") ? atoi(getenv("VT_DAY")) : 0 : rand() % 3;
-				side.data = k == 0 ? &snap : k == 1 ? &high : &none; side.key = "*" + std::to_string(k);
+				static FeCover snap, high, none, both; if (!snap.img.ok()) { snap.img = game; snap.art = true; high.img = cov.img; none.stand = photo; both.img = game; both.front = std::make_shared<FeCover>(); both.front->img = cov.img; }
+				const int k = shot ? getenv("VT_DAY") ? atoi(getenv("VT_DAY")) : 0 : rand() % 4;
+				side.data = k == 0 ? &snap : k == 1 ? &high : k == 2 ? &none : &both; side.key = "*" + std::to_string(k); s.getting = shot ? !!getenv("VT_GET") : rand() % 3 == 0;
 				if (rand() % 2) a.prepare_scene(*side.data);
 			}
 			if (side.pending) side.data = nullptr;
@@ -203,10 +205,22 @@ int main(int, char **v)
 				id++; was = play;
 			}
 			std::vector<uint32_t> before = a.img.px;
-			a.render(s, scr == 4 || scr == 28 ? osd : blank, bg, id, m[2], m[3], side);
+			ms += rand() % 90; a.render(s, scr == 4 || scr == 28 ? osd : blank, bg, id, m[2], m[3], side);
+			const bool loading = scr == 31 && s.getting;
+			for (int n = 0; a.again_in && n < (loading ? rand() % 60 : 100); n++)
+			{
+				const std::vector<uint32_t> was_px = a.img.px;
+				ms += a.again_in;
+				a.render(s, scr == 4 || scr == 28 ? osd : blank, bg, id, m[2], m[3], side);
+				std::vector<uint32_t> px = was_px;
+				for (const FeRect &q : a.dirty) for (int y = std::max(0, q.y); y < std::min(m[1], q.y + q.h); y++) for (int x = std::max(0, q.x); x < std::min(m[0], q.x + q.w); x++) px[y * m[0] + x] = a.img.px[y * m[0] + x];
+				if (px != a.img.px) { bad++; printf("not marked while moving: %s %dx%d\n", names[scr], m[2], m[3]); }
+				a.dirty.assign(1, FeRect{ 0, 0, m[0], m[1] }); // the comparison below is with the first one
+				if (n == 99) { bad++; printf("never at rest: %s\n", names[scr]); }
+			}
 			FeView f(charfont); f.render(s, scr == 4 || scr == 28 ? osd : blank, bg, id, m[2], m[3], side);
 			// scroll position and the previous folder are kept on purpose while moving
-			if (!side.pending && scr != 2 && scr != 3 && scr < 11 && !play && a.img.px != f.img.px) { bad++; printf("differs: %s %dx%d\n", names[scr], m[2], m[3]); }
+			if (!side.pending && scr != 2 && scr != 3 && (scr < 11 || (scr == 31 && !s.getting && !s.day.from)) && !play && a.img.px != f.img.px) { bad++; printf("differs: %s %dx%d\n", names[scr], m[2], m[3]); }
 			if (before.size() == a.img.px.size())
 			{
 				for (const FeRect &q : a.dirty) for (int y = std::max(0, q.y); y < std::min(m[1], q.y + q.h); y++) for (int x = std::max(0, q.x); x < std::min(m[0], q.x + q.w); x++) before[y * m[0] + x] = a.img.px[y * m[0] + x];
@@ -217,6 +231,21 @@ int main(int, char **v)
 			for (auto &p : out) p = 0xFF000000 | (p & 0xFF00) | (p >> 16 & 255) | (p & 255) << 16;
 			stbi_write_png((std::string(v[5]) + names[scr] + "_" + std::to_string(m[2]) + "x" + std::to_string(m[3]) + ".png").c_str(), m[0], m[1], 4, out.data(), m[0] * 4);
 		}
+	}
+	{
+		// Arcade, then an entry without a list, then a folder that is still being read: nothing of Arcade
+		FeView a(charfont), f(charfont);
+		static FeState s; memset(&s, 0, sizeof(s));
+		s.is_list = s.home = s.visible = s.menu_core = 1; s.extra = -1; s.root_count = 2; set(s.root[0], "_Arcade", 48); set(s.root[1], "_Favorites", 48);
+		FeSide side; side.key = "a"; side.data = &dir; side.pending = false;
+		fe_scale(wall, bg, 1920, 1080);
+		a.render(s, blank, bg, 1, 1920, 1080, side);
+		const std::vector<uint32_t> list = a.img.px;
+		s.extra = FE_RECENT; side.key = ""; side.data = nullptr;
+		a.render(s, blank, bg, 1, 1920, 1080, side);
+		s.extra = -1; s.selected = 1; side.key = "b"; side.pending = true;
+		a.render(s, blank, bg, 1, 1920, 1080, side); f.render(s, blank, bg, 1, 1920, 1080, side);
+		if (a.img.px != f.img.px || a.img.px == list) { bad++; printf("an old list is shown\n"); }
 	}
 	printf("%d failures\n", bad);
 	return bad != 0;

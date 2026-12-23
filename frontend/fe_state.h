@@ -66,6 +66,7 @@ struct FeState
 	int  top;          // the bar on top: 0 the name on a light piece, 1 every item in a capsule
 	int  top_signs;    // with a small sign before every item
 	int  no_icons;     // nor are the icons of the main menu
+	int  stripes;      // every other line of the lists is a little lighter; not of the menus
 	int  narrow;       // width of the main menu: 0 is the full one, FE_WIDTHS - 1 the least with room for all
 	int  clear;        // how much of the wallpaper shows behind it, 0 to FE_CLEARS - 1
 
@@ -124,7 +125,7 @@ struct FeState
 
 // scaled and blur are made from img in advance by FeView::prepare()
 // stand: photo of the console, for a game without artwork
-struct FeCover { FeImage img; std::vector<std::string> info; mutable FeImage scaled, blur; std::shared_ptr<FeCover> stand; bool art = false; /* a painting, not a screen of the game: its own proportions */ };
+struct FeCover { FeImage img; std::vector<std::string> info; mutable FeImage scaled, blur; std::shared_ptr<FeCover> stand, front; /* beside img, the screen of the game: its cover */ bool art = false; /* a painting, not a screen of the game: its own proportions */ };
 
 struct FeRect { int x, y, w, h; };
 
