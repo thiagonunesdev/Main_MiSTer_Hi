@@ -238,6 +238,7 @@ Achou um problema? Abra uma [issue](https://github.com/thiagonunesdev/Main_MiSTe
 - Downloaded pictures: [libretro-thumbnails](https://github.com/libretro-thumbnails). They belong to the publishers of the games and are not part of this package.
 - Console photos: Evan-Amos, Wikimedia Commons, public domain or CC BY-SA 3.0. See [LICENSE.txt](files/frontend/systems/LICENSE.txt).
 - Where the colour of the menu is in a core: data of [Project Mistral](https://github.com/Ravenslofty/mistral), BSD 3-Clause. Small letters: [Spleen](https://github.com/fcambus/spleen), BSD 2-Clause. Their licences are in `frontend/licences.txt`.
+- The cat in the logo: MiSTer-kun, the mascot drawn by HeWhoisRed for the MiSTer FPGA Project ([source and terms](https://github.com/baxysquare/mister_kun)).
 - List of consoles: [mrext](https://github.com/wizzomafizzo/mrext), GPL-3.0.
 
 MiSTer Hi is a community project, not an official MiSTer one.
