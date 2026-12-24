@@ -1,6 +1,7 @@
 #include "fe_view.h"
 #include "fe_small.h"
 #include "fe_signs.h"
+#include "fe_logo.h"
 #include "fe_text.h"
 
 #include <math.h>
@@ -725,9 +726,13 @@ void FeView::play_box(const FeState &s, int x, int y, int w, int h, const FeSide
 
 }
 
+enum { SIGN_LOGO_LARGE = -2, SIGN_LOGO_SMALL };
+
 int FeView::sign(int x, int y, int h, int id, int look)
 {
-	const int w = std::max(1, (int)(h / pixel + .5f));
+	int w = std::max(1, (int)(h / pixel + .5f));
+	if (id == SIGN_LOGO_LARGE) w = (int)ceilf(h / pixel * LOGO_LARGE_W / LOGO_LARGE_H - .01f);
+	if (id == SIGN_LOGO_SMALL) w = (int)ceilf(h / pixel * LOGO_SMALL_W / LOGO_SMALL_H - .01f);
 	if (x < 0 || y < 0 || x + w > cols || y + h > rows || signs.size() >= 256 - SIGNS) return w;
 	signs.push_back({ { x, y, w, h }, id, look });
 	fill(x, y, w, h, SIGNS + (int)signs.size() - 1);
@@ -771,16 +776,16 @@ const uint8_t *FeView::ink_of(int id, int w, int h)
 	if (inks.size() >= 64) inks.clear();
 	inks.push_back({ id, w, h, std::vector<uint8_t>((size_t)w * h) });
 	std::vector<uint8_t> &ink = inks.back().px;
-	const int n = id >= SIGN_CAT ? FE_CAT : FE_SIGN;
+	const int n = id == SIGN_LOGO_LARGE ? (int)LOGO_LARGE_W : id == SIGN_LOGO_SMALL ? (int)LOGO_SMALL_W : id >= SIGN_CAT ? (int)FE_CAT : FE_SIGN, high = id == SIGN_LOGO_LARGE ? (int)LOGO_LARGE_H : id == SIGN_LOGO_SMALL ? (int)LOGO_SMALL_H : n;
 	unsigned char moved[FE_CAT * FE_CAT / 2];
-	const unsigned char *m = id == SIGN_CAT ? fe_cat[0] : id > SIGN_CAT ? moved : fe_signs[id];
+	const unsigned char *m = id == SIGN_LOGO_LARGE ? fe_logo_large : id == SIGN_LOGO_SMALL ? fe_logo_small : id == SIGN_CAT ? fe_cat[0] : id > SIGN_CAT ? moved : fe_signs[id];
 	if (id > SIGN_CAT) cat_eyes(looks[id - SIGN_CAT - 1], moved);
 	// the share of every pixel that is covered
 	for (int j = 0; j < h; j++) for (int i = 0; i < w; i++)
 	{
-		const float x0 = (float)i * n / w, x1 = (float)(i + 1) * n / w, y0 = (float)j * n / h, y1 = (float)(j + 1) * n / h;
+		const float x0 = (float)i * n / w, x1 = (float)(i + 1) * n / w, y0 = (float)j * high / h, y1 = (float)(j + 1) * high / h;
 		float sum = 0;
-		for (int y = (int)y0; y < n && y < y1; y++) for (int x = (int)x0; x < n && x < x1; x++)
+		for (int y = (int)y0; y < high && y < y1; y++) for (int x = (int)x0; x < n && x < x1; x++)
 		{
 			const float a = (std::min(x + 1.f, x1) - std::max((float)x, x0)) * (std::min(y + 1.f, y1) - std::max((float)y, y0));
 			sum += a * (m[(y * n + x) / 2] >> (x & 1 ? 0 : 4) & 15);
@@ -842,11 +847,21 @@ void FeView::header(const FeState &s, int x, int y, int w, int h, bool wide)
 {
 	const int ty = y + (h - 8) / 2;
 	const std::string who = wide ? "MiSTer Hi" : "MiSTer";
-	const int cat = wide ? std::max(1, (int)(9 / pixel + .5f)) + 5 : 0, end = x + 12 + cat + (int)who.size() * 8;
+	const int cat = wide ? std::max(1, (int)(9 / pixel + .5f)) + 5 : 0;
+	int end = x + 12 + cat + (int)who.size() * 8;
+	const bool logo = wide && line >= 3; // on less lines the cat and its name are easier to read
 	fill(x, y, w, h, s.top ? INK : PANEL);
 	if (!s.top) fill(x, y, end - x, h, INK);
-	if (wide) sign(x + 6, ty - 1, 9, SIGN_CAT, ON_INK); // as high as the name
-	text(x + 6 + cat, ty, who, PANEL);
+	if (logo) // the size in which a pixel of the drawing is one of the screen, for 720 and 1080 lines
+	{
+		const int high = line % 3 ? 12 : 10;
+		end = x + 12 + sign(x + 6, y + (h - high) / 2, high, line % 3 ? SIGN_LOGO_LARGE : SIGN_LOGO_SMALL, ON_INK);
+	}
+	else
+	{
+		if (wide) sign(x + 6, ty - 1, 9, SIGN_CAT, ON_INK); // as high as the name
+		text(x + 6 + cat, ty, who, PANEL);
+	}
 
 	// " MiSTer", up to four icons, date, time
 	std::string net, icons, date, clock;
