@@ -1,5 +1,3 @@
 1.0-beta7.1
 en Tabs slide smoothly, in step with the picture of the TV
-en The MiSTer no longer restarts if the program of MiSTer Hi is not in its place
 pt As abas deslizam suaves, no ritmo da imagem da TV
-pt O MiSTer não reinicia mais se o programa do MiSTer Hi sair do lugar
