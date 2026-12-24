@@ -266,6 +266,16 @@ void wiimote_input_process(int idx, int dev, struct input_event ev, wiimote_inpu
 
 void wiimote_input_poll(wiimote_input_callback callback)
 {
+	// FRONTEND HOOK: without any of them this would only make the other controllers wait
+	static bool was = false;
+	bool any = false;
+	for (int i = 0; i < NUMDEV; i++) any |= wiimote_ir[i].active;
+	if (!any && !was)
+	{
+		wiimote_gyro_poll(user_io_osd_is_visible());
+		return;
+	}
+	was = any;
 	// Refresh visible anchors even for steady IR positions: evdev suppresses
 	// identical coordinate events, but the cached pair is still valid.
 	for (int i = 0; i < NUMDEV; i++)

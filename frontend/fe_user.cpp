@@ -1,5 +1,6 @@
 #include "fe_user.h"
 #include "fe_state.h"
+#include "fe_worker.h"
 
 #include <dirent.h>
 #include <pthread.h>
@@ -91,6 +92,7 @@ static std::map<std::string, FeTime> times;
 static bool times_known = false, times_bad = false;
 static std::string running;
 static uint32_t unsaved = 0;
+static FeWorker saver;
 static std::set<std::string> lists_bad; // collections that could not be read
 
 std::string fe_time_key(const FeGame &g) { return lower(std::string(g.sys < 0 ? "Mame" : fe_sys_folder(g.sys)) + "/" + g.base); }
@@ -114,6 +116,7 @@ static void load_times() // time_lock is held
 
 void fe_time_start(const FeGame &g)
 {
+	saver.start(); // the game has not begun yet
 	std::lock_guard<std::mutex> l(time_lock);
 	load_times();
 	const std::string key = fe_time_key(g);
@@ -128,7 +131,12 @@ void fe_time_start(const FeGame &g)
 
 void fe_time_add(uint32_t seconds)
 {
-	std::lock_guard<std::mutex> l(time_lock);
+	static uint32_t later = 0; // the main loop never waits here
+	later += seconds;
+	std::unique_lock<std::mutex> l(time_lock, std::try_to_lock);
+	if (!l) return;
+	seconds = later;
+	later = 0;
 	if (running.empty()) return;
 	FeTime &t = times[running];
 	t.seconds += seconds;
@@ -140,15 +148,14 @@ void fe_time_add(uint32_t seconds)
 void fe_time_save(uint32_t least)
 {
 	{
-		std::lock_guard<std::mutex> l(time_lock);
+		std::unique_lock<std::mutex> l(time_lock, std::try_to_lock);
+		if (!l) return; // the next one then
 		if (!unsaved || unsaved < least || times_bad) return;
 		unsaved = 0;
 	}
 	// the card may take its time, the core must not wait for it
-	std::thread([]
+	saver.run([]
 	{
-		cpu_set_t set; CPU_ZERO(&set); CPU_SET(0, &set); // the main loop has core 1
-		pthread_setaffinity_np(pthread_self(), sizeof(set), &set);
 		std::lock_guard<std::mutex> l(time_file);
 		std::string text; // as it is now: two of these may come in any order
 		{
@@ -157,7 +164,7 @@ void fe_time_save(uint32_t least)
 				text += i.first + "\t" + std::to_string(i.second.seconds) + "\t" + std::to_string(i.second.starts) + "\t" + std::to_string(i.second.last) + "\t" + i.second.path + "\n";
 		}
 		fe_write_file(FE_TIME_FILE, text);
-	}).detach();
+	});
 }
 
 bool fe_time_of(const std::string &key, FeTime &t)

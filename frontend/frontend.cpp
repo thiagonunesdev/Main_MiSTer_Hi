@@ -4057,7 +4057,8 @@ static void count_time()
 	if (open && !was_open) fe_time_save(10);
 	was_open = open;
 	if (!CheckTimer(timer)) return;
-	timer = GetTimer(1000);
+	timer += 1000;
+	if (CheckTimer(timer)) timer = GetTimer(1000);
 	if (open) return;
 	fe_time_add(1);
 	fe_time_save(++played < 300 ? 60 : 300);
@@ -4113,6 +4114,10 @@ int fe_lens_key(unsigned int key)
 void fe_poll()
 {
 	fe_crash_beat();
+	// A game runs and no menu is open: once in some 30 ms is enough for everything here. The
+	// controllers wait for the end of each pass, and are not to notice that we exist
+	static unsigned passes = 0;
+	if (fe_state && !cur.st.visible && !own && !shown && !peek && !small_go && !terminal && !is_menu() && ++passes & 1023) return;
 	static bool started = false;
 	if (!started && !is_menu()) rename(FE_PLACE, FE_PLACE_BACK);
 	started = true;

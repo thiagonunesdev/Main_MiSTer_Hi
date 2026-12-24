@@ -49,6 +49,7 @@ static void scheduler_co_ui(void)
 			SPIKE_SCOPE("co_ui", 1000);
 			HandleUI();
 			OsdUpdate();
+			if (!is_menu()) input_poll(0); // FRONTEND HOOK: a button never waits longer than without us
 		}
 
 		scheduler_yield();
