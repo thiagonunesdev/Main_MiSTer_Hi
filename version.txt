@@ -1,0 +1,15 @@
+1.0-beta7
+en New screen for the game of the day
+en The Continue screen has the picture of the game
+en The menu on the left has a colour of its own, and tabs slide more smoothly
+en Two more colours for the menu: cyan and black
+en The menu no longer hides by itself. Settings > System turns it on
+en Lines and a space key in the keyboard of the search
+en Tells you when there is a new version
+pt Tela nova para o jogo do dia
+pt Tela Continuar com a imagem do jogo
+pt Menu lateral em outro tom, e troca de abas mais suave
+pt Mais duas cores para o menu: ciano e preto
+pt O menu não some mais sozinho. Para ligar: Configurações > Sistema
+pt Teclado da busca com linhas e tecla de espaço
+pt Avisa quando sai uma versão nova
