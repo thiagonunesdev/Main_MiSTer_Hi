@@ -1090,12 +1090,12 @@ void FeView::tabs(int x, int y, int w, int at)
 	static const char *names[FE_TABS] = { "Systems", "Library", "MiSTer" };
 	const int from = x + 24, each = (w - 48) / FE_TABS;
 	const int to = from + each * FE_TABS, right = x + w - to;
-	const unsigned most = 180;
+	const unsigned most = 210;
 	if (!clock || !slide.seen) { slide.to = at; slide.from = slide.now = at; slide.since = at_ms - most; }
 	else if (slide.to != at) { slide.from = slide.now; slide.to = at; slide.since = at_ms - 30; }
 	const float gone = clock ? std::min(1.f, (at_ms - slide.since) / (float)most) : 1;
 	slide.now = slide.from + (slide.to - slide.from) * gone * gone * (3 - 2 * gone);
-	if (gone < 1) soon(16);
+	if (gone < 1) soon(beat ? 1 : 16);
 	slide.drawn = true;
 	slide.row = y + 12;
 	const int lit = from + (int)(slide.now * each + .5f);
@@ -1959,6 +1959,7 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 	art.black = false;
 	art.show = 16;
 	art.dark = false;
+	if (clock && beat && slide.seen && slide.now != slide.to) beat();
 	at_ms = clock ? clock() : 0;
 	again_in = 0;
 	slide.drawn = wait.drawn = false;

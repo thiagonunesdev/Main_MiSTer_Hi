@@ -641,6 +641,10 @@ char *getappname()
 	// change cannot start the program again and reboots the system.
 	for (size_t n; (n = strlen(dest)) > 10 && !strcmp(dest + n - 10, " (deleted)");) dest[n - 10] = 0;
 
+	// FRONTEND HOOK: nor is it to reboot when there is nothing whole at that place any more
+	struct stat st;
+	if (stat(dest, &st) || !S_ISREG(st.st_mode) || !st.st_size) strcpy(dest, !stat("/media/fat/frontend/MiSTer_Frontend", &st) && st.st_size ? "/media/fat/frontend/MiSTer_Frontend" : "/media/fat/MiSTer");
+
 	return dest;
 }
 

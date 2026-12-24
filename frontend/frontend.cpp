@@ -1175,6 +1175,17 @@ static void render_thread(bool menu, int w, int h)
 	view.line_out = [](int y, int x, int n, const uint32_t *px) { paper.line(y, x, n, px); };
 	view.stop = [] { return job_new.load() || terminal.load(); };
 	if (main_menu) view.clock = [] { return (unsigned)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); };
+	if (main_menu) view.beat = []
+	{
+		typedef std::chrono::steady_clock time;
+		static time::time_point last;
+		static int late = 0;
+		const auto from = time::now();
+		if (late < 3) wait_vsync();
+		if (late < 3) late = time::now() - from > std::chrono::milliseconds(60) ? late + 1 : 0; // no signal three times: by the clock from now on
+		if (late == 3 || time::now() - last < std::chrono::milliseconds(6)) std::this_thread::sleep_until(last + std::chrono::milliseconds(16));
+		last = time::now();
+	};
 	bool missing = false; // a part of the last frame
 	std::string near_path; int near_was = 0; // which way the cursor goes
 	if (menu)

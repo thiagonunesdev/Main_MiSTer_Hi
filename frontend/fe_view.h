@@ -48,6 +48,8 @@ public:
 	// Milliseconds. With this a few things move for a moment when something changes; again_in: render() wants
 	// to be called after so many of them, 0 when all stands still
 	std::function<unsigned()> clock;
+	// Waits for the next picture of the screen: what slides moves once in each of them
+	std::function<void()> beat;
 	int again_in = 0;
 	void again(); // the next render() draws everything
 	void forget(); // gives the memory back; the next render() draws everything
