@@ -165,6 +165,7 @@ static std::string cover_want, cover_have;
 static std::shared_ptr<FeCover> cover_img;             // what cover_have says, maybe only the facts yet
 static bool cover_partial = false;
 static std::vector<std::string> cover_near;            // the games around the cursor, nearest first
+static std::string cover_tabs[2];                       // what the other tabs open with: the last game, the game of the day
 struct Ready { std::string key; std::shared_ptr<FeCover> c; size_t bytes; };
 static std::vector<Ready> ready;                       // complete ones, the latest at the end
 static const size_t READY_BYTES = 64 << 20;
@@ -316,6 +317,7 @@ static std::vector<std::string> list_folder(const std::string &path)
 		}
 	}
 
+	const bool favorites = path.size() > 11 && !strcasecmp(path.c_str() + path.size() - 11, "/_Favorites");
 	std::multimap<std::string, std::string> dirs, files;
 	if (DIR *h = opendir(path.c_str()))
 	{
@@ -343,6 +345,11 @@ static std::vector<std::string> list_folder(const std::string &path)
 				}
 				auto t = names.find(n);
 				if (t != names.end()) n = t->second;
+				if (favorites) // of which console
+				{
+					if (!strcasecmp(x, ".mra")) tag = "Arcade";
+					else if (!rbf) tag = fe_favorite_console(getRootDir(), "_Favorites/" + std::string(e->d_name));
+				}
 			}
 			std::string key = n;
 			for (auto &c : key) c = tolower((unsigned char)c);
@@ -725,6 +732,7 @@ static void cover_thread(bool menu, int w, int h)
 			std::vector<std::string> times;
 			if (last)
 			{
+				times = fe_game_info(base.substr(n + 1), FE_INFO + base.substr(d + 1, n - d - 1) + ".txt", mra);
 				add_times(times, base.substr(d + 1));
 				if (!ahead) // the words at once
 				{
@@ -733,6 +741,7 @@ static void cover_thread(bool menu, int w, int h)
 					{ std::lock_guard<std::mutex> l(cmtx); if (want != cover_want) continue; cover_have = want; cover_img = facts; cover_partial = true; }
 					{ std::lock_guard<std::mutex> l(mtx); cover_new = true; }
 					cv.notify_one();
+					if (!settled(want, 40)) continue; // one random game after the other
 				}
 			}
 			const FeDayGame day = last ? FeDayGame() : fe_day();
@@ -786,7 +795,16 @@ static void cover_thread(bool menu, int w, int h)
 				c->img = std::move(less);
 			}
 			bytes = c->img.px.size() * 4;
-			view.prepare(*c, menu || strchr("?!@", want[0]) ? "" : want.substr(want.find_last_of('/', want.find('\n')) + 1, want.find('\n') - want.find_last_of('/', want.find('\n')) - 1));
+			std::string name, system; // <covers>/<system>/<name>
+			if (!menu && !strchr("?!@", want[0]))
+			{
+				const std::string base = want.substr(0, want.find('\n'));
+				const size_t n = base.find_last_of('/'), d = base.find_last_of('/', n - 1);
+				name = base.substr(n + 1);
+				system = base.substr(d + 1, n - d - 1);
+				if (system == "Mame") system = "Arcade";
+			}
+			view.prepare(*c, name, system);
 			bytes += (c->scaled.px.size() + c->blur.px.size()) * 4;
 		}
 		{
@@ -811,7 +829,7 @@ static std::string side_key(const Job &j)
 		if (s.page || s.search == FE_NAMING) return s.card.key;
 		if (s.home && !s.path[0] && s.extra == FE_DAY) return s.card.key[0] ? std::string("*") + s.card.key : "";
 		if (s.home && !s.path[0] && s.extra == FE_CONTINUE) return s.card.key[0] ? std::string("+") + s.card.key : "";
-		if (s.home && !s.path[0] && s.extra == FE_RANDOM) return s.card.key;
+		if (s.home && !s.path[0] && s.extra == FE_RANDOM) return s.card.key[0] ? std::string("+") + s.card.key : "";
 		const int k = s.selected - s.first;
 		if (k >= 0 && k < s.count && s.entry[k].key[0]) return s.entry[k].key;
 		if (s.search) return "";
@@ -929,20 +947,45 @@ struct Paper
 
 	void size(int nw, int nh)
 	{
-		if (nw == w && nh == h) return;
+		const bool was = fast;
+		page = video_fe_page(nw, nh, &fast);
+		if (nw == w && nh == h && was == fast) return;
 		w = nw; h = nh;
 		row.resize(w + 32);
-		if (!fast) { shadow.assign((size_t)w * h, 0); all = true; }
+		shadow.assign((size_t)w * h, 0);
+		waits.assign(h, { 0, 0 });
+		all = true;
+	}
+	bool hold = false; // lines wait until show()
+	std::vector<std::pair<int, int>> waits; // from and to in each line
+
+	void show()
+	{
+		if (page) for (int y = 0; y < (int)waits.size(); y++)
+		{
+			auto &i = waits[y];
+			if (i.second > i.first) memcpy(page + (size_t)y * w + i.first, &shadow[(size_t)y * w + i.first], (i.second - i.first) * 2);
+			i = { 0, 0 };
+		}
 	}
 	bool all = false; // whatever the shadow says
 
 	void line(int y, int x, int n, const uint32_t *px)
 	{
+		if (!page) return;
 		uint16_t *to = page + (size_t)y * w;
 		if (y < 0 || y >= h || x < 0 || x + n > w) return;
-		fe_to_565(px, row.data(), n, y, x);
-		if (fast) { memcpy(to + x, row.data(), n * 2); return; }
 		uint16_t *old = &shadow[(size_t)y * w + x];
+		if (hold || fast)
+		{
+			fe_to_565(px, old, n, y, x);
+			if (!hold) { memcpy(to + x, old, n * 2); return; }
+			auto &i = waits[y];
+			if (i.second <= i.first) i = { x, x + n };
+			else i = { std::min(i.first, x), std::max(i.second, x + n) };
+			return;
+		}
+		fe_to_565(px, row.data(), n, y, x);
 		int from = -1; // one long copy takes half the time of many short ones
 		const auto write = [&](int end) { if (from >= 0) { memcpy(old + from, &row[from], (end - from) * 2); memcpy(to + x + from, &row[from], (end - from) * 2); } from = -1; };
 		for (int i = 0; i < n; i += 32)
@@ -1005,7 +1048,9 @@ static bool lens_draw(Lens &l, const Job &j, FeImage &bg, FeRect &is_new)
 {
 	const auto stop = [&] { std::lock_guard<std::mutex> g(mtx); return job_new && !(job.st.lens && same_picture(j, job)); };
 	const FeLensPlace p = fe_lens_place(j.st, j.out_w, j.out_h);
-	const int cols = j.out_w / std::max(1, j.out_w >> 9), W = j.w, H = j.h;
+	int dot, line;
+	fe_size(j.out_w, j.out_h, dot, line);
+	const int cols = j.out_w / dot, W = j.w, H = j.h;
 	const auto X = [&](int x) { return (int)((int64_t)x * W / cols); };
 	const int cut = X(p.cut), x0 = (W - l.w) / 2, y0 = (H - l.h) / 2;
 	is_new = { 0, 0, 0, H };
@@ -1171,8 +1216,9 @@ static void render_thread(bool menu, int w, int h)
 	unsigned bg_session = 0, bg_id = 0, list_id = 0;
 	int bg_photo = 0;
 	static Small small;
-	paper.page = video_fe_page(&paper.fast);
 	view.line_out = [](int y, int x, int n, const uint32_t *px) { paper.line(y, x, n, px); };
+	view.hold = [](bool on) { paper.hold = on; };
+	view.show_held = [] { paper.show(); };
 	view.stop = [] { return job_new.load() || terminal.load(); };
 	if (main_menu) view.clock = [] { return (unsigned)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); };
 	if (main_menu) view.beat = []
@@ -1191,7 +1237,8 @@ static void render_thread(bool menu, int w, int h)
 	if (menu)
 	{
 		// the TV static of the menu core stays on screen until the first frame is complete
-		memset(paper.page, 0, std::min((size_t)w * h, (size_t)video_get_fb_size()) * 2);
+		bool fast;
+		if (void *page = video_fe_page(w, h, &fast)) memset(page, 0, std::min((size_t)w * h, (size_t)video_get_fb_size()) * 2);
 	}
 
 
@@ -1323,6 +1370,7 @@ static void render_thread(bool menu, int w, int h)
 				cover_near.clear();
 				if (near_path != j.st.path) near_was = j.st.selected;
 				near_keys(j, cover_near, j.st.selected < near_was ? -1 : 1);
+				if (j.st.home && !j.st.path[0] && !j.st.page) for (auto &i : cover_tabs) if (!i.empty() && i != want) cover_near.push_back(i);
 				near_path = j.st.path;
 				near_was = j.st.selected;
 				if (auto r = find_ready(want)) { cover_have = want; cover_img = r; cover_partial = false; }
@@ -1523,6 +1571,7 @@ int fe_active()
 	cur.st.top = options.top;
 	cur.st.top_signs = options.top_signs;
 	cur.st.clear = options.clear;
+	cur.st.smaller = options.smaller;
 	cur.st.narrow = options.narrow;
 	cur.st.stripes = options.stripes;
 	cur.st.theme = options.theme;
@@ -2283,6 +2332,11 @@ static void set_card()
 	if (extra == FE_SETTINGS) fill_settings();
 	if (extra == FE_RESTART) fill_restart();
 	fill_news();
+	{
+		const std::string next[2] = { has_last ? "+" + art_key(last_game) : "", s.has_day && day_game.state == FE_DAY_READY ? "*" + art_key(day_game.game) : "" };
+		std::lock_guard<std::mutex> l(cmtx);
+		for (int i = 0; i < 2; i++) cover_tabs[i] = next[i].size() > 1 ? next[i] : "";
+	}
 	if (extra == FE_CONTINUE && has_last) show_game(s.card, last_game);
 	if (extra == FE_RANDOM)
 	{
@@ -2326,8 +2380,9 @@ static std::vector<int> tab_entries(int tab)
 {
 	std::vector<int> r;
 	if (tab == FE_TAB_SYSTEMS && has_day()) r.push_back(-1 - FE_DAY);
-	if (tab == FE_TAB_LIBRARY) for (int i = has_last ? FE_CONTINUE : FE_SEARCH; i < FE_TOP; i++) r.push_back(-1 - i);
+	if (tab == FE_TAB_LIBRARY && has_last) r.push_back(-1 - FE_CONTINUE);
 	if (tab != FE_TAB_MISTER) for (int i = 0; i < flist_nDirEntries() && i < FE_ROOT; i++) if (is_favorites(i) == (tab == FE_TAB_LIBRARY)) r.push_back(i);
+	if (tab == FE_TAB_LIBRARY) for (int i = FE_SEARCH; i < FE_TOP; i++) if (i != FE_RECENT) r.push_back(-1 - i); // the recent ones of the MiSTer: Continue and My lists have them
 	if (tab == FE_TAB_MISTER) for (int i = has_news() ? FE_NEWS : FE_NEWS + 1; i < FE_EXTRAS; i++) r.push_back(-1 - i);
 	return r;
 }
@@ -2415,7 +2470,7 @@ static std::shared_ptr<const FeFacts> facts;
 static std::vector<FeCollection> collections;
 static std::vector<FeShot> shots;
 static bool full = false;
-enum { SET_VOLUME, SET_CORE_VOLUME, SET_THEME, SET_CLEAR, SET_WIDTH, SET_LOOK, SET_STRIPES, SET_LANGUAGE, SET_TOP, SET_SIGNS, SET_IP, SET_FREE, SET_START, SET_COVERS, SET_STORAGE, SET_PAD, SET_KEYS, SET_MOUSE, SET_FORGET, SET_SPACE, SET_INI, SET_HIDE, SET_CRT, SET_NEWS, SET_INFO, SET_RESTART, SETS };
+enum { SET_VOLUME, SET_CORE_VOLUME, SET_THEME, SET_CLEAR, SET_SIZE, SET_WIDTH, SET_LOOK, SET_STRIPES, SET_LANGUAGE, SET_TOP, SET_SIGNS, SET_IP, SET_FREE, SET_START, SET_COVERS, SET_STORAGE, SET_PAD, SET_KEYS, SET_MOUSE, SET_FORGET, SET_SPACE, SET_INI, SET_HIDE, SET_CRT, SET_NEWS, SET_INFO, SET_RESTART, SETS };
 static const int set_first[FE_SETS + 1] = { SET_VOLUME, SET_THEME, SET_TOP, SET_START, SET_PAD, SET_SPACE, SETS }; // of each group
 static int  set_group = 0;                    // FE_SET_...
 static bool set_in = false;                   // the cursor is on the settings of the group, at panel_at
@@ -2423,6 +2478,13 @@ static bool set_back = false;                 // a screen of the system was open
 static int  settings_at = 0;
 static int  ini_at = -1;                      // the MiSTer.ini shown, not in use before OK
 static int came_from = 0;                     // FE_SCRIPTS or FE_DOCS: the menu of the system was opened for these
+
+static bool small_fits()
+{
+	int w = 0, h = 0;
+	video_get_output(&w, &h);
+	return fe_has_small(w, h);
+}
 
 static void leave_panels()
 {
@@ -2608,6 +2670,7 @@ static void fill_settings()
 		{ "Core volume", FE_ROW_LEVEL, "Of this menu. Each core keeps its own, in its menu during the game" },
 		{ "Colour of the menus", FE_ROW_VALUE, "Of all menus, also during a game" },
 		{ "Opacity of the menu", FE_ROW_VALUE, "Less shows more of the wallpaper. More is easier to read" },
+		{ "Size of the menu", FE_ROW_VALUE, "All of the main menu: letters, icons and pictures" },
 		{ "Width of the menu", FE_ROW_VALUE, "Less shows more of the wallpaper. The least still has room for all" },
 		{ "Show icons", FE_ROW_VALUE, "Beside the entries of the main menu" },
 		{ "Striped lists", FE_ROW_VALUE, "Every other line is a little lighter in the lists of games and files" },
@@ -2675,6 +2738,7 @@ static void fill_settings()
 		case SET_STRIPES:  v = tr(options.stripes ? "On" : "Off"); break;
 		case SET_THEME:    { static const char *names[FE_THEMES] = { "Original", "Blue", "Green", "Purple", "Yellow", "Gray", "Cyan", "Black" }; v = tr(names[options.theme]); break; }
 		case SET_CLEAR:    { static const char *steps[FE_CLEARS] = { "95%", "85%", "75%", "65%", "50%" }; v = steps[options.clear]; break; }
+		case SET_SIZE:     v = tr(!options.smaller || !small_fits() ? "Large" : options.smaller == 1 ? "Medium" : "Small"); break;
 		case SET_WIDTH:    { static const char *steps[FE_WIDTHS] = { "100%", "95%", "90%", "85%", "80%" }; v = steps[options.narrow]; break; }
 		case SET_HIDE:     v = tr(hides() ? "On" : "Off"); break;
 		case SET_CRT:      v = tr(options.crt ? "On" : "Off"); break;
@@ -2687,6 +2751,7 @@ static void fill_settings()
 	}
 	std::string note;
 	if (here) note = tr(rows[panel_at].note);
+	if (here && panel_at == SET_SIZE && !small_fits()) note = tr("This resolution has too few pixels for smaller letters");
 	if (here && panel_at == SET_COVERS && options.covers == FE_GET_DAY) note = tr("Only its cover and its screen, two small files a day. Nothing for the lists");
 	else if (here && panel_at == SET_COVERS && !covers_text().empty()) note = covers_text();
 	for (size_t p; (p = note.find("\n\n")) != std::string::npos;) note.replace(p, 2, p ? ". " : "");
@@ -2767,6 +2832,11 @@ static void change_setting(int n, int by)
 	case SET_CLEAR: // right: more
 		options.clear = (options.clear - by + FE_CLEARS) % FE_CLEARS;
 		cur.st.clear = options.clear;
+		break;
+	case SET_SIZE:
+		if (!small_fits()) return;
+		options.smaller = (options.smaller - by + 3) % 3; // right: larger
+		cur.st.smaller = options.smaller;
 		break;
 	case SET_WIDTH: // right: more
 		options.narrow = (options.narrow - by + FE_WIDTHS) % FE_WIDTHS;
@@ -4067,7 +4137,7 @@ int fe_fb_request(int enable, int page)
 		if (is_menu()) // black until it is drawn, not what the console has left there
 		{
 			bool fast;
-			if (void *page = video_fe_page(&fast)) memset(page, 0, std::min((size_t)cur.w * cur.h, (size_t)video_get_fb_size()) * 2);
+			if (void *page = video_fe_page(cur.w, cur.h, &fast)) memset(page, 0, std::min((size_t)cur.w * cur.h, (size_t)video_get_fb_size()) * 2);
 		}
 		terminal = false;
 		touched = true;
@@ -4164,7 +4234,7 @@ static void want_cover()
 	std::string k = side_key(cur);
 	const bool scene = scene_key(k);
 	if (scene) k.erase(0, 1);
-	else if (options.covers == FE_GET_DAY) k.clear();
+	if ((!scene || cur.st.extra == FE_RANDOM) && options.covers == FE_GET_DAY) k.clear();
 	const size_t a = strlen(FE_COVERS), b = k.find('/', a), e = k.find('\n');
 	const bool game = !k.compare(0, a, FE_COVERS) && b != std::string::npos && e != std::string::npos && b < e;
 	if (game) fe_covers_want(k.substr(a, b - a), k.substr(b + 1, e - b - 1), scene);
@@ -4303,10 +4373,13 @@ void fe_poll()
 		cur.w = video_get_fb_width();
 		cur.h = video_get_fb_height();
 		video_get_output(&cur.out_w, &cur.out_h);
+		fe_page(cur.w, cur.h, cur.out_w, cur.out_h, video_get_wide());
 		if (cur.small)
 		{
-			cur.w = cur.out_w / fe_dot(cur.out_w);
-			cur.h = cur.out_h / fe_line(cur.out_h);
+			int dot, line;
+			fe_size(cur.out_w, cur.out_h, dot, line);
+			cur.w = cur.out_w / dot;
+			cur.h = cur.out_h / line;
 		}
 		s.size = OsdGetSize();
 		s.menu_core = is_menu();

@@ -1,3 +1,13 @@
-1.0-beta7.1
-en Tabs slide smoothly, in step with the picture of the TV
-pt As abas deslizam suaves, no ritmo da imagem da TV
+1.0-beta8
+en Three sizes of the main menu, in Settings, Appearance. It starts in the medium one
+pt Três tamanhos do menu principal, em Configurações, Aparência. Começa no médio
+en Random game shows the screen, the cover and the details, like Continue
+pt Jogo aleatório mostra a tela, a capa e as informações, como em Continuar
+en Another tab appears at once, and the tabs slide faster
+pt Outra aba aparece de uma vez, e as abas deslizam mais rápido
+en Favorites follow Continue and show the console of each game. Recent has left the menu
+pt Favoritos ficam logo depois de Continuar e mostram o console de cada jogo. Recentes saiu do menu
+en Round buttons at the foot of the screen
+pt Botões redondos no rodapé
+en Right proportions at 1440p
+pt Proporções certas em 1440p

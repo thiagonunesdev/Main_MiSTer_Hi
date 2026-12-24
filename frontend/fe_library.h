@@ -81,6 +81,7 @@ std::string fe_core_memo(const std::string &root, const FeGame &g, const std::st
 void fe_favorites_start(const std::string &root); // reads them ahead
 bool fe_is_favorite(const std::string &root, const std::string &path);
 bool fe_favorite_set(const std::string &root, const FeGame &g, const std::string &mgl, bool on);
+std::string fe_favorite_console(const std::string &root, const std::string &file); // its folder, for any thread
 const FeGame *fe_favorite_game(const std::string &root, const std::string &file); // of an .mgl in _Favorites
 
 #endif

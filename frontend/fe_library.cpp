@@ -681,6 +681,8 @@ void fe_favorites_start(const std::string &root)
 	});
 }
 
+static std::recursive_mutex fav_lock; // the thread of the artwork asks, too
+
 static void load_favorites(const std::string &root)
 {
 	if (fav_reader.valid()) fav_reader.get();
@@ -691,12 +693,21 @@ static void load_favorites(const std::string &root)
 
 bool fe_is_favorite(const std::string &root, const std::string &path)
 {
+	std::lock_guard<std::recursive_mutex> l(fav_lock);
 	load_favorites(root);
 	return fav_file.count(fe_game_key(path)) > 0;
 }
 
+std::string fe_favorite_console(const std::string &root, const std::string &file)
+{
+	std::lock_guard<std::recursive_mutex> l(fav_lock);
+	const FeGame *g = fe_favorite_game(root, file);
+	return !g ? "" : g->sys < 0 ? "Arcade" : fe_sys_folder(g->sys);
+}
+
 const FeGame *fe_favorite_game(const std::string &root, const std::string &file)
 {
+	std::lock_guard<std::recursive_mutex> l(fav_lock);
 	load_favorites(root);
 	auto i = fav_game.find(lower(file));
 	return i == fav_game.end() ? nullptr : &i->second;
@@ -704,6 +715,7 @@ const FeGame *fe_favorite_game(const std::string &root, const std::string &file)
 
 bool fe_favorite_set(const std::string &root, const FeGame &g, const std::string &mgl, bool on)
 {
+	std::lock_guard<std::recursive_mutex> l(fav_lock);
 	load_favorites(root);
 	const std::string key = fe_game_key(g.path);
 	auto i = fav_file.find(key);

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-# Tabs of the main menu, tested on the MiSTer itself, 1080p: python3 tabs_test.py <tabs> <rounds>
+# Tabs of the main menu, tested on the MiSTer itself, in any resolution: python3 tabs_test.py <tabs> <rounds>
 # Goes through all of them both ways, as with the shoulder buttons. Each time: the menu answers at once, the
 # light piece slides to the next tab without standing still or going elsewhere, once in each picture of the
 # screen, and all is there soon.
 # Ends with 1 if something is not as it should be. Leave the menu open on the first tab
-import fcntl, os, struct, sys, time
+import fcntl, mmap, os, struct, sys, time
 
 ANSWER, STILL, PLACES, PAUSE, UNEVEN = 75, 300, 6, 50, 1  # most ms, most ms, least, most ms, most pictures without a step or with two
 LEFT, RIGHT = 12, 13
-PAGE, WIDE, TABS_Y = 0x3F3000, 1920 * 2, 128
-UNDER = [200 + 53 * i for i in range(15)]
+W, H = map(int, open("/sys/class/graphics/fb0/virtual_size").read().split(","))
+WIDE = W * 2
+UNDER = [H // 5 + H * i // 21 for i in range(15)]
 
 pad = os.open("/dev/uinput", os.O_WRONLY | os.O_NONBLOCK)
 fcntl.ioctl(pad, 0x40045564, 1)
@@ -17,7 +18,8 @@ for k in range(1, 120): fcntl.ioctl(pad, 0x40045565, k)
 os.write(pad, struct.pack("80sHHHHi", b"test keys", 3, 0x1209, 0x7777, 1, 0) + bytes(4 * 64 * 4))
 fcntl.ioctl(pad, 0x5501)
 time.sleep(1.5)
-fb = open("/dev/fb0", "rb", 0)
+fb = open("/dev/fb0", "rb", 0)  # tells of the pictures; the page itself is read where the scaler reads it
+page = mmap.mmap(os.open("/dev/mem", os.O_RDONLY | os.O_SYNC), W * H * 2, mmap.MAP_SHARED, mmap.PROT_READ, offset=0x22000000 + (W * H * 2 & ~4095))
 
 # When the pictures of the screen begin. Only while the menu is still: just one program at a time is told
 def beats(n):
@@ -27,17 +29,30 @@ def beats(n):
 many = beats(121); EACH = sorted((b - a) / 60 for a, b in zip(many, many[60:]))[30]
 
 def key(k, down): os.write(pad, struct.pack("llHHi", 0, 0, 1, k, down) + struct.pack("llHHi", 0, 0, 0, 0, 0))
-def row(y): fb.seek(PAGE + y * WIDE); return fb.read(WIDE)
+def row(y): return page[y * WIDE:(y + 1) * WIDE]
 def look(): return [row(y) for y in UNDER]
 
 def piece():  # where the light piece begins: the longest bright run
-    d = struct.unpack("<1920H", row(TABS_Y)); best = (0, 0); at = None
-    for i in range(330, 1600):
+    d = struct.unpack("<%dH" % W, row(TABS_Y)); best = (0, 0); at = None
+    for i in range(FROM, TO):
         if (d[i] >> 5 & 63) > 40:
             if at is None: at = i
             if i - at > best[1] - best[0]: best = (at, i)
         else: at = None
     return best[0]
+
+# Where the tabs are, as fe_size() and FeView::main_menu() work it out
+def tabs():
+    o = dict(l.strip().split("=", 1) for l in open("/media/fat/frontend/options.txt") if "=" in l)
+    size, narrow = int(o.get("menu_size", 1)), int(o.get("narrow_menu", 2))
+    high = 1 if H < 320 else 2 if H < 640 else 3 if H < 960 else 4 if H < 1280 else 5
+    d = max(1, min(W >> 9, high)); l = min(high, 2 if d == 1 else d * 3 // 2)
+    dot, line = d * 4, l * 4  # in quarters
+    if d > 1 and l > 1 and size == 2: dot, line = (dot - 4, line - 4) if d > 2 else (6, l * 3)
+    if d > 1 and l > 1 and size == 1: dot, line = (dot - 2, line - 2) if d > 2 else (7, l * 7 // 2)
+    cols, rows, w = W * 4 // dot, H * 4 // line, 500 - 25 * narrow
+    y, x = (rows - max(208, min(240, rows - 26))) // 2 + 17, (cols - w) // 2 + 24
+    return (y * 2 + 1) * line // 8, x * dot // 4 - 1, (x + w - 48) * dot // 4 + 2
 
 def change(k):
     phase = min(b - i * EACH for i, b in enumerate(beats(6)))  # the least late
@@ -59,6 +74,8 @@ def change(k):
     uneven = (seen[-1] - seen[0] + 1 - len(set(seen))) + (len(seen) - len(set(seen))) if seen else 0
     return start, way, (first or 0) * 1000, last * 1000, uneven, turn * EACH * 1000
 
+TABS_Y, FROM, TO = tabs()
+print("page %dx%d, tabs on line %d from %d to %d" % (W, H, TABS_Y, FROM, TO))
 menu = os.popen("pidof MiSTer_Frontend").read().split()
 bad = 0
 if menu:

@@ -67,6 +67,7 @@ struct FeState
 	int  top_signs;    // with a small sign before every item
 	int  no_icons;     // nor are the icons of the main menu
 	int  stripes;      // every other line of the lists is a little lighter; not of the menus
+	int  smaller;      // the main menu: 0 large, 1 medium, 2 small, where fe_has_small() says so
 	int  narrow;       // width of the main menu: 0 is the full one, FE_WIDTHS - 1 the least with room for all
 	int  clear;        // how much of the wallpaper shows behind it, 0 to FE_CLEARS - 1
 

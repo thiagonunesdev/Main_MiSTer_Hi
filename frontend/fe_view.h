@@ -19,8 +19,11 @@ struct FeSide
 void fe_game_background(FeImage &bg, int w, int h, const FeImage *game, int game_w, int game_h);
 
 // Size of an OSD pixel for this size of the output
-int fe_dot(int out_w);
-int fe_line(int out_h);
+void fe_size(int out_w, int out_h, int &dot, int &line);
+// The page the menus are drawn on: above 1080 lines it has fewer pixels than the output, and each dot of a letter
+// takes whole ones of these. wide: 2 where the screen shows every pixel of the output twice, side by side
+void fe_page(int w, int h, int out_w, int out_h, int wide);
+bool fe_has_small(int out_w, int out_h); // whether there is a smaller size of the main menu
 
 // Where the list of games goes during a game, in OSD pixels. The box follows on its right
 void fe_window(int out_w, int out_h, int h, int &x, int &y);
@@ -42,6 +45,10 @@ public:
 	bool render(const FeState &s, const FeOsdText &osd, const FeImage &bg, unsigned bg_id, int out_w, int out_h, const FeSide &side);
 	// With this, no frame is kept: every line goes out as soon as it is drawn, while it is in the cache
 	std::function<void(int y, int x, int n, const uint32_t *px)> line_out;
+	// What takes more than a moment is not to be seen growing from the top: held lines wait until show_held()
+	std::function<void(bool on)> hold;
+	std::function<void()> show_held;
+	bool tab_held = false, tab_ready = false; // the contents of another tab, all at once when complete
 	// Asked between the lines of the box: true when there is something newer to draw. render() then returns
 	// false, and the next one goes on with what is missing
 	std::function<bool()> stop;
@@ -56,7 +63,7 @@ public:
 	std::atomic<int> story_more{0}; // how many lines the text of the game of the day can be moved up
 	void changed(FeRect r); // so has this part of bg, and nothing else
 	// The slow part of showing artwork; any thread, before it is given to render()
-	void prepare(const FeCover &c, const std::string &name = "");
+	void prepare(const FeCover &c, const std::string &name = "", const std::string &system = "");
 	void prepare_scene(const FeCover &c); // for the game of the day
 
 private:
@@ -68,6 +75,9 @@ private:
 	int img_w = 0, img_h = 0;
 	int split = 0;             // the box begins here: it is drawn after the list
 	std::vector<int> at_x, at_y; // where the OSD pixels are on the screen
+	int mixed = 0, broad = 0;   // OSD pixels that are no whole ones of the page: their height and width in quarters. Edges are mixed
+	std::vector<int> end_x;    // as at_x, a shared pixel belonging to the one on the left
+	std::vector<uint32_t> more[3];
 	std::vector<uint32_t> row, mix[4]; // a line, and the same one as panel, shade, letters and column
 	std::string bg_key, art_key;
 	std::vector<std::string> folder; // stays while the next one loads,
@@ -110,13 +120,17 @@ private:
 	void list(const FeState &s, int x, int y, int w, int h, int step, int left = 6, int right = 6);
 	void picture(const FeCover &c, int x, int y, int w, int h, bool usual = true);
 	void note(const FeState &s, const FeEntry *e, int x, int y, int w, int h, const FeCover *c = nullptr, bool wait = false);
+	// What is told of a game: one and the same look wherever a game is shown
+	struct Told { std::string name, version, maker, played; std::vector<std::string> labels; int stars = 0; };
+	Told told(const std::string &name, const std::string &system, const FeCover *c);
+	int tell(const Told &g, int x, int y, int w, int most, bool draw); // from y down, no higher than 'most': how high it is
 	void game_box(const FeState &s, int x, int y, int w, int h, const FeSide &side, const FeEntry *card = nullptr);
 	void games_menu(const FeState &s, int x, int y, int w, int h, const FeSide &side);
 	void star(int x, int y, int v);
 	void large(int x, int y, const std::string &s, int k, int v);
 	int  tags(const std::vector<std::string> &t, int x, int y, int w, bool draw); // on light pieces, the first one lighter. Returns the lines of them
 	void story(const FeState &s, int x, int y, int w, int most, int each, int hint);
-	void about(const FeState &s, int x, int y, int w, int h, const FeSide &side);
+	void about(const FeState &s, int x, int y, int w, int h);
 	void go_on(const FeState &s, int x, int y, int w, int h, const FeSide &side);
 	void game_of_the_day(const FeState &s, int x, int y, int w, int h, const FeSide &side);
 	void page(const FeState &s, int x, int y, int w, int h, const FeSide &side);
@@ -132,6 +146,7 @@ private:
 	void lens(const FeState &s, const FeOsdText &osd);
 	struct Key { const char *key, *does; };
 	std::vector<Key> keys(const FeState &s, const FeSide &side, bool stock);
+	int  button(int x, int y, const std::string &name, bool draw = true); // round, as on the controller. Returns the width
 	void footer(const std::vector<Key> &k, int x, int y, int w);
 	void main_menu(const FeState &s, const FeSide &side, const FeOsdText *osd = nullptr);
 	void heading(int x, int y, int w, const std::string &t);

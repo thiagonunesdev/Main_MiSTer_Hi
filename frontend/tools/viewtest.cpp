@@ -36,19 +36,36 @@ int main(int, char **v)
 	static FeOsdText osd, blank;
 	auto line = [&](int r, const char *t, bool inv) { for (int i = 0; t[i] && i < 32; i++) for (int b = 0; b < 8; b++) osd[r][i * 8 + b] = charfont[(unsigned char)t[i]][b] ^ (inv ? 255 : 0); };
 	line(2, "      Storage: SD card", 0); line(5, "  Remap keyboard            \x16", 1); line(6, "  Define joystick buttons   \x16", 0); line(7, "  Scripts                   \x16", 0);
-	const int modes[][4] = { {1920,1080,1920,1080}, {1280,720,1280,720}, {1280,720,2560,1440}, {720,480,720,480}, {640,240,1280,240}, {2560,810,2560,810} };
+	// page, output, how often the screen shows a pixel: video_mode 0 to 14, 21:9, 240 lines, and fb_size=2 at 1080
+	const int modes[][5] = { {1920,1080,1920,1080,1}, {1280,720,1280,720,1}, {1280,720,1280,1440,2}, {720,480,720,480,1}, {640,240,1280,240,1}, {2560,810,2560,810,1},
+		{1024,768,1024,768,1}, {720,576,720,576,1}, {1280,1024,1280,1024,1}, {800,600,800,600,1}, {640,480,640,480,1}, {1366,768,1366,768,1}, {1024,600,1024,600,1}, {960,720,1920,1440,1}, {1024,768,2048,1536,1}, {960,540,1920,1080,1} };
+	for (auto &m : modes) // letters: whole pixels of the page for each dot, no wider than high, and room for the menus
+	{
+		fe_page(m[0], m[1], m[2], m[3], m[4]);
+		int dot, line;
+		fe_size(m[2], m[3], dot, line);
+		const float shape = (m[3] <= 576 ? 4.f / 3 * m[3] / m[2] : (float)m[4]) * dot / line;
+		if (dot % (m[2] / m[0]) || line % (m[3] / m[1])) { bad++; printf("uneven letters: %dx%d\n", m[2], m[3]); }
+		if (shape < .4f || shape > 1.2f) { bad++; printf("shape of the letters %.2f: %dx%d\n", shape, m[2], m[3]); }
+		if (m[2] / dot < 498 || m[3] / line < 230) { bad++; printf("no room, %d x %d: %dx%d\n", m[2] / dot, m[3] / line, m[2], m[3]); }
+		if (getenv("VT_SIZES")) printf("%dx%d: page %dx%d, %d x %d dots, letters %.2f, menu %d%% x %d%%, small %d\n", m[2] * m[4], m[3], m[0], m[1], m[2] / dot, m[3] / line, shape, 45000 / (m[2] / dot), std::min(240, m[3] / line - 26) * 100 / (m[3] / line), fe_has_small(m[2], m[3]));
+	}
+	if (getenv("VT_SIZES")) return bad != 0;
 	const char *names[] = { "root", "extra", "console", "arcade", "settings", "ingame", "idle", "hidden", "up", "folder", "letter", "continue", "random", "search", "searchgame", "consoles", "favorites", "noart", "options", "lists", "collect", "name", "filter", "shots", "whole", "playcollect", "playname", "docs", "window", "game", "playgame", "day" };
 	const int screens = sizeof(names) / sizeof(*names);
 	const bool pt = getenv("VT_PT"), shot_only = getenv("VT_STILL");
 	fe_language_set(pt ? FE_PORTUGUESE : FE_ENGLISH);
 	for (auto &m : modes)
 	{
+		if (getenv("VT_MODE") && m[2] * 10000 + m[3] != atoi(getenv("VT_MODE"))) continue;
+		fe_page(m[0], m[1], m[2], m[3], m[4]);
+		const int tries = &m - modes < 6 ? 100 : 30;
 		FeView a(charfont);
 		static unsigned ms; if (!shot_only) a.clock = [] { return ms; }; // things move, and are at rest in the end
 		unsigned id = 0; int was = -1;
-		for (int step = 0; step < 100 + screens; step++)
+		for (int step = 0; step < tries + screens; step++)
 		{
-			const int scr = step < 100 ? rand() % screens : step - 100; const bool shot = step >= 100;
+			const int scr = step < tries ? rand() % screens : step - tries; const bool shot = step >= tries;
 			static FeState s; memset(&s, 0, sizeof(s));
 			const bool play = scr == 5 || (scr > 7 && scr < 11) || scr == 14 || scr == 25 || scr == 26 || scr == 30;
 			s.visible = scr != 7; s.menu_core = !play; s.size = 16; s.idle = scr == 6 ? 3 : 0; s.wallpaper = 1;
@@ -59,6 +76,7 @@ int main(int, char **v)
 			if (shot || rand() % 3) { set(s.space, shot ? "SD 5,1GB" : rand() % 2 ? "SD 1,8TB" : "USB 238GB", 16); s.space_low = shot ? !getenv("VT_ROOM") : rand() % 2; }
 			for (auto r : roots) { s.root_num[s.root_count] = shot ? 1204 >> s.root_count : rand() % 3 * 40; set(s.root[s.root_count++], r, 48); }
 			s.no_icons = shot ? scr == 1 : rand() % 4 == 0;
+			s.smaller = shot ? getenv("VT_SMALL") ? atoi(getenv("VT_SMALL")) : 0 : rand() % 3;
 			s.narrow = shot ? getenv("VT_NARROW") ? FE_WIDTHS - 1 : 2 : rand() % 8 ? s.narrow : rand() % FE_WIDTHS;
 			s.clear = shot && getenv("VT_CLEAR") ? atoi(getenv("VT_CLEAR")) : shot ? scr == 1 ? 2 : scr == 11 ? 1 : scr == 0 ? 3 : 0 : rand() % 8 ? s.clear : rand() % FE_CLEARS;
 			if (shot ? getenv("VT_NEWS") != nullptr : rand() % 3 == 0)
@@ -69,12 +87,20 @@ int main(int, char **v)
 			s.extra_num[FE_LISTS] = 3; s.extra_num[FE_SHOTS] = 27;
 			s.home = !play && scr != 4 && scr != 28 && scr != 6 && scr != 7; FeSide side; side.pending = !shot && rand() % 3 == 0;
 			const int r = shot ? 2 : rand() % 9;
-			if (scr < 2) { fill(s, roots, 10, 10, r, 0); for (int i = 0; i < 10; i++) s.entry[i].is_dir = 1; side.key = "?" + std::to_string(r); side.data = &dir; if (scr == 1) { s.extra = s.news.version[0] && (shot || r % 2) ? FE_NEWS : FE_SHOTS + r % 3; side.data = nullptr; side.key = ""; side.pending = false; } }
+			if (scr < 2) { fill(s, roots, 10, 10, r, 0); for (int i = 0; i < 10; i++) s.entry[i].is_dir = 1; side.key = "?" + std::to_string(r); side.data = &dir; if (getenv("VT_FAV") && shot) { static FeCover fav; fav.info.clear(); int k = 0; for (auto *g : games) { std::string t = g; fav.info.push_back(t.substr(0, t.find(" (")) + "\t" + (k % 3 == 0 ? "SNES" : k % 3 == 1 ? "Arcade" : "MegaDrive")); k++; } side.data = &fav; for (int i = 0; i < s.root_count; i++) if (!strcmp(s.root[i], "_Favorites")) s.selected = i; } if (scr == 1) { s.extra = s.news.version[0] && (shot || r % 2) ? FE_NEWS : FE_SHOTS + r % 3; side.data = nullptr; side.key = ""; side.pending = false; } }
 			else if (scr == 2) { set(s.path, "_Console", 256); fill(s, cores, 13, 30, r * 3, 0); for (int i = 0; i < s.count; i++) if (!s.entry[i].is_dir) set(s.entry[i].tag, i % 3 ? i % 2 ? "1012  25.03.14" : "81  25.03.14" : i % 4 ? "25.03.14" : "726          ", 24); }
 			else if (scr == 3 || scr == 5)
 			{
 				set(s.path, scr == 3 ? "_Arcade" : "games/SNES", 256); fill(s, games, 9, shot ? 300 : 9, shot ? 119 : r, 1); s.games = 1;
 				const char *n = games[(shot ? 119 : r) % 9]; side.key = n; cov.info = fe_game_info(n, v[4], ""); if (shot || r & 1) cov.info.push_back("Manual  press X"); side.data = rand() % 3 || shot ? &cov : nullptr; if (side.data) side.key += "+";
+			}
+			else if (scr == 12 && getenv("VT_FAV"))
+			{
+				fill(s, roots, 10, 10, 0, 0); for (int i = 0; i < 10; i++) s.entry[i].is_dir = 1;
+				static FeCover fav; fav.info.clear();
+				static const char *of[] = { "SNES", "Arcade", "MegaDrive", "PSX", "SNES", "NeoGeo", "GBA" };
+				int k = 0; for (auto *g : games) { std::string n = g; fav.info.push_back(n.substr(0, n.find(" (")) + "\t" + of[k++ % 7]); }
+				s.has_last = 1; s.extra = -1; s.selected = 6; side.key = "?fav"; side.data = &fav; side.pending = false;
 			}
 			else if (scr == 11 || scr == 12)
 			{
@@ -173,7 +199,7 @@ int main(int, char **v)
 			{
 				static const struct { const char *name, *value; int kind; } rows[FE_SETS][FE_ROWS] = {
 					{ { "Global volume", "\6", FE_ROW_LEVEL }, { "Core volume", "\10\2", FE_ROW_LEVEL } },
-					{ { "Colour of the menus", "Blue", 0 }, { "Opacity of the menu", "85%", 0 }, { "Width of the menu", "90%", 0 }, { "Show icons", "Off", 0 }, { "Language", "English", 0 } },
+					{ { "Colour of the menus", "Blue", 0 }, { "Opacity of the menu", "85%", 0 }, { "Size of the menu", "Normal", 0 }, { "Width of the menu", "90%", 0 }, { "Show icons", "Off", 0 }, { "Language", "English", 0 } },
 					{ { "Style of the top", "Capsules", 0 }, { "Icons at the top", "On", 0 }, { "IP address", "On", 0 }, { "Free space", "On", 0 } },
 					{ { "Start in", "Main menu", 0 }, { "Download pictures", "Game screen", 0 }, { "Games are on", "SD card", FE_ROW_TEXT } },
 					{ { "Joypad buttons", "", 1 }, { "Keyboard", "", 1 }, { "Mouse buttons", "", 1 }, { "Forget the buttons", "", 1 } },
@@ -250,7 +276,7 @@ int main(int, char **v)
 			if (!shot || scr == 6 || scr == 7) continue;
 			std::vector<uint32_t> out = a.img.px;
 			for (auto &p : out) p = 0xFF000000 | (p & 0xFF00) | (p >> 16 & 255) | (p & 255) << 16;
-			stbi_write_png((std::string(v[5]) + names[scr] + "_" + std::to_string(m[2]) + "x" + std::to_string(m[3]) + ".png").c_str(), m[0], m[1], 4, out.data(), m[0] * 4);
+			stbi_write_png((std::string(v[5]) + names[scr] + "_" + std::to_string(m[2]) + "x" + std::to_string(m[3]) + (&m == modes + 15 ? "_half.png" : ".png")).c_str(), m[0], m[1], 4, out.data(), m[0] * 4);
 		}
 	}
 	{

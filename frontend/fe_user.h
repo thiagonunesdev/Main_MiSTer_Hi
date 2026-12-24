@@ -19,6 +19,7 @@ struct FeOptions
 	bool crt = false;        // these menus also without a screen on HDMI
 	bool icons = true;       // in the main menu
 	bool stripes = true;     // FeState::stripes
+	int smaller = 1;         // size of the main menu: 0 large, 1 medium, 2 small
 	int  narrow = 2;         // width of the main menu: FeState::narrow. A new installation has 90%
 	int  clear = 1;          // how much of the wallpaper shows behind it: FeState::clear
 	int  theme = 0;          // colours of all menus: FeState::theme

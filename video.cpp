@@ -1,3 +1,4 @@
+#include <mutex>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -3825,44 +3826,52 @@ void video_game_size(int *w, int *h)
 }
 
 void video_get_output(int *w, int *h) { *w = v_cur.item[1]; *h = v_cur.item[5]; } // FRONTEND HOOK
+int video_get_wide() { return v_cur.param.pr ? 2 : 1; } // FRONTEND HOOK: how often the screen shows each of its pixels, 2560x1440
 
 // FRONTEND HOOK: writing through the driver of the console is ten times as fast as through /dev/mem. The
 // page of the frontend has 16 bits per pixel: it fits into the lower half of the console, where nothing
-// is drawn while that is not shown (its cursor blinks near the top)
-#define FE_PAGE_AT 0x3F4000
-
-static uint16_t *fe_page_map()
+// is drawn while that is not shown (its cursor blinks near the top). The console is as large as the
+// resolution, and so the place depends on that. 0: the console has another size, no room
+static uint32_t fe_page_at(int w, int h)
 {
-	static uint16_t *const page = []() -> uint16_t*
-	{
-		const int fd = open("/dev/fb0", O_RDWR | O_CLOEXEC);
-		if (fd < 0) return nullptr;
-		struct fb_fix_screeninfo i;
-		uint16_t *at = nullptr;
-		if (!ioctl(fd, FBIOGET_FSCREENINFO, &i) && i.smem_start >= FB_ADDR && i.smem_start <= FB_ADDR + FE_PAGE_AT && i.smem_start + i.smem_len >= FB_ADDR + FE_PAGE_AT + FB_SIZE * 2)
-		{
-			void *m = mmap(0, i.smem_len, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-			if (m != MAP_FAILED) at = (uint16_t*)((uint8_t*)m + (FB_ADDR + FE_PAGE_AT - i.smem_start));
-		}
-		close(fd);
-		return at;
-	}();
-	return page;
+	return w > 0 && h > 0 && w == con_width && h == con_height && (size_t)w * h <= FB_SIZE ? ((uint32_t)w * h * 2) & ~0xFFFu : 0;
 }
 
-uint16_t *video_fe_page(bool *fast)
+uint16_t *video_fe_page(int w, int h, bool *fast)
 {
-	uint16_t *p = fe_page_map();
-	*fast = p != nullptr;
-	return p ? p : (uint16_t*)(fb_base + (size_t)FB_SIZE * 2);
+	static std::mutex mtx;
+	static uint8_t *map = nullptr;
+	static uint32_t from = 0, len = 0;
+	const uint32_t at = fe_page_at(w, h), end = at + (uint32_t)w * h * 2;
+	*fast = false;
+	if (!fb_base) return nullptr;
+	if (!at) return (uint16_t*)(fb_base + (size_t)FB_SIZE * 2);
+	std::lock_guard<std::mutex> l(mtx);
+	if (!map || at < from || end > from + len) // the driver hears of another resolution a little later: asked again with the next picture
+	{
+		const int fd = open("/dev/fb0", O_RDWR | O_CLOEXEC);
+		struct fb_fix_screeninfo i;
+		if (fd >= 0)
+		{
+			if (!ioctl(fd, FBIOGET_FSCREENINFO, &i) && i.smem_start >= FB_ADDR && i.smem_start <= FB_ADDR + at && i.smem_start + i.smem_len >= FB_ADDR + end)
+			{
+				void *m = mmap(0, i.smem_len, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+				if (m != MAP_FAILED) { map = (uint8_t*)m; from = i.smem_start - FB_ADDR; len = i.smem_len; } // a smaller one stays: it may be in use
+			}
+			close(fd);
+		}
+	}
+	*fast = map && at >= from && end <= from + len;
+	return *fast ? (uint16_t*)(map + (at - from)) : (uint16_t*)((volatile uint8_t*)fb_base + at);
 }
 
 // A mark just before the page, where the console clears, too, and nobody else writes. Through the
 // mapping that the processor does not keep a copy of
 bool video_fe_page_wiped()
 {
-	if (!fb_base || !fe_page_map()) return false;
-	volatile uint32_t *mark = fb_base + FE_PAGE_AT / 4 - 16;
+	const uint32_t at = fe_page_at(fb_width, fb_height);
+	if (!fb_base || !at) return false;
+	volatile uint32_t *mark = fb_base + at / 4 - 16;
 	if (*mark == 0x4D69486A) return false;
 	*mark = 0x4D69486A;
 	return true;
@@ -3888,7 +3897,7 @@ void video_fb_enable(int enable, int n)
 			if (enable)
 			{
 				uint32_t fb_addr = FB_ADDR + (FB_SIZE * 4 * n) + (n ? 0 : 4096);
-				if (fe_fb_565(n) && fe_page_map()) fb_addr = FB_ADDR + FE_PAGE_AT; // FRONTEND HOOK
+				if (fe_fb_565(n) && fe_page_at(fb_width, fb_height)) fb_addr = FB_ADDR + fe_page_at(fb_width, fb_height); // FRONTEND HOOK
 				fb_num = n;
 				fe_on = FB_EN | FB_FMT_RxB | FB_FMT_565;
 

@@ -26,8 +26,8 @@ Remove the `main=` line, or create an empty file `/media/fat/frontend/disabled`,
 
 ## Main menu
 
-Three tabs, turned with L and R: Systems (the folders of cores), Library (continue, search, filter,
-lists, recent, favorites) and MiSTer (screenshots, documents, scripts, settings). Entries on the left,
+Three tabs, turned with L and R: Systems (the folders of cores), Library (continue, favorites, search, filter,
+random, lists) and MiSTer (screenshots, documents, scripts, settings). Entries on the left,
 contents of the highlighted one on the right. The menu button hides the menu. Core names come from `names.txt`, the background from `menu.png`,
 `menu.jpg` or a random file of `wallpapers/`. Lists of .mra files show artwork and information.
 

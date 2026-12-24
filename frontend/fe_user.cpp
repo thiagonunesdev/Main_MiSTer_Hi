@@ -74,6 +74,7 @@ FeOptions fe_options_load()
 		else if (k == "clear_menu") o.clear = v.size() == 1 && v[0] >= '0' && v[0] < '0' + FE_CLEARS ? v[0] - '0' : 1;
 		else if (k == "menu_colour") o.theme = v.size() == 1 && v[0] > '0' && v[0] < '0' + FE_THEMES ? v[0] - '0' : 0;
 		else if (k == "striped_lists") o.stripes = v != "0";
+		else if (k == "menu_size") o.smaller = std::max(0, std::min(2, atoi(v.c_str())));
 		else if (k == "narrow_menu") o.narrow = v.size() == 1 && v[0] > '0' && v[0] < '0' + FE_WIDTHS ? v[0] - '0' : 0;
 		else if (k == "start_in_last_list") o.last_list = v == "1";
 		else if (k == "download_covers") o.covers = v == "1" ? 1 : v == "2" ? 2 : v == "off" ? 0 : 3; // 0 was written before there was a choice for the game of the day
@@ -84,7 +85,7 @@ FeOptions fe_options_load()
 bool fe_options_save(const FeOptions &o)
 {
 	if (options_bad || damaged(FE_OPTIONS_FILE)) return false;
-	return fe_write_file(FE_OPTIONS_FILE, std::string("language=") + codes[o.language] + "\nshow_ip=" + (o.ip ? "1" : "0") + "\nshow_space=" + (o.space ? "1" : "0") + "\ntop_style=" + std::to_string(o.top) + "\ntop_icons=" + (o.top_signs ? "1" : "0") + "\nshow_icons=" + (o.icons ? "1" : "0") + "\nstriped_lists=" + (o.stripes ? "1" : "0") + "\nclear_menu=" + std::to_string(o.clear) + "\nnarrow_menu=" + std::to_string(o.narrow) + "\nmenu_colour=" + std::to_string(o.theme) +
+	return fe_write_file(FE_OPTIONS_FILE, std::string("language=") + codes[o.language] + "\nshow_ip=" + (o.ip ? "1" : "0") + "\nshow_space=" + (o.space ? "1" : "0") + "\ntop_style=" + std::to_string(o.top) + "\ntop_icons=" + (o.top_signs ? "1" : "0") + "\nshow_icons=" + (o.icons ? "1" : "0") + "\nstriped_lists=" + (o.stripes ? "1" : "0") + "\nclear_menu=" + std::to_string(o.clear) + "\nmenu_size=" + std::to_string(o.smaller) + "\nnarrow_menu=" + std::to_string(o.narrow) + "\nmenu_colour=" + std::to_string(o.theme) +
 		"\nstart_in_last_list=" + (o.last_list ? "1" : "0") + "\ndownload_covers=" + (o.covers ? std::to_string(o.covers) : "off") + "\ntell_new_version=" + (o.news ? "1" : "0") + "\nuse_on_crt=" + (o.crt ? "1" : "0") + (o.hide < 0 ? "" : o.hide ? "\nhide_menu=1" : "\nhide_menu=0") + "\n");
 }
 

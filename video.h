@@ -49,6 +49,7 @@ char* video_get_scaler_coeff(int type, int only_name = 1);
 void  video_set_scaler_coeff(int type, const char *name);
 
 void  video_get_output(int *w, int *h);                    // FRONTEND HOOK
+int video_get_wide();
 void  video_preview(int kind, int type, const char *name); // FRONTEND HOOK
 struct FeLensSetup;
 struct FeCoreFb;
@@ -78,7 +79,7 @@ void  video_mode_adjust(bool force = false);
 int   hasAPI1_5();
 
 void video_fb_enable(int enable, int n = 0);
-uint16_t *video_fe_page(bool *fast); // FRONTEND HOOK: its page
+uint16_t *video_fe_page(int w, int h, bool *fast); // FRONTEND HOOK: its page
 bool video_fe_page_wiped();          // FRONTEND HOOK: the console has cleared its screen, and the page with it. Tells it once
 int video_hdmi_seen(); // FRONTEND HOOK: 1 a screen is connected to HDMI, 0 none, -1 unknown
 int video_fb_state();
