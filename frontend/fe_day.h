@@ -48,5 +48,6 @@ struct FeDayGame { int state = FE_DAY_WAIT; FeGame game; FeDayText about; };
 // pictures: missing ones are downloaded, so every game may be chosen
 bool fe_day_poll(const std::string &root, const std::string &info, bool pictures);
 FeDayGame fe_day();
+int fe_today(); // 20261224, 0: the clock is not set
 
 #endif

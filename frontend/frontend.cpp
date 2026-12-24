@@ -51,6 +51,7 @@
 #include "fe_tint.h"
 #include "fe_info.h"
 #include "fe_day.h"
+#include "fe_news.h"
 #include "fe_crash.h"
 #include "fe_lens.h"
 #include "fe_library.h"
@@ -257,6 +258,8 @@ static std::shared_ptr<FeCover> load_cover(const std::string &base, bool *soon =
 	return nullptr;
 }
 
+static bool scene_key(const std::string &k) { return k[0] == '*' || k[0] == '+'; } // the game of the day, the last one
+
 // A cover has arrived, from the thread that downloads them: the game may be on screen without one
 static void got_cover(const std::string &folder, const std::string &game, const std::string &file)
 {
@@ -264,11 +267,11 @@ static void got_cover(const std::string &folder, const std::string &game, const 
 		std::lock_guard<std::mutex> l(cmtx);
 		cover_added.push_back({ FE_COVERS + folder, file });
 		const std::string dir = FE_COVERS + (folder.compare(0, 8, "screens/") ? folder : folder.substr(8));
-		if (cover_have[0] == '*' && !cover_have.compare(1, dir.size() + game.size() + 2, dir + "/" + game + "\n")) cover_partial = true; // the game of the day
+		if (scene_key(cover_have) && !cover_have.compare(1, dir.size() + game.size() + 2, dir + "/" + game + "\n")) cover_partial = true; // the game of the day
 		const auto same = [&](const std::string &key) { return key.size() > dir.size() && !key.compare(dir.size() + 1, game.size() + 1, game + "\n"); };
 		// other games of the folder may take it too, for want of their own
 		const auto bare = [&](const std::string &key, const std::shared_ptr<FeCover> &c) { return !key.compare(0, dir.size() + 1, dir + "/") && (same(key) || !(c && c->img.ok())); };
-		ready.erase(std::remove_if(ready.begin(), ready.end(), [&](const Ready &r) { return r.key[0] == '*' || bare(r.key, r.c); }), ready.end());
+		ready.erase(std::remove_if(ready.begin(), ready.end(), [&](const Ready &r) { return scene_key(r.key) || bare(r.key, r.c); }), ready.end());
 		if (bare(cover_have, cover_img) && same(cover_have)) cover_partial = true;
 	}
 	ccv.notify_one();
@@ -665,7 +668,7 @@ static void cover_thread(bool menu, int w, int h)
 		}
 		std::shared_ptr<FeCover> c;
 		size_t bytes = 0;
-		if (!want.empty() && !strchr("?!@*", want[0]))
+		if (!want.empty() && !strchr("?!@*+", want[0]))
 		{
 			// <covers>/<folder>/<name> newline <arcade file>
 			std::string base = want.substr(0, want.find('\n')), mra = want.substr(want.find('\n') + 1);
@@ -713,12 +716,26 @@ static void cover_thread(bool menu, int w, int h)
 			if (b > a + 1) c->info.push_back("System  " + want.substr(a + 1, b - a - 1));
 			if (b + 1 < want.size()) c->info.push_back("Date    " + want.substr(b + 1));
 		}
-		else if (want[0] == '*') // the game of the day: the key of a game follows
+		else if (scene_key(want)) // the game of the day, the last one: the key of a game follows
 		{
 			const std::string base = want.substr(1, want.find('\n') - 1), mra = want.substr(want.find('\n') + 1);
 			const size_t n = base.find_last_of('/'), d = base.find_last_of('/', n - 1);
 			const std::string set = mra.empty() ? "" : fe_mra_setname(mra);
-			const FeDayGame day = fe_day();
+			const bool last = want[0] == '+';
+			std::vector<std::string> times;
+			if (last)
+			{
+				add_times(times, base.substr(d + 1));
+				if (!ahead) // the words at once
+				{
+					auto facts = std::make_shared<FeCover>();
+					facts->info = times;
+					{ std::lock_guard<std::mutex> l(cmtx); if (want != cover_want) continue; cover_have = want; cover_img = facts; cover_partial = true; }
+					{ std::lock_guard<std::mutex> l(mtx); cover_new = true; }
+					cv.notify_one();
+				}
+			}
+			const FeDayGame day = last ? FeDayGame() : fe_day();
 			if (day.state == FE_DAY_READY && day.game.base == base.substr(n + 1))
 			{
 				c = std::make_shared<FeCover>();
@@ -742,9 +759,11 @@ static void cover_thread(bool menu, int w, int h)
 				};
 				c = get(FE_GET_SCREENS);
 				auto front = get(FE_GET_COVERS);
-				if (c) c->front = front; else c = front;
+				if (c) c->front = front; else if ((c = front)) c->box = true;
 			}
 			if (!c) { c = std::make_shared<FeCover>(); c->stand = console_photo(mra.empty() ? base.substr(d + 1, n - d - 1) : "Arcade"); }
+			c->deep = last;
+			c->info = times;
 			view.prepare_scene(*c);
 			bytes = (c->img.px.size() + c->scaled.px.size() + (c->front ? c->front->img.px.size() : 0)) * 4;
 		}
@@ -758,7 +777,7 @@ static void cover_thread(bool menu, int w, int h)
 			std::lock_guard<std::mutex> l(cmtx);
 			if (cover_want != want && std::find(cover_near.begin(), cover_near.end(), want) == cover_near.end()) continue;
 		}
-		if (c && c->img.ok() && want[0] != '*')
+		if (c && c->img.ok() && !scene_key(want))
 		{
 			if (c->img.w > 1280) // more than is ever shown
 			{
@@ -791,7 +810,8 @@ static std::string side_key(const Job &j)
 		const FeState &s = j.st;
 		if (s.page || s.search == FE_NAMING) return s.card.key;
 		if (s.home && !s.path[0] && s.extra == FE_DAY) return s.card.key[0] ? std::string("*") + s.card.key : "";
-		if (s.home && !s.path[0] && (s.extra == FE_CONTINUE || s.extra == FE_RANDOM)) return s.card.key;
+		if (s.home && !s.path[0] && s.extra == FE_CONTINUE) return s.card.key[0] ? std::string("+") + s.card.key : "";
+		if (s.home && !s.path[0] && s.extra == FE_RANDOM) return s.card.key;
 		const int k = s.selected - s.first;
 		if (k >= 0 && k < s.count && s.entry[k].key[0]) return s.entry[k].key;
 		if (s.search) return "";
@@ -1383,7 +1403,7 @@ static bool on_chip()
 // A core is about to be loaded: its menu gets the colour of ours. See fe_tint.h
 void *fe_core_colour(const char *path, const void *core, size_t *size)
 {
-	static const int bits[FE_THEMES] = { -1, 1, 2, 5, 6, 7 };
+	static const int bits[FE_THEMES] = { -1, 1, 2, 5, 6, 7, 3, 0 };
 	if (fe_state <= 0) return nullptr;
 	return fe_tint_core(path, core, size, bits[options.theme]);
 }
@@ -2213,6 +2233,31 @@ static void show_day()
 	s.day.from = day_from;
 }
 
+// --- A newer version -------------------------------------------------------------
+static FeNews news;                           // what the main menu shows
+static bool has_news() { return !news.version.empty(); }
+
+static void fill_news()
+{
+	FeState &s = cur.st;
+	memset(&s.news, 0, sizeof(s.news));
+	if (!has_news()) return;
+	setstr(s.news.version, news.version.c_str(), sizeof(s.news.version));
+	setstr(s.news.have, FE_VERSION, sizeof(s.news.have));
+	const auto &mine = news.text[fe_language() == FE_PORTUGUESE];
+	std::string t;
+	for (auto &l : mine.empty() ? news.text[0] : mine) t += l + "\n";
+	setstr(s.news.text, t.c_str(), sizeof(s.news.text));
+}
+
+const char *fe_updater()
+{
+	static std::string path;
+	path = "Scripts/mister_hi_install_update.sh";
+	if (access(getFullPath(path.c_str()), R_OK)) path = "../fat/" + path; // the games are on another disk
+	return path.c_str();
+}
+
 static const FeGame &card_game() { return extra == FE_DAY ? day_game.game : extra == FE_RANDOM ? drawn : last_game; } // the one of FeState::card
 
 static void set_card()
@@ -2226,6 +2271,7 @@ static void set_card()
 	if (extra == FE_DAY) show_day();
 	if (extra == FE_SETTINGS) fill_settings();
 	if (extra == FE_RESTART) fill_restart();
+	fill_news();
 	if (extra == FE_CONTINUE && has_last) show_game(s.card, last_game);
 	if (extra == FE_RANDOM)
 	{
@@ -2271,7 +2317,7 @@ static std::vector<int> tab_entries(int tab)
 	if (tab == FE_TAB_SYSTEMS && has_day()) r.push_back(-1 - FE_DAY);
 	if (tab == FE_TAB_LIBRARY) for (int i = has_last ? FE_CONTINUE : FE_SEARCH; i < FE_TOP; i++) r.push_back(-1 - i);
 	if (tab != FE_TAB_MISTER) for (int i = 0; i < flist_nDirEntries() && i < FE_ROOT; i++) if (is_favorites(i) == (tab == FE_TAB_LIBRARY)) r.push_back(i);
-	if (tab == FE_TAB_MISTER) for (int i = FE_TOP; i < FE_EXTRAS; i++) r.push_back(-1 - i);
+	if (tab == FE_TAB_MISTER) for (int i = has_news() ? FE_NEWS : FE_NEWS + 1; i < FE_EXTRAS; i++) r.push_back(-1 - i);
 	return r;
 }
 
@@ -2323,9 +2369,15 @@ static int text_key(unsigned int key, bool up, bool down)
 static int day_key(unsigned int key, bool up, bool down)
 {
 	if (extra != FE_DAY) return -1;
-	const int r = text_key(key, up, down);
-	if (r >= 0) set_card();
-	return r;
+	const bool back = key == (KEY_BACK | UPSTROKE) || key == (KEY_ESC | UPSTROKE);
+	if (!cur.st.day.text[0]) return -1;
+	if (key == KEY_TAB) { day_reading = !day_reading; day_from = 0; } // X: the text over the picture
+	else if (!day_reading) return -1;
+	else if (back) { day_reading = false; day_from = 0; }
+	else if (up || down || key == KEY_PAGEUP || key == KEY_PAGEDOWN) day_from = std::max(0, std::min((int)view.story_more, day_from + (up ? -1 : down ? 1 : key == KEY_PAGEUP ? -7 : 7)));
+	else return key == KEY_LEFT || key == KEY_RIGHT || key == KEY_BACK || key == KEY_ESC ? 4 : -1;
+	set_card();
+	return 4;
 }
 
 static int turning = 0;                       // once the list of cores is there
@@ -2344,6 +2396,7 @@ int fe_turn(unsigned int key)
 struct Below { int kind, at, kb; };
 static std::vector<Below> below;              // where the way back leads
 static std::string new_name, list_name;       // of a collection; list_name: the open one, empty: most played
+static bool hides() { return options.hide < 0 ? cfg.video_off > 0 : options.hide; } // who has set a black screen in the MiSTer.ini wants it
 static std::string doomed;                    // a collection or a screenshot X was pressed on once
 static FeGame subject;                        // the game that goes into a collection
 static FeFilter filter;
@@ -2351,7 +2404,7 @@ static std::shared_ptr<const FeFacts> facts;
 static std::vector<FeCollection> collections;
 static std::vector<FeShot> shots;
 static bool full = false;
-enum { SET_VOLUME, SET_CORE_VOLUME, SET_THEME, SET_CLEAR, SET_WIDTH, SET_LOOK, SET_STRIPES, SET_LANGUAGE, SET_TOP, SET_SIGNS, SET_IP, SET_FREE, SET_START, SET_COVERS, SET_STORAGE, SET_PAD, SET_KEYS, SET_MOUSE, SET_FORGET, SET_SPACE, SET_INI, SET_CRT, SET_INFO, SET_RESTART, SETS };
+enum { SET_VOLUME, SET_CORE_VOLUME, SET_THEME, SET_CLEAR, SET_WIDTH, SET_LOOK, SET_STRIPES, SET_LANGUAGE, SET_TOP, SET_SIGNS, SET_IP, SET_FREE, SET_START, SET_COVERS, SET_STORAGE, SET_PAD, SET_KEYS, SET_MOUSE, SET_FORGET, SET_SPACE, SET_INI, SET_HIDE, SET_CRT, SET_NEWS, SET_INFO, SET_RESTART, SETS };
 static const int set_first[FE_SETS + 1] = { SET_VOLUME, SET_THEME, SET_TOP, SET_START, SET_PAD, SET_SPACE, SETS }; // of each group
 static int  set_group = 0;                    // FE_SET_...
 static bool set_in = false;                   // the cursor is on the settings of the group, at panel_at
@@ -2561,7 +2614,9 @@ static void fill_settings()
 		{ "Forget the buttons", FE_ROW_OPENS, "Joypad and mouse as they were at first" },
 		{ "SD card", FE_ROW_SPACE, "" },
 		{ "MiSTer.ini", FE_ROW_VALUE, "Left and right to choose, if you have more than one" },
+		{ "Hide the menu", FE_ROW_VALUE, "Without a key for a while only the wallpaper stays. The time is osd_timeout in the MiSTer.ini" },
 		{ "Use on a CRT", FE_ROW_VALUE, "Not tested yet: some things may look wrong or strange on the screen. Counts from the next start" },
+		{ "New versions", FE_ROW_VALUE, "Looks every 4 hours on the internet and tells you. Sends nothing about you, and installs only when you want it" },
 		{ "Information", FE_ROW_TEXT, "" },
 		{ "Restart", FE_ROW_VALUE, "" },
 	};
@@ -2598,6 +2653,7 @@ static void fill_settings()
 			break;
 		}
 		case SET_INI:      { static std::string name; name = ini_name(ini_at); v = name.c_str(); break; }
+		case SET_NEWS:     v = tr(options.news ? "Tell me" : "Off"); break;
 		case SET_INFO:     { static std::string mode; mode = output_text(); v = mode.c_str(); break; }
 		case SET_LANGUAGE: v = fe_language_name(options.language); break;
 		case SET_IP:       v = tr(options.ip ? "On" : "Off"); break;
@@ -2606,9 +2662,10 @@ static void fill_settings()
 		case SET_SIGNS:    v = tr(options.top_signs ? "On" : "Off"); break;
 		case SET_LOOK:     v = tr(options.icons ? "On" : "Off"); break;
 		case SET_STRIPES:  v = tr(options.stripes ? "On" : "Off"); break;
-		case SET_THEME:    { static const char *names[FE_THEMES] = { "Original", "Blue", "Green", "Purple", "Yellow", "Gray" }; v = tr(names[options.theme]); break; }
+		case SET_THEME:    { static const char *names[FE_THEMES] = { "Original", "Blue", "Green", "Purple", "Yellow", "Gray", "Cyan", "Black" }; v = tr(names[options.theme]); break; }
 		case SET_CLEAR:    { static const char *steps[FE_CLEARS] = { "95%", "85%", "75%", "65%", "50%" }; v = steps[options.clear]; break; }
 		case SET_WIDTH:    { static const char *steps[FE_WIDTHS] = { "100%", "95%", "90%", "85%", "80%" }; v = steps[options.narrow]; break; }
+		case SET_HIDE:     v = tr(hides() ? "On" : "Off"); break;
 		case SET_CRT:      v = tr(options.crt ? "On" : "Off"); break;
 		case SET_START:    v = tr(options.last_list ? "Last list" : "Main menu"); break;
 		case SET_COVERS:   v = tr(options.covers == FE_GET_COVERS ? "Cover" : options.covers == FE_GET_SCREENS ? "Game screen" : options.covers == FE_GET_DAY ? "Game of the day" : "Off"); break;
@@ -2705,7 +2762,9 @@ static void change_setting(int n, int by)
 		cur.st.narrow = options.narrow;
 		break;
 	case SET_RESTART: cold = !cold; return;
+	case SET_HIDE: options.hide = !hides(); break;
 	case SET_CRT: options.crt = !options.crt; break;
+	case SET_NEWS: options.news = !options.news; break;
 	case SET_START: options.last_list = !options.last_list; break;
 	case SET_COVERS:
 	{
@@ -3166,7 +3225,8 @@ static void above_key(unsigned int key)
 	if (kb >= FE_KB_SPACE)
 	{
 		if (key == KEY_UP) kb = kb == FE_KB_SPACE ? 26 : FE_KB_DEL;
-		else if (key == KEY_LEFT || key == KEY_RIGHT) kb = kb == FE_KB_SPACE ? FE_KB_OK : FE_KB_SPACE;
+		else if (name && (key == KEY_LEFT || key == KEY_RIGHT)) kb = kb == FE_KB_SPACE ? FE_KB_OK : FE_KB_SPACE;
+		else if (!name && key == KEY_DOWN) to_list();
 		fill_panel();
 		return;
 	}
@@ -3180,8 +3240,7 @@ static void above_key(unsigned int key)
 		if (row < 2) row++;
 		else
 		{
-			if (name) kb = col < 6 ? FE_KB_SPACE : FE_KB_OK;
-			else to_list();
+			kb = !name || col < 6 ? FE_KB_SPACE : FE_KB_OK;
 			fill_panel();
 			return;
 		}
@@ -3303,7 +3362,7 @@ static int settings_key(unsigned int key)
 	return r;
 }
 
-int fe_stays() { return fe_state > 0 && is_menu() && panel; }
+int fe_stays() { return fe_state > 0 && is_menu() && (panel || !hides()); }
 
 // Keys taken here are not for the menu any more. list: one of its lists is open
 int fe_menu_button(uint32_t *key, unsigned char *menu, bool list)
@@ -3404,7 +3463,7 @@ static int panel_key(unsigned int key)
 	if (kb >= 0) { above_key(key); return 4; }
 	if (!n) return 4;
 
-	const int page = std::max(1, OsdGetSize() - (panel == SEARCH_PANEL ? 6 : panel == FILTER_PANEL ? 7 : 0));
+	const int page = std::max(1, OsdGetSize() - (panel == SEARCH_PANEL ? 8 : panel == FILTER_PANEL ? 7 : 0));
 	const bool above = panel == SEARCH_PANEL || panel == FILTER_PANEL;
 	switch (key)
 	{
@@ -3543,6 +3602,25 @@ static void day_poll()
 		touched = true;
 	}
 	else if (root && extra == FE_DAY) set_card();
+}
+
+static void news_poll()
+{
+	static bool waiting = false;
+	if (!is_menu()) return;
+	if (options.news && fe_news_poll(FE_VERSION)) waiting = true;
+	static bool was = true;
+	if (options.news != was) { was = options.news; waiting = true; }
+	if (!waiting) return;
+	const FeNews now = options.news ? fe_news() : FeNews();
+	// no entry comes in under the cursor: the player is told when out of this tab
+	if (now.version.empty() == has_news() && cur.st.visible && tab_here() == FE_TAB_MISTER && !(panel == OPTIONS_PANEL && has_news())) return;
+	waiting = false;
+	news = now;
+	if (extra == FE_NEWS && !has_news()) extra = FE_NEWS + 1;
+	fill_news();
+	if (cur.st.home && !panel) cur.st.extra = extra;
+	touched = true;
 }
 
 void fe_dirlist(int options, const char *ext, int row)
@@ -3844,7 +3922,7 @@ int fe_home(unsigned int key, bool up, bool down, bool select)
 		FeGame g;
 		return game_here(g) && flip_favorite(g) ? 8 : 4;
 	}
-	if (key == KEY_TAB)
+	if (key == KEY_TAB && !(root && extra == FE_DAY && s.day.text[0]))
 	{
 		if (!root && game_here(subject)) { open_panel(GAME_PANEL); return 4; }
 		if (root && s.card.key[0]) { subject = card_game(); open_panel(GAME_PANEL); return 4; }
@@ -3921,6 +3999,10 @@ int fe_home(unsigned int key, bool up, bool down, bool select)
 		case FE_SHOTS: open_panel(SHOTS_PANEL); return 4;
 		case FE_SETTINGS: open_panel(OPTIONS_PANEL); return 4;
 		case FE_RECENT: return 1;
+		case FE_NEWS:
+			if (access(getFullPath(fe_updater()), R_OK)) { tell("The installer was not found in the folder Scripts"); return 4; }
+			came_from = FE_NEWS;
+			return 20;
 		case FE_DOCS: came_from = FE_DOCS; return 16;
 		default: came_from = FE_SCRIPTS; return 2;
 		}
@@ -4069,7 +4151,7 @@ static void want_cover()
 {
 	if (!options.covers) return;
 	std::string k = side_key(cur);
-	const bool scene = k[0] == '*';
+	const bool scene = scene_key(k);
 	if (scene) k.erase(0, 1);
 	else if (options.covers == FE_GET_DAY) k.clear();
 	const size_t a = strlen(FE_COVERS), b = k.find('/', a), e = k.find('\n');
@@ -4185,6 +4267,7 @@ void fe_poll()
 	photo_poll();
 	library_poll();
 	day_poll();
+	news_poll();
 	if (tale_new.exchange(false) && panel == GAME_PANEL) fill_panel();
 	disc_poll();
 	show_getting();

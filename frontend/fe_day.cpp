@@ -220,7 +220,7 @@ static std::mutex lock;
 static FeDayGame today;
 static std::atomic<bool> busy{false}, fresh{false};
 
-static int day_now() // 0: the clock is not set
+int fe_today()
 {
 	const time_t now = time(0);
 	struct tm d;
@@ -306,7 +306,7 @@ bool fe_day_poll(const std::string &root, const std::string &info, bool pictures
 	next = up.tv_sec + 1;
 	auto l = fe_library();
 	if (!l) return false;
-	const int now = day_now();
+	const int now = fe_today();
 	if (!now && up.tv_sec < FE_DAY_CLOCK) return false;
 	if (now == day || (!now && day > 0))
 	{

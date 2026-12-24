@@ -61,10 +61,15 @@ int main(int, char **v)
 			s.no_icons = shot ? scr == 1 : rand() % 4 == 0;
 			s.narrow = shot ? getenv("VT_NARROW") ? FE_WIDTHS - 1 : 2 : rand() % 8 ? s.narrow : rand() % FE_WIDTHS;
 			s.clear = shot && getenv("VT_CLEAR") ? atoi(getenv("VT_CLEAR")) : shot ? scr == 1 ? 2 : scr == 11 ? 1 : scr == 0 ? 3 : 0 : rand() % 8 ? s.clear : rand() % FE_CLEARS;
+			if (shot ? getenv("VT_NEWS") != nullptr : rand() % 3 == 0)
+			{
+				set(s.news.version, "1.0-beta8", 24); set(s.news.have, "1.0-beta7", 24);
+				set(s.news.text, pt ? "Tela nova para o jogo do dia\nJogos de outro disco abrem mais depressa quando a lista é grande\nCorreções\n" : "New screen for the game of the day\nFixes\n", 1024);
+			}
 			s.extra_num[FE_LISTS] = 3; s.extra_num[FE_SHOTS] = 27;
 			s.home = !play && scr != 4 && scr != 28 && scr != 6 && scr != 7; FeSide side; side.pending = !shot && rand() % 3 == 0;
 			const int r = shot ? 2 : rand() % 9;
-			if (scr < 2) { fill(s, roots, 10, 10, r, 0); for (int i = 0; i < 10; i++) s.entry[i].is_dir = 1; side.key = "?" + std::to_string(r); side.data = &dir; if (scr == 1) { s.extra = FE_RECENT + r % 3; side.data = nullptr; side.key = ""; side.pending = false; } }
+			if (scr < 2) { fill(s, roots, 10, 10, r, 0); for (int i = 0; i < 10; i++) s.entry[i].is_dir = 1; side.key = "?" + std::to_string(r); side.data = &dir; if (scr == 1) { s.extra = s.news.version[0] && (shot || r % 2) ? FE_NEWS : FE_SHOTS + r % 3; side.data = nullptr; side.key = ""; side.pending = false; } }
 			else if (scr == 2) { set(s.path, "_Console", 256); fill(s, cores, 13, 30, r * 3, 0); for (int i = 0; i < s.count; i++) if (!s.entry[i].is_dir) set(s.entry[i].tag, i % 3 ? i % 2 ? "1012  25.03.14" : "81  25.03.14" : i % 4 ? "25.03.14" : "726          ", 24); }
 			else if (scr == 3 || scr == 5)
 			{
@@ -77,6 +82,22 @@ int main(int, char **v)
 				s.has_last = 1; s.extra = scr == 11 ? FE_CONTINUE : FE_RANDOM;
 				const char *n = games[r % 9]; set(s.card.name, n, 256); set(s.card.tag, "SNES", 12); s.card.game = 1; s.card.fav = r & 1;
 				side.key = std::string("c") + n; cov.info = fe_game_info(n, v[4], ""); side.data = &cov;
+				if (scr == 11)
+				{
+					// the last game: screen and cover, only the cover, only the photo of the console, the screen alone; the words come first
+					static FeCover last[5];
+					if (!last[0].img.ok())
+					{
+						last[0].img = game; last[0].front = std::make_shared<FeCover>(); last[0].front->img = cov.img;
+						if (getenv("VT_SCREEN")) { fe_load_image(getenv("VT_SCREEN"), last[0].img); fe_load_image(getenv("VT_COVER"), last[0].front->img); }
+						last[1].img = cov.img; last[1].box = true; last[2].stand = photo; last[3].img = game;
+						for (auto &l : last) { l.deep = true; l.info = { "Played  12h 40min", "Last    22 Dez 2026" }; }
+						last[3].info.clear();
+					}
+					const int k = shot ? getenv("VT_LAST") ? atoi(getenv("VT_LAST")) : 0 : rand() % 5;
+					side.key = "+" + std::to_string(k); side.data = &last[k];
+					if (rand() % 2) a.prepare_scene(last[k]);
+				}
 			}
 			else if (scr == 27)
 			{
@@ -123,7 +144,7 @@ int main(int, char **v)
 			{
 				static const char *tags[] = { "SNES", "MegaDrive", "GAMEBOY2P" };
 				static const char *names[] = { "Open without a game", "Game Boy", "Game Boy Color" };
-				s.search = scr == 13 || scr == 14; s.kb = s.search && r % 3 != 1 ? r * 4 : -1; set(s.query, s.search ? "DRAG" : "", 28);
+				s.search = scr == 13 || scr == 14; s.kb = s.search && r % 3 != 1 ? (shot && getenv("VT_SPACE")) || r == 11 ? FE_KB_SPACE : r * 4 : -1; set(s.query, s.search ? "DRAG" : "", 28);
 				set(s.path, s.search ? "Search" : scr == 15 ? "Gameboy" : "_Favorites", 256);
 				if (scr == 15) fill(s, names, 3, 3, r % 3, 0); else fill(s, games, 9, 36, r, 1);
 				s.games = 1; s.lead = scr == 15 ? s.total : scr == 16 ? 1 : 0;
@@ -192,9 +213,9 @@ int main(int, char **v)
 				fill(s, roots, 10, 10, 0, 0); for (int i = 0; i < 10; i++) s.entry[i].is_dir = 1;
 				s.has_day = 1; s.extra = FE_DAY; s.search = s.page = s.games = 0; s.path[0] = 0;
 				const auto &d = day[(shot ? getenv("VT_DAY") ? atoi(getenv("VT_DAY")) : 0 : rand()) % 3];
-				if (shot || rand() % 5) { set(s.day.title, d.title, 80); set(s.day.folder, d.folder, 24); set(s.day.year, "1995", 8); set(s.day.genre, d.genre, 24); set(s.day.text, d.text[pt], sizeof(s.day.text)); s.day.players = d.players; s.day.stars = 4; if (shot ? !!getenv("VT_LONG") : rand() % 2) { for (int i = 0; i < 4; i++) { strcat(s.day.text, "\n"); strcat(s.day.text, d.text[pt]); } s.day.reading = rand() % 2; s.day.from = shot ? 6 : rand() % 60; } }
-				static FeCover snap, high, none, both; if (!snap.img.ok()) { snap.img = game; snap.art = true; high.img = cov.img; none.stand = photo; both.img = game; both.front = std::make_shared<FeCover>(); both.front->img = cov.img; }
-				const int k = shot ? getenv("VT_DAY") ? atoi(getenv("VT_DAY")) : 0 : rand() % 4;
+				if (shot || rand() % 5) { set(s.day.title, d.title, 80); set(s.day.folder, d.folder, 24); set(s.day.year, "1995", 8); set(s.day.genre, d.genre, 24); set(s.day.text, d.text[pt], sizeof(s.day.text)); s.day.players = d.players; s.day.stars = 4; if (shot ? !!getenv("VT_LONG") : rand() % 2) { for (int i = 0; i < 4; i++) { strcat(s.day.text, "\n"); strcat(s.day.text, d.text[pt]); } s.day.reading = shot ? 1 : rand() % 2; s.day.from = shot ? 2 : rand() % 60; } }
+				static FeCover snap, high, none, both; if (!snap.img.ok()) { snap.img = game; snap.art = true; high.img = cov.img; high.box = true; none.stand = photo; both.img = game; both.front = std::make_shared<FeCover>(); both.front->img = cov.img; if (getenv("VT_SCREEN")) { fe_load_image(getenv("VT_SCREEN"), both.img); fe_load_image(getenv("VT_COVER"), both.front->img); } }
+				const int k = shot ? getenv("VT_SCREEN") ? 3 : getenv("VT_DAY") ? atoi(getenv("VT_DAY")) : 0 : rand() % 4;
 				side.data = k == 0 ? &snap : k == 1 ? &high : k == 2 ? &none : &both; side.key = "*" + std::to_string(k); s.getting = shot ? !!getenv("VT_GET") : rand() % 3 == 0;
 				if (rand() % 2) a.prepare_scene(*side.data);
 			}

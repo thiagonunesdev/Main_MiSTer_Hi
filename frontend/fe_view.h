@@ -58,7 +58,7 @@ public:
 	void prepare_scene(const FeCover &c); // for the game of the day
 
 private:
-	enum { BACK, PANEL, INK, ART, BLACK, DROP, TINT, SHADE, COLOURS, SIGNS = 64 }; // SHADE: every other line of a list; DROP: backdrop of the box; from COLOURS on: fixed colours; from SIGNS on: smooth drawings
+	enum { BACK, PANEL, INK, ART, BLACK, DROP, TINT, SHADE, SIDE, NUMBER, NUMBER_INK, COLOURS, SIGNS = 64 }; // SIDE: the column on the left of the main menu; NUMBER: its numbers, there and on the cursor; SHADE: every other line of a list; DROP: backdrop of the box; from COLOURS on: fixed colours; from SIGNS on: smooth drawings
 	const unsigned char (*font)[8];
 	int cols = 0, rows = 0;    // screen size in OSD pixels
 	int dot = 1, line = 1;     // size of one
@@ -66,21 +66,21 @@ private:
 	int img_w = 0, img_h = 0;
 	int split = 0;             // the box begins here: it is drawn after the list
 	std::vector<int> at_x, at_y; // where the OSD pixels are on the screen
-	std::vector<uint32_t> row, mix[3]; // a line, and the same one as panel, shade and letters
+	std::vector<uint32_t> row, mix[4]; // a line, and the same one as panel, shade, letters and column
 	std::string bg_key, art_key;
 	std::vector<std::string> folder; // stays while the next one loads,
 	bool folder_drawn = false;       // but not when something else was there in between
 	int top = 0;
 	std::string top_path;
 	float pixel = 1;           // width / height of an OSD pixel on the display
-	struct { FeRect r; const FeCover *c; bool black; /* what is behind it */ int show; /* 0 to 16: how bright it is */ } art;
+	struct { FeRect r; const FeCover *c; bool black; /* what is behind it */ int show; /* 0 to 16: how bright it is */ bool dark; FeRect lit; /* darker for the text on it, but not here: in pixels of the screen, from its corner */ } art;
 	int bar = INK, on = PANEL; // highlights and the letters on them
 	uint32_t tint = 0;         // colour of the console
 	uint32_t soft = 0;         // of the less important letters
 	FeImage drop;              // the box behind its contents, one pixel per OSD pixel
 	std::mutex room_lock;
 	struct { int w = 0, h = 0, box_h = 0, play_h = 0; float pixel = 1, px = 1, py = 1; } room; // for artwork: OSD pixels, shape and size of these
-	struct { int w = 0, h = 0; } stage; // of the picture of the game of the day, in pixels of the screen; room_lock
+	struct { int w = 0, h = 0; float shape = 1; /* of a pixel of the screen */ } stage; // of the picture of the game of the day, in pixels of the screen; room_lock
 	std::string drop_key;
 
 	// Drawings with the pixels of the screen instead of those of the OSD
@@ -91,15 +91,16 @@ private:
 	const uint8_t *ink_of(int id, int w, int h);
 
 	void fill(int x, int y, int w, int h, int v);
-	enum { ON_INK, ON_PANEL, ON_YELLOW, ON_BLACK }; // and 0 to 16 more: how bright
+	enum { ON_INK, ON_PANEL, ON_YELLOW, ON_SIDE, ON_BLACK }; // and 0 to 16 more: how bright
 	int  sign(int x, int y, int h, int id, int look); // look: what it is drawn on. Returns the width
 	void text(int x, int y, const std::string &s, int v = INK);
+	void counter(int x, int y, const std::string &digits, int v);
 	void small_text(int x, int y, const std::string &s, int v = INK);
 	void tabs(int x, int y, int w, int at);
 	bool waiting(int x, int y, int w, int h, unsigned since, int show);
 	void soon(int ms) { if (ms < 1) ms = 1; if (!again_in || ms < again_in) again_in = ms; }
 	unsigned at_ms = 0;        // of this frame
-	struct { bool seen = false, drawn = false; int to = 0; float from = 0, now = 0; unsigned since = 0; } slide; // the light piece on the tabs
+	struct { bool seen = false, drawn = false; int to = 0; int row = 0; /* its last one */ float from = 0, now = 0; unsigned since = 0; } slide; // the light piece on the tabs
 	struct { bool on = false, going = false, drawn = false; unsigned since = 0, gone = 0; } wait; // for the pictures of the day
 	void strip(int x, int y, int h, const std::string &title);
 	void letters(const FeState &s, int x, int y, int h);
@@ -114,6 +115,7 @@ private:
 	int  tags(const std::vector<std::string> &t, int x, int y, int w, bool draw); // on light pieces, the first one lighter. Returns the lines of them
 	void story(const FeState &s, int x, int y, int w, int most, int each, int hint);
 	void about(const FeState &s, int x, int y, int w, int h, const FeSide &side);
+	void go_on(const FeState &s, int x, int y, int w, int h, const FeSide &side);
 	void game_of_the_day(const FeState &s, int x, int y, int w, int h, const FeSide &side);
 	void page(const FeState &s, int x, int y, int w, int h, const FeSide &side);
 	void whole(const FeState &s, const FeSide &side);

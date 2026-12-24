@@ -6478,6 +6478,15 @@ void HandleUI(void)
 				menusub = 0;
 				menustate = MENU_SYSTEM1;
 			}
+			else if (item == 20) // the script that installs a newer version, as if chosen in the list of scripts
+			{
+				strcpy(selPath, fe_updater());
+				memcpy(Selected_F[0], selPath, sizeof(Selected_F[0]));
+				char dir[1024];
+				strcpy(dir, selPath);
+				ScanDirectory(dir, SCANF_INIT, "SH", SCANO_DIR);
+				menustate = MENU_SCRIPTS_FB;
+			}
 			else if (item == 17) menustate = fs_MenuCancel;
 			else if (item == 19)
 			{

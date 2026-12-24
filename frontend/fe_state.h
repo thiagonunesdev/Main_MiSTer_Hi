@@ -12,15 +12,15 @@
 #define FE_STORY   6000 // bytes of a text about a game
 
 // Entries of the main menu above and below the folders
-enum { FE_CONTINUE = 0, FE_SEARCH, FE_FILTER, FE_RANDOM, FE_LISTS, FE_RECENT, FE_SHOTS, FE_DOCS, FE_SCRIPTS, FE_SETTINGS, FE_RESTART, FE_EXTRAS, FE_TOP = FE_SHOTS, FE_DAY = FE_EXTRAS }; // FE_DAY: the game of the day, above the folders
+enum { FE_CONTINUE = 0, FE_SEARCH, FE_FILTER, FE_RANDOM, FE_LISTS, FE_RECENT, FE_NEWS, FE_SHOTS, FE_DOCS, FE_SCRIPTS, FE_SETTINGS, FE_RESTART, FE_EXTRAS, FE_TOP = FE_NEWS, FE_DAY = FE_EXTRAS }; // FE_NEWS: only while there is a newer version; FE_DAY: the game of the day, above the folders
 enum { FE_TAB_SYSTEMS, FE_TAB_LIBRARY, FE_TAB_MISTER, FE_TABS }; // of the main menu: the folders, up to FE_TOP and the favorites, the rest
 
 // Rows of the settings: a value, something that opens, a level from 0 to 8 in value[0]
 enum { FE_ROW_VALUE, FE_ROW_OPENS, FE_ROW_LEVEL, FE_ROW_SPACE, FE_ROW_TEXT }; // SPACE: value[0] percent in use + 1, then the text; TEXT: left and right do not change it
-#define FE_ROWS 6 // the most in a group
+#define FE_ROWS 7 // the most in a group
 enum { FE_SET_CLOSED = -2, FE_SET_BACK, FE_SET_SOUND, FE_SET_LOOK, FE_SET_TOP, FE_SET_GAMES, FE_SET_PADS, FE_SET_SYSTEM, FE_SETS }; // groups of the settings
 #define FE_LETTERS 27 // beside a list of games: # and A to Z
-#define FE_THEMES 6 // colours of the menus. 0: of the MiSTer
+#define FE_THEMES 8 // colours of the menus: all that the chip can draw. 0: of the MiSTer
 #define FE_WIDTHS 5 // steps of the width of the main menu, 5% each
 #define FE_CLEARS 5 // steps of the wallpaper behind the main menu
 
@@ -97,6 +97,8 @@ struct FeState
 	int  has_day;      // there is a game of the day; its picture is that of the card
 	struct { char title[80], folder[24], year[8], genre[24], text[FE_STORY]; int players, stars, reading, from; } day; // text: UTF-8; reading: the cursor is in it; from: first line shown
 
+	struct { char version[24], have[24], text[1024]; } news; // a newer version of the frontend, or empty; what has changed: a line each
+
 	int  set_group;    // of the settings: FE_SET_...
 	struct { char name[32], value[24]; int kind; } row[FE_ROWS]; // its settings
 	int  rows, row_at;  // row_at -1: the cursor is still on the groups, or in the main menu
@@ -125,7 +127,7 @@ struct FeState
 
 // scaled and blur are made from img in advance by FeView::prepare()
 // stand: photo of the console, for a game without artwork
-struct FeCover { FeImage img; std::vector<std::string> info; mutable FeImage scaled, blur; std::shared_ptr<FeCover> stand, front; /* beside img, the screen of the game: its cover */ bool art = false; /* a painting, not a screen of the game: its own proportions */ };
+struct FeCover { FeImage img; std::vector<std::string> info; mutable FeImage scaled, blur; std::shared_ptr<FeCover> stand, front; /* beside img, the screen of the game: its cover */ bool art = false; /* a painting, not a screen of the game: its own proportions */ bool box = false; /* img is the cover: there is no screen of the game */ bool deep = false; /* a dark scene: letters stand all over it */ };
 
 struct FeRect { int x, y, w, h; };
 

@@ -8,6 +8,7 @@
 #include <signal.h>
 #include <stdio.h>
 #include <string.h>
+#include <sys/resource.h>
 #include <sys/stat.h>
 #include <time.h>
 #include <ucontext.h>
@@ -80,6 +81,7 @@ static void on_crash(int sig, siginfo_t *si, void *ctx)
 	sigset_t none;
 	sigemptyset(&none);
 	pthread_sigmask(SIG_SETMASK, &none, nullptr);
+	setpriority(PRIO_PROCESS, 0, 0); // it may be the thread of the covers that fell, and the menu goes on in it
 	execv(exe, argv_copy);
 	_exit(1);
 }

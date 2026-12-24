@@ -58,6 +58,7 @@ void fe_covers_set(int what);
 void fe_covers_pause(bool paused);                                    // the network is needed for something else
 void fe_covers_want(const std::string &folder, const std::string &game, bool scene = false); // the cursor is on it; empty: on no game. scene: both its screen and its cover
 FeCoverStatus fe_covers_status();
+int fe_fetch(const std::string &url, const std::string &name, std::string &text, size_t most); // one small file, on the thread of the caller. The answer of the server, 0: none
 void fe_covers_stop_old(); // a game has started: ends a download the main menu has left behind
 
 #endif

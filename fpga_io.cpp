@@ -492,7 +492,8 @@ int fpga_load_rbf(const char *name, const char *cfg, const char *xml)
 						p = (void*)(((uint8_t*)buf) + 16);
 					}
 					size_t own_size = sz;
-					void *own = strcasecmp(name, menu) ? fe_core_colour(path, p, &own_size) : 0; // FRONTEND HOOK
+					const char *file = strrchr(name, '/');
+					void *own = strcasecmp(file ? file + 1 : name, menu) ? fe_core_colour(path, p, &own_size) : 0; // FRONTEND HOOK: never the menu, however it is called
 					do_bridge(0);
 					ret = own ? socfpga_load(own, own_size) : socfpga_load(p, sz);
 					free(own);

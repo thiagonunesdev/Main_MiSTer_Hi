@@ -22,6 +22,8 @@ struct FeOptions
 	int  narrow = 2;         // width of the main menu: FeState::narrow. A new installation has 90%
 	int  clear = 1;          // how much of the wallpaper shows behind it: FeState::clear
 	int  theme = 0;          // colours of all menus: FeState::theme
+	bool news = true;        // look every four hours whether there is a newer version
+	int  hide = -1;          // the main menu goes after a while without a key; -1: the player has not chosen
 	bool last_list = false;  // open the list of the last game first
 	int  covers = 3;         // download missing pictures, FE_GET_...: those of the lists only when the player asks for them
 };

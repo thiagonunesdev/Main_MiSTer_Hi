@@ -68,6 +68,8 @@ FeOptions fe_options_load()
 		else if (k == "top_style") o.top = v != "0";
 		else if (k == "top_icons") o.top_signs = v != "0";
 		else if (k == "use_on_crt") o.crt = v == "1";
+		else if (k == "tell_new_version") o.news = v != "0";
+		else if (k == "hide_menu") o.hide = v == "1" ? 1 : v == "0" ? 0 : -1;
 		else if (k == "show_icons") o.icons = v != "0";
 		else if (k == "clear_menu") o.clear = v.size() == 1 && v[0] >= '0' && v[0] < '0' + FE_CLEARS ? v[0] - '0' : 1;
 		else if (k == "menu_colour") o.theme = v.size() == 1 && v[0] > '0' && v[0] < '0' + FE_THEMES ? v[0] - '0' : 0;
@@ -83,7 +85,7 @@ bool fe_options_save(const FeOptions &o)
 {
 	if (options_bad || damaged(FE_OPTIONS_FILE)) return false;
 	return fe_write_file(FE_OPTIONS_FILE, std::string("language=") + codes[o.language] + "\nshow_ip=" + (o.ip ? "1" : "0") + "\nshow_space=" + (o.space ? "1" : "0") + "\ntop_style=" + std::to_string(o.top) + "\ntop_icons=" + (o.top_signs ? "1" : "0") + "\nshow_icons=" + (o.icons ? "1" : "0") + "\nstriped_lists=" + (o.stripes ? "1" : "0") + "\nclear_menu=" + std::to_string(o.clear) + "\nnarrow_menu=" + std::to_string(o.narrow) + "\nmenu_colour=" + std::to_string(o.theme) +
-		"\nstart_in_last_list=" + (o.last_list ? "1" : "0") + "\ndownload_covers=" + (o.covers ? std::to_string(o.covers) : "off") + "\nuse_on_crt=" + (o.crt ? "1" : "0") + "\n");
+		"\nstart_in_last_list=" + (o.last_list ? "1" : "0") + "\ndownload_covers=" + (o.covers ? std::to_string(o.covers) : "off") + "\ntell_new_version=" + (o.news ? "1" : "0") + "\nuse_on_crt=" + (o.crt ? "1" : "0") + (o.hide < 0 ? "" : o.hide ? "\nhide_menu=1" : "\nhide_menu=0") + "\n");
 }
 
 // --- Time ----------------------------------------------------------------------------

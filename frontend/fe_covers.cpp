@@ -247,19 +247,23 @@ FeCoverStatus fe_covers_status()
 struct Get { std::string url, file; int code; };
 
 // One curl for all of them: a new connection takes this CPU longer than the picture does
-static bool fetch(std::vector<Get> &all)
+static std::atomic<bool> never{false};
+static bool fetch(std::vector<Get> &all, const std::string &as = "", const std::atomic<bool> &leave = ::leave)
 {
+	const std::string tmp = FE_COVER_TMP + as; // of its own files
 	std::string cfg = "silent\nlocation\ncompressed\nfail\ngloboff\nconnect-timeout = 15\nspeed-limit = 500\nspeed-time = 20\nwrite-out = \"%{http_code}\\n\"\n";
 	for (auto *c : { "/media/fat/Scripts/.config/downloader/cacert.pem", "/etc/ssl/certs/cacert.pem" })
 		if (!access(c, R_OK)) { cfg += std::string("cacert = \"") + c + "\"\n"; break; }
 	for (auto &g : all) { g.code = 0; unlink(g.file.c_str()); cfg += "url = \"" + g.url + "\"\noutput = \"" + g.file + "\"\n"; }
-	if (!fe_write_file(FE_COVER_TMP "get", cfg)) return false;
+	if (!as.empty()) cfg += "max-time = 30\n"; // a small one
+	if (!fe_write_file(tmp + "get", cfg)) return false;
 #ifdef __linux__
-	const char *arg[] = { "curl", "-K", FE_COVER_TMP "get", nullptr };
+	const std::string get = tmp + "get", codes_file = tmp + "codes";
+	const char *arg[] = { "curl", "-K", get.c_str(), nullptr };
 	posix_spawn_file_actions_t a;
 	posix_spawn_file_actions_init(&a);
 	posix_spawn_file_actions_addopen(&a, 0, "/dev/null", O_RDONLY, 0);
-	posix_spawn_file_actions_addopen(&a, 1, FE_COVER_TMP "codes", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+	posix_spawn_file_actions_addopen(&a, 1, codes_file.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	posix_spawn_file_actions_addopen(&a, 2, "/dev/null", O_WRONLY, 0);
 	// Name servers of some providers drop a question now and then: ask again after 1 second, not 5
 	static char quick[] = "RES_OPTIONS=timeout:1 attempts:5";
@@ -271,7 +275,7 @@ static bool fetch(std::vector<Get> &all)
 	posix_spawn_file_actions_destroy(&a);
 	if (bad) return false;
 	setpriority(PRIO_PROCESS, pid, 15);
-	fe_write_file(FE_COVER_TMP "pid", std::to_string(pid));
+	fe_write_file(tmp + "pid", std::to_string(pid));
 	while (true)
 	{
 		const pid_t r = waitpid(pid, nullptr, WNOHANG);
@@ -279,11 +283,11 @@ static bool fetch(std::vector<Get> &all)
 		if (leave) { kill(pid, SIGKILL); waitpid(pid, nullptr, 0); break; }
 		usleep(50000);
 	}
-	unlink(FE_COVER_TMP "pid");
+	unlink((tmp + "pid").c_str());
 #else
-	if (system("curl -K \"" FE_COVER_TMP "get\" > \"" FE_COVER_TMP "codes\"") < 0) return false;
+	if (system(("curl -K \"" + tmp + "get\" > \"" + tmp + "codes\"").c_str()) < 0) return false;
 #endif
-	const std::string codes = fe_read_file(FE_COVER_TMP "codes");
+	const std::string codes = fe_read_file(tmp + "codes");
 	size_t p = 0;
 	for (auto &g : all)
 	{
@@ -299,10 +303,13 @@ static bool fetch(std::vector<Get> &all)
 void fe_covers_stop_old()
 {
 #ifdef __linux__
-	const int pid = atoi(fe_read_file(FE_COVER_TMP "pid", 32).c_str());
-	if (pid <= 1) return;
-	unlink(FE_COVER_TMP "pid");
-	if (!fe_read_file("/proc/" + std::to_string(pid) + "/comm", 32).compare(0, 4, "curl")) kill(pid, SIGKILL);
+	for (auto *file : { FE_COVER_TMP "pid", FE_COVER_TMP "newspid" })
+	{
+		const int pid = atoi(fe_read_file(file, 32).c_str());
+		if (pid <= 1) continue;
+		unlink(file);
+		if (!fe_read_file("/proc/" + std::to_string(pid) + "/comm", 32).compare(0, 4, "curl")) kill(pid, SIGKILL);
+	}
 #endif
 }
 
@@ -501,6 +508,19 @@ static void covers_thread(std::string root)
 		}
 		finished(count);
 	}
+}
+
+int fe_fetch(const std::string &url, const std::string &name, std::string &text, size_t most)
+{
+	make_dir(FE_COVER_TMP);
+	std::vector<Get> g(1);
+	g[0].url = url;
+	g[0].file = FE_COVER_TMP + name;
+	text.clear();
+	if (!fetch(g, name, never)) return 0;
+	if (g[0].code == 200) text = fe_read_file(g[0].file, most);
+	unlink(g[0].file.c_str());
+	return g[0].code;
 }
 
 void fe_covers_start(const std::string &root, void (*got)(const std::string&, const std::string&, const std::string&))

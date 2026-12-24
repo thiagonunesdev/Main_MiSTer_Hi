@@ -11,7 +11,7 @@
 #ifndef FRONTEND_H
 #define FRONTEND_H
 
-#define FE_VERSION "1.0-beta6.3" // shown in the settings; a new one for each release
+#define FE_VERSION "1.0-beta7" // shown in the settings; a new one for each release
 
 // Nonzero when the frontend draws the menus. Zero means the stock OSD is in use:
 // core without framebuffer support, rotated OSD, or /media/fat/frontend/disabled exists.
@@ -73,6 +73,7 @@ const char *fe_slow_pdf(int line);         // why this PDF takes long, two lines
 void fe_forget_place();                   // the MiSTer starts again: the main menu opens at the systems
 extern int fe_pdf;                       // the PDF viewer is open: Start and Select zoom
 int  fe_turn(unsigned int key);          // L and R with the tabs in sight, outside of their lists. Nonzero: open the list of cores
+const char *fe_updater();                // the script that installs a newer version
 const char *fe_manual_file();            // the manual that was chosen, relative to the root
 int  fe_find_manual(const char *rom, char *path, int size); // of a game that was loaded. Nonzero: found
 int  fe_stays();                        // settings, search, lists: not hidden after osd_timeout, like the settings of the menu

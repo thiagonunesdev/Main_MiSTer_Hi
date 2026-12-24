@@ -24,6 +24,11 @@ put('files/frontend/licences.txt', text(path.join(dist, 'licences.txt')));
 for (const f of ['mister_hi_install_update.sh', 'mister_hi_uninstall.sh']) put('files/Scripts/' + f, text(path.join(dist, f)));
 // also under its first name, for links that are already out there
 for (const n of ['mister_hi_install_update.sh', 'mister_hi_install.sh']) put(n, text(path.join(dist, 'mister_hi_install_update.sh')));
+// what the menu of an older version tells: the version, then what has changed, in English and Portuguese
+const version = fs.readFileSync(path.join(__dirname, '..', 'frontend.h'), 'utf8').match(/FE_VERSION "([^"]+)"/)[1];
+const news = text(path.join(dist, 'whats_new.txt')).toString();
+if (news.split('\n')[0] !== version) throw 'whats_new.txt is not about ' + version;
+put('version.txt', news);
 put('README.md', text(path.join(dist, 'README.md')));
 
 const list = fs.readdirSync(root, { recursive: true, withFileTypes: true }).filter(e => e.isFile())
