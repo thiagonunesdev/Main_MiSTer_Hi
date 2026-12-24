@@ -1,7 +1,7 @@
 {
  "v": 1,
  "db_id": "thiagonunesdev/Main_MiSTer_Hi",
- "timestamp": 1798131034,
+ "timestamp": 1798132863,
  "base_files_url": "https://raw.githubusercontent.com/thiagonunesdev/Main_MiSTer_Hi/db/files/",
  "files": {
   "Scripts/mister_hi_install_update.sh": {
@@ -13,8 +13,8 @@
    "size": 4994
   },
   "frontend/MiSTer_Frontend": {
-   "hash": "67e7cca9ef9488ca57e19b318e73f163",
-   "size": 2460396,
+   "hash": "29b3e6fcf43ee327e3358c4ed134b4be",
+   "size": 2460404,
    "reboot": true
   },
   "frontend/core_colour.dat": {
@@ -22,7 +22,7 @@
    "size": 1209356
   },
   "frontend/files.txt": {
-   "hash": "94555a4f81d8b602ee5be708bb6909f2",
+   "hash": "5fc640af316346ca9216bd7dfdfa3c33",
    "size": 6557
   },
   "frontend/info/3DO.txt": {
