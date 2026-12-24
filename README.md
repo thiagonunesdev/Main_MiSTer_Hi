@@ -12,7 +12,7 @@ A new menu for the MiSTer FPGA with artwork and game information. It opens at po
 
 - **Game of the day**: every day a game of your own collection with its cover, its screen, tags, stars and a text about it, in English and Portuguese. There are more than 1,400 games to be drawn, and only the ones you have appear.
 - **Synopsis** of more than 4,100 games, in English and Portuguese: press X in a list of games.
-- Menus in the colour you choose, also inside the games.
+- Menus in the colour you choose, also inside the games, and in three sizes: large, medium and small.
 - A footer that shows what each button does on every screen.
 - Change the wallpaper while the menu is hidden.
 - Continue the last game, random game, and search across every console and arcade.
@@ -35,7 +35,7 @@ To give up during the download, press **Ctrl+C** on a keyboard: nothing changes 
 
 ### Update
 
-Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. The installer restarts the MiSTer at the end; after the Downloader or update_all, turn it off and on. **Settings** shows your version, such as **MiSTer Hi 1.0-beta7.1**.
+Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. The installer restarts the MiSTer at the end; after the Downloader or update_all, turn it off and on. **Settings** shows your version, such as **MiSTer Hi 1.0-beta8**.
 
 ### Performance
 
@@ -91,7 +91,7 @@ They work as in the official menu: USB disks (`games/<console>` on the disk), th
 
 ### Options
 
-In **Settings**, in the main menu: global and core volume, language, start in the main menu or in the last list, download pictures, show the IP address and the free space, style and icons of the top, show icons, striped lists, colour, opacity and width of the menu, use on a CRT, buttons of the controllers, keyboard and mouse, space on the card, `MiSTer.ini` file, games on the card or USB, information, and restart. Left and right change the value.
+In **Settings**, in the main menu: global and core volume, language, start in the main menu or in the last list, download pictures, show the IP address and the free space, style and icons of the top, show icons, striped lists, colour, opacity, size and width of the menu, use on a CRT, buttons of the controllers, keyboard and mouse, space on the card, `MiSTer.ini` file, games on the card or USB, information, and restart. Left and right change the value.
 
 **Restart**, right below, starts only the menu or the whole system again: left and right choose, A twice confirms.
 
@@ -124,7 +124,7 @@ Um menu novo para o MiSTer FPGA, com capas e informações dos jogos. Abre ao li
 
 - **Jogo do dia**: a cada dia, um jogo da sua coleção com a capa e a tela do jogo, etiquetas, estrelas e um texto sobre ele, em português e inglês. Há mais de 1.400 jogos para sortear, e só aparecem os que você tem.
 - **Sinopse** de mais de 4.100 jogos, em português e inglês: aperte X em uma lista de jogos.
-- Menu com a cor que você escolher, também dentro dos jogos.
+- Menu com a cor que você escolher, também dentro dos jogos, e em três tamanhos: grande, médio e pequeno.
 - Rodapé que mostra o que cada botão faz em cada tela.
 - Troca do papel de parede com o menu escondido.
 - Continuar o último jogo, jogo aleatório e busca em todos os consoles e no arcade.
@@ -147,7 +147,7 @@ Para desistir durante o download, aperte **Ctrl+C** no teclado: nada muda no seu
 
 ### Atualizar
 
-As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. O instalador reinicia o MiSTer no fim; depois do Downloader ou do update_all, desligue e ligue. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta7.1**.
+As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. O instalador reinicia o MiSTer no fim; depois do Downloader ou do update_all, desligue e ligue. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta8**.
 
 ### Desempenho
 
@@ -203,7 +203,7 @@ Funcionam como no menu oficial: discos USB (`games/<console>` no disco), rede em
 
 ### Opções
 
-Em **Configurações**, no menu principal: volume geral e do core, idioma, começar no menu ou na última lista, baixar imagens, mostrar o endereço IP e o espaço livre, estilo e ícones do topo, mostrar ícones, listas zebradas, cor, opacidade e largura do menu, usar na TV de tubo, botões dos controles, teclado e mouse, espaço do cartão, arquivo `MiSTer.ini`, jogos no cartão ou USB, informações, e reiniciar. Esquerda e direita mudam o valor.
+Em **Configurações**, no menu principal: volume geral e do core, idioma, começar no menu ou na última lista, baixar imagens, mostrar o endereço IP e o espaço livre, estilo e ícones do topo, mostrar ícones, listas zebradas, cor, opacidade, tamanho e largura do menu, usar na TV de tubo, botões dos controles, teclado e mouse, espaço do cartão, arquivo `MiSTer.ini`, jogos no cartão ou USB, informações, e reiniciar. Esquerda e direita mudam o valor.
 
 **Reiniciar**, logo abaixo, reinicia só o menu ou o sistema todo: esquerda e direita escolhem, A duas vezes confirma.
 
