@@ -124,6 +124,17 @@ static std::string brief(const std::string &s, int n)
 	return o + "..." + end;
 }
 
+// The first lines, and dots when there were more
+static void shorten(std::vector<std::string> &l, size_t lines, int n)
+{
+	if (l.size() <= lines) return;
+	l.resize(lines);
+	std::string &s = l.back();
+	s = fit(s, n - 3);
+	while (!s.empty() && strchr(" /-,", s.back())) s.pop_back();
+	s += "...";
+}
+
 // Lines of at most n letters, broken at spaces where possible
 static std::vector<std::string> wrap(std::string s, int n)
 {
@@ -132,7 +143,7 @@ static std::vector<std::string> wrap(std::string s, int n)
 	while ((int)s.size() > n)
 	{
 		size_t cut = s.rfind(' ', n);
-		if (cut == std::string::npos || (int)cut < n / 3) cut = n;
+		if (cut == std::string::npos || !cut || ((int)cut < n / 3 && (int)(std::min(s.find(' ', cut + 1), s.size()) - cut - 1) > n)) cut = n; // only a word longer than a line is broken
 		o.push_back(s.substr(0, cut));
 		s.erase(0, s[cut] == ' ' ? cut + 1 : cut);
 	}
@@ -485,7 +496,7 @@ void FeView::note(const FeState &s, const FeEntry *e, int x, int y, int w, int h
 		else if (e) hint = T("Back to previous folder");
 	}
 	std::vector<std::string> t = wrap(title, chars);
-	if (t.size() > 3) t.resize(3);
+	shorten(t, 3, chars);
 	const int title_h = (int)t.size() * 9 + 7;
 	const int block = title_h + 4 + (count.empty() ? 0 : 12) + (hint.empty() ? 0 : 12) + (more.empty() ? 0 : 20);
 	int ly = y + (h - block) / 2;
@@ -520,25 +531,42 @@ void FeView::game_box(const FeState &s, int x, int y, int w, int h, const FeSide
 	if (!card && (system || (!e.game && !art_ok))) { note(s, &e, x, y, w, h, system && art_ok ? c : nullptr, system && side.pending); return; }
 
 	std::vector<std::string> name = wrap(plain(no_zip(e.name)), chars);
-	if (name.size() > 3) name.resize(3);
+	shorten(name, 3, chars);
 	const int ah = std::max(16, h - 8 - 26 - 62), bar_h = (int)name.size() * 10 + 5;
 	const int left = h - ah - bar_h - 14;
-	struct Line { std::string label, value; };
+	struct Line { std::string label, value; bool small; };
 	std::vector<Line> facts;
-	for (int pass = 0; c && pass < 2 && (!pass || (int)facts.size() * 9 > left + 1); pass++)
+	// without room for all: no studio, then small letters, then no more than two lines of each, at last one
+	for (int pass = 0; c && pass < 5 && (!pass || (int)facts.size() * 9 > left + 1); pass++)
 	{
 		facts.clear();
 		for (auto &i : c->info)
 		{
 			if (!i.compare(0, 6, "Manual") || !i.compare(0, 5, "Story")) continue;
 			if (pass && !i.compare(0, 6, "Studio")) continue; // the first to go when there is no room
-			if ((int)i.size() <= label) { facts.push_back({ "", plain(i) }); continue; }
+			if ((int)i.size() <= label) { facts.push_back({ "", plain(i), false }); continue; }
 			std::string word = i.substr(0, label), l, value = i.substr(label);
 			while (word.back() == ' ') word.pop_back();
 			l = T(word.c_str());
 			if (word == "Region" || word == "Version") value = tr_list(value);
 			if (word == "Genre") value = tr_list(value, " / ");
-			for (auto &v : wrap(plain(value), chars - label)) { facts.push_back({ l, v }); l.clear(); }
+			value = plain(value);
+			size_t longest = 0; // a word that is longer than the line, "(alternating)"
+			for (size_t a = 0, e; a < value.size(); a = e + 1) { e = std::min(value.find(' ', a), value.size()); longest = std::max(longest, e - a); }
+			const bool tiny = pass > 1 || (int)longest > chars - label;
+			const int room = tiny ? (chars - label) * 8 / 6 : chars - label;
+			std::vector<std::string> lines;
+			if ((int)longest <= room) lines = wrap(value, room);
+			else for (size_t a = 0, e; a < value.size(); a = e + 1) // "Multidirectional" gets a line of its own, and begins further to the left
+			{
+				e = std::min(value.find(' ', a), value.size());
+				const std::string one = value.substr(a, e - a);
+				if (!lines.empty() && (int)(lines.back().size() + 1 + one.size()) <= room) lines.back() += " " + one;
+				else for (auto &v : wrap(one, (w - 12) / 6)) lines.push_back(v);
+			}
+			if (pass > 2) shorten(lines, pass > 3 ? 1 : 2, room);
+			if ((int)lines[0].size() > room && !l.empty()) lines.insert(lines.begin(), ""); // not over the word on the left
+			for (auto &v : lines) { facts.push_back({ l, v, tiny }); l.clear(); }
 		}
 	}
 
@@ -555,7 +583,8 @@ void FeView::game_box(const FeState &s, int x, int y, int w, int h, const FeSide
 	{
 		if (ly + 8 > y + h) break;
 		text(x + 6, ly, i.label, COLOURS + DIM);
-		text(x + 6 + (i.label.empty() && facts.size() == 1 ? 0 : label * 8), ly, i.value);
+		const int at = x + 6 + (i.label.empty() && facts.size() == 1 ? 0 : label * 8);
+		if (i.small) small_text(std::max(x + 6, std::min(at, x + w - 6 - (int)i.value.size() * 6)), ly, i.value); else text(at, ly, i.value);
 		ly += step;
 	}
 
@@ -1096,7 +1125,11 @@ void FeView::settings(const FeState &s, int x, int y, int w, int h)
 		const bool sel = i == s.row_at;
 		const int c = sel ? PANEL : INK, ty = ly + (step - 8) / 2, right = x + w - 8;
 		if (sel) fill(x, ly, w, step, INK);
-		text(x + 8, ty, plain(r.name), c);
+		// the value in small letters where the two do not fit, and the name, too, if that is not enough
+		const int name_n = (int)plain(r.name).size(), value_n = r.kind == FE_ROW_VALUE || r.kind == FE_ROW_TEXT ? (int)plain(r.value).size() : 0;
+		const bool value_small = value_n && x + 8 + (name_n + 1 + value_n) * 8 > right, name_small = value_small && x + 8 + (name_n + 1) * 8 + value_n * 6 > right;
+		const int name_end = x + 8 + (name_n + 1) * (name_small ? 6 : 8);
+		if (name_small) small_text(x + 8, ty, plain(r.name), c); else text(x + 8, ty, plain(r.name), c);
 		if (r.kind == FE_ROW_OPENS) text(right - 8, ty, "\x16", c);
 		else if (r.kind == FE_ROW_LEVEL)
 		{
@@ -1120,8 +1153,9 @@ void FeView::settings(const FeState &s, int x, int y, int w, int h)
 		else
 		{
 			std::string v = plain(r.value);
-			if (sel && r.kind == FE_ROW_VALUE && ((int)(plain(r.name).size() + v.size()) + 5) * 8 <= right - x - 8) v = "< " + v + " >";
-			text(right - (int)v.size() * 8, ty, v, c);
+			const int letter = value_small ? 6 : 8;
+			if (sel && r.kind == FE_ROW_VALUE && name_end + ((int)v.size() + 4) * letter <= right) v = "< " + v + " >";
+			if (value_small) small_text(right - (int)v.size() * 6, ty, v, c); else text(right - (int)v.size() * 8, ty, v, c);
 		}
 		ly += step;
 	}

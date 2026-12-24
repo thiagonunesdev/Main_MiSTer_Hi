@@ -4634,6 +4634,15 @@ int video_bg_has_picture()
 	return bg_has_picture;
 }
 
+// FRONTEND HOOK: a script or a PDF leaves the cursor anywhere, and it goes on blinking there, over the page
+void video_console_home()
+{
+	const int fd = open("/dev/tty2", O_WRONLY | O_NOCTTY | O_NONBLOCK | O_CLOEXEC);
+	if (fd < 0) return;
+	if (write(fd, "\033[H", 3) != 3) printf("cursor of tty2: not moved\n");
+	close(fd);
+}
+
 int video_chvt(int num)
 {
 	static int cur_vt = 0;

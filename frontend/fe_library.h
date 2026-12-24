@@ -59,6 +59,10 @@ std::string fe_mgl(const FeGame &g, const std::string &file); // file: as the co
 
 void fe_last_save(const std::string &path, const std::string &rbf = "");
 std::string fe_last_load();
+struct FeRecent { std::string path, label; };
+std::vector<FeRecent> fe_recent_load(); // newest first
+void fe_recent_add(const std::string &path, const std::string &label);
+void fe_recent_drop();
 std::string fe_last_core(); // FeGame::rbf of it
 
 // A core in the main menu: an .rbf file, or an .mgl file that starts one

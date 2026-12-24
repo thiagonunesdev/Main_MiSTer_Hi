@@ -24,6 +24,7 @@
 
 #define FE_LIBRARY   FE_DATA "library.txt"
 #define FE_LAST      FE_DATA "last.txt"
+#define FE_RECENTS   FE_DATA "recent.txt" // <path><tab><name>
 #define FE_FAVORITES "_Favorites"
 
 static const int SYSTEMS = sizeof(fe_systems) / sizeof(*fe_systems);
@@ -486,6 +487,33 @@ void fe_last_save(const std::string &path, const std::string &rbf)
 	const std::string t = path + "\n" + (rbf.empty() ? "" : rbf + "\n");
 	if (fe_read_file(FE_LAST, 4096) != t) fe_write_file(FE_LAST, t);
 }
+
+std::vector<FeRecent> fe_recent_load()
+{
+	std::vector<FeRecent> o;
+	const std::string t = fe_read_file(FE_RECENTS, 1 << 16);
+	for (size_t a = 0, e; (e = t.find('\n', a)) != std::string::npos && o.size() < 16; a = e + 1)
+	{
+		const size_t tab = t.find('\t', a);
+		if (tab < e && tab > a) o.push_back({ t.substr(a, tab - a), t.substr(tab + 1, e - tab - 1) });
+	}
+	return o;
+}
+
+void fe_recent_add(const std::string &path, const std::string &label)
+{
+	if (path.empty() || (path + label).find_first_of("\t\r\n") != std::string::npos) return;
+	std::vector<FeRecent> l = fe_recent_load();
+	// a favorite is an .mgl file: its core tells about the game in it a moment later
+	if (!l.empty() && ends(l[0].path, ".mgl") && !ends(path, ".mgl") && lower(l[0].label) == lower(label)) return;
+	if (!l.empty() && l[0].path == path && l[0].label == label) return;
+	std::string t = path + "\t" + label + "\n";
+	int n = 1;
+	for (auto &i : l) if (i.path != path && n++ < 16) t += i.path + "\t" + i.label + "\n";
+	fe_write_file(FE_RECENTS, t);
+}
+
+void fe_recent_drop() { unlink(FE_RECENTS); }
 
 std::string fe_last_core()
 {

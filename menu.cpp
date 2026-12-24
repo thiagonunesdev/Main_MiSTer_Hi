@@ -3875,6 +3875,7 @@ void HandleUI(void)
 		{
 			if ((WIFEXITED(ttystatus) && !WEXITSTATUS(ttystatus)) || (c & UPSTROKE))
 			{
+				video_console_home(); // FRONTEND HOOK
 				video_menu_bg(user_io_status_get("[3:1]"));
 				video_fb_enable(0);
 				menustate = MENU_NONE1;
@@ -6824,7 +6825,7 @@ void HandleUI(void)
 		/******************************************************************/
 	case MENU_RECENT1:
 		helptext_idx = 0;
-		OsdSetTitle((fs_Options & SCANO_CORES) ? "Recent Cores" : "Recent Files");
+		OsdSetTitle((fs_Options & SCANO_CORES) ? "Recent" : "Recent Files"); // FRONTEND HOOK: games, too
 		recent_print();
 		menustate = MENU_RECENT2;
 		parentstate = menustate;
@@ -8800,6 +8801,7 @@ void HandleUI(void)
 		{
 			if (c & UPSTROKE)
 			{
+				video_console_home(); // FRONTEND HOOK
 				video_menu_bg(user_io_status_get("[3:1]"));
 				video_fb_enable(0);
 				menustate = MENU_SYSTEM1;
@@ -8998,6 +9000,11 @@ void HandleUI(void)
 		break;
 
 	case MENU_CORE_FILE_SELECTED1:
+		if (fe_recent_open(selPath)) // FRONTEND HOOK: a game from the recent ones. Still here: it could not start
+		{
+			SelectFile("", 0, SCANO_CORES, MENU_CORE_FILE_SELECTED1, MENU_SYSTEM1);
+			break;
+		}
 		recent_update(SelectedDir, selPath, SelectedLabel, -1);
 		menustate = MENU_NONE1;
 		memcpy(Selected_tmp, selPath, sizeof(Selected_tmp));

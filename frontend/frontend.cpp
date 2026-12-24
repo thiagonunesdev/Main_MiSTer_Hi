@@ -1930,6 +1930,7 @@ static bool start_game(const FeGame &g)
 	if (g.sys >= 0) return load_game(g, file); // its core will call fe_played()
 	if (!core_there(g.path)) return false;
 	fe_last_save(g.path);
+	fe_recent_add(g.path, g.name);
 	xml_load(getFullPath(g.path.c_str()));
 	return true;
 }
@@ -1958,6 +1959,36 @@ void fe_played(const char *path)
 	if (!path[0] || !fe_game_from(getRootDir(), path, g)) return;
 	if (!is_menu() && g.sys >= 0) fe_time_start(g); // arcade games: see count_time()
 	fe_last_save(g.path, fe_core_memo(getRootDir(), g, running_core()));
+	fe_recent_add(g.path, g.name);
+}
+
+int fe_recent(int n, const char **path, const char **label)
+{
+	static std::vector<FeRecent> l;
+	if (!n) l = fe_recent_load();
+	if (n < 0 || n >= (int)l.size()) return 0;
+	*path = l[n].path.c_str();
+	*label = l[n].label.c_str();
+	return 1;
+}
+
+void fe_recent_core(const char *path, const char *label)
+{
+	const char *e = strrchr(path, '.'), *n = strrchr(path, '/');
+	if (!e || (strcasecmp(e, ".rbf") && strcasecmp(e, ".mgl"))) return; // fe_played() takes the arcade games
+	fe_recent_add(path, label && *label ? std::string(label) : std::string(n ? n + 1 : path, e));
+}
+
+void fe_recent_clear() { fe_recent_drop(); }
+
+int fe_recent_open(const char *path)
+{
+	FeGame g;
+	if (is_ext(path, ".rbf") || is_ext(path, ".mra") || is_ext(path, ".mgl")) return 0;
+	// never on to the menu of the MiSTer: it would put the game into its own list, and cannot open it
+	if (fe_game_from(getRootDir(), path, g)) start_game(g);
+	else tell("The file of this game was not found");
+	return 1;
 }
 
 int fe_launch(const char *path)
@@ -1965,7 +1996,11 @@ int fe_launch(const char *path)
 	if (core_folder)
 	{
 		const char *e = strrchr(path, '.');
-		if (e && !strcasecmp(e, ".rbf")) fpga_load_rbf(path);
+		if (e && !strcasecmp(e, ".rbf"))
+		{
+			fe_recent_core(path, nullptr);
+			fpga_load_rbf(path);
+		}
 		else
 		{
 			fe_played(path);
@@ -2590,7 +2625,13 @@ static void fill_settings()
 	if (here && panel_at == SET_STORAGE && !getStorage(1) && !isUSBMounted()) note = tr("No USB disk is connected");
 	if (here && panel_at == SET_RESTART) note = tr(cold ? "The whole system, as when the power comes on. Left and right to choose" : "Quick, the system stays on. Left and right to choose");
 	if (here && panel_at == SET_INFO) note = network_text() + ram_text();
-	if (here && panel_at == SET_SPACE) { char b[64]; snprintf(b, sizeof(b), tr("%.1f GB free"), room); note = b; }
+	if (here && panel_at == SET_SPACE) 
+	{
+		char b[64];
+		snprintf(b, sizeof(b), tr("%.1f GB free"), room);
+		if (fe_language() == FE_PORTUGUESE) for (char *c = b; *c; c++) if (*c == '.') *c = ',';
+		note = b;
+	}
 	if (here && panel_at == SET_INI && ini_at != altcfg()) note = tr(ini_has_us(ini_at) ? "OK to use it. The menu starts again" : "OK to use it. It opens the official menu of the MiSTer until it is turned off");
 	if (note.empty() && (!open || here || set_group == FE_SET_SYSTEM)) { static const std::string about = about_system(); note = about; }
 	setstr(s.note, note.c_str(), sizeof(s.note));
@@ -2624,6 +2665,7 @@ static void change_setting(int n, int by)
 	case SET_LANGUAGE:
 		options.language = (options.language + by + FE_LANGUAGES) % FE_LANGUAGES;
 		fe_language_set(options.language);
+		find_space(true); // "5,0GB"
 		{ std::lock_guard<std::mutex> l(cmtx); ready.clear(); } // some facts hold words
 		break;
 	case SET_IP:
@@ -3566,7 +3608,9 @@ void fe_dirlist(int options, const char *ext, int row)
 		setstr(e.name, d->altname + ((e.is_dir && cores && d->altname[0] == '_') ? 1 : 0), sizeof(e.name));
 		const char *dot = strrchr(e.name, '.');
 		size_t len = dot ? strlen(dot) : 0;
-		if (!e.is_dir && len >= 2 && len <= 5 && dot != e.name && !strchr(dot, ' ')) memset(e.name + strlen(e.name) - len, 0, len);
+		const char *kind = strrchr(d->de.d_name, '.'); // "After Burner (Ver 1.0)" has lost its own already
+		const bool there = !is_mra(d) || (kind && dot && !strcasecmp(kind, dot));
+		if (!e.is_dir && there && len >= 2 && len <= 5 && dot != e.name && !strchr(dot, ' ')) memset(e.name + strlen(e.name) - len, 0, len);
 		if (s.tool == FE_DOCS && !e.is_dir && len >= 2 && len <= 5)
 		{
 			setstr(e.tag, d->altname + strlen(d->altname) - len + 1, sizeof(e.tag));

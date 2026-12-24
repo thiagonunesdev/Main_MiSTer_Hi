@@ -11,7 +11,7 @@
 #ifndef FRONTEND_H
 #define FRONTEND_H
 
-#define FE_VERSION "1.0-beta6" // shown in the settings; a new one for each release
+#define FE_VERSION "1.0-beta6.1" // shown in the settings; a new one for each release
 
 // Nonzero when the frontend draws the menus. Zero means the stock OSD is in use:
 // core without framebuffer support, rotated OSD, or /media/fat/frontend/disabled exists.
@@ -39,6 +39,14 @@ int  fe_launch(const char *path);    // nonzero: another core is being loaded
 // Nonzero: this entry of the menu of a core ("FS1,NESFDS,Load;", "S0,CUECHD;") takes this file.
 // For games started by an .mgl file whose slot the core does not have
 int  fe_slot(const char *entry, const char *path);
+
+// What was started last, newest first. Nonzero: there is an entry n
+int  fe_recent(int n, const char **path, const char **label);
+void fe_recent_core(const char *path, const char *label); // chosen in the list of cores
+void fe_recent_clear();
+// Nonzero: this is a game of a console, and its core is being loaded, or it was said why not
+int  fe_recent_open(const char *path);
+void video_console_home();            // the cursor of the terminal, away from the page of the frontend
 
 void fe_played(const char *path);     // a file was loaded into a core: from recent_update(), or by an .mgl file
 

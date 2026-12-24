@@ -284,6 +284,9 @@ static void choose(std::string root, std::string info, bool pictures, int day, s
 	{
 		r.game = l->games[at[n]];
 		r.about = t[n];
+		// a game came out in another year in other regions: that of this file, as in the lists
+		const std::string year = fe_raw_info(r.game.base, r.game.sys < 0 ? "" : info + fe_sys_folder(r.game.sys) + ".txt", r.game.sys < 0 ? (r.game.path[0] == '/' ? "" : root + "/") + r.game.path : "").year;
+		if (year.size() == 4 && isdigit((unsigned char)year[0])) r.about.year = year;
 		if (r.about.text[0].empty()) fe_story(FE_STORIES, r.about.folder, r.about.keys, r.about.text);
 	}
 	{ std::lock_guard<std::mutex> k(lock); today = r; }

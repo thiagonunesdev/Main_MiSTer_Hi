@@ -5,6 +5,7 @@
 #include <stdbool.h>
 #include <limits.h>
 #include <ctype.h>
+#include <unistd.h>
 
 #include "file_io.h"
 #include "user_io.h"
@@ -70,11 +71,45 @@ static void recent_load(int idx)
 	}
 }
 
+static void fe_add_recents() // FRONTEND HOOK
+{
+	static recent_rec_t all[RECENT_MAX];
+	char on[RECENT_MAX] = {};
+	int n = 0;
+	const char *path, *label;
+	memset(all, 0, sizeof(all));
+	for (int i = 0; n < RECENT_MAX && fe_recent(i, &path, &label); i++)
+	{
+		const char *name = strrchr(path, '/');
+		name = name ? name + 1 : path;
+		if ((size_t)(name - path) > sizeof(all[0].dir) || strlen(name) >= sizeof(all[0].name)) continue;
+		if (name > path) memcpy(all[n].dir, path, name - path - 1);
+		strcpy(all[n].name, name);
+		snprintf(all[n].label, sizeof(all[n].label), "%s", label);
+		on[n++] = !access(getFullPath(path), F_OK); // PathIsDir() takes any name that ends in .zip
+	}
+	const int ours = n;
+	for (int i = 0; i < numlast && n < RECENT_MAX; i++)
+	{
+		int k = 0;
+		while (k < ours && (strcmp(all[k].dir, recents[i].dir) || strcmp(all[k].name, recents[i].name))) k++;
+		if (k < ours) continue;
+		all[n] = recents[i];
+		on[n++] = ena[i];
+	}
+	memcpy(recents, all, sizeof(recents));
+	memcpy(ena, on, sizeof(ena));
+	numlast = n;
+}
+
 int recent_init(int idx)
 {
-	if (!cfg.recents) return 0;
-
-	recent_load(idx);
+	// FRONTEND HOOK: in the main menu also the games it has started, from a list of its own. The one of
+	// the MiSTer holds only what its own menu can open
+	memset(recents, 0, sizeof(recents));
+	numlast = 0;
+	if (cfg.recents) recent_load(idx);
+	if (idx == -1) fe_add_recents();
 	recent_scan(SCANF_INIT);
 	return recent_available();
 }
@@ -244,6 +279,7 @@ int recent_select(char *dir, char *path, char *label)
 
 void recent_update(char* dir, char* path, char* label, int idx)
 {
+	if (idx == -1) fe_recent_core(path, label); // FRONTEND HOOK
 	fe_played(path); // FRONTEND HOOK
 	if (!cfg.recents || !strlen(path)) return;
 
@@ -279,6 +315,8 @@ void recent_update(char* dir, char* path, char* label, int idx)
 
 void recent_clear(int idx)
 {
+	if (idx == -1) fe_recent_clear(); // FRONTEND HOOK
+	if (idx == -1 && !cfg.recents) return; // that list was not shown
 	memset(recents, 0, sizeof(recents));
 
 	// store the config file to storage

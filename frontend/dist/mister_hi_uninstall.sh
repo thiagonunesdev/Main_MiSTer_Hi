@@ -86,7 +86,7 @@ if [ -e "$DIR/files.txt" ]; then
 		[ "$(md5sum "$FAT/$FILE" 2>/dev/null | cut -d' ' -f1)" = "$MD5" ] && rm -f "$FAT/$FILE"
 	done < "$DIR/files.txt"
 fi
-rm -f "$DIR"/MiSTer_Frontend* "$DIR"/*.new "$DIR/tint.bin" "$DIR/files.txt" "$DIR/library.txt" "$DIR/day_seen.txt" "$DIR/last.txt" "$DIR/arcade.txt" "$DIR/options.txt" "$DIR/crash.txt" "$DIR/disabled"
+rm -f "$DIR"/MiSTer_Frontend* "$DIR"/*.new "$DIR/tint.bin" "$DIR/files.txt" "$DIR/library.txt" "$DIR/day_seen.txt" "$DIR/last.txt" "$DIR/recent.txt" "$DIR/arcade.txt" "$DIR/options.txt" "$DIR/crash.txt" "$DIR/disabled"
 rm -f "$DIR/core_colour.dat" "$DIR/licences.txt"
 # The diagnostic log, where it was set up: its two lines in the startup file, the others stay
 UP=$FAT/linux/user-startup.sh
