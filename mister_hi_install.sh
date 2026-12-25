@@ -64,7 +64,21 @@ FREE=$(df -Pk "$FAT" | awk 'END { print $4 }')
 printf '   Looking for what is new...'
 # Everything is downloaded and checked before the first change
 rm -rf "$NEW"; mkdir -p "$NEW" || fail "cannot write to the card"
-get files/frontend/files.txt "$NEW/files.txt" || fail "download failed. Check the network and the date of the MiSTer, or run update_all once"
+# Just turned on: Wi-Fi may need half a minute to be there. 6, 7: no name server yet, or no way to it
+online() {
+	local END=$((SECONDS + ${WAIT:-45})) R SAID=
+	while :; do
+		get files/frontend/files.txt "$NEW/files.txt" 2>"$NEW/error.txt" && return 0
+		R=$?
+		case $R in 6|7) ;; *) break ;; esac
+		[ $SECONDS -lt $END ] || break
+		[ "$SAID" ] || printf '\r   %-60s' "Waiting for the network..."
+		SAID=1; sleep 2
+	done
+	echo; cat "$NEW/error.txt"
+	return $R
+}
+online || fail "download failed. Check the network and the date of the MiSTer, or run update_all once"
 grep -q "  frontend/MiSTer_Frontend$" "$NEW/files.txt" || fail "the list of files is damaged"
 ALL=$(grep -c . "$NEW/files.txt"); N=0; TODO=()
 while read -r MD5 FILE; do

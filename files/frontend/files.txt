@@ -1,7 +1,7 @@
-5f25391a28fb109fc70c859cc1f22acd  Scripts/mister_hi_install_update.sh
+a4e9b1def9b88816676a5ba7df40f901  Scripts/mister_hi_install_update.sh
 228323566a406450fed9d0ddec03c5be  Scripts/mister_hi_uninstall.sh
-8f1c36eb70d40aa7a3621f0087b54ea9  frontend/MiSTer_Frontend
-f429861cec4c22f89a7dcc1aa619ac08  frontend/community/community
+e6d32cf8ac6a2ff22e642292d2b9aa76  frontend/MiSTer_Frontend
+8c075d294c5a851658687a84cb69e2a2  frontend/community/community
 09d479b52083f1c013d2a5366126805f  frontend/core_colour.dat
 6bd24d6eea4d2f78ece65053d03d14c2  frontend/info/3DO.txt
 3d68f0c384d3250860dc62f5119a0b72  frontend/info/ATARI5200.txt
