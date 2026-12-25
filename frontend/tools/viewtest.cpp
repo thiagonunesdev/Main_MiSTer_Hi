@@ -143,7 +143,7 @@ int main(int, char **v)
 				static const char *field[][2] = { { "Console", "Super Nintendo" }, { "Genre", "Role-playing" }, { "Year", "1990 to 1999" }, { "Players", "2 or more" }, { "Order", "Name" } };
 				s.games = s.is_list = 1;
 				set(s.path, tr(scr == 18 ? "MiSTer Hi" : scr == 19 ? "My lists" : scr == 22 ? "Filter" : scr == 23 || scr == 24 ? "Screenshots" : "Collections"), 256);
-				s.page = scr < 21 || scr == 25; s.search = scr == 21 || scr == 26 ? FE_NAMING : scr == 22 ? FE_FILTERING : 0; s.kb = s.search ? scr == 22 ? r % 5 : shot ? FE_KB_SPACE : rand() % 41 : -1;
+				s.page = scr < 21 || scr == 25; s.search = scr == 21 || scr == 26 ? FE_NAMING : scr == 22 ? FE_FILTERING : 0; s.kb = s.search ? scr == 22 ? r % 5 : shot ? FE_KB_SPACE : rand() % 39 : -1;
 				if (s.kb == 37 || s.kb == 38) s.kb = 36;
 				if (scr < 21 || scr == 25) fill(s, own, 4, 4, r % 4, 0);
 				if (scr == 22 || scr == 23 || scr == 24) fill(s, games, 9, 36, r, 1);

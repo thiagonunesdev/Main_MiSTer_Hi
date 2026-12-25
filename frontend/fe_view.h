@@ -52,6 +52,7 @@ public:
 	std::function<void(int y, int x, int n, const uint16_t *px)> line_565;
 	bool get_ready(const FeImage &bg); // a few lines of that background; false: all is there. Between two calls of render()
 	std::function<void()> show_held;
+	bool was_there = false; // the menu was on the screen: when it comes back or goes, that is one change, too
 	bool tab_turned = false; // without the way there: tabs, list and picture of the other tab wait for each other
 	bool tab_held = false, tab_ready = false; // the contents of another tab, all at once when complete
 	// Asked between the lines of the box: true when there is something newer to draw. render() then returns
@@ -182,6 +183,7 @@ private:
 	int  above(const FeState &s, int x, int y, int w);
 	int  fields(const FeState &s, int x, int y, int w);
 	void columns(unsigned char ch, uint16_t *c);
+	void picked(int x, int y, int w, int h, bool cursor);
 	int  search_keys(const FeState &s, int x, int y, int w);
 	bool flag(int x, int y, const std::string &region);
 	void play_box(const FeState &s, int x, int y, int w, int h, const FeSide &side);

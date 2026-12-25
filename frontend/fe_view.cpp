@@ -1,4 +1,5 @@
 #include "fe_view.h"
+#include "fe_keys.h"
 #include "fe_small.h"
 #include "fe_signs.h"
 #include "fe_draw.h"
@@ -38,8 +39,8 @@ void fe_game_background(FeImage &bg, int w, int h, const FeImage *game, int gw, 
 static const int BOX = 186;            // game box in the main menu
 static const int WIDE = 240, GAP = 2;  // during a game, and the space between it and the list
 
-enum { WHITE, DIM, RED, NAVY, BLUE, YELLOW, GREEN, NIGHT };
-static const uint32_t colours[] = { 0xFFFFFFFF, 0xFFCC9C9C, 0xFFC8283A, 0xFF3C3B6E, 0xFF1C4AA8, 0xFFFFD020, 0xFF159048, 0xFF101010 };
+enum { WHITE, DIM, RED, NAVY, BLUE, YELLOW, GREEN, NIGHT, TRAY };
+static const uint32_t colours[] = { 0xFFFFFFFF, 0xFFCC9C9C, 0xFFC8283A, 0xFF3C3B6E, 0xFF1C4AA8, 0xFFFFD020, 0xFF159048, 0xFF101010, 0xFFDADADE };
 
 // What the picture behind is mixed with, in the main menu and in the others, and every other line
 // of a list; the letters; the box of a game without a picture, 0: as the console; less important letters.
@@ -295,37 +296,26 @@ void FeView::star(int x, int y, int v)
 }
 
 // What was written and the keys to write with. Returns the height
+// Where the cursor is: an edge around the line and a light ground. Without the cursor, only the ground: he is in what this line has opened
+void FeView::picked(int x, int y, int w, int h, bool cursor)
+{
+	fill(x, y, w, h, SHADE); if (!cursor) return;
+	fill(x, y, w, 1, INK); fill(x, y + h - 1, w, 1, INK); fill(x, y, 1, h, INK); fill(x + w - 1, y, 1, h, INK);
+}
+
 int FeView::search_keys(const FeState &s, int x, int y, int w)
 {
 	const bool naming = s.search == FE_NAMING;
-	const int step = std::min(17, (w - 6) / FE_KB_COLS), left = x + (w - step * FE_KB_COLS) / 2;
 	const std::string count = s.query[0] && !naming ? std::to_string(s.total) : "";
 	fill(x, y, w, 11, INK);
 	const std::string what = std::string(s.query) + "_", name = naming ? T("Name: ") : s.hint[0] ? plain(s.path) + ": " : T("Search: "); // in one console, or in all
 	const bool titled = (s.menu_core || naming) && (int)(name.size() + what.size() + count.size() + 1) * 8 + 12 <= w;
 	text(x + 6, y + 2, (titled ? name : "") + what, on);
 	text(x + w - 6 - (int)count.size() * 8, y + 2, count, on);
-	// a thin grid, and the selected key filled: up to its lines
-	const int D = COLOURS + DIM, high = 11, top = y + 13, lines = 4, wide = step * FE_KB_COLS;
-	for (int r = 0; r <= lines; r++) fill(left, top + r * high, wide + 1, 1, D);
-	const auto key = [&](int k, int col, int line, int span, const std::string &t)
-	{
-		const int kx = left + col * step, ky = top + line * high, kw = span * step;
-		fill(kx, ky, 1, high, D);
-		fill(kx + kw, ky, 1, high + 1, D);
-		if (k == s.kb) fill(kx, ky, kw + 1, high + 1, bar);
-		text(kx + (kw + 1 - (int)t.size() * 8) / 2, ky + 2, t, k == s.kb ? on : INK);
-	};
-	const auto all = [&](bool sel) // the selected one last: its neighbours share its lines
-	{
-		for (int k = 0; k < FE_KB_DEL; k++) if ((k == s.kb) == sel) key(k, k % FE_KB_COLS, k / FE_KB_COLS, 1, std::string(1, (char)(k < 26 ? 'A' + k : '0' + k - 26)));
-		if ((s.kb == FE_KB_DEL) == sel) key(FE_KB_DEL, FE_KB_DEL % FE_KB_COLS, 2, 3, T("DEL"));
-		if ((s.kb == FE_KB_SPACE) == sel) key(FE_KB_SPACE, 0, 3, naming ? 7 : FE_KB_COLS, T("SPACE"));
-		if (naming && (s.kb == FE_KB_OK) == sel) key(FE_KB_OK, 7, 3, 6, T("OK"));
-	};
-	all(false);
-	all(true);
-	const int end = 13 + lines * high + 3;
+	const int pitch = rows > 240 ? 12 : 11; // closer together where there are few lines
+	const auto paint = [](int c) { return c == FeKeyboard::TRAY ? COLOURS + TRAY : c == FeKeyboard::WHITE ? COLOURS + WHITE : (int)BLACK; };
+	FeKeyboard(naming ? FeKeyboard::NAME : FeKeyboard::SEARCH, s.kb).draw(x, y + 13, w, pitch, T("SPACE"), s.kb >= 0, [&](int a, int b, int c, int d, int e) { fill(a, b, c, d, paint(e)); }, [&](int a, int b, const std::string &t, int e) { text(a, b, t, paint(e)); });
+	const int end = 13 + FeKeyboard::tall(pitch) + 1;
 	fill(x, y + end, w, 1, INK);
 	return end + 2;
 }
@@ -344,10 +334,10 @@ int FeView::fields(const FeState &s, int x, int y, int w)
 	for (int i = 0; i < FE_FIELDS; i++, ly += 10)
 	{
 		const bool sel = s.kb == i;
-		if (sel) fill(x, ly - 1, w, 10, bar);
-		text(x + 10, ly, plain(s.field[i].name), sel ? on : COLOURS + DIM);
+		if (sel) picked(x, ly - 2, w, 11, true);
+		text(x + 10, ly, plain(s.field[i].name), sel ? INK : COLOURS + DIM);
 		const std::string v = brief(plain(s.field[i].value), (w - at) / 8 - 4);
-		text(x + at, ly, (sel ? "< " : "  ") + v + (sel ? " >" : ""), sel ? on : INK);
+		text(x + at, ly, (sel ? "< " : "  ") + v + (sel ? " >" : ""), INK);
 	}
 	fill(x, ly + 1, w, 1, INK);
 	return ly + 3 - y;
@@ -439,11 +429,11 @@ void FeView::list(const FeState &s, int x, int y, int w, int h, int step, int le
 		if (i < 0) { row++; continue; }
 		const FeEntry &e = s.entry[i];
 		const bool sel = i == k && (!s.search || s.kb < 0);
-		const int ly = y + row * step, n = sel ? (int)full.size() : 1, ink = sel ? on : INK;
-		if (sel) fill(x, ly - (step - 8) / 2, w, step * n, bar);
+		const int ly = y + row * step, n = sel ? (int)full.size() : 1, ink = INK;
+		if (sel) picked(x, ly - (step - 8) / 2 - 1, w, step * n + 1, true);
 		if (sel) for (int j = 0; j < n; j++) text(x + left, ly + j * step, full[j], ink);
 		else text(x + left, ly, brief(name(e), room(e)), ink);
-		if (e.fav) star(x + left - 8, ly, sel ? on : COLOURS + YELLOW);
+		if (e.fav) star(x + left - 8, ly, COLOURS + YELLOW);
 		const std::string t = tag(e);
 		text(ends_at(x + w - right - (int)t.size() * 8), ly, t, ink);
 		row += n;
@@ -1317,7 +1307,7 @@ static std::string upper(std::string n)
 // The tabs of the main menu, 13 high, between the buttons that turn them
 void FeView::tabs(int x, int y, int w, int at, bool all)
 {
-	static const char *const four[] = { "Systems", "Library", "Community", "MiSTer" }, *const three[] = { "Systems", "Library", "MiSTer" };
+	static const char *const four[] = { "Systems", "Library", "The arcade", "MiSTer" }, *const three[] = { "Systems", "Library", "MiSTer" };
 	const char *const *names = all ? four : three;
 	const int count = all ? 4 : 3;
 	if (!all && at > FE_TAB_GUEST) at--;
@@ -1406,11 +1396,10 @@ void FeView::groups(const FeState &s, int x, int y, int w, int h)
 	{
 		const int yy = top + (i + 1) * step, high = step - 1;
 		const bool here = i == s.set_group, lit = here && s.row_at < 0;
-		if (here) fill(x, yy, w, high, INK);
-		if (here && !lit) fill(x + 1, yy + 1, w - 2, high - 2, SHADE); // the cursor is on the right
-		const int c = lit ? PANEL : INK, ty = yy + (high - 8) / 2;
+		if (here) picked(x, yy, w, high, lit);
+		const int c = INK, ty = yy + (high - 8) / 2;
 		if (i == FE_SET_BACK) { text(x + 8, ty, "< " + T("Back"), c); continue; }
-		if (!s.no_icons) list_sign(x + text_at(s.narrow > 2 ? 19 : 22, x), yy, high, set_groups[i].sign, lit ? ON_INK : here ? ON_SHADE : ON_SIDE);
+		if (!s.no_icons) list_sign(x + text_at(s.narrow > 2 ? 19 : 22, x), yy, high, set_groups[i].sign, here ? ON_SHADE : ON_SIDE);
 		text(x + (s.no_icons ? 8 : text_at(s.narrow > 2 ? 19 : 22, x)), ty, fit(T(set_groups[i].name), (w - 24) / 8), c);
 	}
 	small_text(x + 4, y + h - 9, s.version, COLOURS + DIM);
@@ -1441,9 +1430,9 @@ void FeView::settings(const FeState &s, int x, int y, int w, int h)
 	{
 		const auto &r = s.row[i];
 		const bool sel = i == s.row_at;
-		const int c = sel ? PANEL : INK, ty = ly + (step - 8) / 2, right = x + w - 8;
+		const int c = INK, ty = ly + (step - 8) / 2, right = x + w - 8;
 		if (r.kind == FE_ROW_HEAD) { heading(x, ty - 1, w, r.name); ly += step; continue; }
-		if (sel) fill(x, ly, w, step, INK);
+		if (sel) picked(x, ly, w, step, true);
 		// the value in small letters where the two do not fit, and the name, too, if that is not enough
 		const int name_n = (int)plain(r.name).size(), value_n = r.kind == FE_ROW_VALUE || r.kind == FE_ROW_TEXT ? (int)plain(r.value).size() : 0;
 		const bool value_small = value_n && x + 8 + (name_n + 1 + value_n) * 8 > right, name_small = value_small && x + 8 + (name_n + 1) * 8 + value_n * 6 > right;
@@ -1457,7 +1446,7 @@ void FeView::settings(const FeState &s, int x, int y, int w, int h)
 			{
 				const int vx = right - (8 - v) * bar_w + 2;
 				fill(vx, ty, bar_w - 2, 7, c);
-				if (v >= r.value[0]) fill(vx + 1, ty + 1, bar_w - 4, 5, sel ? INK : PANEL);
+				if (v >= r.value[0]) fill(vx + 1, ty + 1, bar_w - 4, 5, sel ? SHADE : PANEL);
 			}
 			text(right - 8 * bar_w - 4 - r.value[1] * 8, ty, std::string(r.value[1], '+'), c);
 		}
@@ -1467,7 +1456,7 @@ void FeView::settings(const FeState &s, int x, int y, int w, int h)
 			const int from = x + 8 + ((int)plain(r.name).size() + 1) * 8, bw = std::max(12, std::min(62, right - (int)v.size() * 8 - 8 - from)), bx = right - (int)v.size() * 8 - 8 - bw, used = std::max(0, std::min(100, r.value[0] - 1));
 			text(right - (int)v.size() * 8, ty, v, c);
 			fill(bx, ty, bw, 7, c);
-			fill(bx + 1 + used * (bw - 2) / 100, ty + 1, bw - 2 - used * (bw - 2) / 100, 5, sel ? INK : PANEL);
+			fill(bx + 1 + used * (bw - 2) / 100, ty + 1, bw - 2 - used * (bw - 2) / 100, 5, sel ? SHADE : PANEL);
 		}
 		else
 		{
@@ -1932,10 +1921,9 @@ bool FeView::guest_ground(const FeState &s, const FeImage &bg, bool idle)
 	if (at_x.size() != (size_t)cols + 1 || at_y.size() != (size_t)rows + 1 || bg.w != img_w || bg.h != img_h) return true;
 	guest_at(s);
 	const int xa = at_x[guest.x], n = at_x[guest.x + guest.w] - xa;
-	std::vector<uint32_t> l(n);
+	const std::vector<uint32_t> l(n, 0xFF000000); // black, whatever the colour of the menu: it has a look of its own
 	for (int j = at_y[guest.y], end = at_y[guest.y + guest.h]; j < end; j++)
 	{
-		fe_behind(&bg.px[(size_t)j * bg.w + xa], l.data(), n, clears[s.clear], 0xFF000000 | themes[s.theme].home);
 		line_out(j, xa, n, l.data());
 		if (idle && !(j & 15) && stop && stop()) return false;
 	}
@@ -2052,8 +2040,8 @@ void FeView::main_menu(const FeState &s, const FeSide &side, const FeOsdText *os
 		const int tall = high(i);
 		if (yy + tall > top + avail) break;
 		const bool lit = i == current; // also while the cursor is on the right
-		const int c = lit ? PANEL : INK;
-		if (lit) fill(lx, yy, lw, tall, INK);
+		const int c = INK;
+		if (lit) picked(lx, yy, lw, tall, root && !osd);
 		if (e.extra == FE_NEWS && !s.no_icons) // an arrow down
 		{
 			const int ax = lx + (s.narrow > 2 ? 4 : 6), ay = yy + (tall - 10) / 2;
@@ -2061,11 +2049,11 @@ void FeView::main_menu(const FeState &s, const FeSide &side, const FeOsdText *os
 			for (int k = 0; k < 4; k++) fill(ax + 1 + k, ay + 4 + k, 7 - 2 * k, 1, c);
 			fill(ax, ay + 9, 9, 1, c);
 		}
-		else if (!s.no_icons) list_sign(lx + ink_x, yy, tall, e.sign, lit ? ON_INK : ON_SIDE);
+		else if (!s.no_icons) list_sign(lx + ink_x, yy, tall, e.sign, lit ? ON_SHADE : ON_SIDE);
 		const std::string count = e.count ? std::to_string(e.count) : "";
 		size_t widest = 0;
 		for (size_t k = 0; k < e.lines.size(); k++) { text(lx + ink_x, yy + (step - 8) / 2 + (int)k * 9, e.lines[k], c); widest = std::max(widest, e.lines[k].size()); }
-		if ((int)widest * 8 + (int)count.size() * NUMBER_W <= lw - 12 - ink_x) counter(lx + lw - 5 - (int)count.size() * NUMBER_W, yy + (tall - 8) / 2 + 1, count, lit ? NUMBER_INK : NUMBER);
+		if ((int)widest * 8 + (int)count.size() * NUMBER_W <= lw - 12 - ink_x) counter(lx + lw - 5 - (int)count.size() * NUMBER_W, yy + (tall - 8) / 2 + 1, count, NUMBER);
 		yy += tall;
 	}
 	if (osd)
@@ -2073,8 +2061,10 @@ void FeView::main_menu(const FeState &s, const FeSide &side, const FeOsdText *os
 		// without its title, which stands on its side there
 		const int from = 22, ox = letter_at(rx + (rw - (256 - from)) / 2), oy = top + 14;
 		heading(rx, top, rw, tr(s.title));
-		for (int l = 0; l < std::min(s.size, 16); l++) for (int i = from; i < 256; i++) for (int b = 0; b < 8; b++)
-			if ((*osd)[l][i] >> b & 1) ink(ox + i - from, oy + l * 8 + b, INK);
+		const int lines = std::min(s.size, 16);
+		const auto turned = [&](int l) { int set = 0; for (int i = from; i < 256; i++) set += __builtin_popcount((*osd)[l][i]); return set > (256 - from) * 4; }; // the line of the cursor is inverted
+		for (int l = 0; l < lines; l++) if (turned(l)) picked(ox - 2, oy + l * 8 - 1, 256 - from + 4, 10, true);
+		for (int l = 0; l < lines; l++) { const uint8_t other = turned(l) ? 255 : 0; for (int i = from; i < 256; i++) for (int b = 0; b < 8; b++) if (((*osd)[l][i] ^ other) >> b & 1) ink(ox + i - from, oy + l * 8 + b, INK); }
 		return;
 	}
 	if (root && s.extra == FE_SETTINGS) { settings(s, rx, top, rw, bh - 6); return; }
@@ -2186,9 +2176,9 @@ void FeView::lens(const FeState &s, const FeOsdText &osd)
 			for (int i = 0; i < 19; i++) for (int b = 0; b < 8; b++) if (!(osd[n][i] >> b & 1)) fill(x + i, y + n * 8 + b, 1, 1, on);
 		}
 		const bool sel = set > (256 - 22) * 4; // the line of the cursor is inverted
-		if (sel) fill(x + 22, y + n * 8, 256 - 22, 8, bar);
+		if (sel) picked(x + 22, y + n * 8 - 1, 256 - 22, 10, true);
 		for (int i = 22; i < 256; i++) for (int b = 0; b < 8; b++)
-			if ((osd[n][i] >> b & 1) != sel) fill(x + i, y + n * 8 + b, 1, 1, sel ? on : INK);
+			if ((osd[n][i] >> b & 1) != sel) fill(x + i, y + n * 8 + b, 1, 1, INK);
 	}
 
 	if (!s.lens_peek) return;
@@ -2443,6 +2433,8 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 	art_key = art_now;
 	const int ax0 = X(art.r.x), ay0 = Y(art.r.y), aw = X(art.r.x + art.r.w) - ax0, ah = Y(art.r.y + art.r.h) - ay0;
 
+	if (clock && s.visible != was_there) tab_turned = true;
+	was_there = s.visible;
 	const bool sliding = !all && clock && slide.drawn && slide.now != slide.to;
 	row.resize(W);
 	for (auto &m : mix) m.resize(W);
@@ -2452,7 +2444,7 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 		const int ma = xs[a], mb = xs[b];
 		unsigned made = 0;
 		bool has[4] = {};
-			for (int x = a; x < b; x++) { if (n[x] == PANEL || n[x] == HOLE) has[0] = true; else if (n[x] == SHADE) has[1] = true; else if (n[x] == INK) has[2] = true; else if (n[x] == SIDE) has[3] = true; }
+			for (int x = a; x < b; x++) { if (n[x] == PANEL) has[0] = true; else if (n[x] == SHADE) has[1] = true; else if (n[x] == INK) has[2] = true; else if (n[x] == SIDE) has[3] = true; }
 				const uint32_t *f = &bg.px[(size_t)j * W];
 								if (has[0] && !(made & 1)) { fe_behind(f + ma, &mix[0][ma], mb - ma, show, 0xFF000000 | dim_tint); made |= 1; }
 				if (has[1] && !(made & 2)) { fe_behind(f + ma, &mix[1][ma], mb - ma, show, 0xFF000000 | shade_tint); made |= 2; }
@@ -2494,13 +2486,12 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 					switch (n[x])
 					{
 					case BACK:  from = f; break;
-					case HOLE:
 					case PANEL: from = mix[0].data(); break;
 					case SHADE: from = mix[1].data(); break;
 					case INK:   from = mix[2].data(); break;
 					case SIDE:  from = mix[3].data(); break;
 					case NUMBER: case NUMBER_INK: std::fill(d + x0, d + x1, 0xFF000000 | numbers[n[x] - NUMBER]); break;
-					case BLACK: std::fill(d + x0, d + x1, 0xFF000000); break;
+					case HOLE: case BLACK: std::fill(d + x0, d + x1, 0xFF000000); break;
 					case DROP:
 						if (mixed || j == Y(y)) for (int c = x; c < e; c++) std::fill(d + X(c), d + X(c + 1), drop.px[(size_t)(y - drop_y) * drop.w + c - drop_x]);
 						break; // the same on all lines of the row, and still there
@@ -2597,7 +2588,7 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 	bool made[SIGNS] = {};
 	struct Run { int a, b, x0, x1, v; };
 	std::vector<Run> runs;
-	const auto lay_of = [](int v) { return v == PANEL || v == HOLE ? 0 : v == SHADE ? 1 : v == INK ? 2 : v == SIDE ? 3 : -1; };
+	const auto lay_of = [](int v) { return v == PANEL ? 0 : v == SHADE ? 1 : v == INK ? 2 : v == SIDE ? 3 : -1; };
 	std::vector<int> edges; // the last cell of what belongs to a letter: as in sharp()
 	const auto cut = [&](const uint8_t *n, const uint8_t *p, int a, int b)
 	{
@@ -2605,11 +2596,11 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 		for (int x = a, t; x < b; x = t)
 		{
 			const int v = n[x];
-			const bool plain = lay_of(v) >= 0 || v == BLACK || v == TINT || (v >= NUMBER && v < SIGNS);
+			const bool plain = lay_of(v) >= 0 || v == BLACK || v == HOLE || v == TINT || (v >= NUMBER && v < SIGNS);
 			for (t = x + 1; t < b && n[t] == v; t++) {}
 			if (plain && lay_of(v) < 0 && !made[v])
 			{
-				const uint32_t c = v == BLACK ? 0xFF000000 : v == TINT ? tint : v == NUMBER || v == NUMBER_INK ? 0xFF000000 | numbers[v - NUMBER] : v == COLOURS + DIM ? soft : colours[v - COLOURS];
+				const uint32_t c = v == BLACK || v == HOLE ? 0xFF000000 : v == TINT ? tint : v == NUMBER || v == NUMBER_INK ? 0xFF000000 | numbers[v - NUMBER] : v == COLOURS + DIM ? soft : colours[v - COLOURS];
 				const uint32_t four[4] = { c, c, c, c };
 				for (int j = 0; j < 4; j++) fe_to_565(four, pattern[v][j], 4, j, 0);
 				made[v] = true;

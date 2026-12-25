@@ -14,7 +14,7 @@ A new menu for the MiSTer FPGA with artwork and game information. It opens at po
 - **Synopsis** of more than 4,100 games, in English and Portuguese: press X in a list of games.
 - Menus in the colour you choose, also inside the games, and in three sizes: large, medium and small.
 - A footer that shows what each button does on every screen.
-- Change the wallpaper while the menu is hidden.
+- Hide the menu to see the wallpaper.
 - Continue the last game, random game, and search across every console and arcade.
 - Filter by console, genre, year and number of players.
 - Favorites, your own collections, and the games you have played most, with the time spent on each.
@@ -35,7 +35,7 @@ To give up during the download, press **Ctrl+C** on a keyboard: nothing changes 
 
 ### Update
 
-Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. The installer restarts the MiSTer at the end; after the Downloader or update_all, turn it off and on. **Settings** shows your version, such as **MiSTer Hi 1.0-beta8.4.1**.
+Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. The installer restarts the MiSTer at the end; after the Downloader or update_all, turn it off and on. **Settings** shows your version, such as **MiSTer Hi 1.0-beta8.5**.
 
 ### Performance
 
@@ -78,8 +78,8 @@ In **Settings**, **Appearance**, **Colour of the menus**: the colour is for all 
 | Start | search |
 | Select | recent games |
 | Left / right | turn the page; hold to jump by letter |
-| L / R | change the tab of the main menu: Systems, Library, Community, MiSTer |
-| Menu | in the main menu, hide it to see the wallpaper; left and right change the picture |
+| L / R | change the tab of the main menu: Systems, Library, The Arcade, MiSTer |
+| Menu | in the main menu, hide it to see the wallpaper |
 
 During a game, **Main menu** (in the menu of the core) goes back to the main menu. Press OK twice. In **Core**, choose another console: its games come first, as in the main menu, and **Open without a game** starts only the console.
 
@@ -105,16 +105,18 @@ If you choose another `.ini` file without the line `main=frontend/MiSTer_Fronten
 
 Collections are text files in `frontend/collections`, one game per line. Play time is kept in `frontend/playtime.txt`.
 
-### Community (first test)
+### The Arcade (first test)
 
-The **Community** tab has a weekly game with a ranking, your records and friends with chat. This test has **50 places**.
+**The Arcade** is the community tab: it has a weekly game with a ranking, your records and friends with chat. This test has **50 places**.
 
 1. Open the tab and point your phone at the QR code.
 2. Create your account on the phone. The TV logs in by itself.
 
 **Weekly game.** Everybody plays the same game with the same settings for seven days, as often as they like, and the best score counts. The first one is **DoDonPachi (World, 1997 2-5 Master Ver.)**: you need this version of the game on your MiSTer. The champion wins the frame of the game for the avatar.
 
-**Friends.** Add them by user name. Friends can chat and see what the other is playing now. To hide that, choose **Appear offline** in your account.
+**My records.** The weekly games you have played, with your place. You can play a past one again, without a ranking.
+
+**Friends.** Add them by user name: the names appear while you type. Friends can chat and see what the other is playing now. To hide that, choose **Appear offline** in your account.
 
 What you should know:
 
@@ -122,6 +124,7 @@ What you should know:
 - The server is a small one run by the author, only for this test, and can be offline at times. Accounts may be deleted when the test ends.
 - It keeps your user name, e-mail, avatar and a scrambled form of your password. Use a password that you do not use anywhere else.
 - It also keeps your scores, your friends and your chat. Of each chat it keeps the last 200 lines, for up to 60 days, as plain text: the person who runs the server could read them. Do not write anything secret.
+- Other players can find your user name and avatar in the search for friends and in the ranking.
 - After you log in, the menu tells the server which game you open, for your friends to see. While you appear offline it does not.
 - To delete your account and everything in it, open [comunidade.tail015459.ts.net](https://comunidade.tail015459.ts.net) and choose **Delete my account**. The copies of the server forget it within seven days.
 - The program of this tab, `frontend/community/community`, is separate from the menu and its source code is not published. Without that file the tab does not appear.
@@ -151,7 +154,7 @@ Um menu novo para o MiSTer FPGA, com capas e informações dos jogos. Abre ao li
 - **Sinopse** de mais de 4.100 jogos, em português e inglês: aperte X em uma lista de jogos.
 - Menu com a cor que você escolher, também dentro dos jogos, e em três tamanhos: grande, médio e pequeno.
 - Rodapé que mostra o que cada botão faz em cada tela.
-- Troca do papel de parede com o menu escondido.
+- Menu que se esconde para mostrar o papel de parede.
 - Continuar o último jogo, jogo aleatório e busca em todos os consoles e no arcade.
 - Filtro por console, gênero, ano e número de jogadores.
 - Favoritos, coleções criadas por você e lista dos mais jogados, com o tempo de cada jogo.
@@ -172,7 +175,7 @@ Para desistir durante o download, aperte **Ctrl+C** no teclado: nada muda no seu
 
 ### Atualizar
 
-As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. O instalador reinicia o MiSTer no fim; depois do Downloader ou do update_all, desligue e ligue. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta8.4.1**.
+As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. O instalador reinicia o MiSTer no fim; depois do Downloader ou do update_all, desligue e ligue. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta8.5**.
 
 ### Desempenho
 
@@ -215,8 +218,8 @@ Em **Configurações**, **Aparência**, **Cor dos menus**: a cor vale para todos
 | Start | buscar |
 | Select | jogos recentes |
 | Esquerda / direita | virar a página; segurando, pular de letra em letra |
-| L / R | trocar de aba no menu principal: Sistemas, Biblioteca, Comunidade, MiSTer |
-| Menu | no menu principal, esconder o menu para ver o papel de parede; esquerda e direita trocam a imagem |
+| L / R | trocar de aba no menu principal: Sistemas, Biblioteca, Fliperama, MiSTer |
+| Menu | no menu principal, esconder o menu para ver o papel de parede |
 
 Durante o jogo, **Main menu** (no menu do core) volta ao menu principal. Aperte OK duas vezes. Em **Core**, escolha outro console: os jogos dele aparecem antes, como no menu principal, e **Abrir sem jogo** abre só o console.
 
@@ -242,16 +245,18 @@ Se você escolher outro arquivo `.ini` que não tenha a linha `main=frontend/MiS
 
 As coleções são arquivos de texto em `frontend/collections`, com um jogo por linha. O tempo de jogo fica em `frontend/playtime.txt`.
 
-### Comunidade (primeiro teste)
+### Fliperama (primeiro teste)
 
-A aba **Comunidade** tem o jogo da semana com ranking, os seus recordes e amigos com chat. Este teste tem **50 vagas**.
+O **Fliperama** é a aba da comunidade: tem o jogo da semana com ranking, os seus recordes e amigos com chat. Este teste tem **50 vagas**.
 
 1. Abra a aba e aponte o celular para o QR code.
 2. Crie a conta no celular. A TV entra sozinha.
 
 **Jogo da semana.** Todo mundo joga o mesmo jogo, com as mesmas configurações, durante sete dias. Dá para jogar quantas vezes quiser, e vale a melhor pontuação. O primeiro é **DoDonPachi (World, 1997 2-5 Master Ver.)**: você precisa ter essa versão do jogo no seu MiSTer. O campeão ganha a moldura do jogo para o avatar.
 
-**Amigos.** Adicione pelo nome de usuário. Amigos podem conversar e ver o que o outro está jogando agora. Para esconder isso, escolha **Aparecer offline** na sua conta.
+**Meus recordes.** Os jogos da semana que você já jogou, com a sua posição. Dá para jogar de novo um jogo antigo, sem valer para o ranking.
+
+**Amigos.** Adicione pelo nome de usuário: os nomes aparecem enquanto você digita. Amigos podem conversar e ver o que o outro está jogando agora. Para esconder isso, escolha **Aparecer offline** na sua conta.
 
 O que você precisa saber:
 
@@ -259,6 +264,7 @@ O que você precisa saber:
 - O servidor é pequeno, mantido pelo autor só para este teste, e pode ficar fora do ar. As contas podem ser apagadas no fim do teste.
 - Ele guarda o nome de usuário, o e-mail, o avatar e uma forma embaralhada da senha. Use uma senha que você não use em nenhum outro lugar.
 - Ele também guarda as suas pontuações, os seus amigos e o chat. De cada conversa ficam as últimas 200 linhas, por até 60 dias, em texto comum: quem cuida do servidor conseguiria ler. Não escreva nada secreto.
+- Outros jogadores podem encontrar o seu nome de usuário e o avatar na busca de amigos e no ranking.
 - Depois que você entra na conta, o menu avisa ao servidor qual jogo você abre, para os seus amigos verem. Com **Aparecer offline** ligado, não avisa.
 - Para apagar a conta e tudo o que há nela, abra [comunidade.tail015459.ts.net](https://comunidade.tail015459.ts.net) e escolha **Apagar minha conta**. As cópias do servidor esquecem tudo em até sete dias.
 - O programa dessa aba, `frontend/community/community`, é separado do menu, e o código dele não é publicado. Sem esse arquivo, a aba não aparece.

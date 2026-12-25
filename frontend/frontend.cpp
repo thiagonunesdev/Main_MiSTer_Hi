@@ -56,6 +56,7 @@
 #include "frontend.h"
 #include "../menu.h"
 #include "fe_view.h"
+#include "fe_keys.h"
 #include "fe_live.h"
 #include "fe_tint.h"
 #include "fe_info.h"
@@ -378,7 +379,6 @@ static std::vector<std::string> list_folder(const std::string &path)
 #define FE_NEXT_WALL_S 8
 #endif
 static void to_core0();
-static void near_walls(bool hidden);
 
 // menu.png, menu.jpg or a random file of the wallpapers folder, like the stock menu
 static std::vector<std::string> all_wallpapers()
@@ -392,16 +392,9 @@ static std::vector<std::string> all_wallpapers()
 	return all;
 }
 
-// The one the player turned to, until the power goes off. The files on the card stay as they are
-#ifndef FE_MY_WALL
-#define FE_MY_WALL "/tmp/frontend_my_wallpaper"
-#endif
-
 static bool read_wallpaper(FeImage &img, std::string &from, int w, int h)
 {
 	const std::string root = std::string(getRootDir()) + "/";
-	const std::string mine = fe_read_file(FE_MY_WALL, 1024);
-	if (!mine.empty() && fe_load_image((from = mine).c_str(), img, w, h)) return true;
 	if (!fe_load_image((from = root + "menu.png").c_str(), img, w, h) && !fe_load_image((from = root + "menu.jpg").c_str(), img, w, h))
 	{
 		const std::vector<std::string> all = all_wallpapers();
@@ -437,9 +430,7 @@ static bool take_wallpaper(int w, int h, FeImage &img)
 	const std::string root = std::string(getRootDir()) + "/";
 	bool ok = fread(&n, sizeof(n), 1, f) == 1 && !memcmp(n.magic, "HIWALL1", 8) && n.w == w && n.h == h && w > 0 && h > 0 && !n.from[sizeof(n.from) - 1];
 	ok = ok && next_wall_of(n.from, w, h, now) && !memcmp(&n, &now, sizeof(n)); // the file is still the same
-	const std::string mine = fe_read_file(FE_MY_WALL, 1024);
-	if (!mine.empty()) ok = ok && mine == n.from;
-	else for (const char *own : { "menu.png", "menu.jpg" }) if (ok && root + own != n.from && !access((root + own).c_str(), F_OK)) ok = false;
+	for (const char *own : { "menu.png", "menu.jpg" }) if (ok && root + own != n.from && !access((root + own).c_str(), F_OK)) ok = false;
 	if (ok)
 	{
 		img.resize(w, h);
@@ -462,7 +453,6 @@ static void next_wallpaper(int w, int h)
 		std::lock_guard<std::mutex> l(mtx);
 		if (job.st.wallpaper == 1 && job.w == w && job.h == h) break;
 	}
-	near_walls(false);
 	struct statvfs v;
 	if (statvfs("/tmp", &v) || (unsigned long long)v.f_bavail * v.f_bsize < 64ull << 20) return;
 	FeImage img, all;
@@ -486,123 +476,6 @@ static void load_wallpaper(int w, int h)
 	{ std::lock_guard<std::mutex> l(cmtx); wallpaper = img; wallpaper_from = from; }
 	{ std::lock_guard<std::mutex> l(mtx); cover_new = true; }
 	cv.notify_one();
-}
-
-// Left and right while the menu is hidden. A large picture takes more than a second to read, so
-// the ones beside it wait in memory, as large as the screen: one when the menu has been open for
-// a while, more while it is hidden
-struct Turned { int at; std::shared_ptr<FeImage> img; };
-static std::mutex wmtx;
-static std::condition_variable wcv;
-static std::vector<std::string> wall_all;   // sorted
-static std::vector<char> wall_bad;          // damaged
-static std::vector<Turned> wall_ready;
-static int wall_at = -1, wall_way = 1;      // the one that is wanted
-static int wall_early = 0;                  // presses before the folder was read
-static bool wall_wanted = false, wall_hidden = false, wall_runs = false;
-
-static int wall_beside(int at, int by) // with wmtx locked. The same one if there is no other
-{
-	const int n = (int)wall_all.size(), step = by > 0 ? 1 : -1;
-	for (int left = abs(by); left; left--)
-		for (int i = 0; i < n; i++) { at = at < 0 ? (step > 0 ? 0 : n - 1) : (at + step + n) % n; if (!wall_bad[at]) break; }
-	return at;
-}
-
-static void show_wall(const std::shared_ptr<FeImage> &img, const std::string &from)
-{
-	if (FILE *f = fopen(FE_MY_WALL, "wb")) { fputs(from.c_str(), f); fclose(f); }
-	{ std::lock_guard<std::mutex> l(cmtx); wallpaper = img; wallpaper_from = from; }
-	{ std::lock_guard<std::mutex> l(mtx); cover_new = true; }
-	cv.notify_one();
-}
-
-static bool room_for_walls()
-{
-#ifdef __linux__
-	const std::string t = fe_read_file("/proc/meminfo", 4096);
-	const size_t p = t.find("MemAvailable:");
-	return p != std::string::npos && atoi(t.c_str() + p + 13) > 120 << 10;
-#else
-	return true;
-#endif
-}
-
-static void wall_thread(int w, int h)
-{
-	to_core0();
-#ifdef __linux__
-	setpriority(PRIO_PROCESS, syscall(SYS_gettid), 10);
-#endif
-	std::vector<std::string> all = all_wallpapers();
-	std::sort(all.begin(), all.end());
-	const std::string dir = std::string(getRootDir()) + "/wallpapers/";
-	std::string now;
-	{ std::lock_guard<std::mutex> l(cmtx); now = wallpaper_from; }
-	std::unique_lock<std::mutex> l(wmtx);
-	wall_all.clear();
-	for (auto &i : all) { if (dir + i == now) wall_at = (int)wall_all.size(); wall_all.push_back(dir + i); }
-	wall_bad.assign(wall_all.size(), 0);
-	if (wall_early && !wall_all.empty()) { wall_at = wall_beside(wall_at, wall_early); wall_wanted = true; }
-	wall_early = 0;
-	while (!wall_all.empty())
-	{
-		if (wall_wanted) for (auto &t : wall_ready) if (t.at == wall_at) { wall_wanted = false; show_wall(t.img, wall_all[wall_at]); break; }
-		// what is worth to have: the wanted one, those in the same direction, the one before
-		int want[5], n = 0;
-		if (wall_wanted) want[n++] = wall_at;
-		want[n++] = wall_beside(wall_at, wall_way);
-		if (wall_hidden) for (int by : { 2, -1, 3 }) want[n++] = wall_beside(wall_at, wall_way * by);
-		const auto near_by = [&](int at) { return at == wall_at || std::find(want, want + n, at) != want + n; };
-		wall_ready.erase(std::remove_if(wall_ready.begin(), wall_ready.end(), [&](const Turned &t) { return !near_by(t.at); }), wall_ready.end());
-		int next = -1;
-		for (int i = 0; i < n && next < 0; i++)
-			if (!wall_bad[want[i]] && std::none_of(wall_ready.begin(), wall_ready.end(), [&](const Turned &t) { return t.at == want[i]; })) next = want[i];
-		if (next < 0 || (!wall_wanted && !room_for_walls())) { wcv.wait(l); continue; }
-		const std::string from = wall_all[next];
-		l.unlock();
-		FeImage img;
-		auto fit = std::make_shared<FeImage>();
-		const bool ok = fe_load_image(from.c_str(), img, w, h);
-		if (ok && (img.w != w || img.h != h)) fe_scale(img, *fit, w, h);
-		else if (ok) *fit = std::move(img);
-		l.lock();
-		if (!ok)
-		{
-			wall_bad[next] = 1;
-			if (wall_wanted && wall_at == next) wall_at = wall_beside(next, wall_way);
-			if (std::find(wall_bad.begin(), wall_bad.end(), 0) == wall_bad.end()) wall_wanted = false;
-			continue;
-		}
-		wall_ready.push_back({ next, fit });
-	}
-	wall_runs = false;
-}
-
-static void near_walls(bool hidden)
-{
-	int w, h;
-	{ std::lock_guard<std::mutex> l(mtx); w = job.w; h = job.h; if (job.st.wallpaper != 1 || w <= 0 || h <= 0) return; }
-	if (!wallpaper_done) return;
-	std::lock_guard<std::mutex> l(wmtx);
-	wall_hidden = hidden;
-	if (!wall_runs) { wall_runs = true; std::thread(wall_thread, w, h).detach(); }
-	wcv.notify_one();
-}
-
-// False if there is nothing to turn to
-static bool turn_wallpaper(int by)
-{
-	if (cur.st.wallpaper != 1 || !wallpaper_done) return false;
-	near_walls(true);
-	std::lock_guard<std::mutex> l(wmtx);
-	wall_way = by;
-	if (wall_all.empty()) { wall_early += by; return true; } // the folder is being read, or has none
-	wall_at = wall_beside(wall_at, by);
-	wall_wanted = true;
-	for (auto &t : wall_ready) if (t.at == wall_at) { wall_wanted = false; show_wall(t.img, wall_all[wall_at]); break; }
-	wcv.notify_one();
-	return true;
 }
 
 static void to_core0()
@@ -1424,13 +1297,14 @@ static void guest_start() // the render thread
 static bool guest_script = false; // the player wants his own update_all, as if chosen in the list of scripts
 
 // The other program has written what is to be played, the game with it
-static void start_match()
+static void start_match(bool counts) // else the game alone, as from any list
 {
 	char line[1024] = "";
 	if (FILE *f = fopen(FE_MATCH_ORDER, "r")) { if (!fgets(line, sizeof(line), f)) line[0] = 0; fclose(f); }
 	line[strcspn(line, "\r\n")] = 0;
-	if (!strncmp(line, "mra=", 4) && !access(line + 4, R_OK)) xml_load(line + 4);
-	else unlink(FE_MATCH_ORDER);
+	const bool there = !strncmp(line, "mra=", 4) && !access(line + 4, R_OK);
+	if (!there || !counts) unlink(FE_MATCH_ORDER);
+	if (there) xml_load(line + 4);
 }
 
 static void force_repaint();
@@ -1468,7 +1342,7 @@ static void guest_poll(bool want)
 	if (!guest_live) return;
 	char c;
 	const ssize_t n = recv(guest_fd, &c, 1, MSG_DONTWAIT);
-	if (n == 1 && c == 'G') start_match();
+	if (n == 1 && (c == 'G' || c == 'P')) start_match(c == 'G');
 	else if (n == 1 && c == 'S') guest_script = !access(getFullPath("Scripts/update_all.sh"), R_OK);
 	else if (n == 1) menu_key_set(c == 'L' ? KEY_MINUS : KEY_EQUAL);
 	else if (!n || (errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR)) { guest_stop(); again(); }
@@ -3850,7 +3724,7 @@ static void open_panel(int kind)
 		if (set_back) { panel_at = settings_at; while (panel_at >= set_first[set_group + 1]) set_group++; }
 		set_back = false;
 	}
-	kb = kind == SEARCH_PANEL || kind == NAME_PANEL || kind == FILTER_PANEL ? 0 : -1;
+	kb = kind == SEARCH_PANEL || kind == NAME_PANEL ? FE_KB_FIRST : kind == FILTER_PANEL ? 0 : -1;
 	full = false;
 	doomed.clear();
 	if (kind == SEARCH_PANEL) query.clear();
@@ -3885,7 +3759,7 @@ static int close_panel()
 	kb = below.back().kb;
 	below.pop_back();
 	look_up();
-	if (of_games(panel) && found.empty() && kb < 0) kb = panel == GAMES_PANEL ? -1 : 0;
+	if (of_games(panel) && found.empty() && kb < 0) kb = panel == GAMES_PANEL ? -1 : panel == SEARCH_PANEL ? FE_KB_FIRST : 0;
 	fill_panel();
 	return 4;
 }
@@ -3953,7 +3827,7 @@ static bool write_key(unsigned int key, bool back)
 	const bool space = key == KEY_SPACE, ok = is_ok(key) && !space; // a joypad has no space: it is typed
 	if (c || space) { kb = -1; t += space ? ' ' : c; } // a real keyboard
 	else if (key == KEY_BACKSPACE || (kb >= 0 && (key == KEY_F5 || (ok && kb == FE_KB_DEL)))) { if (!t.empty()) t.pop_back(); }
-	else if (kb >= 0 && ok && kb < FE_KB_DEL) t += (char)(kb < 26 ? 'A' + kb : '0' + kb - 26);
+	else if (kb >= 0 && ok && kb < FE_KB_DEL) t += FeKeyboard(FeKeyboard::SEARCH, kb).press().s;
 	else if (ok && kb == FE_KB_SPACE) t += ' ';
 	if (t == " " || t.size() > (name ? 20u : sizeof(cur.st.query) - 1)) t = was;
 	if (t != was)
@@ -3962,12 +3836,12 @@ static bool write_key(unsigned int key, bool back)
 		{
 			panel_at = 0;
 			look_up();
-			if (!found.size() && kb < 0) kb = 0;
+			if (!found.size() && kb < 0) kb = FE_KB_FIRST;
 		}
 		fill_panel();
 		return true;
 	}
-	if (c || space) { if (kb < 0 && !name && found.empty()) kb = 0; fill_panel(); return true; }
+	if (c || space) { if (kb < 0 && !name && found.empty()) kb = FE_KB_FIRST; fill_panel(); return true; }
 	if (name && (key == KEY_F6 || (ok && (kb < 0 || kb == FE_KB_OK))))
 	{
 		while (!t.empty() && t.back() == ' ') t.pop_back();
@@ -3986,9 +3860,9 @@ static bool write_key(unsigned int key, bool back)
 		fill_panel();
 		return true;
 	}
-	if (key == KEY_F6) { kb = kb < 0 ? 0 : found.size() ? -1 : kb; fill_panel(); return true; }
-	if (back && kb < 0 && !name) { kb = 0; fill_panel(); return true; }
-	if (name && kb < 0 && !back) kb = 0;
+	if (key == KEY_F6) { kb = kb < 0 ? FE_KB_FIRST : found.size() ? -1 : kb; fill_panel(); return true; }
+	if (back && kb < 0 && !name) { kb = FE_KB_FIRST; fill_panel(); return true; }
+	if (name && kb < 0 && !back) kb = FE_KB_FIRST;
 	return false;
 }
 
@@ -4022,31 +3896,9 @@ static void above_key(unsigned int key)
 		return;
 	}
 	const bool name = panel == NAME_PANEL;
-	if (kb >= FE_KB_SPACE)
-	{
-		if (key == KEY_UP) kb = kb == FE_KB_SPACE ? 26 : FE_KB_DEL;
-		else if (name && (key == KEY_LEFT || key == KEY_RIGHT)) kb = kb == FE_KB_SPACE ? FE_KB_OK : FE_KB_SPACE;
-		else if (!name && key == KEY_DOWN) to_list();
-		fill_panel();
-		return;
-	}
-	int row = kb / FE_KB_COLS, col = kb % FE_KB_COLS;
-	const int last = row == 2 ? 10 : FE_KB_COLS - 1;
-	if (key == KEY_LEFT) col = col ? col - 1 : last;
-	else if (key == KEY_RIGHT) col = col < last ? col + 1 : 0;
-	else if (key == KEY_UP) { if (row) row--; }
-	else if (key == KEY_DOWN)
-	{
-		if (row < 2) row++;
-		else
-		{
-			kb = !name || col < 6 ? FE_KB_SPACE : FE_KB_OK;
-			fill_panel();
-			return;
-		}
-	}
-	else return;
-	kb = std::min(row * FE_KB_COLS + col, (int)FE_KB_DEL);
+	const int right = key == KEY_RIGHT ? 1 : key == KEY_LEFT ? -1 : 0, down = key == KEY_DOWN ? 1 : key == KEY_UP ? -1 : 0; if (!right && !down) return;
+	FeKeyboard keys(name ? FeKeyboard::NAME : FeKeyboard::SEARCH, kb);
+	if (keys.move(right, down)) kb = keys.cur; else if (down > 0 && !name) to_list();
 	fill_panel();
 }
 
@@ -4211,15 +4063,8 @@ int fe_menu_button(uint32_t *key, unsigned char *menu, bool list)
 	const uint32_t next = c && !(c & UPSTROKE) ? c | UPSTROKE : 0;
 	if (hidden)
 	{
-		if ((c == KEY_LEFT || c == KEY_RIGHT) && list && turn_wallpaper(c == KEY_RIGHT ? 1 : -1))
-		{
-			release = next;
-			*menu = false;
-			*key = 0;
-			return 0;
-		}
 		const bool show = button || next || !list;
-		if (show) { hidden = false; release = next; near_walls(false); }
+		if (show) { hidden = false; release = next; }
 		*menu = false;
 		*key = 0;
 		return show;
@@ -4241,7 +4086,6 @@ int fe_menu_button(uint32_t *key, unsigned char *menu, bool list)
 		return 0;
 	}
 	hidden = true;
-	near_walls(true);
 	release = next;
 	restart_asked = false;
 	*menu = false;
@@ -4309,7 +4153,7 @@ static int panel_key(unsigned int key)
 	{
 	case KEY_UP:
 		if (panel_at) panel_at--;
-		else if (above) kb = panel == SEARCH_PANEL ? 26 : FE_FILTERS - 1;
+		else if (above) kb = panel == SEARCH_PANEL ? FE_KB_SPACE : FE_FILTERS - 1;
 		else panel_at = n - 1;
 		break;
 	case KEY_DOWN: panel_at = panel_at + 1 < n ? panel_at + 1 : 0; break;

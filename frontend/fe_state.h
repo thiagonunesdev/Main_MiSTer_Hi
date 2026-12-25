@@ -30,7 +30,7 @@ enum { FE_LENS_FILTER = 1, FE_LENS_SCAN, FE_LENS_GAMMA, FE_LENS_MASK, FE_LENS_PR
 #define FE_LENS_TIMES 3 // enlarged
 
 // Keys to write with: A to Z, 0 to 9, delete; for a name also space and OK
-enum { FE_KB_COLS = 13, FE_KB_DEL = 36, FE_KB_SPACE = 39, FE_KB_OK = 40 };
+enum { FE_KB_FIRST = 10, FE_KB_DEL = 36, FE_KB_SPACE = 37, FE_KB_OK = 38 }; // places in FeKeyboard::keys() of fe_keys.h
 
 // What is above the list
 enum { FE_NOTHING, FE_SEARCHING, FE_FILTERING, FE_NAMING };
