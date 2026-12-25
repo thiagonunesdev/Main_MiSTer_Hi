@@ -35,7 +35,7 @@ To give up during the download, press **Ctrl+C** on a keyboard: nothing changes 
 
 ### Update
 
-Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. The installer restarts the MiSTer at the end; after the Downloader or update_all, turn it off and on. **Settings** shows your version, such as **MiSTer Hi 1.0-beta8.1**.
+Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. The installer restarts the MiSTer at the end; after the Downloader or update_all, turn it off and on. **Settings** shows your version, such as **MiSTer Hi 1.0-beta8.2**.
 
 ### Performance
 
@@ -78,7 +78,7 @@ In **Settings**, **Appearance**, **Colour of the menus**: the colour is for all 
 | Start | search |
 | Select | recent games |
 | Left / right | turn the page; hold to jump by letter |
-| L / R | change the tab of the main menu: Systems, Library, MiSTer |
+| L / R | change the tab of the main menu: Systems, Library, Community, MiSTer |
 | Menu | in the main menu, hide it to see the wallpaper; left and right change the picture |
 
 During a game, **Main menu** (in the menu of the core) goes back to the main menu. Press OK twice. In **Core**, choose another console: its games come first, as in the main menu, and **Open without a game** starts only the console.
@@ -104,6 +104,21 @@ Each update writes two lines about the restart in `frontend/updates.txt`, on you
 If you choose another `.ini` file without the line `main=frontend/MiSTer_Frontend`, the official menu opens until the MiSTer is turned off.
 
 Collections are text files in `frontend/collections`, one game per line. Play time is kept in `frontend/playtime.txt`.
+
+### Community (first test)
+
+The **Community** tab is where records, a weekly game and friends will be. For now only the account works, with **50 places** in this test:
+
+1. Open the tab and point your phone at the QR code.
+2. Create your account on the phone. The TV logs in by itself.
+
+What you should know:
+
+- It is optional. Nothing is sent before you open the tab.
+- The server is a small one run by the author, only for this test, and can be offline at times. Accounts may be deleted when the test ends.
+- It keeps your user name, e-mail, avatar and a scrambled form of your password. Use a password that you do not use anywhere else.
+- To delete your account, open [comunidade.tail015459.ts.net](https://comunidade.tail015459.ts.net) and choose **Delete my account**.
+- The program of this tab, `frontend/community/community`, is separate from the menu and its source code is not published. Without that file the tab does not appear.
 
 ### Uninstall
 
@@ -151,7 +166,7 @@ Para desistir durante o download, aperte **Ctrl+C** no teclado: nada muda no seu
 
 ### Atualizar
 
-As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. O instalador reinicia o MiSTer no fim; depois do Downloader ou do update_all, desligue e ligue. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta8.1**.
+As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. O instalador reinicia o MiSTer no fim; depois do Downloader ou do update_all, desligue e ligue. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta8.2**.
 
 ### Desempenho
 
@@ -194,7 +209,7 @@ Em **Configurações**, **Aparência**, **Cor dos menus**: a cor vale para todos
 | Start | buscar |
 | Select | jogos recentes |
 | Esquerda / direita | virar a página; segurando, pular de letra em letra |
-| L / R | trocar de aba no menu principal: Sistemas, Biblioteca, MiSTer |
+| L / R | trocar de aba no menu principal: Sistemas, Biblioteca, Comunidade, MiSTer |
 | Menu | no menu principal, esconder o menu para ver o papel de parede; esquerda e direita trocam a imagem |
 
 Durante o jogo, **Main menu** (no menu do core) volta ao menu principal. Aperte OK duas vezes. Em **Core**, escolha outro console: os jogos dele aparecem antes, como no menu principal, e **Abrir sem jogo** abre só o console.
@@ -220,6 +235,21 @@ Cada atualização grava duas linhas sobre o reinício em `frontend/updates.txt`
 Se você escolher outro arquivo `.ini` que não tenha a linha `main=frontend/MiSTer_Frontend`, abre o menu oficial até o MiSTer ser desligado.
 
 As coleções são arquivos de texto em `frontend/collections`, com um jogo por linha. O tempo de jogo fica em `frontend/playtime.txt`.
+
+### Comunidade (primeiro teste)
+
+A aba **Comunidade** é onde vão ficar os recordes, o jogo da semana e os amigos. Por enquanto só a conta funciona, com **50 vagas** neste teste:
+
+1. Abra a aba e aponte o celular para o QR code.
+2. Crie a conta no celular. A TV entra sozinha.
+
+O que você precisa saber:
+
+- É opcional. Nada é enviado antes de você abrir a aba.
+- O servidor é pequeno, mantido pelo autor só para este teste, e pode ficar fora do ar. As contas podem ser apagadas no fim do teste.
+- Ele guarda o nome de usuário, o e-mail, o avatar e uma forma embaralhada da senha. Use uma senha que você não use em nenhum outro lugar.
+- Para apagar a conta, abra [comunidade.tail015459.ts.net](https://comunidade.tail015459.ts.net) e escolha **Apagar minha conta**.
+- O programa dessa aba, `frontend/community/community`, é separado do menu, e o código dele não é publicado. Sem esse arquivo, a aba não aparece.
 
 ### Desinstalar
 

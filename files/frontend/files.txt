@@ -1,6 +1,7 @@
 5f25391a28fb109fc70c859cc1f22acd  Scripts/mister_hi_install_update.sh
-9d7949d5d787d6decd638f1617136e87  Scripts/mister_hi_uninstall.sh
-9d2a44c2d998fb0ff787b13acbfdbdc7  frontend/MiSTer_Frontend
+35f179a1fa8e0dc9d674540724e13987  Scripts/mister_hi_uninstall.sh
+41bcc86589a41f36486b57e9721b00dc  frontend/MiSTer_Frontend
+6cd2334d5f643002021fa849b8b88e7a  frontend/community/community
 09d479b52083f1c013d2a5366126805f  frontend/core_colour.dat
 6bd24d6eea4d2f78ece65053d03d14c2  frontend/info/3DO.txt
 3d68f0c384d3250860dc62f5119a0b72  frontend/info/ATARI5200.txt
@@ -49,7 +50,7 @@ f58a5f0c5bbb0e1b51a5ea14fea4cae2  frontend/info/VECTREX.txt
 e8b9994871bb800e41f2d67d1c63f7bb  frontend/info/WonderSwanColor.txt
 9cd67ed8c01c6f057507b639c6141ad6  frontend/info/day.txt
 bd037da0e93595550e88412e73a6010e  frontend/info/day_more.txt
-bfa5b780a815ce65080b4483b113d415  frontend/licences.txt
+3bc1453c31f35b939c9e38a0d4063777  frontend/licences.txt
 026e25698fb7647cc7ebe4d0bb62042d  frontend/stories/3DO.txt
 65bf4228d1f43f60b83cd9881507c970  frontend/stories/Arcade.txt
 2abad6c308116e2bade15599853cc25f  frontend/stories/Jaguar.txt
