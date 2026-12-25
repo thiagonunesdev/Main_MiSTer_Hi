@@ -52,6 +52,7 @@ public:
 	std::function<void(int y, int x, int n, const uint16_t *px)> line_565;
 	bool get_ready(const FeImage &bg); // a few lines of that background; false: all is there. Between two calls of render()
 	std::function<void()> show_held;
+	bool tab_turned = false; // without the way there: tabs, list and picture of the other tab wait for each other
 	bool tab_held = false, tab_ready = false; // the contents of another tab, all at once when complete
 	// Asked between the lines of the box: true when there is something newer to draw. render() then returns
 	// false, and the next one goes on with what is missing
@@ -62,6 +63,7 @@ public:
 	// Waits for the next picture of the screen: what slides moves once in each of them
 	std::function<void()> beat;
 	int again_in = 0;
+	float tab_at() const { return slide.now; } // where the light piece on the tabs is
 	void again(); // the next render() draws everything
 	void forget(); // gives the memory back; the next render() draws everything
 	std::atomic<int> story_more{0}; // how many lines the text of the game of the day can be moved up
@@ -87,7 +89,7 @@ public:
 	// The room of the tab of another program, in OSD pixels, and the colours it should use
 	struct { int x = 0, y = 0, w = 0, h = 0, foot = 0, broad = 0, tall = 0, cols = 0, rows = 0, shape = 180, sign = 0; uint32_t ink = 0, dim = 0, white = 0, panel = 0; } guest;
 	void guest_at(const FeState &s); // where it is
-	void guest_ground(const FeState &s, const FeImage &bg); // what it draws on: the lines go to line_out
+	bool guest_ground(const FeState &s, const FeImage &bg, bool idle = false); // what it draws on: the lines go to line_out
 private:
 	enum { BACK, PANEL, INK, ART, BLACK, DROP, TINT, SHADE, SIDE, HOLE, NUMBER, NUMBER_INK, COLOURS, SIGNS = 64 }; // HOLE: another program draws there; SIDE: the column on the left of the main menu; NUMBER: its numbers, there and on the cursor; SHADE: every other line of a list; DROP: backdrop of the box; from COLOURS on: fixed colours; from SIGNS on: smooth drawings
 	const unsigned char (*font)[8];

@@ -25,6 +25,7 @@
 #include "video.h"
 #include "frontend/frontend.h" // FRONTEND HOOK
 #include "frontend/fe_lens.h" // FRONTEND HOOK
+#include "frontend/fe_box.h" // FRONTEND HOOK
 #include <algorithm>
 #include "cover.h"
 #include "input.h"
@@ -2424,6 +2425,7 @@ static void video_set_mode(vmode_custom_t *v, double Fpix)
 	setScaler();
 
 	v_cur = *v;
+	fe_box(BOX_MODE, video_is_direct(), v_cur.item[1], v_cur.item[5], (int)(v_cur.Fpix * 1000)); // FRONTEND HOOK
 	vmode_custom_t v_fix = v_cur;
 	set_vrr_mode();
 	if (video_is_direct())
@@ -2899,6 +2901,7 @@ static void spd_config_update();
 
 void video_init()
 {
+	fe_box_open(is_menu()); // FRONTEND HOOK
 	minimig_rtg_hdmi = false;
 	yc_parse(yc_modes, sizeof(yc_modes) / sizeof(yc_modes[0]));
 
@@ -3938,6 +3941,7 @@ void video_fb_enable(int enable, int n)
 				uint32_t fb_addr = FB_ADDR + (FB_SIZE * 4 * n) + (n ? 0 : 4096);
 				if (fe_fb_565(n) && fe_page_at(fb_width, fb_height)) fb_addr = FB_ADDR + fe_page_at(fb_width, fb_height); // FRONTEND HOOK
 				fb_num = n;
+				fe_box(BOX_FRAME, 16 + n, n ? fb_width : con_width, n ? fb_height : con_height, fb_addr); // FRONTEND HOOK
 				fe_on = FB_EN | FB_FMT_RxB | FB_FMT_565;
 
 				int xoff = 0, yoff = 0;
@@ -3980,6 +3984,7 @@ void video_fb_enable(int enable, int n)
 			else
 			{
 				printf("Switch to core frame buffer\n");
+				fe_box(BOX_FRAME); // FRONTEND HOOK
 				if (fb_enabled && fe_fb_565(fb_num)) // FRONTEND HOOK
 				{
 					DisableIO();

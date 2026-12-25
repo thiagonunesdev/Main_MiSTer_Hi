@@ -52,6 +52,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "menu.h"
 #include "frontend/frontend.h" // FRONTEND HOOK
 #include "frontend/fe_match.h" // FRONTEND HOOK
+#include "frontend/fe_box.h" // FRONTEND HOOK
 #include "scaler.h" // FRONTEND HOOK
 #include "user_io.h"
 #include "debug.h"
@@ -695,6 +696,7 @@ static uint32_t menu_key = 0;
 void menu_key_set(unsigned int c)
 {
 	//printf("OSD enqueue: %x\n", c);
+	fe_box(BOX_KEY, 0, c); // FRONTEND HOOK
 	menu_key = c;
 }
 
@@ -1506,6 +1508,7 @@ void HandleUI(void)
 	{
 		// get user control codes
 		c = menu_key_get();
+		if (c) fe_box(BOX_TAKEN, 0, c); // FRONTEND HOOK
 	}
 	int map_hold_action = poll_map_hold_action();
 	if (map_hold_action) c = 0;

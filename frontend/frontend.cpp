@@ -62,6 +62,7 @@
 #include "fe_ini.h"
 #include "fe_day.h"
 #include "fe_news.h"
+#include "fe_box.h"
 #include "fe_crash.h"
 #include "fe_lens.h"
 #include "fe_library.h"
@@ -660,7 +661,7 @@ static void cover_thread(bool menu, int w, int h)
 	{ std::lock_guard<std::mutex> l(mtx); wallpaper_done = true; }
 	cv.notify_all();
 #ifdef __linux__
-	setpriority(PRIO_PROCESS, syscall(SYS_gettid), 10); // the cursor goes first
+	setpriority(PRIO_PROCESS, syscall(SYS_gettid), menu ? 0 : 10); // the cursor goes first: in the menu that has more than all others
 #endif
 	if (!menu) // the first game shall not wait for the lists
 	{
@@ -1300,24 +1301,35 @@ static void guest_frame(const FeView &v, int w, int h)
 
 // What is behind it, only when that has changed
 static std::string guest_have;
-static void guest_ready(const FeState &s, const FeImage &bg, unsigned id, int ow, int oh)
+static bool guest_ready(const FeState &s, const FeImage &bg, unsigned id, int ow, int oh, bool idle = false) // idle: a key ends it, not done
 {
 	const std::string key = std::to_string(id) + "," + std::to_string(bg.w) + "," + std::to_string(bg.h) + "," + std::to_string(ow) + "," + std::to_string(oh) + "," + std::to_string(s.clear) + "," + std::to_string(s.theme) + "," + std::to_string(s.narrow) + "," + std::to_string(view.guest.cols);
 	if (key != guest_have)
 	{
 		guest_keep = guest_only = true;
-		view.guest_ground(s, bg);
+		const bool done = view.guest_ground(s, bg, idle);
 		guest_keep = guest_only = false;
+		if (!done) { guest_have.clear(); return false; }
 		guest_have = key;
 		guest_ground++;
 	}
 	guest_frame(view, bg.w, bg.h);
+	return true;
 }
 
 // The main thread
+// All of its threads have to be reached before it stands still, and the main thread waits for that: they go before everything then
+static void guest_first(pid_t p, bool on)
+{
+	setpriority(PRIO_PGRP, p, on ? -15 : 10);
+	if (!on) setpriority(PRIO_PROCESS, p, -5); // the thread that draws, as at its start
+}
+
 static void guest_stop()
 {
 	if (!guest_pid) return;
+	fe_box(BOX_GUEST, 'x');
+	guest_first(guest_pid, true);
 	kill(guest_pid, SIGKILL); // it must not draw any more when we do
 	while (waitpid(guest_pid, nullptr, 0) < 0 && errno == EINTR) {}
 	close(guest_fd);
@@ -1334,11 +1346,12 @@ static void guest_rest()
 	guest_new = 0;
 	int st = 0;
 	pid_t r;
+	guest_first(guest_pid, true);
 	kill(guest_pid, SIGSTOP);
 	while ((r = waitpid(guest_pid, &st, WUNTRACED)) < 0 && errno == EINTR) {}
 	guest_live = false;
 	guest_away = true;
-	if (r == guest_pid && WIFSTOPPED(st)) return;
+	if (r == guest_pid && WIFSTOPPED(st)) { guest_first(guest_pid, false); return; }
 	close(guest_fd); // it has ended by itself
 	guest_fd = -1;
 	guest_pid = 0;
@@ -1350,9 +1363,9 @@ static void guest_say(char what, int key = 0, bool shift = false)
 	if (guest_fd >= 0 && send(guest_fd, b, sizeof(b), MSG_DONTWAIT | MSG_NOSIGNAL) < 0) {}
 }
 
-// The render thread: the main one is not to wait for it. It ends with this thread, that is when a core is loaded.
+// A thread of its own: the card has to be read, and nobody is to wait for that. It ends with this thread, that is when a core is loaded.
 // vfork: only calls of the system until the other program is there
-static void guest_start()
+static void guest_begin(int size)
 {
 	int s[2];
 	if (guest_pid || socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, s)) return;
@@ -1365,7 +1378,8 @@ static void guest_start()
 		cpu_set_t set; CPU_ZERO(&set); CPU_SET(0, &set);
 		sched_setaffinity(0, sizeof(set), &set);
 		prctl(PR_SET_PDEATHSIG, SIGKILL);
-		setpriority(PRIO_PROCESS, 0, 10); // what moves goes first
+		setpgid(0, 0); // see guest_first()
+		setpriority(PRIO_PROCESS, 0, 10); // what moves goes first; it takes more for the thread that draws
 		for (int i = 1; i < 32; i++) if (i != SIGKILL && i != SIGSTOP) { struct sigaction a; memset(&a, 0, sizeof(a)); syscall(SYS_rt_sigaction, i, &a, nullptr, 8); }
 		sigprocmask(SIG_SETMASK, &none, nullptr);
 		dup2(s[1], 0); dup2(s[1], 1);
@@ -1377,8 +1391,34 @@ static void guest_start()
 	close(s[1]);
 	if (p < 0) { close(s[0]); return; }
 	guest_fd = s[0];
-	guest_size = guest_w << 16 | (int)((guest_bytes - 64) / 2 / guest_w);
+	guest_size = size;
 	guest_pid = p;
+}
+
+static void guest_start() // the render thread
+{
+	static std::mutex m;
+	static std::condition_variable go;
+	static int asked = 0; // the size of its page
+	static bool there = false;
+	if (guest_pid) return;
+	std::lock_guard<std::mutex> l(m);
+	asked = guest_w << 16 | (int)((guest_bytes - 64) / 2 / guest_w);
+	if (there) { go.notify_one(); return; }
+	there = true;
+	std::thread([]
+	{
+		std::unique_lock<std::mutex> l(m);
+		while (true)
+		{
+			go.wait(l, [] { return asked != 0; });
+			const int size = asked;
+			asked = 0;
+			l.unlock();
+			guest_begin(size);
+			l.lock();
+		}
+	}).detach();
 }
 
 static bool guest_script = false; // the player wants his own update_all, as if chosen in the list of scripts
@@ -1423,6 +1463,7 @@ static void guest_poll(bool want)
 		if (!guest_live) { kill(guest_pid, SIGCONT); well = GetTimer(3000); } // new ones run already
 		guest_live = true;
 		guest_say(say);
+		fe_box(BOX_GUEST, say);
 	}
 	if (!guest_live) return;
 	char c;
@@ -1438,6 +1479,9 @@ static void render_thread(bool menu, int w, int h)
 {
 	to_core0();
 	const bool main_menu = menu;
+#ifdef __linux__
+	if (main_menu) setpriority(PRIO_PROCESS, syscall(SYS_gettid), -10); // while the MiSTer starts its services want this processor too
+#endif
 	static Job j;
 	std::shared_ptr<FeImage> wall;
 	int wall_mode = -1;
@@ -1451,7 +1495,7 @@ static void render_thread(bool menu, int w, int h)
 	view.hold = [](bool on) { paper.hold = on; };
 	static bool covers_wait = false; // reading a large folder holds this processor for 12 ms: the cursor goes first, then the artwork thread hears of it
 	const auto covers_go = [] { if (covers_wait) { covers_wait = false; ccv.notify_one(); } };
-	view.show_held = [covers_go] { paper.show(); covers_go(); };
+	view.show_held = [covers_go] { const long long from = fe_box_us(); paper.show(); fe_box(BOX_SHOWN, 0, (int)(fe_box_us() - from)); covers_go(); };
 	view.stop = [] { return job_new.load() || terminal.load(); };
 	if (main_menu) view.clock = [] { return (unsigned)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); };
 	unsigned guest_soon = 0;
@@ -1489,11 +1533,11 @@ static void render_thread(bool menu, int w, int h)
 				if (main_menu && view.again_in && !terminal) cv.wait_for(l, std::chrono::milliseconds(view.again_in), wake); // something moves
 				else if (main_menu && j.st.guest && !j.small && !terminal && (!guest_pid || guest_soon != bg_id) && bg.ok())
 				{
-					if (!cv.wait_for(l, std::chrono::milliseconds(700), wake)) // nothing to do: get the other tab ready
+					if (!cv.wait_for(l, std::chrono::milliseconds(guest_pid || guest_soon ? 700 : 30), wake)) // nothing to do: get the other tab ready
 					{
-						guest_soon = bg_id;
 						l.unlock();
-						if (!guest_tab(j.st) && guest_room(bg.w, bg.h)) { guest_ready(j.st, bg, bg_id, j.out_w, j.out_h); guest_start(); }
+						if (guest_tab(j.st) || !guest_room(bg.w, bg.h)) guest_soon = bg_id;
+						else if (guest_ready(j.st, bg, bg_id, j.out_w, j.out_h, true)) { guest_soon = bg_id; guest_start(); }
 						continue;
 					}
 				}
@@ -1532,8 +1576,10 @@ static void render_thread(bool menu, int w, int h)
 		const auto draw = [&](const FeImage &bg, unsigned id, const FeSide &side)
 		{
 			paper.size(bg.w, bg.h);
-			if (full) { view.again(); paper.all = true; }
+			if (full) { view.again(); paper.all = true; fe_box(BOX_AGAIN); }
+			const long long from = fe_box_us();
 			const bool done = view.render(j.st, j.osd, bg, id, j.out_w, j.out_h, side);
+			if (!view.dirty.empty()) fe_box(BOX_DRAWN, view.tab_held + view.tab_ready * 2 + !done * 4 + full * 8, (int)(fe_box_us() - from), (int)(view.tab_at() * 100), (int)view.dirty.size());
 			paper.all = false;
 			return done;
 		};
@@ -4998,6 +5044,7 @@ int fe_lens_key(unsigned int key)
 void fe_poll()
 {
 	fe_crash_beat();
+	fe_box_beat();
 	// A game runs and no menu is open: once in some 30 ms is enough for everything here. The
 	// controllers wait for the end of each pass, and are not to notice that we exist
 	static unsigned passes = 0;
@@ -5123,6 +5170,7 @@ void fe_poll()
 		if (memcmp(&cur, &sent, sizeof(cur)))
 		{
 			memcpy(&sent, &cur, sizeof(cur));
+			fe_box(BOX_JOB, s.extra, s.selected, s.total, s.visible + s.home * 2);
 			want_cover();
 			std::lock_guard<std::mutex> l(mtx);
 			memcpy(&job, &cur, sizeof(cur));

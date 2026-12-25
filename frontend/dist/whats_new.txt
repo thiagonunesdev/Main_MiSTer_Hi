@@ -1,7 +1,7 @@
-1.0-beta8.4
-en Community: weekly game with a ranking. This week it is DoDonPachi, and the champion wins its frame
-pt Comunidade: jogo da semana com ranking. Nesta semana é DoDonPachi, e o campeão ganha a moldura do jogo
-en Community: friends, chat and what each friend is playing now. You can appear offline
-pt Comunidade: amigos, chat e o que cada amigo está jogando agora. Dá para aparecer offline
-en The menus and the Community tab answer faster
-pt Os menus e a aba Comunidade respondem mais rápido
+1.0-beta8.4.1
+en The tabs change at once, with everything in place
+pt As abas trocam na hora, com tudo já no lugar
+en Fixed: the tabs stuttered in the first seconds after turning the MiSTer on
+pt Corrigido: as abas engasgavam nos primeiros segundos depois de ligar o MiSTer
+en The Community tab is ready sooner
+pt A aba Comunidade fica pronta mais cedo

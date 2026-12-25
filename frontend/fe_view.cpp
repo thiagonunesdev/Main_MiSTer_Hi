@@ -1310,6 +1310,10 @@ static std::string upper(std::string n)
 	return n;
 }
 
+#ifndef FE_SLIDE_MS
+#define FE_SLIDE_MS 0 // the light piece on its way to another tab. 0: it is there at once; 160 is a calm slide
+#endif
+
 // The tabs of the main menu, 13 high, between the buttons that turn them
 void FeView::tabs(int x, int y, int w, int at, bool all)
 {
@@ -1319,10 +1323,10 @@ void FeView::tabs(int x, int y, int w, int at, bool all)
 	if (!all && at > FE_TAB_GUEST) at--;
 	const int from = x + 24, each = (w - 48) / count;
 	const int to = from + each * count, right = x + w - to;
-	const unsigned most = 160;
+	const unsigned most = FE_SLIDE_MS;
 	if (!clock || !slide.seen) { slide.to = at; slide.from = slide.now = at; slide.since = at_ms - most; }
-	else if (slide.to != at) { slide.from = slide.now; slide.to = at; slide.since = at_ms - 30; }
-	const float gone = clock ? std::min(1.f, (at_ms - slide.since) / (float)most) : 1;
+	else if (slide.to != at) { slide.from = slide.now; slide.to = at; slide.since = at_ms - 30; tab_turned = !most; }
+	const float gone = clock && most ? std::min(1.f, (at_ms - slide.since) / (float)most) : 1;
 	slide.now = slide.from + (slide.to - slide.from) * gone * gone * (3 - 2 * gone);
 	if (gone < 1) soon(beat ? 1 : 16);
 	slide.drawn = true;
@@ -1923,9 +1927,9 @@ void FeView::guest_at(const FeState &s)
 
 static const uint32_t clears[FE_CLEARS] = { 16, 38, 64, 90, 128 }; // of 256: how much of the wallpaper shows
 
-void FeView::guest_ground(const FeState &s, const FeImage &bg)
+bool FeView::guest_ground(const FeState &s, const FeImage &bg, bool idle)
 {
-	if (at_x.size() != (size_t)cols + 1 || at_y.size() != (size_t)rows + 1 || bg.w != img_w || bg.h != img_h) return;
+	if (at_x.size() != (size_t)cols + 1 || at_y.size() != (size_t)rows + 1 || bg.w != img_w || bg.h != img_h) return true;
 	guest_at(s);
 	const int xa = at_x[guest.x], n = at_x[guest.x + guest.w] - xa;
 	std::vector<uint32_t> l(n);
@@ -1933,7 +1937,9 @@ void FeView::guest_ground(const FeState &s, const FeImage &bg)
 	{
 		fe_behind(&bg.px[(size_t)j * bg.w + xa], l.data(), n, clears[s.clear], 0xFF000000 | themes[s.theme].home);
 		line_out(j, xa, n, l.data());
+		if (idle && !(j & 15) && stop && stop()) return false;
 	}
+	return true;
 }
 
 // Between the letters of the menu and the small ones: strokes as thick as those of the first
@@ -2221,6 +2227,18 @@ void FeView::changed(FeRect r)
 	for (int y = std::max(0, r.y * rows / img_h); y < std::min(rows, (r.y + r.h) * rows / img_h + 1); y++) if (x0 < x1) memset(&last[(size_t)y * cols + x0], 255, x1 - x0);
 }
 
+// Which of two cells a dot shows, for a whole piece of a line: no decisions, so that it is done sixteen at a time
+static void take_cells(const uint8_t *__restrict n, const uint8_t *__restrict p, const uint8_t *__restrict on, const uint8_t *__restrict op, uint8_t *__restrict cells, uint8_t *__restrict pens, int len, bool above, uint8_t thin)
+{
+	const uint8_t turn = above ? 0 : 255; // above: that one is thin and this one not; else the other way round
+	for (int x = 0; x < len; x++)
+	{
+		const uint8_t t = (op[x] ^ p[x]) & (p[x] ^ (uint8_t)~turn) & thin, m = (uint8_t)-t;
+		cells[x] = (on[x] & m) | (n[x] & (uint8_t)~m);
+		pens[x] = (op[x] & m) | (p[x] & (uint8_t)~m);
+	}
+}
+
 const uint16_t *FeView::lay_line(const FeImage &bg, int i, int j)
 {
 	auto &l = lay[i];
@@ -2495,14 +2513,32 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 							if (mixed ? abs(sc.w - aw) > 2 || abs(sc.h - ah) > 2 : sc.w != aw || sc.h != ah) fe_scale(art.c->img, sc, aw, ah);
 							if (!sc.ok()) { from = f; break; }
 							const uint32_t *t = &sc.px[(size_t)std::max(0, std::min(j - ay0, sc.h - 1)) * sc.w];
-							for (int c = x; c < e; c++)
+							if (!boxed) // nearly all of a cover hides what is behind it
 							{
-								const uint32_t under = boxed ? drop.px[(size_t)std::min(drop.h - 1, y - drop_y) * drop.w + std::min(drop.w - 1, c - drop_x)] & 0xFFFFFF : 0;
+								for (int i = x0, full = std::min(x1, ax0 + sc.w); i < x1;)
+								{
+									if (i + 8 <= full)
+									{
+										const uint32_t *q = t + i - ax0;
+										if ((q[0] & q[1] & q[2] & q[3] & q[4] & q[5] & q[6] & q[7]) >> 24 == 255) { memcpy(d + i, q, 32); i += 8; continue; }
+									}
+									for (int end = std::min(x1, i + 8); i < end; i++)
+									{
+										const uint32_t q = t[std::min(i - ax0, sc.w - 1)], k = 255 - (q >> 24);
+										if (!k) { d[i] = q; continue; }
+										const uint32_t p = art.black ? 0 : behind(f[i], dim_tint);
+										d[i] = (0xFF000000 | (q & 0xFFFFFF)) + ((((p >> 16 & 255) * k / 255) << 16) | (((p >> 8 & 255) * k / 255) << 8) | ((p & 255) * k / 255));
+									}
+								}
+							}
+							else for (int c = x; c < e; c++)
+							{
+								const uint32_t under = drop.px[(size_t)std::min(drop.h - 1, y - drop_y) * drop.w + std::min(drop.w - 1, c - drop_x)] & 0xFFFFFF;
 								for (int i = X(c), end = X(c + 1); i < end; i++)
 								{
 									const uint32_t q = t[std::min(i - ax0, sc.w - 1)], k = 255 - (q >> 24);
 									if (!k) { d[i] = q; continue; }
-									const uint32_t p = art.black ? 0 : boxed ? under : behind(f[i], dim_tint); // what is behind shows through
+									const uint32_t p = art.black ? 0 : under; // what is behind shows through
 									d[i] = (0xFF000000 | (q & 0xFFFFFF)) + ((((p >> 16 & 255) * k / 255) << 16) | (((p >> 8 & 255) * k / 255) << 8) | ((p & 255) * k / 255));
 								}
 							}
@@ -2530,11 +2566,7 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 		n = &now[(size_t)y * cols]; p = &pen[(size_t)y * cols];
 		if (other < 0) return;
 		const uint8_t *on = &now[(size_t)other * cols], *op = &pen[(size_t)other * cols];
-		for (int x = a; x < b; x++)
-		{
-			const bool take = other < y ? (op[x] & THIN) && !(p[x] & THIN) : (p[x] & THIN) && !(op[x] & THIN);
-			cells[x] = take ? on[x] : n[x]; pens[x] = take ? op[x] : p[x];
-		}
+		take_cells(n + a, p + a, on + a, op + a, &cells[a], &pens[a], b - a, other < y, THIN);
 		n = cells.data(); p = pens.data();
 	};
 	const auto end_of = [&](const uint8_t *p, int x) { return (p[x] & THIN) && x + 1 < cols && !(p[x + 1] & THIN) ? xs[x] + pen_w : xs[x + 1]; };
@@ -2587,10 +2619,13 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 		if (mixed) for (int x = a; x + 1 < b; x++) if ((p[x] & THIN) && !(p[x + 1] & THIN) && xs[x + 1] - xs[x] != pen_w) edges.push_back(x);
 	};
 	// The dot at i as that of the cell x at from, rounded for its own place
+	size_t run_at = 0; // the cells come in order
 	const auto beside_it = [&](uint16_t *d, int j, int i, int x, int from)
 	{
-		for (auto &r : runs) if (x >= r.a && x < r.b)
+		while (run_at < runs.size() && x >= runs[run_at].b) run_at++;
+		if (run_at < runs.size() && x >= runs[run_at].a)
 		{
+			const Run &r = runs[run_at];
 			const int l = r.v < 0 ? -1 : lay_of(r.v);
 			if (r.v >= 0 && l < 0) { d[i] = pattern[r.v][j & 3][i & 3]; return; }
 			uint32_t c = row[from];
@@ -2615,12 +2650,13 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 			const int a2 = mixed ? std::max(0, a - 2) : a, e2 = mixed ? std::min(cols, e + 1) : e; // the dots beside it reach into it
 			const int x0 = mixed ? std::max(0, X(a) - 1) : X(a), x1 = mixed ? std::min(W, X(e) + 1) : X(e);
 			int had = -1, had_y = -1;
+			const uint8_t *ln = n, *lp = np;
 			for (int j = y0; j < y1; j++)
 			{
 				const int at = mixed ? row_of[j] : y, off = j - ys[at], kind = !mixed || (off && off < pen_h) ? 0 : off ? 1 : 2; // lines of one kind show the same cells
 				if (kind != had || at != had_y)
 				{
-					const uint8_t *ln = n, *lp = np;
+					ln = n; lp = np;
 					if (mixed) on_line(j, a2, e2, ln, lp, cells, pens);
 					cut(ln, lp, a2, e2);
 					had = kind; had_y = at;
@@ -2631,14 +2667,13 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 					const int l = r.v < 0 ? -1 : lay_of(r.v);
 					if (r.v < 0)
 					{
-						const uint8_t *ln = n, *lp = np;
-						if (mixed) on_line(j, a2, e2, ln, lp, cells, pens);
 						paint(at, ln, j, r.a, r.b, row.data());
 						fe_to_565(&row[r.x0], d + r.x0, r.x1 - r.x0, j, r.x0);
 					}
 					else if (l >= 0) memcpy(d + r.x0, lay_line(bg, l, j) + r.x0, (r.x1 - r.x0) * 2);
 					else { const uint16_t *p = pattern[r.v][j & 3]; for (int i = r.x0; i < r.x1; i++) d[i] = p[i & 3]; }
 				}
+				run_at = 0;
 				for (int x : edges) if (xs[x + 1] - xs[x] < pen_w) beside_it(d, j, xs[x + 1], x, xs[x]); else beside_it(d, j, xs[x] + pen_w, x + 1, xs[x + 1]);
 				line_565(j, x0, x1 - x0, d + x0);
 			}
@@ -2661,8 +2696,8 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 			if (part && stop && stop()) { whole = false; break; }
 			// While the light piece slides, a bit in each step: it is not to stand still until all is there
 			if (sliding && y > slide.row && clock() - at_ms >= 12) { again_in = 1; more_to_come = true; break; }
-			if (sliding && y > slide.row) tab_held = true;
-			if (hold) hold(there && !part && !sliding && !tab_held ? false : (!sliding && !tab_held) || y > slide.row); // the light piece never waits, and a list is there as fast as it could be copied
+			if ((sliding && y > slide.row) || tab_turned) tab_held = true;
+			if (hold) hold(tab_turned ? true : there && !part && !sliding && !tab_held ? false : (!sliding && !tab_held) || y > slide.row); // the light piece never waits, and a list is there as fast as it could be copied
 			int a = c0, b = c1;
 			while (n[a] == o[a] && np[a] == op[a]) a++;
 			while (n[b - 1] == o[b - 1] && np[b - 1] == op[b - 1]) b--;
@@ -2704,7 +2739,7 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 		{
 			if (beat && clock && !sliding && !dirty.empty()) beat(); // ahead of the lines of the TV: never half of it
 			show_held();
-			tab_held = false;
+			tab_held = tab_turned = false;
 		}
 	}
 	if (all) dirty.assign(1, FeRect{ 0, 0, W, H });
