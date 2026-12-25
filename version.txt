@@ -1,9 +1,9 @@
-1.0-beta8.2
-en New Community tab: create your account with your phone and log in on the TV. A first test with 50 places; records come later
-pt Aba nova, Comunidade: crie sua conta pelo celular e entre na TV. É um primeiro teste com 50 vagas; os recordes vêm depois
-en Fixed: the menu could disappear when the menu button was pressed while a new resolution was tried
-pt Corrigido: o menu podia sumir ao apertar o botão de menu durante o teste de uma resolução nova
-en The notice of a new version appears sooner after the MiSTer is turned on
-pt O aviso de versão nova aparece mais cedo depois de ligar o MiSTer
-en The random game shows the screen of the game behind the cover, no longer a blurred cover
-pt O jogo aleatório mostra a tela do jogo atrás da capa, e não mais a capa embaçada
+1.0-beta8.3
+en Fixed: the Community tab disappeared after changing the resolution. It now stays in every situation
+pt Corrigido: a aba Comunidade sumia depois de trocar a resolução. Agora ela fica em qualquer situação
+en When the Community server is offline the tab says so, and comes back by itself
+pt Com o servidor da Comunidade fora do ar, a aba avisa e volta sozinha
+en The on-screen keyboard of the Community answers faster
+pt O teclado na tela da Comunidade responde mais rápido
+en Community: avatar and icons aligned and in the right size in every resolution
+pt Comunidade: avatar e ícones alinhados e no tamanho certo em toda resolução
