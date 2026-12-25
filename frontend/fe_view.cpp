@@ -1917,6 +1917,7 @@ void FeView::guest_at(const FeState &s)
 {
 	const int w = 500 - 25 * s.narrow, h = std::max(208, std::min(240, rows - 26)), y = (rows - h) / 2; // as below
 	guest.x = window_at(w); guest.y = y + 14 + 2 + 13; guest.w = w; guest.h = y + h - guest.y; guest.foot = FOOT; guest.broad = mixed ? broad : 0; guest.tall = mixed; guest.shape = std::max(1, std::min(255, (int)(pixel * 180 + .5f))); guest.cols = cols; guest.rows = rows;
+	guest.sign = std::min(255, at_y[guest.y + sign_lines()] - at_y[guest.y]);
 	guest.ink = themes[s.theme].ink; guest.dim = themes[s.theme].soft; guest.white = 0xFFFFFF; guest.panel = themes[s.theme].home;
 }
 

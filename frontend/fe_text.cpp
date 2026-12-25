@@ -38,7 +38,6 @@ static const char *texts[][FE_LANGUAGES] =
 	{ "Manuals and PDF", "Manuais e PDF" },
 	{ "Library", "Biblioteca" },
 	{ "Community", "Comunidade" },
-	{ "This tab could not be opened", "Esta aba n\xC3\xA3o p\xC3\xB4" "de ser aberta" },
 	{ "Systems", "Sistemas" },
 	{ "Reading the games...", "Lendo os jogos..." },
 	{ "Reading the arcade games...", "Lendo os jogos de arcade..." },

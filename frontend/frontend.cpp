@@ -1216,7 +1216,7 @@ static void small_frame(Small &s, const Job &j, bool changed)
 
 // --- The tab of another program ------------------------------------------------
 // It draws into our page and gets the keys, while its tab is open; we draw what is around it into a file.
-// Without the program there is no such tab. The words between us, over a socket: to it 4 bytes for a
+// The words between us, over a socket: to it 4 bytes for a
 // key, 'K', number, shift; 'E' when its tab opens, 'F' for a new file: then it draws all of the page.
 // It starts as soon as the menu is still, and is stopped while its tab is closed. From it 'L' or 'R', the tab beside
 #ifndef FE_GUEST_APP
@@ -1228,9 +1228,11 @@ static std::atomic<bool> guest_away{false};   // stopped since its tab was drawn
 static std::atomic<int> guest_fd{-1};         // the render thread starts it, the main thread ends it
 static std::atomic<pid_t> guest_pid{0};
 static bool guest_live = false;               // it runs
-static std::atomic<bool> guest_broken{false};
+static std::atomic<int> guest_size{0};        // of the page it was started for: with another one it starts anew
+static int guest_page() { return video_get_fb_width() << 16 | video_get_fb_height(); }
 
-static bool guest_there() { return is_menu() && video_fe_page_at() >= 0 && !guest_broken && !access(FE_GUEST_APP, X_OK); }
+// Nothing takes the tab away: what does not work now is tried again
+static bool guest_there() { return is_menu(); }
 static bool guest_tab(const FeState &s) { return s.menu_core && s.visible && s.is_list && s.home && !s.path[0] && s.extra == FE_GUEST && !s.page && s.idle < 3; }
 
 // The render thread. What the view draws goes to the page once, when the tab opens: it answers at once.
@@ -1264,7 +1266,7 @@ static unsigned guest_ground = 0; // another number: another picture there
 static void guest_frame(const FeView &v, int w, int h)
 {
 	const auto &g = v.guest;
-	const int32_t head[16] = { 0x31464948, w, h, g.cols, g.rows, g.x, g.y, g.w, g.h, (int32_t)g.ink, (int32_t)g.dim, (int32_t)g.white, (int32_t)g.panel, (int32_t)(guest_ground << 1 | (fe_language() == FE_PORTUGUESE)), video_fe_page_at(), (int32_t)(g.foot | g.broad << 8 | g.tall << 16 | (uint32_t)g.shape << 24) };
+	const int32_t head[16] = { 0x31464948, w, h, g.cols, g.rows, g.x, g.y, g.w, g.h, (int32_t)((g.ink & 0xFFFFFF) | (uint32_t)g.sign << 24), (int32_t)g.dim, (int32_t)g.white, (int32_t)g.panel, (int32_t)(guest_ground << 1 | (fe_language() == FE_PORTUGUESE)), video_fe_page_at(), (int32_t)(g.foot | g.broad << 8 | g.tall << 16 | (uint32_t)g.shape << 24) };
 	memcpy(guest_map, head, sizeof(head));
 }
 
@@ -1347,18 +1349,34 @@ static void guest_start()
 	close(s[1]);
 	if (p < 0) { close(s[0]); return; }
 	guest_fd = s[0];
+	guest_size = guest_w << 16 | (int)((guest_bytes - 64) / 2 / guest_w);
 	guest_pid = p;
 }
 
-static void tell(const char *text);
+static void force_repaint();
 static void guest_poll(bool want)
 {
 	if (terminal) { guest_stop(); return; }
-	if (!want) { guest_rest(); return; }
-	if (!guest_pid) return;
+	static int tries = 0;
+	static unsigned long next = 0, well = 0; // when it is looked after again, since when it is well
+	const auto again = [&]
+	{
+		guest_away = true;
+		next = GetTimer(++tries < 5 ? 700 : 5000);
+		force_repaint(); // the render thread starts it
+	};
+	const bool other = guest_pid && guest_size != guest_page(); // the resolution has changed
+	if (other) guest_stop();
+	if (!want) { guest_rest(); tries = 0; next = 0; return; }
+	if (!guest_pid)
+	{
+		if (other || (next && CheckTimer(next))) again();
+		else if (!next) next = GetTimer(1500); // the tab has just been opened
+		return;
+	}
 	if (const char say = guest_new.exchange(0))
 	{
-		if (!guest_live) kill(guest_pid, SIGCONT); // new ones run already
+		if (!guest_live) { kill(guest_pid, SIGCONT); well = GetTimer(3000); } // new ones run already
 		guest_live = true;
 		guest_say(say);
 	}
@@ -1366,13 +1384,8 @@ static void guest_poll(bool want)
 	char c;
 	const ssize_t n = recv(guest_fd, &c, 1, MSG_DONTWAIT);
 	if (n == 1) menu_key_set(c == 'L' ? KEY_MINUS : KEY_EQUAL);
-	else if (!n || (errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR))
-	{
-		guest_stop();
-		guest_broken = true; // until the menu starts again
-		tell("This tab could not be opened");
-		menu_key_set(KEY_EQUAL);
-	}
+	else if (!n || (errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR)) { guest_stop(); again(); }
+	else if (CheckTimer(well)) tries = 0;
 }
 
 static void render_thread(bool menu, int w, int h)
@@ -1424,7 +1437,7 @@ static void render_thread(bool menu, int w, int h)
 			if (!(small_go && job.small && !news()))
 			{
 				if (main_menu && view.again_in && !terminal) cv.wait_for(l, std::chrono::milliseconds(view.again_in), wake); // something moves
-				else if (main_menu && j.st.guest && !j.small && !terminal && !guest_broken && (!guest_pid || guest_soon != bg_id) && bg.ok())
+				else if (main_menu && j.st.guest && !j.small && !terminal && (!guest_pid || guest_soon != bg_id) && bg.ok())
 				{
 					if (!cv.wait_for(l, std::chrono::milliseconds(700), wake)) // nothing to do: get the other tab ready
 					{
@@ -1542,7 +1555,7 @@ static void render_thread(bool menu, int w, int h)
 		if (guest_tab(j.st))
 		{
 			const bool away = guest_away.exchange(false), start = away || !was_guest || !guest_map || guest_w != bg.w || guest_bytes != (size_t)bg.w * bg.h * 2 + 64;
-			if (start && !guest_room(bg.w, bg.h)) { guest_broken = true; continue; }
+			if (start && !guest_room(bg.w, bg.h)) { guest_away = true; continue; } // tried again in a moment
 			static bool noted = false; // a message lies over its part
 			const bool uncover = noted && !j.st.notice[0];
 			noted = j.st.notice[0];

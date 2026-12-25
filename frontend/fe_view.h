@@ -82,7 +82,7 @@ public:
 	void prepare_scene(const FeCover &c); // for the game of the day
 
 	// The room of the tab of another program, in OSD pixels, and the colours it should use
-	struct { int x = 0, y = 0, w = 0, h = 0, foot = 0, broad = 0, tall = 0, cols = 0, rows = 0, shape = 180; uint32_t ink = 0, dim = 0, white = 0, panel = 0; } guest;
+	struct { int x = 0, y = 0, w = 0, h = 0, foot = 0, broad = 0, tall = 0, cols = 0, rows = 0, shape = 180, sign = 0; uint32_t ink = 0, dim = 0, white = 0, panel = 0; } guest;
 	void guest_at(const FeState &s); // where it is
 	void guest_ground(const FeState &s, const FeImage &bg); // what it draws on: the lines go to line_out
 private:
