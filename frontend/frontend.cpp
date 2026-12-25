@@ -21,6 +21,9 @@
 #include <dirent.h>
 #include <fcntl.h>
 #include <sys/ioctl.h>
+#ifdef __linux__
+#include <sys/mman.h>
+#endif
 #include <sys/stat.h>
 #include <sys/statvfs.h>
 #ifdef __linux__
@@ -50,6 +53,7 @@
 #include "fe_live.h"
 #include "fe_tint.h"
 #include "fe_info.h"
+#include "fe_ini.h"
 #include "fe_day.h"
 #include "fe_news.h"
 #include "fe_crash.h"
@@ -1547,6 +1551,56 @@ static void hdmi_poll()
 	fpga_load_rbf(0);
 }
 
+// The first start after an update, beside the line of the installer: how the picture was set up. If one of
+// them ever goes wrong, this one can be compared with those that went well. Only read here, nothing is set
+#define FE_UPDATES FE_DATA "updates.txt"
+static void note_update()
+{
+#ifdef __linux__
+	struct timespec up;
+	if (!is_menu() || clock_gettime(CLOCK_MONOTONIC, &up) || up.tv_sec > 180) return; // only as the MiSTer starts
+	int w = 0, h = 0;
+	video_get_output(&w, &h);
+	char first[160];
+	snprintf(first, sizeof(first), "up %ld output %dx%d page %dx%d mode [%s]", (long)up.tv_sec, w, h, video_get_fb_width(), video_get_fb_height(), std::string(cfg.video_conf).substr(0, 60).c_str());
+	const std::string picture = first;
+	std::thread([picture]
+	{
+		to_core0();
+		std::string t = fe_read_file(FE_UPDATES, 65536);
+		size_t last = t.size() > 1 ? t.rfind('\n', t.size() - 2) : std::string::npos;
+		last = last == std::string::npos ? 0 : last + 1;
+		if (!t.compare(last, 6, "start ") && t.find(" " FE_VERSION " ", last) != std::string::npos) return; // told already
+		sleep(20); // the clock comes from the network, and the picture has been there for a while
+		std::string regs;
+		const int fd = open("/dev/mem", O_RDONLY | O_SYNC | O_CLOEXEC);
+		static const struct { const char *name; unsigned at; } all[] = { { "portrst", 0xFFC25080 }, { "static", 0xFFC2505C }, { "ctrl", 0xFFC25000 }, { "bridges", 0xFFD0501C }, { "reset", 0xFFD05000 }, { "fpga", 0xFF706000 }, { "gpo", 0xFF706010 }, { "gpi", 0xFF706014 } };
+		for (auto &r : all)
+		{
+			void *m = fd < 0 ? MAP_FAILED : mmap(nullptr, 4096, PROT_READ, MAP_SHARED, fd, r.at & ~4095);
+			if (m == MAP_FAILED) continue;
+			char b[32];
+			snprintf(b, sizeof(b), " %s %08x", r.name, *(volatile unsigned*)((char*)m + (r.at & 4095)));
+			regs += b;
+			munmap(m, 4096);
+		}
+		if (fd >= 0) close(fd);
+		// the pictures of the screen: 60 of them take a second when all is well
+		struct timespec a, b;
+		wait_vsync(); clock_gettime(CLOCK_MONOTONIC, &a);
+		for (int i = 0; i < 60; i++) wait_vsync();
+		clock_gettime(CLOCK_MONOTONIC, &b);
+		const time_t now = time(nullptr);
+		char day[32];
+		strftime(day, sizeof(day), "%Y-%m-%d_%H:%M:%S", localtime(&now));
+		char pace[32];
+		snprintf(pace, sizeof(pace), " 60 pictures %ld ms", (long)((b.tv_sec - a.tv_sec) * 1000 + (b.tv_nsec - a.tv_nsec) / 1000000));
+		if (!t.empty() && t.back() != '\n') t += "\n";
+		fe_write_file(FE_UPDATES, t + "start " + day + " " FE_VERSION " " + picture + regs + pace + "\n");
+	}).detach();
+#endif
+}
+
 int fe_active()
 {
 	if (fe_state) return fe_state > 0;
@@ -1582,6 +1636,7 @@ int fe_active()
 	fe_covers_start(getRootDir(), got_cover);
 	fe_covers_set(options.covers);
 	fe_state = 1;
+	note_update();
 	touched = true;
 	if (cur.st.visible)
 	{
@@ -2470,8 +2525,8 @@ static std::shared_ptr<const FeFacts> facts;
 static std::vector<FeCollection> collections;
 static std::vector<FeShot> shots;
 static bool full = false;
-enum { SET_VOLUME, SET_CORE_VOLUME, SET_THEME, SET_CLEAR, SET_SIZE, SET_WIDTH, SET_LOOK, SET_STRIPES, SET_LANGUAGE, SET_TOP, SET_SIGNS, SET_IP, SET_FREE, SET_START, SET_COVERS, SET_STORAGE, SET_PAD, SET_KEYS, SET_MOUSE, SET_FORGET, SET_SPACE, SET_INI, SET_HIDE, SET_CRT, SET_NEWS, SET_INFO, SET_RESTART, SETS };
-static const int set_first[FE_SETS + 1] = { SET_VOLUME, SET_THEME, SET_TOP, SET_START, SET_PAD, SET_SPACE, SETS }; // of each group
+enum { SET_MODE, SET_SYNC, SET_VRR, SET_FIT, SET_GAME_MODE, SET_COLOURS, SET_BRIGHT, SET_CONTRAST, SET_SATURATION, SET_HUE, SET_HDR, SET_NITS, SET_RANGE, SET_VOLUME, SET_CORE_VOLUME, SET_THEME, SET_CLEAR, SET_SIZE, SET_WIDTH, SET_LOOK, SET_STRIPES, SET_LANGUAGE, SET_TOP, SET_SIGNS, SET_IP, SET_FREE, SET_START, SET_COVERS, SET_STORAGE, SET_PAD, SET_KEYS, SET_MOUSE, SET_FORGET, SET_RUMBLE, SET_IDLE_OFF, SET_BUTTONS, SET_AUTOFIRE, SET_SPACE, SET_INI, SET_HIDE, SET_CRT, SET_NEWS, SET_INFO, SET_RESTART, SETS };
+static const int set_first[FE_SETS + 1] = { SET_MODE, SET_VOLUME, SET_THEME, SET_TOP, SET_START, SET_PAD, SET_SPACE, SETS }; // of each group
 static int  set_group = 0;                    // FE_SET_...
 static bool set_in = false;                   // the cursor is on the settings of the group, at panel_at
 static bool set_back = false;                 // a screen of the system was opened from one of them: come back to it
@@ -2660,12 +2715,248 @@ static std::string network_text()
 	return o;
 }
 
+// --- The MiSTer.ini ----------------------------------------------------------------
+// Read when the settings open. What the player changes is shown at once and written a little later, all in one
+// go: with the colours that is one time instead of fifty
+static std::string ini_text;                  // with the changes in it
+static std::string ini_file;
+static struct { std::mutex lock, writing; std::string file; FeIniChanges all; } ini_todo;
+static unsigned long ini_timer = 0;
+static std::atomic<bool> ini_lost(false), ini_kept(false);
+
+static void ini_open()
+{
+	fe_settings_flush();
+	ini_file = std::string(getRootDir()) + "/" + cfg_get_name(altcfg());
+	ini_text = fe_read_file(ini_file, 4 << 20);
+}
+
+static int ini_get(const char *key, int without)
+{
+	std::string v;
+	return fe_ini_get(ini_text, key, v) && !v.empty() ? (int)strtoul(v.c_str(), nullptr, 0) : without;
+}
+
+static void ini_put(const char *key, const std::string &value)
+{
+	ini_text = fe_ini_set(ini_text, key, value);
+	std::lock_guard<std::mutex> l(ini_todo.lock);
+	ini_todo.file = ini_file;
+	auto i = std::find_if(ini_todo.all.begin(), ini_todo.all.end(), [&](const std::pair<std::string, std::string> &c) { return c.first == key; });
+	if (i != ini_todo.all.end()) i->second = value; else ini_todo.all.push_back({ key, value });
+	ini_timer = GetTimer(3000);
+}
+
+static void ini_put(const char *key, int value) { ini_put(key, std::to_string(value)); }
+
+// Also before another program starts, or the MiSTer again: waits until all is on the card
+void fe_settings_flush()
+{
+	std::lock_guard<std::mutex> w(ini_todo.writing);
+	FeIniChanges all;
+	std::string file;
+	{ std::lock_guard<std::mutex> l(ini_todo.lock); all.swap(ini_todo.all); file = ini_todo.file; }
+	if (!all.empty()) (fe_ini_save(file, all) ? ini_kept : ini_lost) = true;
+}
+
+// Without a mode in the MiSTer.ini it is the one the television asks for
+static const struct { const char *mode, *name; } modes[] =
+{
+	{ "", "Automatic" }, { "6", "640x480 60" }, { "2", "720x480 60" }, { "3", "720x576 50" }, { "5", "800x600 60" }, { "11", "1024x600 60" }, { "1", "1024x768 60" }, { "7", "1280x720 50" }, { "0", "1280x720 60" },
+	{ "4", "1280x1024 60" }, { "10", "1366x768 60" }, { "9", "1920x1080 50" }, { "8", "1920x1080 60 (recommended)" }, { "2048,1152,60", "2048x1152 60" }, { "12", "1920x1440 60" }, { "13", "2048x1536 60" }, { "14", "2560x1440 60" },
+};
+enum { FE_MODES = sizeof(modes) / sizeof(*modes) }; // and behind them the one the player has written himself
+static int mode_at = -1;                      // shown, -1: the one in use
+static bool mode_trying = false;
+static unsigned long mode_until = 0;
+static std::string mode_before;               // what the menu had
+static std::string mode_own;
+static bool mode_kept = false;                // and not yet known to be on the card
+static std::map<int, int> ini_touched;        // the settings changed since the last write that went well, and what they were
+
+static int mode_in_use()
+{
+	std::string v;
+	if (!fe_ini_get(ini_text, "video_mode", v)) v.clear();
+	mode_own.clear();
+	if (v.empty()) return 0;
+	for (int i = 1; i < FE_MODES; i++) if (v == modes[i].mode) return i;
+	if (v.find_first_not_of("0123456789") == std::string::npos) for (int i = 1; i < FE_MODES; i++) if (atoi(v.c_str()) == atoi(modes[i].mode)) return i;
+	mode_own = v;
+	return FE_MODES;
+}
+
+static std::string mode_name(int n)
+{
+	if (n < FE_MODES) return tr(modes[n].name);
+	int w = 0, h = 0, at = 0;
+	double hz = 0;
+	char b[32];
+	if (sscanf(mode_own.c_str(), "%d , %d , %lf %n", &w, &h, &hz, &at) < 3 || (mode_own[at] && isdigit((unsigned char)mode_own[mode_own.find_first_not_of(", ", at) == std::string::npos ? at : mode_own.find_first_not_of(", ", at)]))) return tr("Your own");
+	snprintf(b, sizeof(b), "%dx%d %.0f", w, h, hz);
+	return b;
+}
+
+static void mode_back()
+{
+	if (!mode_trying) return;
+	mode_trying = false;
+	mode_at = -1;
+	video_fe_mode(mode_before.c_str());
+	touched = true;
+}
+
+static void mode_try()
+{
+	if (mode_at < 0 || mode_at == mode_in_use() || cfg.direct_video) return;
+	if (!mode_kept) mode_before = cfg.video_conf;
+	mode_trying = true;
+	mode_until = GetTimer(15000);
+	video_fe_mode(mode_at < FE_MODES ? modes[mode_at].mode : mode_own.c_str());
+	touched = true;
+}
+
+static void mode_keep()
+{
+	mode_trying = false;
+	mode_kept = true;
+	ini_put("video_mode", mode_at < FE_MODES ? modes[mode_at].mode : mode_own);
+	ini_timer = GetTimer(0); // at once
+	mode_at = -1;
+}
+
+// What a setting may be. Beyond these the screen could go black, with nothing left to turn it back by
+static const struct { int set; const char *key; int first; std::vector<int> all; int least, most, step; } ini_settings[] =
+{
+	{ SET_SYNC, "vsync_adjust", 0, { 0, 1, 2 }, 0, 0, 0 },
+	{ SET_VRR, "vrr_mode", 0, { 0, 1, 2, 3, 4 }, 0, 0, 0 },
+	{ SET_FIT, "vscale_mode", 0, { 0, 1, 2, 3, 4, 5 }, 0, 0, 0 },
+	{ SET_GAME_MODE, "hdmi_game_mode", 0, { 0, 1 }, 0, 0, 0 },
+	{ SET_BRIGHT, "video_brightness", 50, {}, 25, 75, 1 },
+	{ SET_CONTRAST, "video_contrast", 50, {}, 25, 100, 1 },
+	{ SET_SATURATION, "video_saturation", 100, {}, 0, 100, 2 },
+	{ SET_HUE, "video_hue", 0, {}, 0, 355, 5 },
+	{ SET_HDR, "hdr", 0, { 0, 1, 2 }, 0, 0, 0 },
+	{ SET_NITS, "hdr_max_nits", 1000, { 400, 600, 800, 1000, 1500, 2000, 4000 }, 0, 0, 0 },
+	{ SET_RANGE, "hdmi_limited", 0, { 0, 1, 2 }, 0, 0, 0 },
+	{ SET_RUMBLE, "rumble", 1, { 0, 1 }, 0, 0, 0 },
+	{ SET_IDLE_OFF, "bt_auto_disconnect", 0, { 0, 5, 10, 15, 30, 60 }, 0, 0, 0 },
+	{ SET_BUTTONS, "gamepad_defaults", 0, { 0, 1 }, 0, 0, 0 },
+	{ SET_AUTOFIRE, "disable_autofire", 0, { 0, 1 }, 0, 0, 0 },
+};
+
+static int ini_value(int set)
+{
+	for (auto &i : ini_settings) if (i.set == set) return ini_get(i.key, i.first);
+	return 0;
+}
+
+// A value put to work. true: the picture has to follow
+static bool ini_live(int set, int v)
+{
+	switch (set) // the others count when a game starts
+	{
+	case SET_GAME_MODE:  cfg.hdmi_game_mode = v; break;
+	case SET_BRIGHT:     cfg.video_brightness = v; break;
+	case SET_CONTRAST:   cfg.video_contrast = v; break;
+	case SET_SATURATION: cfg.video_saturation = v; break;
+	case SET_HUE:        cfg.video_hue = v; break;
+	case SET_HDR:        cfg.hdr = v; break;
+	case SET_NITS:       cfg.hdr_max_nits = v; cfg.hdr_avg_nits = v / 4; break;
+	case SET_RANGE:      cfg.hdmi_limited = v; break;
+	case SET_RUMBLE:     cfg.rumble = v; return false;
+	case SET_IDLE_OFF:   cfg.bt_auto_disconnect = v; return false;
+	case SET_BUTTONS:    cfg.gamepad_defaults = v; return false;
+	case SET_AUTOFIRE:   cfg.disable_autofire = v; return false;
+	default: return false;
+	}
+	return true;
+}
+
+// Nothing could be written: what is seen is again what the file says, and not only the words on the page
+static void ini_undo()
+{
+	ini_open();
+	bool colours = false;
+	for (auto &i : ini_touched) if (ini_live(i.first, i.second)) colours = true;
+	ini_touched.clear();
+	if (colours) video_fe_colours();
+	if (mode_kept) video_fe_mode(mode_before.c_str());
+	mode_kept = false;
+	mode_at = -1;
+	touched = true;
+}
+
+// by 0: as it is without a line in the MiSTer.ini
+static bool change_ini(int set, int by)
+{
+	for (auto &i : ini_settings) if (i.set == set)
+	{
+		const int was = ini_get(i.key, i.first);
+		int v = i.first;
+		if (by && i.all.empty())
+		{
+			v = was + by * i.step;
+			if (set == SET_HUE) v = v < 0 ? i.most : v > i.most ? 0 : v; // a circle
+			v = std::max(i.least, std::min(i.most, v));
+		}
+		else if (by)
+		{
+			const int n = (int)i.all.size();
+			int at = 0;
+			while (at < n && i.all[at] < was) at++;
+			if (at < n && i.all[at] == was) at += by; else if (by < 0) at--; // one of his own: the next one
+			v = i.all[set == SET_NITS ? std::max(0, std::min(n - 1, at)) : (at + n) % n];
+		}
+		if (v == was) return true;
+		ini_put(i.key, v);
+		ini_touched.emplace(set, was);
+		if (set == SET_NITS) ini_put("hdr_avg_nits", v / 4);
+		if (ini_live(set, v)) video_fe_colours();
+		return true;
+	}
+	return false;
+}
+
+static std::string ini_words(int set)
+{
+	const int v = ini_value(set);
+	const auto word = [&](std::initializer_list<const char*> l) { return v >= 0 && v < (int)l.size() ? std::string(tr(l.begin()[v])) : std::to_string(v); };
+	switch (set)
+	{
+	case SET_SYNC:      return word({ "Normal", "Of the game", "Least delay" });
+	case SET_VRR:       return word({ "Off", "Automatic", "FreeSync", "VESA", "MiSTer" });
+	case SET_FIT:       return word({ "Full height", "Whole steps", "Steps of 0.5", "Steps of 0.25", "Whole, of the game", "Whole, of the TV" });
+	case SET_HDR:       return word({ "Off", "HLG", "DCI P3" });
+	case SET_RANGE:     return word({ "Full", "Limited", "16-255" });
+	case SET_BUTTONS:   return word({ "Name", "Position" });
+	case SET_GAME_MODE: case SET_RUMBLE: return word({ "Off", "On" });
+	case SET_AUTOFIRE:  return word({ "On", "Off" });
+	case SET_IDLE_OFF:  return v ? std::to_string(v) + " min" : tr("Off");
+	case SET_NITS:      return v == 1000 ? tr("Normal") : std::to_string(v) + " nits";
+	default:            return std::to_string(v);
+	}
+}
+
 // The right half of the main menu while the cursor is on Settings, or in them
 static void fill_settings()
 {
 	FeState &s = cur.st;
 	static const struct { const char *name; int kind; const char *note; } rows[SETS] =
 	{
+		{ "Resolution", FE_ROW_VALUE, "Left and right to choose another one. The menu is sharpest in 1920x1080" },
+		{ "Sync", FE_ROW_VALUE, "" },
+		{ "VRR", FE_ROW_VALUE, "The TV follows the game, if it has VRR. Needs Sync: Normal" },
+		{ "Fit", FE_ROW_VALUE, "Size of the game on the TV. From the next game on" },
+		{ "Game mode of the TV", FE_ROW_VALUE, "Asks the TV for its mode with less delay" },
+		{ "Colours", FE_ROW_HEAD, "" },
+		{ "Brightness", FE_ROW_VALUE, "Of the menu and the games. OK: as at first" },
+		{ "Contrast", FE_ROW_VALUE, "Of the menu and the games. OK: as at first" },
+		{ "Saturation", FE_ROW_VALUE, "From no colour to full colour. OK: as at first" },
+		{ "Hue", FE_ROW_VALUE, "Turns all colours. OK: as at first" },
+		{ "HDR", FE_ROW_VALUE, "Only for a TV with HDR. HLG suits most" },
+		{ "Strength of HDR", FE_ROW_VALUE, "How bright it may get, with HDR on. OK: as at first" },
+		{ "Colour range", FE_ROW_VALUE, "Full for most TVs. Limited if dark parts are lost" },
 		{ "Global volume", FE_ROW_LEVEL, "Left and right. OK: mute" },
 		{ "Core volume", FE_ROW_LEVEL, "Of this menu. Each core keeps its own, in its menu during the game" },
 		{ "Colour of the menus", FE_ROW_VALUE, "Of all menus, also during a game" },
@@ -2686,6 +2977,10 @@ static void fill_settings()
 		{ "Keyboard", FE_ROW_OPENS, "Give a key the place of another one" },
 		{ "Mouse buttons", FE_ROW_OPENS, "Tell the MiSTer which button is which" },
 		{ "Forget the buttons", FE_ROW_OPENS, "Joypad and mouse as they were at first" },
+		{ "Rumble", FE_ROW_VALUE, "The controller shakes when the game asks for it, if it can" },
+		{ "Turn off when idle", FE_ROW_VALUE, "A Bluetooth controller that nobody uses goes off after this time" },
+		{ "Buttons by", FE_ROW_VALUE, "Name: A is the button with an A. Position: A is where the console of the game had it. From the next game on" },
+		{ "Autofire", FE_ROW_VALUE, "Buttons that repeat by themselves. Off: never by accident" },
 		{ "SD card", FE_ROW_SPACE, "" },
 		{ "MiSTer.ini", FE_ROW_VALUE, "Left and right to choose, if you have more than one" },
 		{ "Hide the menu", FE_ROW_VALUE, "Without a key for a while only the wallpaper stays. The time is osd_timeout in the MiSTer.ini" },
@@ -2697,6 +2992,7 @@ static void fill_settings()
 	const bool open = panel == OPTIONS_PANEL, here = open && set_in;
 	double room = 0; // GB
 	if (!here || ini_at < 0) ini_at = altcfg();
+	if (!here || panel_at != SET_MODE) mode_at = -1;
 	s.set_group = open ? set_group : FE_SET_CLOSED;
 	setstr(s.version, "MiSTer Hi " FE_VERSION, sizeof(s.version));
 	const int first = open && set_group >= 0 ? set_first[set_group] : 0, end = open && set_group >= 0 ? set_first[set_group + 1] : 0;
@@ -2726,6 +3022,7 @@ static void fill_settings()
 			r.value[1] = (char)(c & 0x40 ? 2 : c & 0x20 ? 1 : 0); // louder than the core
 			break;
 		}
+		case SET_MODE:     { static std::string name; name = mode_name(mode_at < 0 ? mode_in_use() : mode_at); v = name.c_str(); break; }
 		case SET_INI:      { static std::string name; name = ini_name(ini_at); v = name.c_str(); break; }
 		case SET_NEWS:     v = tr(options.news ? "Tell me" : "Off"); break;
 		case SET_INFO:     { static std::string mode; mode = output_text(); v = mode.c_str(); break; }
@@ -2746,11 +3043,23 @@ static void fill_settings()
 		case SET_COVERS:   v = tr(options.covers == FE_GET_COVERS ? "Cover" : options.covers == FE_GET_SCREENS ? "Game screen" : options.covers == FE_GET_DAY ? "Game of the day" : "Off"); break;
 		case SET_STORAGE:  v = getStorage(0) ? "USB" : tr("SD card"); break;
 		case SET_RESTART:  v = tr(restart_asked ? "OK again: yes" : cold ? "Everything" : "Only the menu"); break;
+		case SET_SYNC: case SET_VRR: case SET_FIT: case SET_GAME_MODE: case SET_BRIGHT: case SET_CONTRAST: case SET_SATURATION: case SET_HUE: case SET_HDR: case SET_NITS: case SET_RANGE:
+		case SET_RUMBLE: case SET_IDLE_OFF: case SET_BUTTONS: case SET_AUTOFIRE: { static std::string word; word = ini_words(n); v = word.c_str(); break; }
 		}
 		if (r.kind == FE_ROW_VALUE || r.kind == FE_ROW_TEXT) setstr(r.value, v, sizeof(r.value));
 	}
 	std::string note;
 	if (here) note = tr(rows[panel_at].note);
+	if (here && panel_at == SET_MODE && cfg.direct_video) note = tr("Not with direct_video");
+	else if (here && panel_at == SET_MODE && mode_trying)
+	{
+		char b[96];
+		const unsigned long left = mode_until - GetTimer(0);
+		snprintf(b, sizeof(b), tr("OK keeps it. Goes back by itself in %d"), left > 15000 ? 0 : (int)(left + 999) / 1000);
+		note = b;
+	}
+	else if (here && panel_at == SET_MODE && mode_at >= 0 && mode_at != mode_in_use()) note = tr("OK to try it for 15 seconds");
+	if (here && panel_at == SET_SYNC) { static const char *t[] = { "The TV keeps its own pace. Right for most", "Smoother: the TV follows the game. Not all TVs can", "Smoother and with the least delay. Not all TVs can" }; note = tr(t[std::max(0, std::min(2, ini_value(SET_SYNC)))]); }
 	if (here && panel_at == SET_SIZE && !small_fits()) note = tr("This resolution has too few pixels for smaller letters");
 	if (here && panel_at == SET_COVERS && options.covers == FE_GET_DAY) note = tr("Only its cover and its screen, two small files a day. Nothing for the lists");
 	else if (here && panel_at == SET_COVERS && !covers_text().empty()) note = covers_text();
@@ -2790,6 +3099,13 @@ static void keep_options()
 
 static void change_setting(int n, int by)
 {
+	if (n == SET_MODE)
+	{
+		const int now = mode_in_use(), all = FE_MODES + !mode_own.empty();
+		mode_at = ((mode_at < 0 ? now : mode_at) + by + all) % all;
+		return;
+	}
+	if (change_ini(n, by)) return;
 	switch (n)
 	{
 	case SET_VOLUME: set_volume(by); return;
@@ -3126,6 +3442,7 @@ static void open_panel(int kind)
 	panel_at = 0;
 	if (kind == OPTIONS_PANEL)
 	{
+		ini_open();
 		set_in = set_back;
 		set_group = 0;
 		if (set_back) { panel_at = settings_at; while (panel_at >= set_first[set_group + 1]) set_group++; }
@@ -3339,7 +3656,7 @@ int fe_once(unsigned int key)
 {
 	if (fe_state <= 0 || !cur.st.visible || !cur.st.is_list) return 0;
 	const bool writing = (panel == SEARCH_PANEL || panel == NAME_PANEL) && kb >= 0; // Y takes letters away
-	const bool setting = panel == OPTIONS_PANEL && (!set_in || (panel_at != SET_VOLUME && panel_at != SET_CORE_VOLUME));
+	const bool setting = panel == OPTIONS_PANEL && (!set_in || (panel_at != SET_VOLUME && panel_at != SET_CORE_VOLUME && (panel_at < SET_BRIGHT || panel_at > SET_HUE)));
 	const bool root = is_menu() && !panel && cur.st.home && !cur.st.path[0]; // the tabs turn once
 	if ((root || (is_menu() && !panel && cur.st.home && !cur.st.games) || (is_menu() && panel == OPTIONS_PANEL)) && (key == KEY_MINUS || key == KEY_EQUAL)) return 1;
 	if (root && extra != FE_RANDOM && (key == KEY_LEFT || key == KEY_RIGHT)) return 1;
@@ -3383,6 +3700,13 @@ static int settings_key(unsigned int key)
 {
 	const bool was = restart_asked;
 	int r = 4;
+	if (mode_trying) // only these count: who sees nothing may press anything
+	{
+		if (is_ok(key)) mode_keep();
+		else if (key == (KEY_BACK | UPSTROKE) || key == (KEY_ESC | UPSTROKE) || key == KEY_TAB || key == KEY_F12) mode_back();
+		fill_panel();
+		return 4;
+	}
 	if (key == KEY_F12) return close_panel(); // its release does nothing
 	if (key == (KEY_BACK | UPSTROKE) || key == (KEY_ESC | UPSTROKE) || key == KEY_TAB)
 	{
@@ -3415,14 +3739,17 @@ static int settings_key(unsigned int key)
 	const int first = set_first[set_group], count = set_first[set_group + 1] - first;
 	switch (key)
 	{
-	case KEY_UP: panel_at = first + (panel_at - first + count - 1) % count; break;
-	case KEY_DOWN: panel_at = first + (panel_at - first + 1) % count; break;
+	case KEY_UP: case KEY_DOWN:
+		do panel_at = first + (panel_at - first + (key == KEY_UP ? count - 1 : 1)) % count; while (panel_at == SET_COLOURS);
+		break;
 	case KEY_LEFT: case KEY_RIGHT: change_setting(panel_at, key == KEY_RIGHT ? 1 : -1); break;
 	default:
 		if (!is_ok(key)) break;
 		switch (panel_at)
 		{
 		case SET_VOLUME: set_volume(0); break;
+		case SET_MODE:   mode_try(); break;
+		case SET_BRIGHT: case SET_CONTRAST: case SET_SATURATION: case SET_HUE: case SET_NITS: change_ini(panel_at, 0); break;
 		case SET_PAD:    r = 11; break;
 		case SET_MOUSE:  r = 12; break;
 		case SET_KEYS:   r = 13; break;
@@ -3441,6 +3768,21 @@ static int settings_key(unsigned int key)
 	if (r != 4) { set_back = true; leave_panels(); return r; }
 	fill_panel();
 	return r;
+}
+
+// The resolution that nobody has confirmed goes back, and the MiSTer.ini is written
+static void settings_poll()
+{
+	static unsigned long second = 0;
+	if (mode_trying && (CheckTimer(mode_until) || panel != OPTIONS_PANEL || !cur.st.visible)) { mode_back(); if (panel == OPTIONS_PANEL) fill_settings(); }
+	else if (mode_trying && (!second || CheckTimer(second))) { second = GetTimer(500); fill_settings(); }
+	if (ini_timer && !mode_trying && (CheckTimer(ini_timer) || panel != OPTIONS_PANEL || !set_in))
+	{
+		ini_timer = 0;
+		std::thread([] { to_core0(); fe_settings_flush(); }).detach();
+	}
+	if (ini_kept.exchange(false) && !ini_timer) { mode_kept = false; ini_touched.clear(); }
+	if (ini_lost.exchange(false)) { tell("The MiSTer.ini could not be changed"); ini_undo(); if (panel == OPTIONS_PANEL) fill_settings(); }
 }
 
 int fe_stays() { return fe_state > 0 && is_menu() && (panel || !hides()); }
@@ -4188,7 +4530,7 @@ static void note_state()
 #ifdef __linux__
 	static std::string was;
 	const FeState &s = cur.st;
-	const std::string now = "menu " + std::to_string(s.visible) + " idle " + std::to_string(s.idle) + " ours " + std::to_string(want_ours()) + " shown " + std::to_string(shown) + " live " + std::to_string(live) + " terminal " + std::to_string(terminal) + " list " + std::to_string(s.is_list) + " item " + std::to_string(s.selected) + "/" + std::to_string(s.total) + " " + s.path + " > " + cur.file + " opened in " + std::to_string(open_took) + " ms" + (small_shown && shown ? " live " + std::to_string(small_fps) + " fps " + std::to_string(small_ms / 10) + "." + std::to_string(small_ms % 10) + " ms, odd " + std::to_string(small_odd) + ", game " + std::to_string(cur.game_w) + "x" + std::to_string(cur.game_h) : "") + (on_chip() ? " chip" : "");
+	const std::string now = "menu " + std::to_string(s.visible) + " idle " + std::to_string(s.idle) + " ours " + std::to_string(want_ours()) + " shown " + std::to_string(shown) + " live " + std::to_string(live) + " terminal " + std::to_string(terminal) + " list " + std::to_string(s.is_list) + " item " + std::to_string(s.selected) + "/" + std::to_string(s.total) + " " + s.path + " > " + cur.file + " opened in " + std::to_string(open_took) + " ms page " + std::to_string(video_get_fb_width()) + "x" + std::to_string(video_get_fb_height()) + (small_shown && shown ? " live " + std::to_string(small_fps) + " fps " + std::to_string(small_ms / 10) + "." + std::to_string(small_ms % 10) + " ms, odd " + std::to_string(small_odd) + ", game " + std::to_string(cur.game_w) + "x" + std::to_string(cur.game_h) : "") + (on_chip() ? " chip" : "");
 	if (now == was) return;
 	was = now;
 	if (FILE *f = fopen("/tmp/frontend_state", "w")) { fprintf(f, "%s\n", now.c_str()); fclose(f); }
@@ -4353,6 +4695,7 @@ void fe_poll()
 	disc_poll();
 	show_getting();
 	if (!s.visible) rail_on = false;
+	settings_poll();
 	if (options_lost.exchange(false)) tell("This could not be saved on the card");
 	if (s.notice[0] && (CheckTimer(notice_shown) || !s.visible)) { memset(s.notice, 0, sizeof(s.notice)); touched = true; }
 

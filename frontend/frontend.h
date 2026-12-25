@@ -11,7 +11,7 @@
 #ifndef FRONTEND_H
 #define FRONTEND_H
 
-#define FE_VERSION "1.0-beta8" // shown in the settings; a new one for each release
+#define FE_VERSION "1.0-beta8.1" // shown in the settings; a new one for each release
 
 // Nonzero when the frontend draws the menus. Zero means the stock OSD is in use:
 // core without framebuffer support, rotated OSD, or /media/fat/frontend/disabled exists.
@@ -24,7 +24,8 @@ int  fe_osd_enable(int mode); // nonzero: handled
 int  fe_osd_hold();     // nonzero: keep what the stock OSD shows until our screen replaces it
 void fe_osd_disable();
 void fe_osd_text(const unsigned char *text); // what the OSD shows, 256 bytes per line
-void fe_poll();         // from OsdUpdate(), main thread
+void fe_poll();
+void fe_settings_flush(); // before the program ends: what is not yet in the MiSTer.ini         // from OsdUpdate(), main thread
 int  fe_lens_key(unsigned int key); // any key, before the menus see it. Nonzero: it was for the photo of a running game
 
 void fe_dirlist(int options, const char *ext, int row); // SCANO_ flags, extensions, menu row that opened the browser

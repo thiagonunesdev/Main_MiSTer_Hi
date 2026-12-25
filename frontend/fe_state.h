@@ -16,9 +16,9 @@ enum { FE_CONTINUE = 0, FE_SEARCH, FE_FILTER, FE_RANDOM, FE_LISTS, FE_RECENT, FE
 enum { FE_TAB_SYSTEMS, FE_TAB_LIBRARY, FE_TAB_MISTER, FE_TABS }; // of the main menu: the folders, up to FE_TOP and the favorites, the rest
 
 // Rows of the settings: a value, something that opens, a level from 0 to 8 in value[0]
-enum { FE_ROW_VALUE, FE_ROW_OPENS, FE_ROW_LEVEL, FE_ROW_SPACE, FE_ROW_TEXT }; // SPACE: value[0] percent in use + 1, then the text; TEXT: left and right do not change it
-#define FE_ROWS 7 // the most in a group
-enum { FE_SET_CLOSED = -2, FE_SET_BACK, FE_SET_SOUND, FE_SET_LOOK, FE_SET_TOP, FE_SET_GAMES, FE_SET_PADS, FE_SET_SYSTEM, FE_SETS }; // groups of the settings
+enum { FE_ROW_VALUE, FE_ROW_OPENS, FE_ROW_LEVEL, FE_ROW_SPACE, FE_ROW_TEXT, FE_ROW_HEAD }; // SPACE: value[0] percent in use + 1, then the text; TEXT: left and right do not change it; HEAD: name of those below, never under the cursor
+#define FE_ROWS 16 // the most in a group
+enum { FE_SET_CLOSED = -2, FE_SET_BACK, FE_SET_PICTURE, FE_SET_SOUND, FE_SET_LOOK, FE_SET_TOP, FE_SET_GAMES, FE_SET_PADS, FE_SET_SYSTEM, FE_SETS }; // groups of the settings
 #define FE_LETTERS 27 // beside a list of games: # and A to Z
 #define FE_THEMES 8 // colours of the menus: all that the chip can draw. 0: of the MiSTer
 #define FE_WIDTHS 5 // steps of the width of the main menu, 5% each
@@ -101,7 +101,7 @@ struct FeState
 	struct { char version[24], have[24], text[1024]; } news; // a newer version of the frontend, or empty; what has changed: a line each
 
 	int  set_group;    // of the settings: FE_SET_...
-	struct { char name[32], value[24]; int kind; } row[FE_ROWS]; // its settings
+	struct { char name[32], value[32]; int kind; } row[FE_ROWS]; // its settings
 	int  rows, row_at;  // row_at -1: the cursor is still on the groups, or in the main menu
 	char version[32];  // of the frontend
 	char note[192];    // about the row, or the version

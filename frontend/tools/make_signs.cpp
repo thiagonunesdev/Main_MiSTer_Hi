@@ -1,7 +1,6 @@
-// Writes ../fe_signs.h: the drawings of the menu as masks, 16 levels, two pixels per byte.
-//   make_signs cat.png signs.png > ../fe_signs.h
-// cat.png: the cat of the MiSTer project, black on light. signs.png: signs.html in a browser window
-// of 2560x220, for example  msedge --headless --window-size=2560,220 --screenshot=signs.png signs.html
+// Writes ../fe_signs.h: the cat of the MiSTer project as a mask, 16 levels, two pixels per byte.
+//   make_signs cat.png > ../fe_signs.h
+// cat.png: black on light. The signs of the menu are not here, see make_lines.js
 #include <stdio.h>
 #include <string>
 #include <vector>
@@ -35,15 +34,9 @@ static void mask(const FeImage &p, double x0, double y0, double size, int n, con
 
 int main(int, char **v)
 {
-	static const char *names[] = { "CONTINUE", "SEARCH", "FILTER", "RANDOM", "LISTS", "RECENT", "SHOTS", "SCRIPTS", "SETTINGS", "ARCADE", "COMPUTER", "CONSOLE", "FAVORITES", "FOLDER", "UTILITY", "DOCS", "RESTART", "SOUND", "LOOK", "TOP" };
-	const int n = sizeof(names) / sizeof(*names);
-	FeImage cat, signs;
-	if (!fe_load_image(v[1], cat) || !fe_load_image(v[2], signs)) return 1;
-	printf("// Made by tools/make_signs.cpp. The cat is the mascot of the MiSTer project.\n#ifndef FE_SIGNS_H\n#define FE_SIGNS_H\n\nenum { ");
-	for (auto *s : names) printf("SIGN_%s, ", s);
-	printf("SIGN_CAT };\nenum { FE_SIGN = 64, FE_CAT = 128 };\n\nstatic const unsigned char fe_signs[][FE_SIGN * FE_SIGN / 2] =\n{\n");
-	for (int i = 0; i < n; i++) mask(signs, i * 128, 0, 128, 64, names[i]);
-	printf("};\n\nstatic const unsigned char fe_cat[][FE_CAT * FE_CAT / 2] =\n{\n");
+	FeImage cat;
+	if (!fe_load_image(v[1], cat)) return 1;
+	printf("// Made by tools/make_signs.cpp. The cat is the mascot of the MiSTer project.\n#ifndef FE_SIGNS_H\n#define FE_SIGNS_H\n\nenum { FE_CAT = 128 };\n\nstatic const unsigned char fe_cat[][FE_CAT * FE_CAT / 2] =\n{\n");
 	mask(cat, 0, 5, 573, 128, "CAT");
 	printf("};\n\n#endif\n");
 }

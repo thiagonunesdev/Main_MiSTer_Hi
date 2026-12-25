@@ -23,8 +23,18 @@ restart() {
 	done
 	printf '\r   %-60s\n' "Restarting..."
 	sync
+	# As the MiSTer itself does it: the core stops first. It draws the screen from the memory all the
+	# time, and a restart in the middle of that can leave the picture broken until the next one
+	PIDS=$(pidof MiSTer MiSTer_Frontend); GPO=$(devmem 0xFF706010 32 2>/dev/null)
+	case $GPO in 0x*)
+		kill -STOP $PIDS 2>/dev/null
+		devmem 0xFF706010 32 $((GPO & 0x3FFFFFFF | 0x40000000)) 2>/dev/null
+		sleep 0.5
+	esac
 	reboot
 	sleep 60
+	# Still here: everything goes on as before
+	case $GPO in 0x*) devmem 0xFF706010 32 $((GPO)) 2>/dev/null; kill -CONT $PIDS 2>/dev/null; esac
 }
 
 CORE=$(cat /tmp/CORENAME 2>/dev/null)
@@ -66,6 +76,8 @@ if grep -qsF "[$ID]" "$FAT/downloader.ini"; then
 		say "Take the section [$ID] out of downloader.ini yourself."; rm -f "$FAT/downloader.ini.new"; }
 fi
 cmp -s "$INI" "$INI.before_mister_hi" && rm -f "$INI.before_mister_hi"
+# What the settings changed in it stays, as the player chose it. The copy goes when it tells nothing new
+for OLD in "$FAT"/MiSTer*.ini.before_settings "$FAT"/INI/*.ini.before_settings; do cmp -s "$OLD" "${OLD%.before_settings}" && rm -f "$OLD"; done
 
 if [ -n "$COVERS" ]; then
 	while read -r SIZE FILE; do
@@ -86,7 +98,7 @@ if [ -e "$DIR/files.txt" ]; then
 		[ "$(md5sum "$FAT/$FILE" 2>/dev/null | cut -d' ' -f1)" = "$MD5" ] && rm -f "$FAT/$FILE"
 	done < "$DIR/files.txt"
 fi
-rm -f "$DIR"/MiSTer_Frontend* "$DIR"/*.new "$DIR/tint.bin" "$DIR/files.txt" "$DIR/library.txt" "$DIR/day_seen.txt" "$DIR/last.txt" "$DIR/recent.txt" "$DIR/news.txt" "$DIR/arcade.txt" "$DIR/options.txt" "$DIR/crash.txt" "$DIR/disabled"
+rm -f "$DIR"/MiSTer_Frontend* "$DIR"/*.new "$DIR/tint.bin" "$DIR/files.txt" "$DIR/updates.txt" "$DIR/library.txt" "$DIR/day_seen.txt" "$DIR/last.txt" "$DIR/recent.txt" "$DIR/news.txt" "$DIR/arcade.txt" "$DIR/options.txt" "$DIR/crash.txt" "$DIR/disabled"
 rm -f "$DIR/core_colour.dat" "$DIR/licences.txt"
 # The diagnostic log, where it was set up: its two lines in the startup file, the others stay
 UP=$FAT/linux/user-startup.sh

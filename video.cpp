@@ -2957,6 +2957,38 @@ void video_reinit()
 	video_menu_bg(-1);
 }
 
+// FRONTEND HOOK: the settings of the picture were changed in cfg. The same as hdmi_config_init(), without a new link
+void video_fe_colours()
+{
+	if (hdmi_main_fd < 0 || video_is_direct()) return;
+	const uint8_t data[] = {
+		0x55, (uint8_t)(cfg.hdmi_game_mode ? 0b00010010 : 0b00010000),
+		0x56, (uint8_t)(0b00001000 | (cfg.hdr ? 0b11000000 : 0)),
+		0x57, (uint8_t)((cfg.hdmi_game_mode ? 0x80 : 0x00) | (cfg.hdmi_limited ? 0b0100 : cfg.hdr ? 0b1101000 : 0b0001000)),
+		0x59, (uint8_t)(cfg.hdmi_game_mode ? 0x30 : 0x00),
+	};
+	for (uint i = 0; i < sizeof(data); i += 2)
+	{
+		int res = i2c_smbus_write_byte_data(hdmi_main_fd, data[i], data[i + 1]);
+		if (res < 0) printf("i2c: write error (%02X %02X): %d\n", data[i], data[i + 1], res);
+	}
+	hdmi_config_set_csc();
+	hdmi_config_set_hdr();
+	user_io_send_buttons(0);
+}
+
+// FRONTEND HOOK: another resolution at once, only in the main menu. mode: what stands behind video_mode= in the MiSTer.ini
+void video_fe_mode(const char *mode)
+{
+	if (!is_menu() || video_is_direct()) return;
+	snprintf(cfg.video_conf, sizeof(cfg.video_conf), "%s", mode);
+	video_mode_load(true);
+	video_set_mode(&v_def, 0);
+	user_io_send_buttons(1);
+	video_mode_adjust(1);
+	video_menu_bg(-1);
+}
+
 void tmds_power(int on)
 {
 	// ADV7513 power-down control. 0 = power on, 1 = power down.

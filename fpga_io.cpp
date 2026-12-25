@@ -610,6 +610,7 @@ int fpga_get_hdmi_int()
 void reboot(int cold)
 {
 	ide_flush();
+	fe_settings_flush(); // FRONTEND HOOK
 	sync();
 	fpga_core_reset(1);
 
@@ -651,6 +652,7 @@ char *getappname()
 void app_restart(const char *path, const char *xml, const char *exe)
 {
 	ide_flush();
+	fe_settings_flush(); // FRONTEND HOOK
 	sync();
 	fpga_core_reset(1);
 

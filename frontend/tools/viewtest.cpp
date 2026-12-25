@@ -1,3 +1,4 @@
+#include <map>
 // Renders every screen to PNG and checks that partial redraws equal a full redraw.
 // usage: viewtest <game.png> <cover.png> <wallpaper> <info.txt> <out prefix> <console.png>
 #include "stb_image_write.h"
@@ -38,7 +39,8 @@ int main(int, char **v)
 	line(2, "      Storage: SD card", 0); line(5, "  Remap keyboard            \x16", 1); line(6, "  Define joystick buttons   \x16", 0); line(7, "  Scripts                   \x16", 0);
 	// page, output, how often the screen shows a pixel: video_mode 0 to 14, 21:9, 240 lines, and fb_size=2 at 1080
 	const int modes[][5] = { {1920,1080,1920,1080,1}, {1280,720,1280,720,1}, {1280,720,1280,1440,2}, {720,480,720,480,1}, {640,240,1280,240,1}, {2560,810,2560,810,1},
-		{1024,768,1024,768,1}, {720,576,720,576,1}, {1280,1024,1280,1024,1}, {800,600,800,600,1}, {640,480,640,480,1}, {1366,768,1366,768,1}, {1024,600,1024,600,1}, {960,720,1920,1440,1}, {1024,768,2048,1536,1}, {960,540,1920,1080,1} };
+		{1024,768,1024,768,1}, {720,576,720,576,1}, {1280,1024,1280,1024,1}, {800,600,800,600,1}, {640,480,640,480,1}, {1366,768,1366,768,1}, {1024,600,1024,600,1}, {960,720,1920,1440,1}, {1024,768,2048,1536,1}, {960,540,1920,1080,1},
+		{1024,576,2048,1152,1} }; // above 1080p always the half, as the menu of the MiSTer: lines of their own come too late from the memory there
 	for (auto &m : modes) // letters: whole pixels of the page for each dot, no wider than high, and room for the menus
 	{
 		fe_page(m[0], m[1], m[2], m[3], m[4]);
@@ -57,6 +59,7 @@ int main(int, char **v)
 	fe_language_set(pt ? FE_PORTUGUESE : FE_ENGLISH);
 	for (auto &m : modes)
 	{
+		if (getenv("VT_PART") && (&m - modes) % 6 != atoi(getenv("VT_PART"))) continue; // six at the same time
 		if (getenv("VT_MODE") && m[2] * 10000 + m[3] != atoi(getenv("VT_MODE"))) continue;
 		fe_page(m[0], m[1], m[2], m[3], m[4]);
 		const int tries = &m - modes < 6 ? 100 : 30;
@@ -198,18 +201,19 @@ int main(int, char **v)
 			if (scr == 18)
 			{
 				static const struct { const char *name, *value; int kind; } rows[FE_SETS][FE_ROWS] = {
+					{ { "Resolution", "1920x1080 60 (recommended)", 0 }, { "Sync", "Least delay", 0 }, { "VRR", "FreeSync", 0 }, { "Fit", "Steps of 0.25", 0 }, { "Game mode of the TV", "On", 0 }, { "Colours", "", FE_ROW_HEAD }, { "Brightness", "50", 0 }, { "Contrast", "50", 0 }, { "Saturation", "100", 0 }, { "Hue", "0", 0 }, { "HDR", "DCI P3", 0 }, { "Strength of HDR", "1000 nits", 0 }, { "Colour range", "Limited", 0 } },
 					{ { "Global volume", "\6", FE_ROW_LEVEL }, { "Core volume", "\10\2", FE_ROW_LEVEL } },
 					{ { "Colour of the menus", "Blue", 0 }, { "Opacity of the menu", "85%", 0 }, { "Size of the menu", "Normal", 0 }, { "Width of the menu", "90%", 0 }, { "Show icons", "Off", 0 }, { "Language", "English", 0 } },
 					{ { "Style of the top", "Capsules", 0 }, { "Icons at the top", "On", 0 }, { "IP address", "On", 0 }, { "Free space", "On", 0 } },
 					{ { "Start in", "Main menu", 0 }, { "Download pictures", "Game screen", 0 }, { "Games are on", "SD card", FE_ROW_TEXT } },
-					{ { "Joypad buttons", "", 1 }, { "Keyboard", "", 1 }, { "Mouse buttons", "", 1 }, { "Forget the buttons", "", 1 } },
+					{ { "Joypad buttons", "", 1 }, { "Keyboard", "", 1 }, { "Mouse buttons", "", 1 }, { "Forget the buttons", "", 1 }, { "Rumble", "On", 0 }, { "Turn off when idle", "10 min", 0 }, { "Buttons by", "Position", 0 }, { "Autofire", "On", 0 } },
 					{ { "SD card", "\142116 de 119 GB", FE_ROW_SPACE }, { "MiSTer.ini", "240p", 0 }, { "Information", "1920x1080 60 Hz", FE_ROW_TEXT }, { "Restart", "Only the menu", 0 } } };
 				fill(s, roots, 10, 10, 0, 0);
-				s.page = s.games = s.search = s.rail = 0; s.path[0] = 0; s.extra = FE_SETTINGS; set(s.version, "MiSTer Hi 1.0-beta5", 32);
+				s.page = s.games = s.search = s.rail = 0; s.path[0] = 0; s.extra = FE_SETTINGS; set(s.version, "MiSTer Hi 1.0-beta8.1", 32);
 				s.set_group = shot ? getenv("VT_GROUP") ? atoi(getenv("VT_GROUP")) : 1 : rand() % (FE_SETS + 2) - 2;
-				if (s.set_group >= 0) for (auto &r : rows[s.set_group]) if (r.name) { auto &o = s.row[s.rows++]; set(o.name, tr(r.name), 32); set(o.value, r.kind == 1 || r.kind == 2 || r.kind == 3 ? r.value : tr(r.value), 24); o.kind = r.kind; }
+				if (s.set_group >= 0) for (auto &r : rows[s.set_group]) if (r.name) { auto &o = s.row[s.rows++]; set(o.name, tr(r.name), 32); set(o.value, r.kind == 1 || r.kind == 2 || r.kind == 3 ? r.value : tr(r.value), 32); o.kind = r.kind; }
 				s.row_at = shot ? getenv("VT_LEFT") || s.set_group < 0 ? -1 : 0 : s.set_group < 0 ? -1 : rand() % (s.rows + 1) - 1;
-				set(s.note, s.row_at < 0 ? "MiSTer 261222  OS 250402  2.6 GB" : tr("From the libretro project, when the cursor stops on a game without one"), 128);
+				set(s.note, s.row_at < 0 ? "MiSTer 261222  OS 250402  2.6 GB" : tr(getenv("VT_NOTE") ? getenv("VT_NOTE") : s.set_group == FE_SET_PICTURE ? "The TV follows the game, if it has VRR. Needs Sync: Normal" : s.set_group == FE_SET_PADS ? "Name: A is the button with an A. Position: A is where the console of the game had it. From the next game on" : "From the libretro project, when the cursor stops on a game without one"), 128);
 				side.data = nullptr; side.key = ""; side.pending = false;
 			}
 			if (scr == 29 || scr == 30)
@@ -265,9 +269,16 @@ int main(int, char **v)
 				a.dirty.assign(1, FeRect{ 0, 0, m[0], m[1] }); // the comparison below is with the first one
 				if (n == 99) { bad++; printf("never at rest: %s\n", names[scr]); }
 			}
+			if (scr == 18 && s.row_at >= 0 && a.note_cut) { bad++; printf("explanation cut: group %d %dx%d size %d narrow %d\n", s.set_group, m[2], m[3], s.smaller, s.narrow); }
+			if (a.logo_tall && m[4] > 1 && a.logo_tall * (m[3] / m[1]) != m[4] * (m[2] / m[0])) { bad++; printf("logo stretched: %dx%d page %dx%d\n", m[2], m[3], m[0], m[1]); }
+			if (a.logo_part && a.logo_part < 55 && m[3] > 480) { bad++; printf("logo small: %d%% of the bar, %dx%d size %d\n", a.logo_part, m[2], m[3], s.smaller); }
+			if (a.sign_least < 16 && m[3] > 240) { bad++; printf("signs too coarse: %d columns, %s %dx%d size %d\n", a.sign_least, names[scr], m[2], m[3], s.smaller); a.sign_least = 999; }
+			if (a.sign_line > 9) { bad++; printf("lines of the signs too thick: %d of 100, %dx%d size %d\n", a.sign_line, m[2], m[3], s.smaller); a.sign_line = 0; }
+			if (a.logo_soft && m[3] > 240) { bad++; printf("logo not sharp: %dx%d size %d\n", m[2], m[3], s.smaller); a.logo_soft = false; }
 			FeView f(charfont); f.render(s, scr == 4 || scr == 28 ? osd : blank, bg, id, m[2], m[3], side);
 			// scroll position and the previous folder are kept on purpose while moving
-			if (!side.pending && scr != 2 && scr != 3 && (scr < 11 || (scr == 31 && !s.getting && !s.day.from)) && !play && a.img.px != f.img.px) { bad++; printf("differs: %s %dx%d\n", names[scr], m[2], m[3]); }
+			if (!side.pending && scr != 2 && scr != 3 && (scr < 11 || (scr == 31 && !s.getting && !s.day.from)) && !play && a.img.px != f.img.px) { bad++; int x0 = m[0], x1 = 0, y0 = m[1], y1 = 0; for (int y = 0; y < m[1]; y++) for (int x = 0; x < m[0]; x++) if (a.img.px[y * m[0] + x] != f.img.px[y * m[0] + x]) { x0 = std::min(x0, x); x1 = std::max(x1, x); y0 = std::min(y0, y); y1 = std::max(y1, y); }
+				printf("differs: %s %dx%d, page %dx%d, group %d row %d, from %d,%d to %d,%d\n", names[scr], m[2], m[3], m[0], m[1], s.set_group, s.row_at, x0, y0, x1, y1); }
 			if (before.size() == a.img.px.size())
 			{
 				for (const FeRect &q : a.dirty) for (int y = std::max(0, q.y); y < std::min(m[1], q.y + q.h); y++) for (int x = std::max(0, q.x); x < std::min(m[0], q.x + q.w); x++) before[y * m[0] + x] = a.img.px[y * m[0] + x];
@@ -276,9 +287,53 @@ int main(int, char **v)
 			if (!shot || scr == 6 || scr == 7) continue;
 			std::vector<uint32_t> out = a.img.px;
 			for (auto &p : out) p = 0xFF000000 | (p & 0xFF00) | (p >> 16 & 255) | (p & 255) << 16;
-			stbi_write_png((std::string(v[5]) + names[scr] + "_" + std::to_string(m[2]) + "x" + std::to_string(m[3]) + (&m == modes + 15 ? "_half.png" : ".png")).c_str(), m[0], m[1], 4, out.data(), m[0] * 4);
+			stbi_write_png((std::string(v[5]) + names[scr] + "_" + std::to_string(m[2]) + "x" + std::to_string(m[3]) + (m[1] != m[3] ? "_half.png" : ".png")).c_str(), m[0], m[1], 4, out.data(), m[0] * 4);
 		}
 	}
+	// Letters as clear as those of the stock menu: only full colours, and every stroke equally thick. On a ground of one colour
+	for (auto &m : modes) for (int size = 0; size < 3; size++)
+	{
+		fe_page(m[0], m[1], m[2], m[3], m[4]);
+		static FeState s; memset(&s, 0, sizeof(s));
+		s.is_list = s.visible = s.menu_core = s.home = 1; s.size = 16; s.extra = -1; s.narrow = 2; s.smaller = size; s.wallpaper = 1; set(s.core, "MENU", 64);
+		for (auto r : roots) { s.root_num[s.root_count] = 0; set(s.root[s.root_count++], r, 48); }
+		set(s.path, "_Arcade", 256); fill(s, games, 9, 300, 0, 1); s.games = 1; // the cursor on top: it has the room between dark letters in the same colour
+		FeImage flat; flat.resize(m[0], m[1]); std::fill(flat.px.begin(), flat.px.end(), 0xFF406080);
+		FeView a(charfont); FeSide side; side.pending = false; a.render(s, blank, flat, 7, m[2], m[3], side);
+		// the letters have a colour that nothing around the list has: runs of it, in both directions
+		int sw, sh; a.stroke(sw, sh);
+		const int xa = m[0] * 28 / 100, xb = m[0] * 48 / 100, ya = m[1] * 45 / 100, yb = m[1] * 70 / 100;
+		std::map<uint32_t, int> c;
+		for (int y = ya; y < yb; y++) for (int x = xa; x < xb; x++) c[a.img.px[y * m[0] + x]]++;
+		uint32_t letter = 0; // the lightest
+		for (auto &i : c) if ((i.first >> 8 & 255) > (letter >> 8 & 255)) letter = i.first;
+		int thin[2] = { 9999, 9999 }, runs = 0;
+		for (int way = 0; way < 2; way++) for (int u = way ? xa : ya; u < (way ? xb : yb); u++) for (int v = way ? ya : xa, n = 0, first = 1; v < (way ? yb : xb); v++)
+		{
+			if (a.img.px[way ? v * m[0] + u : u * m[0] + v] == letter) n++;
+			else { if (n && !first) { thin[way] = std::min(thin[way], n); runs++; } n = 0; first = 0; }
+		}
+		const bool ok = c.size() <= 8 && runs > 300 && thin[0] >= sw && thin[1] >= sh;
+		if (!ok) { bad++; printf("letters not clear: %dx%d page %dx%d size %d: %d colours, thinnest stroke %d x %d, should be %d x %d, %d runs\n", m[2] * m[4], m[3], m[0], m[1], size, (int)c.size(), thin[0], thin[1], sw, sh, runs);
+			if (getenv("VT_LETTERS")) { std::vector<uint32_t> o = a.img.px; for (auto &p : o) p = 0xFF000000 | (p & 0xFF00) | (p >> 16 & 255) | (p & 255) << 16; stbi_write_png((std::string(v[5]) + "clear_" + std::to_string(m[0]) + "x" + std::to_string(m[1]) + "_" + std::to_string(size) + ".png").c_str(), m[0], m[1], 4, o.data(), m[0] * 4); } }
+		else if (getenv("VT_LETTERS")) printf("%dx%d size %d: strokes %d x %d, %d colours\n", m[2] * m[4], m[3], size, sw, sh, (int)c.size());
+	}
+	// A square in the picture of a game is a square on the screen: dots, dots half as wide, a photo, a painting
+	for (float shape : { 1.f, 2.f, .889f, 1.067f, .5f }) for (int kind = 0; kind < 4; kind++)
+	{
+		FeCover c; const int sizes[][2] = { { 256, 224 }, { 640, 240 }, { 800, 600 }, { 1200, 700 } }, iw = sizes[kind][0], ih = sizes[kind][1];
+		c.img.resize(iw, ih); c.art = kind == 3;
+		const int side = ih / 8, across = kind == 1 ? side * 3 * iw / (4 * ih) : kind == 0 ? side : side; // 640x240 is a picture of 4:3
+		for (int y = 0; y < ih; y++) for (int x = 0; x < iw; x++) c.img.px[y * iw + x] = abs(x - iw / 2) * 2 < across && abs(y - ih * 62 / 100) * 2 < side ? 0xFFFFFFFF : 0xFF305030;
+		const int w = (int)(1218 / shape), h = 720;
+		fe_scene(c, w, h, shape);
+		int x0 = w, x1 = 0, y0 = h, y1 = 0;
+		for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) if ((c.scaled.px[(size_t)y * w + x] & 255) > 0x68) { x0 = std::min(x0, x); x1 = std::max(x1, x + 1); y0 = std::min(y0, y); y1 = std::max(y1, y + 1); }
+		const float looks = x1 > x0 ? (x1 - x0) * shape / (y1 - y0) : 0;
+		if (looks < .87f || looks > 1.15f) { bad++; printf("picture stretched: kind %d, pixels %.2f, a square looks %.2f\n", kind, shape, looks); }
+		else if (getenv("VT_LETTERS")) printf("picture kind %d, pixels %.2f: %.2f\n", kind, shape, looks);
+	}
+	if (getenv("VT_LETTERS")) return bad != 0;
 	{
 		// Arcade, then an entry without a list, then a folder that is still being read: nothing of Arcade
 		FeView a(charfont), f(charfont);

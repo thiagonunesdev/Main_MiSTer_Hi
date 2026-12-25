@@ -129,7 +129,7 @@ bool fe_news_poll(const char *have)
 	if (looked)
 	{
 		if (up.tv_sec < FE_NEWS_WAIT || up.tv_sec - read_at < FE_NEWS_EVERY) return false;
-		next = up.tv_sec + (failed < 3 ? 60 : 3600); // without a network: seldom
+		next = up.tv_sec + (failed < 4 ? 15 : failed < 7 ? 60 : 3600); // the Wi-Fi may come late; without a network: seldom
 	}
 	busy = true;
 	std::thread(look, std::string(have), (long)up.tv_sec).detach();

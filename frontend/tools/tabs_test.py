@@ -4,11 +4,12 @@
 # light piece slides to the next tab without standing still or going elsewhere, once in each picture of the
 # screen, and all is there soon.
 # Ends with 1 if something is not as it should be. Leave the menu open on the first tab
-import fcntl, mmap, os, struct, sys, time
+import fcntl, mmap, os, re, struct, sys, time
 
 ANSWER, STILL, PLACES, PAUSE, UNEVEN = 75, 300, 6, 50, 1  # most ms, most ms, least, most ms, most pictures without a step or with two
 LEFT, RIGHT = 12, 13
 W, H = map(int, open("/sys/class/graphics/fb0/virtual_size").read().split(","))
+AT = W * H * 2
 WIDE = W * 2
 UNDER = [H // 5 + H * i // 21 for i in range(15)]
 
@@ -19,7 +20,7 @@ os.write(pad, struct.pack("80sHHHHi", b"test keys", 3, 0x1209, 0x7777, 1, 0) + b
 fcntl.ioctl(pad, 0x5501)
 time.sleep(1.5)
 fb = open("/dev/fb0", "rb", 0)  # tells of the pictures; the page itself is read where the scaler reads it
-page = mmap.mmap(os.open("/dev/mem", os.O_RDONLY | os.O_SYNC), W * H * 2, mmap.MAP_SHARED, mmap.PROT_READ, offset=0x22000000 + (W * H * 2 & ~4095))
+page = mmap.mmap(os.open("/dev/mem", os.O_RDONLY | os.O_SYNC), W * H * 2, mmap.MAP_SHARED, mmap.PROT_READ, offset=0x22000000 + (AT & ~4095))
 
 # When the pictures of the screen begin. Only while the menu is still: just one program at a time is told
 def beats(n):
@@ -46,13 +47,13 @@ def tabs():
     o = dict(l.strip().split("=", 1) for l in open("/media/fat/frontend/options.txt") if "=" in l)
     size, narrow = int(o.get("menu_size", 1)), int(o.get("narrow_menu", 2))
     high = 1 if H < 320 else 2 if H < 640 else 3 if H < 960 else 4 if H < 1280 else 5
-    d = max(1, min(W >> 9, high)); l = min(high, 2 if d == 1 else d * 3 // 2)
-    dot, line = d * 4, l * 4  # in quarters
-    if d > 1 and l > 1 and size == 2: dot, line = (dot - 4, line - 4) if d > 2 else (6, l * 3)
-    if d > 1 and l > 1 and size == 1: dot, line = (dot - 2, line - 2) if d > 2 else (7, l * 7 // 2)
-    cols, rows, w = W * 4 // dot, H * 4 // line, 500 - 25 * narrow
+    d = max(1, min(W >> 9, high)); l = min(high, 2 if d == 1 else d * (2 if W < H else 1) * 3 // 2)
+    dot, line = d * 8, l * 8  # in eighths
+    if d > 1 and l > 1 and size == 2: dot, line = (dot - 8, line - 8) if d > 2 else (11, 16) if l == 3 else (12, l * 6)
+    if d > 1 and l > 1 and size == 1: dot, line = (dot - 4, line - 4) if d > 2 else (13, 18) if l == 3 else (14, l * 7)
+    cols, rows, w = W * 8 // dot, H * 8 // line, 500 - 25 * narrow
     y, x = (rows - max(208, min(240, rows - 26))) // 2 + 17, (cols - w) // 2 + 24
-    return (y * 2 + 1) * line // 8, x * dot // 4 - 1, (x + w - 48) * dot // 4 + 2
+    return (y * 2 + 1) * line // 16, x * dot // 8 - 1, (x + w - 48) * dot // 8 + 2
 
 def change(k):
     phase = min(b - i * EACH for i, b in enumerate(beats(6)))  # the least late

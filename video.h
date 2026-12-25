@@ -50,6 +50,8 @@ void  video_set_scaler_coeff(int type, const char *name);
 
 void  video_get_output(int *w, int *h);                    // FRONTEND HOOK
 int video_get_wide();
+void video_fe_colours();                                    // FRONTEND HOOK: cfg has other colours, HDR or game mode
+void video_fe_mode(const char *mode);                       // FRONTEND HOOK: another resolution in the main menu
 void  video_preview(int kind, int type, const char *name); // FRONTEND HOOK
 struct FeLensSetup;
 struct FeCoreFb;
