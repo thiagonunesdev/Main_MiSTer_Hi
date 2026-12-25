@@ -32,6 +32,11 @@
 #include <netinet/in.h>
 #include <sys/resource.h>
 #include <sys/syscall.h>
+#include <sys/mman.h>
+#include <sys/prctl.h>
+#include <sys/socket.h>
+#include <sys/wait.h>
+#include <signal.h>
 #endif
 #include <linux/fb.h>
 #include <linux/input.h>
@@ -49,6 +54,7 @@
 #include <thread>
 
 #include "frontend.h"
+#include "../menu.h"
 #include "fe_view.h"
 #include "fe_live.h"
 #include "fe_tint.h"
@@ -1208,6 +1214,167 @@ static void small_frame(Small &s, const Job &j, bool changed)
 	if (CheckTimer(s.second)) { small_fps = s.count; small_odd = s.odd; s.count = s.odd = 0; s.second = GetTimer(1000); }
 }
 
+// --- The tab of another program ------------------------------------------------
+// It draws into our page and gets the keys, while its tab is open; we draw what is around it into a file.
+// Without the program there is no such tab. The words between us, over a socket: to it 4 bytes for a
+// key, 'K', number, shift; 'E' when its tab opens, 'F' for a new file: then it draws all of the page.
+// It starts as soon as the menu is still, and is stopped while its tab is closed. From it 'L' or 'R', the tab beside
+#ifndef FE_GUEST_APP
+#define FE_GUEST_APP "/media/fat/frontend/community/community" // keeps who is logged in beside it
+#endif
+#define FE_GUEST_FRAME "/tmp/frontend_tab"
+static std::atomic<char> guest_new{0};        // what to say to it, 0: nothing
+static std::atomic<bool> guest_away{false};   // stopped since its tab was drawn
+static std::atomic<int> guest_fd{-1};         // the render thread starts it, the main thread ends it
+static std::atomic<pid_t> guest_pid{0};
+static bool guest_live = false;               // it runs
+static std::atomic<bool> guest_broken{false};
+
+static bool guest_there() { return is_menu() && video_fe_page_at() >= 0 && !guest_broken && !access(FE_GUEST_APP, X_OK); }
+static bool guest_tab(const FeState &s) { return s.menu_core && s.visible && s.is_list && s.home && !s.path[0] && s.extra == FE_GUEST && !s.page && s.idle < 3; }
+
+// The render thread. What the view draws goes to the page once, when the tab opens: it answers at once.
+// It is kept here too, for the file; from then on the page belongs to the other program
+static uint8_t *guest_map = nullptr; // the file itself, in memory: always the same one, the other program has it mapped too
+static size_t guest_bytes = 0;
+static uint16_t *guest_px = nullptr;
+static int guest_w = 0;
+static bool guest_keep = false, guest_only = false;
+static void guest_line(int y, int x, int n, const uint32_t *px) { if (y >= 0 && x >= 0 && x + n <= guest_w && (size_t)(y + 1) * guest_w * 2 + 64 <= guest_bytes) fe_to_565(px, &guest_px[(size_t)y * guest_w + x], n, y, x); }
+
+static bool guest_room(int w, int h)
+{
+	const size_t size = (size_t)w * h * 2 + 64;
+	if (guest_map && guest_bytes == size) { guest_w = w; return true; }
+	if (guest_map) munmap(guest_map, guest_bytes);
+	guest_map = nullptr;
+	const int f = open(FE_GUEST_FRAME, O_RDWR | O_CREAT | O_CLOEXEC, 0600);
+	if (f < 0) return false;
+	void *p = ftruncate(f, size) ? MAP_FAILED : mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_SHARED, f, 0);
+	close(f);
+	if (p == MAP_FAILED) return false;
+	guest_map = (uint8_t *)p;
+	guest_bytes = size;
+	guest_px = (uint16_t *)(guest_map + 64);
+	guest_w = w;
+	return true;
+}
+
+static unsigned guest_ground = 0; // another number: another picture there
+static void guest_frame(const FeView &v, int w, int h)
+{
+	const auto &g = v.guest;
+	const int32_t head[16] = { 0x31464948, w, h, g.cols, g.rows, g.x, g.y, g.w, g.h, (int32_t)g.ink, (int32_t)g.dim, (int32_t)g.white, (int32_t)g.panel, (int32_t)(guest_ground << 1 | (fe_language() == FE_PORTUGUESE)), video_fe_page_at(), (int32_t)(g.foot | g.broad << 8 | g.tall << 16 | (uint32_t)g.shape << 24) };
+	memcpy(guest_map, head, sizeof(head));
+}
+
+// What is behind it, only when that has changed
+static std::string guest_have;
+static void guest_ready(const FeState &s, const FeImage &bg, unsigned id, int ow, int oh)
+{
+	const std::string key = std::to_string(id) + "," + std::to_string(bg.w) + "," + std::to_string(bg.h) + "," + std::to_string(ow) + "," + std::to_string(oh) + "," + std::to_string(s.clear) + "," + std::to_string(s.theme) + "," + std::to_string(s.narrow) + "," + std::to_string(view.guest.cols);
+	if (key != guest_have)
+	{
+		guest_keep = guest_only = true;
+		view.guest_ground(s, bg);
+		guest_keep = guest_only = false;
+		guest_have = key;
+		guest_ground++;
+	}
+	guest_frame(view, bg.w, bg.h);
+}
+
+// The main thread
+static void guest_stop()
+{
+	if (!guest_pid) return;
+	kill(guest_pid, SIGKILL); // it must not draw any more when we do
+	while (waitpid(guest_pid, nullptr, 0) < 0 && errno == EINTR) {}
+	close(guest_fd);
+	guest_fd = -1;
+	guest_live = false;
+	guest_away = true;
+	guest_pid = 0;
+}
+
+// Another tab: it stands still where it is, and draws no more
+static void guest_rest()
+{
+	if (!guest_pid || !guest_live) return;
+	guest_new = 0;
+	int st = 0;
+	pid_t r;
+	kill(guest_pid, SIGSTOP);
+	while ((r = waitpid(guest_pid, &st, WUNTRACED)) < 0 && errno == EINTR) {}
+	guest_live = false;
+	guest_away = true;
+	if (r == guest_pid && WIFSTOPPED(st)) return;
+	close(guest_fd); // it has ended by itself
+	guest_fd = -1;
+	guest_pid = 0;
+}
+
+static void guest_say(char what, int key = 0, bool shift = false)
+{
+	const unsigned char b[4] = { (unsigned char)what, (unsigned char)key, (unsigned char)(key >> 8), shift };
+	if (guest_fd >= 0 && send(guest_fd, b, sizeof(b), MSG_DONTWAIT | MSG_NOSIGNAL) < 0) {}
+}
+
+// The render thread: the main one is not to wait for it. It ends with this thread, that is when a core is loaded.
+// vfork: only calls of the system until the other program is there
+static void guest_start()
+{
+	int s[2];
+	if (guest_pid || socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, s)) return;
+	sigset_t none, all;
+	sigfillset(&all);
+	pthread_sigmask(SIG_SETMASK, &all, &none);
+	const pid_t p = vfork();
+	if (!p)
+	{
+		cpu_set_t set; CPU_ZERO(&set); CPU_SET(0, &set);
+		sched_setaffinity(0, sizeof(set), &set);
+		prctl(PR_SET_PDEATHSIG, SIGKILL);
+		setpriority(PRIO_PROCESS, 0, 10); // what moves goes first
+		for (int i = 1; i < 32; i++) if (i != SIGKILL && i != SIGSTOP) { struct sigaction a; memset(&a, 0, sizeof(a)); syscall(SYS_rt_sigaction, i, &a, nullptr, 8); }
+		sigprocmask(SIG_SETMASK, &none, nullptr);
+		dup2(s[1], 0); dup2(s[1], 1);
+		for (int i = 3; i < 1024; i++) close(i);
+		execl(FE_GUEST_APP, FE_GUEST_APP, FE_GUEST_FRAME, (char*)nullptr);
+		_exit(127);
+	}
+	pthread_sigmask(SIG_SETMASK, &none, nullptr);
+	close(s[1]);
+	if (p < 0) { close(s[0]); return; }
+	guest_fd = s[0];
+	guest_pid = p;
+}
+
+static void tell(const char *text);
+static void guest_poll(bool want)
+{
+	if (terminal) { guest_stop(); return; }
+	if (!want) { guest_rest(); return; }
+	if (!guest_pid) return;
+	if (const char say = guest_new.exchange(0))
+	{
+		if (!guest_live) kill(guest_pid, SIGCONT); // new ones run already
+		guest_live = true;
+		guest_say(say);
+	}
+	if (!guest_live) return;
+	char c;
+	const ssize_t n = recv(guest_fd, &c, 1, MSG_DONTWAIT);
+	if (n == 1) menu_key_set(c == 'L' ? KEY_MINUS : KEY_EQUAL);
+	else if (!n || (errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR))
+	{
+		guest_stop();
+		guest_broken = true; // until the menu starts again
+		tell("This tab could not be opened");
+		menu_key_set(KEY_EQUAL);
+	}
+}
+
 static void render_thread(bool menu, int w, int h)
 {
 	to_core0();
@@ -1220,11 +1387,12 @@ static void render_thread(bool menu, int w, int h)
 	unsigned bg_session = 0, bg_id = 0, list_id = 0;
 	int bg_photo = 0;
 	static Small small;
-	view.line_out = [](int y, int x, int n, const uint32_t *px) { paper.line(y, x, n, px); };
+	view.line_out = [](int y, int x, int n, const uint32_t *px) { if (guest_keep) guest_line(y, x, n, px); if (!guest_only) paper.line(y, x, n, px); };
 	view.hold = [](bool on) { paper.hold = on; };
 	view.show_held = [] { paper.show(); };
 	view.stop = [] { return job_new.load() || terminal.load(); };
 	if (main_menu) view.clock = [] { return (unsigned)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); };
+	unsigned guest_soon = 0;
 	if (main_menu) view.beat = []
 	{
 		typedef std::chrono::steady_clock time;
@@ -1256,6 +1424,16 @@ static void render_thread(bool menu, int w, int h)
 			if (!(small_go && job.small && !news()))
 			{
 				if (main_menu && view.again_in && !terminal) cv.wait_for(l, std::chrono::milliseconds(view.again_in), wake); // something moves
+				else if (main_menu && j.st.guest && !j.small && !terminal && !guest_broken && (!guest_pid || guest_soon != bg_id) && bg.ok())
+				{
+					if (!cv.wait_for(l, std::chrono::milliseconds(700), wake)) // nothing to do: get the other tab ready
+					{
+						guest_soon = bg_id;
+						l.unlock();
+						if (!guest_tab(j.st) && guest_room(bg.w, bg.h)) { guest_ready(j.st, bg, bg_id, j.out_w, j.out_h); guest_start(); }
+						continue;
+					}
+				}
 				else if (main_menu) cv.wait(l, wake);
 				else for (bool full_hands = true; !cv.wait_for(l, std::chrono::milliseconds(FE_FORGET_MS), wake);)
 				{
@@ -1281,7 +1459,8 @@ static void render_thread(bool menu, int w, int h)
 			full = repaint;
 			job_new = cover_new = repaint = false;
 		}
-		if (terminal) continue; // the page lies where the console writes. All is drawn anew when it closes
+		static bool was_guest = false;
+		if (terminal) { was_guest = false; continue; } // the page lies where the console writes. All is drawn anew when it closes
 		if (j.small)
 		{
 			small_frame(small, j, true);
@@ -1359,6 +1538,45 @@ static void render_thread(bool menu, int w, int h)
 			bg_photo = j.photo;
 			list_id = ++bg_id;
 		}
+
+		if (guest_tab(j.st))
+		{
+			const bool away = guest_away.exchange(false), start = away || !was_guest || !guest_map || guest_w != bg.w || guest_bytes != (size_t)bg.w * bg.h * 2 + 64;
+			if (start && !guest_room(bg.w, bg.h)) { guest_broken = true; continue; }
+			static bool noted = false; // a message lies over its part
+			const bool uncover = noted && !j.st.notice[0];
+			noted = j.st.notice[0];
+			// what changes around the other program goes to the page as always: the light piece on the tabs, the clock.
+			// All of it anew only into the file: the other one puts it on the page together with its own
+			guest_keep = guest_only = full && !start;
+			const bool done = draw(bg, bg_id, FeSide());
+			guest_keep = guest_only = false;
+			if (!done) // there is a new job already
+			{
+				if (start) guest_away = true;
+				if (full) { std::lock_guard<std::mutex> l(mtx); repaint = true; }
+				was_guest = true; // some of it is on the page
+				continue;
+			}
+			if (start || uncover || full)
+			{
+				if (full) { guest_have.clear(); guest_ground++; } // the file is another one now
+				if (start || uncover) guest_ready(j.st, bg, bg_id, j.out_w, j.out_h); else guest_frame(view, bg.w, bg.h);
+				guest_start();
+				guest_new = start ? 'E' : uncover ? 'U' : 'F';
+			}
+			was_guest = true;
+			drawn_small = false;
+			drawn_session = j.session;
+			continue;
+		}
+		if (was_guest) // its part of the page is not ours yet
+		{
+			const auto &g = view.guest;
+			if (g.cols) view.changed({ g.x * bg.w / g.cols, g.y * bg.h / g.rows, g.w * bg.w / g.cols, g.h * bg.h / g.rows });
+			else full = true;
+		}
+		was_guest = false;
 
 		std::shared_ptr<FeCover> c;
 		bool wait;
@@ -2383,6 +2601,7 @@ static void set_card()
 	s.extra = extra;
 	s.has_last = has_last;
 	s.has_day = has_day();
+	s.guest = guest_there();
 	if (extra == FE_DAY) show_day();
 	if (extra == FE_SETTINGS) fill_settings();
 	if (extra == FE_RESTART) fill_restart();
@@ -2425,6 +2644,7 @@ static bool is_favorites(int folder) { return !strcasecmp(flist_DirItem(folder)-
 
 static int tab_here()
 {
+	if (extra == FE_GUEST) return FE_TAB_GUEST;
 	if (extra == FE_DAY) return FE_TAB_SYSTEMS;
 	if (extra >= 0) return extra < FE_TOP ? FE_TAB_LIBRARY : FE_TAB_MISTER;
 	return flist_nDirEntries() && is_favorites(flist_iSelectedEntry()) ? FE_TAB_LIBRARY : FE_TAB_SYSTEMS;
@@ -2434,6 +2654,7 @@ static int tab_here()
 static std::vector<int> tab_entries(int tab)
 {
 	std::vector<int> r;
+	if (tab == FE_TAB_GUEST) { if (guest_there()) r.push_back(-1 - FE_GUEST); return r; }
 	if (tab == FE_TAB_SYSTEMS && has_day()) r.push_back(-1 - FE_DAY);
 	if (tab == FE_TAB_LIBRARY && has_last) r.push_back(-1 - FE_CONTINUE);
 	if (tab != FE_TAB_MISTER) for (int i = 0; i < flist_nDirEntries() && i < FE_ROOT; i++) if (is_favorites(i) == (tab == FE_TAB_LIBRARY)) r.push_back(i);
@@ -2768,6 +2989,7 @@ static const struct { const char *mode, *name; } modes[] =
 enum { FE_MODES = sizeof(modes) / sizeof(*modes) }; // and behind them the one the player has written himself
 static int mode_at = -1;                      // shown, -1: the one in use
 static bool mode_trying = false;
+static unsigned long mode_calm = 0;           // until then the TV may still be black: the menu button hides nothing
 static unsigned long mode_until = 0;
 static std::string mode_before;               // what the menu had
 static std::string mode_own;
@@ -2803,6 +3025,7 @@ static void mode_back()
 	mode_trying = false;
 	mode_at = -1;
 	video_fe_mode(mode_before.c_str());
+	mode_calm = GetTimer(5000);
 	touched = true;
 }
 
@@ -3658,6 +3881,7 @@ int fe_once(unsigned int key)
 	const bool writing = (panel == SEARCH_PANEL || panel == NAME_PANEL) && kb >= 0; // Y takes letters away
 	const bool setting = panel == OPTIONS_PANEL && (!set_in || (panel_at != SET_VOLUME && panel_at != SET_CORE_VOLUME && (panel_at < SET_BRIGHT || panel_at > SET_HUE)));
 	const bool root = is_menu() && !panel && cur.st.home && !cur.st.path[0]; // the tabs turn once
+	if (root && extra == FE_GUEST) return key == KEY_MINUS || key == KEY_EQUAL;
 	if ((root || (is_menu() && !panel && cur.st.home && !cur.st.games) || (is_menu() && panel == OPTIONS_PANEL)) && (key == KEY_MINUS || key == KEY_EQUAL)) return 1;
 	if (root && extra != FE_RANDOM && (key == KEY_LEFT || key == KEY_RIGHT)) return 1;
 	if ((key == KEY_DOWN || key == KEY_UP) && !day_reading) // only a new press goes round: a short list would flicker
@@ -3785,7 +4009,7 @@ static void settings_poll()
 	if (ini_lost.exchange(false)) { tell("The MiSTer.ini could not be changed"); ini_undo(); if (panel == OPTIONS_PANEL) fill_settings(); }
 }
 
-int fe_stays() { return fe_state > 0 && is_menu() && (panel || !hides()); }
+int fe_stays() { return fe_state > 0 && is_menu() && (panel || !hides() || (cur.st.extra == FE_GUEST && !cur.st.path[0])); }
 
 // Keys taken here are not for the menu any more. list: one of its lists is open
 int fe_menu_button(uint32_t *key, unsigned char *menu, bool list)
@@ -3822,11 +4046,25 @@ int fe_menu_button(uint32_t *key, unsigned char *menu, bool list)
 		return show;
 	}
 	if (!button || !list || fe_state <= 0 || !cur.st.visible) return 0; // idle: it only wakes
+	if (mode_trying || (mode_calm && !CheckTimer(mode_calm))) // who sees nothing presses it: the resolution goes back, and the menu stays
+	{
+		if (mode_trying) { mode_back(); if (panel == OPTIONS_PANEL) fill_panel(); }
+		release = next;
+		*menu = false;
+		*key = 0;
+		return 0;
+	}
+	if (panel) // only the main menu itself hides, to show the wallpaper: a page of ours just closes
+	{
+		*key = KEY_F12; // the button of the board comes as a release
+		*menu = false;
+		release = next;
+		return 0;
+	}
 	hidden = true;
 	near_walls(true);
 	release = next;
 	restart_asked = false;
-	if (panel) leave_panels();
 	*menu = false;
 	*key = 0;
 	return -1;
@@ -4339,6 +4577,12 @@ int fe_home(unsigned int key, bool up, bool down, bool select)
 		if (options.last_list && open_last()) return 7;
 	}
 	if (!key) return 0;
+	if (root && extra == FE_GUEST)
+	{
+		if (key == KEY_MINUS || key == KEY_EQUAL) return turn_tab(key == KEY_EQUAL ? 1 : -1);
+		if (!(key & UPSTROKE)) guest_say('K', key & 0x3FF, get_key_mod() & (LSHIFT | RSHIFT));
+		return 4;
+	}
 	if (key == KEY_F6 && (s.home || s.games)) { open_search(s.games ? system_here() : ALL_SYSTEMS); return 4; }
 	if (key == KEY_F5 && !root)
 	{
@@ -4470,6 +4714,7 @@ int fe_fb_request(int enable, int page)
 		if (!page)
 		{
 			terminal = true;
+			guest_stop();
 			shown = false;
 		}
 		return 0;
@@ -4576,7 +4821,7 @@ static void want_cover()
 	std::string k = side_key(cur);
 	const bool scene = scene_key(k);
 	if (scene) k.erase(0, 1);
-	if ((!scene || cur.st.extra == FE_RANDOM) && options.covers == FE_GET_DAY) k.clear();
+	if (!scene && options.covers == FE_GET_DAY) k.clear(); // the three games of the main menu look alike: each with its screen
 	const size_t a = strlen(FE_COVERS), b = k.find('/', a), e = k.find('\n');
 	const bool game = !k.compare(0, a, FE_COVERS) && b != std::string::npos && e != std::string::npos && b < e;
 	if (game) fe_covers_want(k.substr(a, b - a), k.substr(b + 1, e - b - 1), scene);
@@ -4634,6 +4879,7 @@ void fe_poll()
 
 	FeState &s = cur.st;
 	const bool want = want_ours();
+	guest_poll(want && !panel && guest_tab(s) && extra == FE_GUEST);
 	static unsigned long wiped = 0;
 	if (own && video_fe_page_wiped()) wiped = GetTimer(60); // it may still be at it
 	if (wiped && CheckTimer(wiped)) { wiped = 0; force_repaint(); }

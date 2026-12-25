@@ -12,8 +12,9 @@
 #define FE_STORY   6000 // bytes of a text about a game
 
 // Entries of the main menu above and below the folders
-enum { FE_CONTINUE = 0, FE_SEARCH, FE_FILTER, FE_RANDOM, FE_LISTS, FE_RECENT, FE_NEWS, FE_SHOTS, FE_DOCS, FE_SCRIPTS, FE_SETTINGS, FE_RESTART, FE_EXTRAS, FE_TOP = FE_NEWS, FE_DAY = FE_EXTRAS }; // FE_NEWS: only while there is a newer version; FE_DAY: the game of the day, above the folders
-enum { FE_TAB_SYSTEMS, FE_TAB_LIBRARY, FE_TAB_MISTER, FE_TABS }; // of the main menu: the folders, up to FE_TOP and the favorites, the rest
+enum { FE_CONTINUE = 0, FE_SEARCH, FE_FILTER, FE_RANDOM, FE_LISTS, FE_RECENT, FE_NEWS, FE_SHOTS, FE_DOCS, FE_SCRIPTS, FE_SETTINGS, FE_RESTART, FE_EXTRAS, FE_TOP = FE_NEWS, FE_DAY = FE_EXTRAS, FE_GUEST }; // FE_DAY: the game of the day, above the folders
+enum { FE_TAB_SYSTEMS, FE_TAB_LIBRARY, FE_TAB_GUEST, FE_TAB_MISTER, FE_TABS }; // GUEST: another program draws what is in it, fe_guest.h
+// of the main menu: the folders, up to FE_TOP and the favorites, the rest
 
 // Rows of the settings: a value, something that opens, a level from 0 to 8 in value[0]
 enum { FE_ROW_VALUE, FE_ROW_OPENS, FE_ROW_LEVEL, FE_ROW_SPACE, FE_ROW_TEXT, FE_ROW_HEAD }; // SPACE: value[0] percent in use + 1, then the text; TEXT: left and right do not change it; HEAD: name of those below, never under the cursor
@@ -90,6 +91,7 @@ struct FeState
 	char root[FE_ROOT][48]; // folders of the main menu
 	int  root_count;
 	int  root_num[FE_ROOT]; // how much is in each, 0: not known yet
+	int  guest;        // the tab of the other program is there
 	int  extra_num[FE_EXTRAS];
 	int  extra;        // selected FE_ item in the main menu, or -1
 	int  has_last;     // there is a game to continue with

@@ -1,11 +1,9 @@
-1.0-beta8.1
-en Settings has a new Picture section: resolution, sync, colours and HDR, without editing MiSTer.ini
-pt Configurações tem a seção Imagem: resolução, sincronia, cores e HDR, sem editar o MiSTer.ini
-en Filled icons. Letters, icons and logo in proportion in 1440p and 720p. 1920x1080 is recommended
-pt Ícones preenchidos. Letras, ícones e logo na proporção certa em 1440p e 720p. A recomendada é 1920x1080
-en Four new controller options in Settings, vibration among them
-pt Quatro opções novas de controle em Configurações, entre elas a vibração
-en Updates now restart the MiSTer in a safer way
-pt As atualizações agora reiniciam o MiSTer de um jeito mais seguro
-en If the picture looks stretched after this update, turn the MiSTer off and on
-pt Se a imagem ficar esticada depois desta atualização, desligue e ligue o MiSTer
+1.0-beta8.2
+en New Community tab: create your account with your phone and log in on the TV. A first test with 50 places; records come later
+pt Aba nova, Comunidade: crie sua conta pelo celular e entre na TV. É um primeiro teste com 50 vagas; os recordes vêm depois
+en Fixed: the menu could disappear when the menu button was pressed while a new resolution was tried
+pt Corrigido: o menu podia sumir ao apertar o botão de menu durante o teste de uma resolução nova
+en The notice of a new version appears sooner after the MiSTer is turned on
+pt O aviso de versão nova aparece mais cedo depois de ligar o MiSTer
+en The random game shows the screen of the game behind the cover, no longer a blurred cover
+pt O jogo aleatório mostra a tela do jogo atrás da capa, e não mais a capa embaçada

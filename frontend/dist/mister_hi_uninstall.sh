@@ -100,6 +100,7 @@ if [ -e "$DIR/files.txt" ]; then
 fi
 rm -f "$DIR"/MiSTer_Frontend* "$DIR"/*.new "$DIR/tint.bin" "$DIR/files.txt" "$DIR/updates.txt" "$DIR/library.txt" "$DIR/day_seen.txt" "$DIR/last.txt" "$DIR/recent.txt" "$DIR/news.txt" "$DIR/arcade.txt" "$DIR/options.txt" "$DIR/crash.txt" "$DIR/disabled"
 rm -f "$DIR/core_colour.dat" "$DIR/licences.txt"
+rm -f "$DIR/community/community" "$DIR/community/login" "$DIR"/community/*.new; rmdir "$DIR/community" 2>/dev/null
 # The diagnostic log, where it was set up: its two lines in the startup file, the others stay
 UP=$FAT/linux/user-startup.sh
 if grep -qs 'frontend/fe_log\.sh' "$UP"; then

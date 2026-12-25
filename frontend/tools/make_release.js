@@ -1,8 +1,8 @@
 // Makes the contents of the "db" branch, which the installer and the MiSTer Downloader read.
-// usage: node make_release.js <MiSTer_Frontend> <folder with info/ and systems/> <output folder>
+// usage: node make_release.js <MiSTer_Frontend> <folder with info/ and systems/> <output folder> <program of the community tab>
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const id = 'thiagonunesdev/Main_MiSTer_Hi', url = `https://raw.githubusercontent.com/${id}/db/`;
-const [program, assets, out] = process.argv.slice(2);
+const [program, assets, out, community] = process.argv.slice(2);
 const dist = path.join(__dirname, '..', 'dist'), root = path.join(out, 'files');
 const md5 = b => crypto.createHash('md5').update(b).digest('hex');
 const text = f => Buffer.from(fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n')); // a Windows checkout has CRLF
@@ -21,6 +21,7 @@ put('files/frontend/info/day_more.txt', text(path.join(dist, 'day_more.txt'))); 
 for (const f of fs.readdirSync(path.join(dist, 'stories'))) put('files/frontend/stories/' + f, text(path.join(dist, 'stories', f)));
 put('files/frontend/core_colour.dat', fs.readFileSync(path.join(dist, 'core_colour.dat'))); // where the colour of the menu is in a core
 put('files/frontend/licences.txt', text(path.join(dist, 'licences.txt')));
+if (community) put('files/frontend/community/community', fs.readFileSync(community)); // a program of its own, not made from this source
 for (const f of ['mister_hi_install_update.sh', 'mister_hi_uninstall.sh']) put('files/Scripts/' + f, text(path.join(dist, f)));
 // also under its first name, for links that are already out there
 for (const n of ['mister_hi_install_update.sh', 'mister_hi_install.sh']) put(n, text(path.join(dist, 'mister_hi_install_update.sh')));

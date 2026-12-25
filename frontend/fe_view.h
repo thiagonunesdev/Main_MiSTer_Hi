@@ -81,8 +81,12 @@ public:
 	void prepare(const FeCover &c, const std::string &name = "", const std::string &system = "");
 	void prepare_scene(const FeCover &c); // for the game of the day
 
+	// The room of the tab of another program, in OSD pixels, and the colours it should use
+	struct { int x = 0, y = 0, w = 0, h = 0, foot = 0, broad = 0, tall = 0, cols = 0, rows = 0, shape = 180; uint32_t ink = 0, dim = 0, white = 0, panel = 0; } guest;
+	void guest_at(const FeState &s); // where it is
+	void guest_ground(const FeState &s, const FeImage &bg); // what it draws on: the lines go to line_out
 private:
-	enum { BACK, PANEL, INK, ART, BLACK, DROP, TINT, SHADE, SIDE, NUMBER, NUMBER_INK, COLOURS, SIGNS = 64 }; // SIDE: the column on the left of the main menu; NUMBER: its numbers, there and on the cursor; SHADE: every other line of a list; DROP: backdrop of the box; from COLOURS on: fixed colours; from SIGNS on: smooth drawings
+	enum { BACK, PANEL, INK, ART, BLACK, DROP, TINT, SHADE, SIDE, HOLE, NUMBER, NUMBER_INK, COLOURS, SIGNS = 64 }; // HOLE: another program draws there; SIDE: the column on the left of the main menu; NUMBER: its numbers, there and on the cursor; SHADE: every other line of a list; DROP: backdrop of the box; from COLOURS on: fixed colours; from SIGNS on: smooth drawings
 	const unsigned char (*font)[8];
 	int cols = 0, rows = 0;    // screen size in OSD pixels
 	int dot = 1, line = 1;     // size of one
@@ -132,7 +136,8 @@ private:
 	void text(int x, int y, const std::string &s, int v = INK);
 	void counter(int x, int y, const std::string &digits, int v);
 	void small_text(int x, int y, const std::string &s, int v = INK);
-	void tabs(int x, int y, int w, int at);
+	void tabs(int x, int y, int w, int at, bool all);
+	int window_at(int w) const;
 	bool waiting(int x, int y, int w, int h, unsigned since, int show);
 	void soon(int ms) { if (ms < 1) ms = 1; if (!again_in || ms < again_in) again_in = ms; }
 	unsigned at_ms = 0;        // of this frame

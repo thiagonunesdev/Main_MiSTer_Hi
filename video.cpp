@@ -3897,6 +3897,13 @@ uint16_t *video_fe_page(int w, int h, bool *fast)
 	return *fast ? (uint16_t*)(map + (at - from)) : (uint16_t*)((volatile uint8_t*)fb_base + at);
 }
 
+int video_fe_page_at() // FRONTEND HOOK: in the memory of the console, bytes. Below zero: it is not there
+{
+	const uint32_t at = fe_page_at(fb_width, fb_height);
+	bool fast;
+	return at && video_fe_page(fb_width, fb_height, &fast) && fast ? (int)at - 4096 : -1;
+}
+
 // A mark just before the page, where the console clears, too, and nobody else writes. Through the
 // mapping that the processor does not keep a copy of
 bool video_fe_page_wiped()

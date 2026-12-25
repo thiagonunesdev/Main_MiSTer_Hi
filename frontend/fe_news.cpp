@@ -28,6 +28,7 @@
 #define FE_NEWS_STAMP "/tmp/frontend_news" // when it was read, in seconds since power on: in memory, the card is left alone
 #endif
 #define FE_NEWS_EVERY (4 * 3600)
+#define FE_NEWS_AGAIN (6 * 60) // the second time: GitHub goes on giving the old file for five minutes after a new version
 #define FE_NEWS_LINES 8
 
 bool fe_newer(const std::string &a, const std::string &b)
@@ -83,6 +84,7 @@ static std::atomic<bool> busy{false}, fresh{false};
 static std::atomic<bool> looked{false};          // at what is kept
 static std::atomic<long> read_at{-FE_NEWS_EVERY}; // the last answer
 static std::atomic<int> failed{0};
+static std::atomic<bool> once{false}, second{false};         // has been read once since the menu started
 
 static void look(std::string have, long now)
 {
@@ -109,6 +111,7 @@ static void look(std::string have, long now)
 		if (!good && code != 404) { failed++; busy = false; return; }
 		if (!good) text.clear();
 		failed = 0;
+		second = !once.exchange(true);
 		read_at = now;
 		fe_write_file(FE_NEWS_STAMP, std::to_string(now));
 		if (text != before) fe_write_file(FE_NEWS_FILE, std::to_string(fe_today()) + "\n" + text); // only what is new
@@ -117,6 +120,10 @@ static void look(std::string have, long now)
 	fresh = true;
 	busy = false;
 }
+
+// Seconds until the next try after so many without an answer: the wireless network may come up later than we
+// ask, and the player is waiting then. Without a network at all: seldom
+static int again(int failed) { return failed < 24 ? 5 : failed < 34 ? 60 : 600; }
 
 bool fe_news_poll(const char *have)
 {
@@ -128,8 +135,8 @@ bool fe_news_poll(const char *have)
 	next = up.tv_sec + 2;
 	if (looked)
 	{
-		if (up.tv_sec < FE_NEWS_WAIT || up.tv_sec - read_at < FE_NEWS_EVERY) return false;
-		next = up.tv_sec + (failed < 4 ? 15 : failed < 7 ? 60 : 3600); // the Wi-Fi may come late; without a network: seldom
+		if (up.tv_sec < FE_NEWS_WAIT || up.tv_sec - read_at < (second ? FE_NEWS_AGAIN : FE_NEWS_EVERY)) return false;
+		next = up.tv_sec + again(failed); // the Wi-Fi may come late; without a network: seldom
 	}
 	busy = true;
 	std::thread(look, std::string(have), (long)up.tv_sec).detach();

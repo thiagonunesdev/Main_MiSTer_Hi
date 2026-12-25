@@ -1311,11 +1311,14 @@ static std::string upper(std::string n)
 }
 
 // The tabs of the main menu, 13 high, between the buttons that turn them
-void FeView::tabs(int x, int y, int w, int at)
+void FeView::tabs(int x, int y, int w, int at, bool all)
 {
-	static const char *names[FE_TABS] = { "Systems", "Library", "MiSTer" };
-	const int from = x + 24, each = (w - 48) / FE_TABS;
-	const int to = from + each * FE_TABS, right = x + w - to;
+	static const char *const four[] = { "Systems", "Library", "Community", "MiSTer" }, *const three[] = { "Systems", "Library", "MiSTer" };
+	const char *const *names = all ? four : three;
+	const int count = all ? 4 : 3;
+	if (!all && at > FE_TAB_GUEST) at--;
+	const int from = x + 24, each = (w - 48) / count;
+	const int to = from + each * count, right = x + w - to;
 	const unsigned most = 160;
 	if (!clock || !slide.seen) { slide.to = at; slide.from = slide.now = at; slide.since = at_ms - most; }
 	else if (slide.to != at) { slide.from = slide.now; slide.to = at; slide.since = at_ms - 30; }
@@ -1330,7 +1333,7 @@ void FeView::tabs(int x, int y, int w, int at)
 	const int first_sign = (int)signs.size();
 	text(x + 8, y + 2, "L", INK);
 	text(to + (right - 8) / 2, y + 2, "R", INK);
-	for (int i = 0; i < FE_TABS; i++)
+	for (int i = 0; i < count; i++)
 	{
 		const std::string n = upper(T(names[i]));
 		const int edge = from + i * each;
@@ -1501,16 +1504,11 @@ static uint32_t times(uint32_t p, int k) // k of 256
 // lines of a television, and it goes black where the letters are
 static void beside(const FeCover &c, int w, int h, float shape)
 {
-	FeImage &o = c.scaled, tiny, part;
+	FeImage &o = c.scaled, part;
 	const FeImage &m = c.img;
 	const int seen = h * 4 / 5; // below it is black
 	o.resize(w, h);
-	if (c.box)
-	{
-		fe_scale(m, tiny, 14, 10);
-		fe_scale(tiny, o, w, h);
-		for (auto &p : o.px) p = times(p, 110);
-	}
+	if (c.box) std::fill(o.px.begin(), o.px.end(), 0xFF000000); // the screen is not there: only the cover, on black
 	else
 	{
 		const bool wide = m.w >= 480 && m.h <= 288; // dots half as wide as high
@@ -1556,7 +1554,7 @@ static void beside(const FeCover &c, int w, int h, float shape)
 		uint32_t *d = &o.px[(size_t)y * w];
 		for (int x = 0; x < w; x++) d[x] = times(d[x], k);
 	}
-	if (c.deep) for (auto &p : o.px) p = times(p, c.box ? 230 : 112);
+	if (c.deep) for (auto &p : o.px) p = times(p, 112);
 	const FeRect r = cover_at(&c, w, h, shape);
 	if (!r.w) return;
 	const int drop = std::max(1, w / 80);
@@ -1912,6 +1910,31 @@ static int sign_of(const std::string &folder)
 	return SIGN_FOLDER;
 }
 
+// The names of the list begin where a letter may
+int FeView::window_at(int w) const { const int middle = (cols - w) / 2; return broad == 11 ? letter_at(middle + 27) - 27 : middle; }
+
+void FeView::guest_at(const FeState &s)
+{
+	const int w = 500 - 25 * s.narrow, h = std::max(208, std::min(240, rows - 26)), y = (rows - h) / 2; // as below
+	guest.x = window_at(w); guest.y = y + 14 + 2 + 13; guest.w = w; guest.h = y + h - guest.y; guest.foot = FOOT; guest.broad = mixed ? broad : 0; guest.tall = mixed; guest.shape = std::max(1, std::min(255, (int)(pixel * 180 + .5f))); guest.cols = cols; guest.rows = rows;
+	guest.ink = themes[s.theme].ink; guest.dim = themes[s.theme].soft; guest.white = 0xFFFFFF; guest.panel = themes[s.theme].home;
+}
+
+static const uint32_t clears[FE_CLEARS] = { 16, 38, 64, 90, 128 }; // of 256: how much of the wallpaper shows
+
+void FeView::guest_ground(const FeState &s, const FeImage &bg)
+{
+	if (at_x.size() != (size_t)cols + 1 || at_y.size() != (size_t)rows + 1 || bg.w != img_w || bg.h != img_h) return;
+	guest_at(s);
+	const int xa = at_x[guest.x], n = at_x[guest.x + guest.w] - xa;
+	std::vector<uint32_t> l(n);
+	for (int j = at_y[guest.y], end = at_y[guest.y + guest.h]; j < end; j++)
+	{
+		fe_behind(&bg.px[(size_t)j * bg.w + xa], l.data(), n, clears[s.clear], 0xFF000000 | themes[s.theme].home);
+		line_out(j, xa, n, l.data());
+	}
+}
+
 // Between the letters of the menu and the small ones: strokes as thick as those of the first
 enum { NUMBER_W = 7, NUMBER_H = 6 };
 void FeView::counter(int x, int y, const std::string &digits, int v)
@@ -1934,14 +1957,15 @@ void FeView::main_menu(const FeState &s, const FeSide &side, const FeOsdText *os
 	static const char *extras[FE_EXTRAS] = { "Continue", "Search", "Filter", "Random game", "My lists", "Recent", "New version", "Screenshots", "Manuals and PDF", "Scripts", "Settings", "Restart" };
 	static const int signs[FE_EXTRAS] = { SIGN_CONTINUE, SIGN_SEARCH, SIGN_FILTER, SIGN_RANDOM, SIGN_LISTS, SIGN_RECENT, SIGN_BALL, SIGN_SHOTS, SIGN_DOCS, SIGN_SCRIPTS, SIGN_SETTINGS, SIGN_RESTART };
 	static const char *about[FE_EXTRAS] = { "", "Find a game by its name", "Games by genre, year, players", "", "Most played, collections", "Cores and games used lately", "", "The pictures you have taken", "Read the files of the docs folder", "Update and other tools", "", "" };
-	const int w = 500 - 25 * s.narrow, h = std::max(208, std::min(240, rows - 26)), head = 14, middle = (cols - w) / 2, x = broad == 11 ? letter_at(middle + 27) - 27 : middle, y = (rows - h) / 2; // the names of the list begin where a letter may
+	const int w = 500 - 25 * s.narrow, h = std::max(208, std::min(240, rows - 26)), head = 14, x = window_at(w), y = (rows - h) / 2;
 	int by = y + head + 2, bh = h - head - 2 - FOOT;
 	const bool root = !s.path[0];
 
 	fill(x, y, w, h, PANEL);
 	header(s, x, y, w, head, true);
 	fill(x, y + h - FOOT, w, 1, INK);
-	footer(keys(s, side, osd != nullptr), x, y + h - FOOT + 3, w);
+	const bool guests = root && s.extra == FE_GUEST && !osd;
+	if (!guests) footer(keys(s, side, osd != nullptr), x, y + h - FOOT + 3, w);
 	if (s.page && !osd) { page(s, x, by - 1, w, bh + 1, side); return; }
 	if (!root && s.games && !osd) { games_menu(s, x, by - 1, w, bh + 1, side); return; }
 
@@ -1950,16 +1974,22 @@ void FeView::main_menu(const FeState &s, const FeSide &side, const FeOsdText *os
 	if (open[0] == '_') open.erase(0, 1);
 	const auto favorites = [&](const char *name) { return !strcasecmp(name, "Favorites"); };
 	const bool day = root && s.extra == FE_DAY;
-	const int tab = day ? FE_TAB_SYSTEMS : root && s.extra >= 0 ? s.extra < FE_TOP ? FE_TAB_LIBRARY : FE_TAB_MISTER : s.tool ? FE_TAB_MISTER :
+	const int tab = guests ? FE_TAB_GUEST : day ? FE_TAB_SYSTEMS : root && s.extra >= 0 ? s.extra < FE_TOP ? FE_TAB_LIBRARY : FE_TAB_MISTER : s.tool ? FE_TAB_MISTER :
 		favorites(root ? s.selected >= 0 && s.selected < s.root_count ? s.root[s.selected] : "" : open.c_str()) ? FE_TAB_LIBRARY : FE_TAB_SYSTEMS;
-	tabs(x, by, w, tab);
+	tabs(x, by, w, tab, s.guest);
 	if (s.news.version[0]) // behind the word on the last tab
 	{
-		const int each = (w - 48) / FE_TABS;
-		sign(x + 24 + each * 2 + (each + 6 * 8) / 2 + 3, by + 2, 6, SIGN_BALL, tab == FE_TAB_MISTER ? ON_INK : ON_PANEL);
+		const int each = (w - 48) / (s.guest ? 4 : 3), last = s.guest ? 3 : 2;
+		sign(x + 24 + each * last + (each + 6 * 8) / 2 + 3, by + 2, 6, SIGN_BALL, tab == FE_TAB_MISTER ? ON_INK : ON_PANEL);
 	}
 	by += 13;
 	bh -= 13;
+	if (guests)
+	{
+		guest_at(s);
+		fill(guest.x, guest.y, guest.w, guest.h, HOLE);
+		return;
+	}
 
 	// Folders on the left, contents on the right
 	const int lx = x + 5, lw = 190 - 10 * s.narrow, rx = lx + lw + 6, rw = x + w - rx - 4;
@@ -2311,7 +2341,6 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 	// Same mix as sys/osd.v: the picture at 1/8 with a tint, letters nearly white. Behind the main
 	// menu, where lists are long and wallpapers may be white, the picture is at 1/16
 	// or as much more as the player wants
-	static const uint32_t clears[FE_CLEARS] = { 16, 38, 64, 90, 128 }; // of 256
 	const uint32_t show = s.menu_core ? clears[s.clear] : 32, dim_tint = s.menu_core ? theme.home : theme.game, ink_tint = 0xFF000000 | theme.ink;
 	// The more of the wallpaper shows, the more a line has to differ from the next one
 	static const int differs[FE_CLEARS] = { 16, 27, 34, 36, 32 }; // of 16
@@ -2358,7 +2387,7 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 		const int ma = xs[a], mb = xs[b];
 		unsigned made = 0;
 		bool has[4] = {};
-			for (int x = a; x < b; x++) { if (n[x] == PANEL) has[0] = true; else if (n[x] == SHADE) has[1] = true; else if (n[x] == INK) has[2] = true; else if (n[x] == SIDE) has[3] = true; }
+			for (int x = a; x < b; x++) { if (n[x] == PANEL || n[x] == HOLE) has[0] = true; else if (n[x] == SHADE) has[1] = true; else if (n[x] == INK) has[2] = true; else if (n[x] == SIDE) has[3] = true; }
 				const uint32_t *f = &bg.px[(size_t)j * W];
 								if (has[0] && !(made & 1)) { fe_behind(f + ma, &mix[0][ma], mb - ma, show, 0xFF000000 | dim_tint); made |= 1; }
 				if (has[1] && !(made & 2)) { fe_behind(f + ma, &mix[1][ma], mb - ma, show, 0xFF000000 | shade_tint); made |= 2; }
@@ -2400,6 +2429,7 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 					switch (n[x])
 					{
 					case BACK:  from = f; break;
+					case HOLE:
 					case PANEL: from = mix[0].data(); break;
 					case SHADE: from = mix[1].data(); break;
 					case INK:   from = mix[2].data(); break;
@@ -2503,6 +2533,7 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 			int a = c0, b = c1;
 			while (n[a] == o[a] && np[a] == op[a]) a++;
 			while (n[b - 1] == o[b - 1] && np[b - 1] == op[b - 1]) b--;
+			if (!all && std::count(n + a, n + b, (uint8_t)HOLE) == b - a) { memcpy(o + a, n + a, b - a); if (mixed) memcpy(op + a, np + a, b - a); continue; } // the other program draws there
 			// All of the line from the first change to the last: skipping what is equal costs more
 			// Letters reach into the pixels around: into the line above or below only where a dot has another height, or a shadow
 			bool near = false;
