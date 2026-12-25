@@ -1,7 +1,9 @@
-1.0-beta8.4.1
-en The tabs change at once, with everything in place
-pt As abas trocam na hora, com tudo já no lugar
-en Fixed: the tabs stuttered in the first seconds after turning the MiSTer on
-pt Corrigido: as abas engasgavam nos primeiros segundos depois de ligar o MiSTer
-en The Community tab is ready sooner
-pt A aba Comunidade fica pronta mais cedo
+1.0-beta8.5
+en Community is now The Arcade: a new neon look, with the weekly game on a machine
+pt A Comunidade agora é o Fliperama: visual novo em neon, com o jogo da semana na máquina
+en My records: the games you have played, your place, and past ones to play again
+pt Meus recordes: os jogos que você já jogou, a sua posição, e os antigos para jogar de novo
+en Friends: names appear while you type
+pt Amigos: os nomes aparecem enquanto você digita
+en A new keyboard on the screen, and the selected option has an outline
+pt Teclado novo na tela, e a opção escolhida ganhou um contorno
