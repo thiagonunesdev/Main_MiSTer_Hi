@@ -35,7 +35,7 @@ To give up during the download, press **Ctrl+C** on a keyboard: nothing changes 
 
 ### Update
 
-Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. The installer restarts the MiSTer at the end; after the Downloader or update_all, turn it off and on. **Settings** shows your version, such as **MiSTer Hi 1.0-beta8.3**.
+Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. The installer restarts the MiSTer at the end; after the Downloader or update_all, turn it off and on. **Settings** shows your version, such as **MiSTer Hi 1.0-beta8.4**.
 
 ### Performance
 
@@ -107,17 +107,23 @@ Collections are text files in `frontend/collections`, one game per line. Play ti
 
 ### Community (first test)
 
-The **Community** tab is where records, a weekly game and friends will be. For now only the account works, with **50 places** in this test:
+The **Community** tab has a weekly game with a ranking, your records and friends with chat. This test has **50 places**.
 
 1. Open the tab and point your phone at the QR code.
 2. Create your account on the phone. The TV logs in by itself.
+
+**Weekly game.** Everybody plays the same game with the same settings for seven days, as often as they like, and the best score counts. The first one is **DoDonPachi (World, 1997 2-5 Master Ver.)**: you need this version of the game on your MiSTer. The champion wins the frame of the game for the avatar.
+
+**Friends.** Add them by user name. Friends can chat and see what the other is playing now. To hide that, choose **Appear offline** in your account.
 
 What you should know:
 
 - It is optional. Nothing is sent before you open the tab.
 - The server is a small one run by the author, only for this test, and can be offline at times. Accounts may be deleted when the test ends.
 - It keeps your user name, e-mail, avatar and a scrambled form of your password. Use a password that you do not use anywhere else.
-- To delete your account, open [comunidade.tail015459.ts.net](https://comunidade.tail015459.ts.net) and choose **Delete my account**.
+- It also keeps your scores, your friends and your chat. Of each chat it keeps the last 200 lines, for up to 60 days, as plain text: the person who runs the server could read them. Do not write anything secret.
+- After you log in, the menu tells the server which game you open, for your friends to see. While you appear offline it does not.
+- To delete your account and everything in it, open [comunidade.tail015459.ts.net](https://comunidade.tail015459.ts.net) and choose **Delete my account**. The copies of the server forget it within seven days.
 - The program of this tab, `frontend/community/community`, is separate from the menu and its source code is not published. Without that file the tab does not appear.
 
 ### Uninstall
@@ -166,7 +172,7 @@ Para desistir durante o download, aperte **Ctrl+C** no teclado: nada muda no seu
 
 ### Atualizar
 
-As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. O instalador reinicia o MiSTer no fim; depois do Downloader ou do update_all, desligue e ligue. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta8.3**.
+As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. O instalador reinicia o MiSTer no fim; depois do Downloader ou do update_all, desligue e ligue. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta8.4**.
 
 ### Desempenho
 
@@ -238,17 +244,23 @@ As coleções são arquivos de texto em `frontend/collections`, com um jogo por 
 
 ### Comunidade (primeiro teste)
 
-A aba **Comunidade** é onde vão ficar os recordes, o jogo da semana e os amigos. Por enquanto só a conta funciona, com **50 vagas** neste teste:
+A aba **Comunidade** tem o jogo da semana com ranking, os seus recordes e amigos com chat. Este teste tem **50 vagas**.
 
 1. Abra a aba e aponte o celular para o QR code.
 2. Crie a conta no celular. A TV entra sozinha.
+
+**Jogo da semana.** Todo mundo joga o mesmo jogo, com as mesmas configurações, durante sete dias. Dá para jogar quantas vezes quiser, e vale a melhor pontuação. O primeiro é **DoDonPachi (World, 1997 2-5 Master Ver.)**: você precisa ter essa versão do jogo no seu MiSTer. O campeão ganha a moldura do jogo para o avatar.
+
+**Amigos.** Adicione pelo nome de usuário. Amigos podem conversar e ver o que o outro está jogando agora. Para esconder isso, escolha **Aparecer offline** na sua conta.
 
 O que você precisa saber:
 
 - É opcional. Nada é enviado antes de você abrir a aba.
 - O servidor é pequeno, mantido pelo autor só para este teste, e pode ficar fora do ar. As contas podem ser apagadas no fim do teste.
 - Ele guarda o nome de usuário, o e-mail, o avatar e uma forma embaralhada da senha. Use uma senha que você não use em nenhum outro lugar.
-- Para apagar a conta, abra [comunidade.tail015459.ts.net](https://comunidade.tail015459.ts.net) e escolha **Apagar minha conta**.
+- Ele também guarda as suas pontuações, os seus amigos e o chat. De cada conversa ficam as últimas 200 linhas, por até 60 dias, em texto comum: quem cuida do servidor conseguiria ler. Não escreva nada secreto.
+- Depois que você entra na conta, o menu avisa ao servidor qual jogo você abre, para os seus amigos verem. Com **Aparecer offline** ligado, não avisa.
+- Para apagar a conta e tudo o que há nela, abra [comunidade.tail015459.ts.net](https://comunidade.tail015459.ts.net) e escolha **Apagar minha conta**. As cópias do servidor esquecem tudo em até sete dias.
 - O programa dessa aba, `frontend/community/community`, é separado do menu, e o código dele não é publicado. Sem esse arquivo, a aba não aparece.
 
 ### Desinstalar
