@@ -20,6 +20,7 @@
 #include "fpga_io.h"
 #include "file_io.h"
 #include "menu.h"
+#include "frontend/fe_match.h" // FRONTEND HOOK
 #include "DiskImage.h"
 #include "brightness.h"
 #include "sxmlc.h"
@@ -379,9 +380,9 @@ void user_io_status_set(const char *opt, uint32_t value, int ex)
 }
 
 // FRONTEND HOOK: no option: back to the chosen ones
-void user_io_status_force(const char *opt, uint32_t value, int ex)
+void user_io_status_force(const char *opt, uint32_t value, int ex, int more)
 {
-	memset(forced_mask, 0, sizeof(forced_mask));
+	if (!more) memset(forced_mask, 0, sizeof(forced_mask));
 	int start, end;
 	if (opt && user_io_status_bits(opt, &start, &end, ex)) for (int i = start; i <= end; i++)
 	{
@@ -457,6 +458,13 @@ static void set_emu_mode(int mode)
 	}
 
 	spi_uio_cmd16(UIO_LEDS, 0x6000 | emu_led);
+	input_notify_mode();
+}
+
+void user_io_kbd_plays() // FRONTEND HOOK
+{
+	if (emu_mode != EMU_NONE) return;
+	emu_mode = EMU_JOY0;
 	input_notify_mode();
 }
 
@@ -1679,7 +1687,7 @@ void user_io_init(const char *path, const char *xml)
 
 		// release reset
 		if (!is_minimig() && !is_st()) user_io_status_set("[0]", 0);
-		if (xml && isXmlName(xml) == 1) arcade_check_error();
+		if (xml && isXmlName(xml) == 1) { fe_match_loaded(arcade_rom_sum()); arcade_check_error(); } // FRONTEND HOOK: fe_match_loaded()
 
 		char cfg_errs[512];
 		if (cfg.sanity_check && cfg_check_errors(cfg_errs, sizeof(cfg_errs)))
@@ -1806,6 +1814,7 @@ void user_io_analog_triggers(unsigned char joystick, uint8_t l2, uint8_t r2)
 void user_io_digital_joystick(unsigned char joystick, uint32_t map, int newdir)
 {
 	uint8_t joy = (joystick>1 || !joyswap) ? joystick : joystick ^ 1;
+	map = fe_match_buttons(map); // FRONTEND HOOK
 
 	static int use32 = 0;
 	use32 |= map >> 16;
@@ -3096,6 +3105,7 @@ void user_io_send_buttons(char force)
 	if (user_io_menu_button()) map |= BUTTON1;
 	if (user_io_user_button()) map |= BUTTON2;
 	if (kbd_reset || kbd_reset_ovr) map |= BUTTON2;
+	if (fe_match() == MATCH_LIVE) map = 0; // FRONTEND HOOK: no reset, no menu of the core
 
 	if (cfg.vga_scaler) map |= CONF_VGA_SCALER;
 	if (cfg.vga_sog) map |= CONF_VGA_SOG;
@@ -4104,6 +4114,7 @@ void user_io_osd_key_enable(char on)
 void user_io_kbd(uint16_t key, int press)
 {
 	register_activity();
+	if (fe_match_key(key, press)) return; // FRONTEND HOOK
 
 	if(is_menu()) spi_uio_cmd(UIO_KEYBOARD); //ping the Menu core to wakeup
 

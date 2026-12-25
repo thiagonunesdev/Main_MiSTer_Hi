@@ -53,6 +53,7 @@ std::vector<int> fe_search(const FeLibrary &l, const std::string &query); // bes
 
 // Fills in the rest from the path. False: not a game that can be started
 bool fe_game_from(const std::string &root, const std::string &path, FeGame &g);
+std::string fe_playing_text(const std::string &root, const FeGame &g); // what his friends see
 std::string fe_game_key(const std::string &path); // the same for all ways to write a path
 std::string fe_file_in_zip(const std::string &zip, int sys); // the only game in it, or ""
 std::string fe_mgl(const FeGame &g, const std::string &file); // file: as the core shall load it

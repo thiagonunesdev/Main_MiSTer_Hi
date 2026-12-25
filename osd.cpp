@@ -454,6 +454,35 @@ void OsdDrawBitmapRow(unsigned char n, const unsigned char *cols, int width)
 	}
 }
 
+// FRONTEND HOOK: a line of a box without the stripe at its side. big: letters twice as large, they take the next line too
+void OsdPlain(int n, const char *s, bool big)
+{
+	std::string line;
+	latin = fe_osd_line_tr(s, line);
+	if (latin) s = line.c_str();
+	const int k = big ? 2 : 1;
+	for (int part = 0; part < k; part++)
+	{
+		osd_start(n + part);
+		uint8_t *to = &osdbuf[osdbufpos];
+		memset(to, 0, 256);
+		int x = 12;
+		for (const char *p = s; *p; p++)
+		{
+			const unsigned char *g = glyph((unsigned char)*p);
+			for (int i = 0; i < 8; i++) for (int j = 0; j < k; j++, x++)
+			{
+				if (x >= 256) break;
+				if (!big) { to[x] = g[i]; continue; }
+				const int v = g[i] >> (part * 4) & 15;
+				for (int b = 0; b < 4; b++) if (v >> b & 1) to[x] |= 3 << (b * 2);
+			}
+		}
+		osdbufpos += 256;
+	}
+	latin = false;
+}
+
 #define INFO_MAXW 32
 #define INFO_MAXH 16
 
@@ -722,6 +751,7 @@ void OsdUpdate()
 {
 	PROFILE_FUNCTION();
 	if (fe_osd_hold()) { fe_osd_text(osdbuf); fe_poll(); return; } // FRONTEND HOOK
+	if (is_menu() && osdset) { fe_osd_text(osdbuf); fe_poll(); } // FRONTEND HOOK: the lines below take 4 ms, our page does not wait for them
 	int n = is_menu() ? 19 : osd_size;
 	for (int i = 0; i < n; i++)
 	{

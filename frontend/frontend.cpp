@@ -66,6 +66,7 @@
 #include "fe_lens.h"
 #include "fe_library.h"
 #include "fe_covers.h"
+#include "fe_match.h"
 #include "fe_filter.h"
 #include "fe_manual.h"
 #include "fe_text.h"
@@ -158,8 +159,8 @@ static std::mutex mtx;
 static std::condition_variable cv;
 static Job  job;
 static std::atomic<bool> job_new{false}; // asked for without the lock while drawing
-static bool cover_new = false;
-static bool repaint = false;     // the page was overwritten by somebody else
+static std::atomic<bool> cover_new{false};
+static std::atomic<bool> repaint{false};     // the page was overwritten by somebody else
 static std::atomic<unsigned> drawn_session{0}; // the page holds a frame of this session
 static std::atomic<bool> drawn_small{false};   // and it is a small one
 static std::atomic<bool> small_go{false};      // small pages are wanted, one after the other
@@ -963,22 +964,48 @@ struct Paper
 		w = nw; h = nh;
 		row.resize(w + 32);
 		shadow.assign((size_t)w * h, 0);
-		waits.assign(h, { 0, 0 });
+		waits.assign(h, Wait());
 		all = true;
 	}
 	bool hold = false; // lines wait until show()
-	std::vector<std::pair<int, int>> waits; // from and to in each line
+	struct Span { int from, to; };
+	struct Wait { Span at[4]; int n; }; // what of a line waits: nothing between two of them, that may be older in the shadow
+	std::vector<Wait> waits;
+
+	void out(int y, const Span &i) { memcpy(page + (size_t)y * w + i.from, &shadow[(size_t)y * w + i.from], (i.to - i.from) * 2); }
+	void wait(int y, int from, int to)
+	{
+		Wait &l = waits[y];
+		for (int i = 0; i < l.n;)
+		{
+			if (l.at[i].from > to || from > l.at[i].to) { i++; continue; }
+			from = std::min(from, l.at[i].from); to = std::max(to, l.at[i].to);
+			l.at[i] = l.at[--l.n];
+			i = 0;
+		}
+		if (l.n == 4) out(y, l.at[--l.n]);
+		l.at[l.n++] = { from, to };
+	}
 
 	void show()
 	{
 		if (page) for (int y = 0; y < (int)waits.size(); y++)
 		{
-			auto &i = waits[y];
-			if (i.second > i.first) memcpy(page + (size_t)y * w + i.first, &shadow[(size_t)y * w + i.first], (i.second - i.first) * 2);
-			i = { 0, 0 };
+			Wait &l = waits[y];
+			for (int i = 0; i < l.n; i++) out(y, l.at[i]);
+			l.n = 0;
 		}
 	}
 	bool all = false; // whatever the shadow says
+
+	void line_565(int y, int x, int n, const uint16_t *px)
+	{
+		if (!page || y < 0 || y >= h || x < 0 || x + n > w) return;
+		uint16_t *to = page + (size_t)y * w + x, *old = &shadow[(size_t)y * w + x];
+		if (hold) { memcpy(old, px, n * 2); wait(y, x, x + n); return; }
+		if (!fast || waits[y].n) memcpy(old, px, n * 2); // else nobody reads it before it is written again
+		memcpy(to, px, n * 2);
+	}
 
 	void line(int y, int x, int n, const uint32_t *px)
 	{
@@ -990,9 +1017,7 @@ struct Paper
 		{
 			fe_to_565(px, old, n, y, x);
 			if (!hold) { memcpy(to + x, old, n * 2); return; }
-			auto &i = waits[y];
-			if (i.second <= i.first) i = { x, x + n };
-			else i = { std::min(i.first, x), std::max(i.second, x + n) };
+			wait(y, x, x + n);
 			return;
 		}
 		fe_to_565(px, row.data(), n, y, x);
@@ -1222,6 +1247,9 @@ static void small_frame(Small &s, const Job &j, bool changed)
 #ifndef FE_GUEST_APP
 #define FE_GUEST_APP "/media/fat/frontend/community/community" // keeps who is logged in beside it
 #endif
+#ifndef FE_GUEST_LOGIN
+#define FE_GUEST_LOGIN "/media/fat/frontend/community/login"
+#endif
 #define FE_GUEST_FRAME "/tmp/frontend_tab"
 static std::atomic<char> guest_new{0};        // what to say to it, 0: nothing
 static std::atomic<bool> guest_away{false};   // stopped since its tab was drawn
@@ -1353,9 +1381,25 @@ static void guest_start()
 	guest_pid = p;
 }
 
+static bool guest_script = false; // the player wants his own update_all, as if chosen in the list of scripts
+
+// The other program has written what is to be played, the game with it
+static void start_match()
+{
+	char line[1024] = "";
+	if (FILE *f = fopen(FE_MATCH_ORDER, "r")) { if (!fgets(line, sizeof(line), f)) line[0] = 0; fclose(f); }
+	line[strcspn(line, "\r\n")] = 0;
+	if (!strncmp(line, "mra=", 4) && !access(line + 4, R_OK)) xml_load(line + 4);
+	else unlink(FE_MATCH_ORDER);
+}
+
 static void force_repaint();
+static void send_old_results();
 static void guest_poll(bool want)
 {
+	static unsigned long old = 0; // once after each start of the menu
+	if (!old) old = GetTimer(4000);
+	else if (old != 1 && CheckTimer(old)) { old = 1; send_old_results(); }
 	if (terminal) { guest_stop(); return; }
 	static int tries = 0;
 	static unsigned long next = 0, well = 0; // when it is looked after again, since when it is well
@@ -1383,7 +1427,9 @@ static void guest_poll(bool want)
 	if (!guest_live) return;
 	char c;
 	const ssize_t n = recv(guest_fd, &c, 1, MSG_DONTWAIT);
-	if (n == 1) menu_key_set(c == 'L' ? KEY_MINUS : KEY_EQUAL);
+	if (n == 1 && c == 'G') start_match();
+	else if (n == 1 && c == 'S') guest_script = !access(getFullPath("Scripts/update_all.sh"), R_OK);
+	else if (n == 1) menu_key_set(c == 'L' ? KEY_MINUS : KEY_EQUAL);
 	else if (!n || (errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR)) { guest_stop(); again(); }
 	else if (CheckTimer(well)) tries = 0;
 }
@@ -1401,8 +1447,11 @@ static void render_thread(bool menu, int w, int h)
 	int bg_photo = 0;
 	static Small small;
 	view.line_out = [](int y, int x, int n, const uint32_t *px) { if (guest_keep) guest_line(y, x, n, px); if (!guest_only) paper.line(y, x, n, px); };
+	if (main_menu) view.line_565 = [](int y, int x, int n, const uint16_t *px) { paper.line_565(y, x, n, px); };
 	view.hold = [](bool on) { paper.hold = on; };
-	view.show_held = [] { paper.show(); };
+	static bool covers_wait = false; // reading a large folder holds this processor for 12 ms: the cursor goes first, then the artwork thread hears of it
+	const auto covers_go = [] { if (covers_wait) { covers_wait = false; ccv.notify_one(); } };
+	view.show_held = [covers_go] { paper.show(); covers_go(); };
 	view.stop = [] { return job_new.load() || terminal.load(); };
 	if (main_menu) view.clock = [] { return (unsigned)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); };
 	unsigned guest_soon = 0;
@@ -1430,9 +1479,10 @@ static void render_thread(bool menu, int w, int h)
 	while (true)
 	{
 		bool full;
+		if (main_menu && drawn_session == j.session && !j.small && !guest_tab(j.st)) while (!view.again_in && !job_new && !cover_new && !repaint && !terminal && view.get_ready(bg)) {} // nothing to do: the next change will be a copy
 		{
 			std::unique_lock<std::mutex> l(mtx);
-			const auto news = [] { return job_new || cover_new || repaint; };
+			const auto news = [] { return job_new.load() || cover_new.load() || repaint.load(); };
 			const auto wake = [&] { return news() || (small_go && job.small); };
 			if (!(small_go && job.small && !news()))
 			{
@@ -1609,7 +1659,7 @@ static void render_thread(bool menu, int w, int h)
 				near_path = j.st.path;
 				near_was = j.st.selected;
 				if (auto r = find_ready(want)) { cover_have = want; cover_img = r; cover_partial = false; }
-				ccv.notify_one();
+				covers_wait = true;
 			}
 			wait = cover_have != want || cover_partial;
 			if (cover_have == want) c = cover_img;
@@ -1619,6 +1669,7 @@ static void render_thread(bool menu, int w, int h)
 		side.pending = wait;
 		side.data = c.get();
 		missing = !draw(j.st.lens ? lens.pic : bg, j.st.lens ? lens.id : j.st.menu_core ? bg_id : list_id, side);
+		covers_go();
 		if (missing) // there is a new job already
 		{
 			if (full) { std::lock_guard<std::mutex> l(mtx); repaint = true; }
@@ -2319,11 +2370,79 @@ static std::string running_core()
 	return r.size() > 4 && !strcasecmp(r.c_str() + r.size() - 4, ".rbf") ? r.substr(0, r.size() - 4) : "";
 }
 
+// Tells the Community what is being played, for his friends: a program of its own, on the other processor and
+// after everybody else. It speaks once the game has loaded and every few minutes; when its input closes the game is over
+// The Community's program for something small, on its own: it goes on when a core is loaded. in: its standard input
+static pid_t helper(const char *what, int in)
+{
+	sigset_t none, all;
+	sigfillset(&all);
+	pthread_sigmask(SIG_SETMASK, &all, &none);
+	const pid_t child = vfork();
+	if (!child)
+	{
+		cpu_set_t set; CPU_ZERO(&set); CPU_SET(0, &set);
+		sched_setaffinity(0, sizeof(set), &set);
+		setpriority(PRIO_PROCESS, 0, 19);
+		for (int i = 1; i < 32; i++) if (i != SIGKILL && i != SIGSTOP) { struct sigaction a; memset(&a, 0, sizeof(a)); syscall(SYS_rt_sigaction, i, &a, nullptr, 8); }
+		sigprocmask(SIG_SETMASK, &none, nullptr);
+		dup2(in, 0);
+		for (int i = 3; i < 1024; i++) close(i);
+		execl(FE_GUEST_APP, FE_GUEST_APP, what, (char*)nullptr);
+		_exit(127);
+	}
+	pthread_sigmask(SIG_SETMASK, &none, nullptr);
+	return child;
+}
+
+// The matches that are over go to the server at once, whatever is on the screen, until it has them
+void fe_send_results()
+{
+	static pid_t last = 0;
+	if (last > 0 && waitpid(last, nullptr, WNOHANG) == last) last = 0;
+	if (access(FE_GUEST_LOGIN, R_OK) || access(FE_GUEST_APP, X_OK)) return;
+	const int in = open("/dev/null", O_RDONLY | O_CLOEXEC);
+	if (in < 0) return;
+	last = helper("send", in);
+	close(in);
+}
+
+// Those of last time, if any: the console was switched off, or the net was away
+static void send_old_results()
+{
+	const std::string all = FE_MATCH_RESULT;
+	const size_t cut = all.rfind('/');
+	DIR *d = opendir(all.substr(0, cut).c_str());
+	if (!d) return;
+	bool any = false;
+	while (const dirent *e = readdir(d)) any |= !strncmp(e->d_name, "result", 6);
+	closedir(d);
+	if (any) fe_send_results();
+}
+
+static void tell_playing(const FeGame &g)
+{
+	static int line = -1;
+	static pid_t last = 0;
+	if (line >= 0) close(line);
+	line = -1;
+	if (last > 0 && waitpid(last, nullptr, WNOHANG) == last) last = 0;
+	if (access(FE_GUEST_LOGIN, R_OK) || access(FE_GUEST_APP, X_OK)) return; // nobody is logged in
+	const std::string what = fe_playing_text(getRootDir(), g);
+	int p[2];
+	if (pipe2(p, O_CLOEXEC)) return;
+	const pid_t child = helper("playing", p[0]);
+	close(p[0]);
+	if (child < 0 || write(p[1], what.data(), what.size()) < 0) { close(p[1]); return; } // short: a pipe always has room for it
+	line = p[1];
+	last = child;
+}
+
 void fe_played(const char *path)
 {
 	FeGame g;
 	if (!path[0] || !fe_game_from(getRootDir(), path, g)) return;
-	if (!is_menu() && g.sys >= 0) fe_time_start(g); // arcade games: see count_time()
+	if (!is_menu() && g.sys >= 0) { fe_time_start(g); tell_playing(g); } // arcade games: see count_time()
 	fe_last_save(g.path, fe_core_memo(getRootDir(), g, running_core()));
 	fe_recent_add(g.path, g.name);
 }
@@ -2599,7 +2718,8 @@ static void fill_news()
 const char *fe_updater()
 {
 	static std::string path;
-	path = "Scripts/mister_hi_install_update.sh";
+	path = guest_script ? "Scripts/update_all.sh" : "Scripts/mister_hi_install_update.sh";
+	guest_script = false;
 	if (access(getFullPath(path.c_str()), R_OK)) path = "../fat/" + path; // the games are on another disk
 	return path.c_str();
 }
@@ -4587,8 +4707,9 @@ int fe_home(unsigned int key, bool up, bool down, bool select)
 	if (fresh && root)
 	{
 		fresh = false;
-		if (options.last_list && open_last()) return 7;
+		if (options.last_list && extra != FE_GUEST && open_last()) return 7;
 	}
+	if (root && extra == FE_GUEST && guest_script) { came_from = FE_GUEST; return 20; }
 	if (!key) return 0;
 	if (root && extra == FE_GUEST)
 	{
@@ -4812,7 +4933,7 @@ static void count_time()
 		for (size_t p = 0; p < t.size(); p += strlen(t.c_str() + p) + 1)
 		{
 			FeGame g;
-			if (is_ext(t.c_str() + p, ".mra") && fe_game_from(getRootDir(), t.c_str() + p, g)) fe_time_start(g);
+			if (is_ext(t.c_str() + p, ".mra") && fe_game_from(getRootDir(), t.c_str() + p, g)) { fe_time_start(g); tell_playing(g); }
 		}
 		return;
 	}

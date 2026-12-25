@@ -48,6 +48,9 @@ public:
 	std::function<void(int y, int x, int n, const uint32_t *px)> line_out;
 	// What takes more than a moment is not to be seen growing from the top: held lines wait until show_held()
 	std::function<void(bool on)> hold;
+	// The same line in the format of the page. With this the mixed background is kept, and a change of the option copies it
+	std::function<void(int y, int x, int n, const uint16_t *px)> line_565;
+	bool get_ready(const FeImage &bg); // a few lines of that background; false: all is there. Between two calls of render()
 	std::function<void()> show_held;
 	bool tab_held = false, tab_ready = false; // the contents of another tab, all at once when complete
 	// Asked between the lines of the box: true when there is something newer to draw. render() then returns
@@ -102,6 +105,11 @@ private:
 	std::vector<uint8_t> pen, last_pen, cells, pens; // with mixed: what belongs to letters and thin lines, on the screen and before; for one line
 	void ink(int x, int y, int v) { const size_t i = (size_t)y * cols + x; now[i] = v; if (mixed && broad != 11) pen[i] = 1; }
 	std::vector<uint32_t> row, mix[4]; // a line, and the same one as panel, shade, letters and column
+	struct { uint32_t k = 0, add = 0; std::vector<uint16_t> px; std::vector<uint8_t> have; } lay[4]; // the background as panel, shade, letters and column, ready for the page
+	const uint16_t *lay_line(const FeImage &bg, int i, int j);
+	bool quick = false; // they are in use
+	int ready_at = 0;
+	std::vector<uint16_t> out;
 	std::string bg_key, art_key;
 	std::vector<std::string> folder; // stays while the next one loads,
 	bool folder_drawn = false;       // but not when something else was there in between

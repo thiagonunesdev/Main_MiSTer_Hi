@@ -1636,6 +1636,24 @@ v size mode=Modo de tamanho V|Tamanho V
 test / service mode=Modo de teste / serviço|Teste / serviço
 1 player=1 jogador
 shadow mask - none=Máscara de sombra - Nenhuma|Máscara - Nenhuma
+match=Valendo
+weekly game=Jogo da semana
+1 coin, no continue=1 ficha, sem continue
+begin=Começar
+set up the buttons=Configurar botões
+give up=Desistir
+check the buttons first=Confira os botões antes
+now it counts!=VALENDO!
+no pause, no menu=Sem pausa e sem menu
+to give up: hold menu 3 s=Desistir: segure Menu 3 s
+match over=Fim de partida
+no score this time=Sem pontuação desta vez
+it could not be saved=Não gravou no cartão
+your score is kept=Pontuação guardada
+play again=Jogar de novo
+leave the game=Sair do jogo
+your version is different=Sua versão é diferente
+from the one of the match=da versão da disputa
 )";
 
 #endif

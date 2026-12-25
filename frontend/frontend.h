@@ -11,7 +11,7 @@
 #ifndef FRONTEND_H
 #define FRONTEND_H
 
-#define FE_VERSION "1.0-beta8.3" // shown in the settings; a new one for each release
+#define FE_VERSION "1.0-beta8.4" // shown in the settings; a new one for each release
 
 // Nonzero when the frontend draws the menus. Zero means the stock OSD is in use:
 // core without framebuffer support, rotated OSD, or /media/fat/frontend/disabled exists.
@@ -50,6 +50,7 @@ int  fe_recent_open(const char *path);
 void video_console_home();            // the cursor of the terminal, away from the page of the frontend
 
 void fe_played(const char *path);     // a file was loaded into a core: from recent_update(), or by an .mgl file
+void fe_send_results();                // a match is over: the Community hands it in, on its own
 
 // Keys of the file browser, for what the stock menu does not have: entries around the folders of
 // the main menu, consoles, search, favorites. Zero: not handled.

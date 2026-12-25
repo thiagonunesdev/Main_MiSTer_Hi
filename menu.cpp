@@ -51,6 +51,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "hardware.h"
 #include "menu.h"
 #include "frontend/frontend.h" // FRONTEND HOOK
+#include "frontend/fe_match.h" // FRONTEND HOOK
 #include "scaler.h" // FRONTEND HOOK
 #include "user_io.h"
 #include "debug.h"
@@ -259,6 +260,10 @@ enum MENU
 	// Atari 8bit cartridge type selection
 	MENU_ATARI8BIT_CART1,
 	MENU_ATARI8BIT_CART2,
+
+	// FRONTEND HOOK: before and after a match that counts
+	MENU_MATCH1,
+	MENU_MATCH2,
 };
 
 static uint32_t menustate = MENU_NONE1;
@@ -712,7 +717,7 @@ static uint32_t menu_key_get(void)
 	if (prev_key != menu_key || !db_time)
 	{
 		prev_key = menu_key;
-		db_time = GetTimer(20);
+		db_time = GetTimer(menustate == MENU_FILE_SELECT2 && is_menu() && fe_active() ? 13 : 20); // FRONTEND HOOK: with the time our page takes to be drawn the option changes when the one of the chip would
 	}
 
 	uint32_t c = 0;
@@ -1398,6 +1403,19 @@ void HandleUI(void)
 
 	mgl_struct *mgl = mgl_get();
 
+	// FRONTEND HOOK: while a match counts there is no menu at all; before and after it only its own few entries
+	fe_match_poll();
+	const int match = fe_match();
+	if (match == MATCH_LIVE)
+	{
+		// what is only shown (the buttons of a controller, the volume) goes away when its time is over
+		if (menustate == MENU_INFO && !CheckTimer(menu_timer)) return;
+		if (menustate == MENU_INFO) OsdDisable();
+		menustate = MENU_NONE2;
+		fe_match_info();
+		return;
+	}
+
 	/*
 	static int old_state = -1;
 	static int old_current = -1;
@@ -1525,6 +1543,14 @@ void HandleUI(void)
 	}
 
 	if (c && cfg.bootcore[0] != '\0') cfg.bootcore[0] = '\0';
+
+	if (match >= MATCH_READY) // FRONTEND HOOK
+	{
+		if ((c & 0xFFFF) >= KEY_F1 && (c & 0xFFFF) <= KEY_F10) c = 0;
+		if ((c & 0xFFFF) == KEY_F11) c = 0;
+		const bool allowed = (menustate >= MENU_JOYDIGMAP && menustate <= MENU_JOYRESET2) || (menustate >= MENU_JOYKEEP && menustate <= MENU_JOYKEEP2) || menustate == MENU_MATCH1 || menustate == MENU_MATCH2;
+		if (!allowed) { menustate = MENU_MATCH1; menusub = 0; }
+	}
 
 	if (fe_lens_key(c)) c = 0; // FRONTEND HOOK
 
@@ -1861,6 +1887,47 @@ void HandleUI(void)
 	// Switch to current menu screen
 	switch (menustate)
 	{
+	case MENU_MATCH1: // FRONTEND HOOK
+		{
+			helptext_idx = 0;
+			OsdSetSize(16);
+			OsdSetTitle("Weekly game", 0);
+			parentstate = MENU_MATCH1;
+			int entry = 0;
+			for (int i = 0; i < OsdGetSize(); i++)
+			{
+				char line[40];
+				const int can = fe_match_line(i, line, sizeof(line));
+				OsdWrite(i, line, can && entry == (int)menusub, 0);
+				entry += can;
+			}
+			menumask = (1 << entry) - 1;
+			OsdEnable(DISABLE_KEYBOARD);
+			menustate = MENU_MATCH2;
+		}
+		break;
+
+	case MENU_MATCH2:
+		if (match == MATCH_NO) menustate = MENU_NONE1;
+		else if (select) switch (fe_match_choice(menusub))
+		{
+		case 1:
+			fe_match_start();
+			menustate = MENU_NONE2;
+			break;
+		case 2:
+			parse_buttons();
+			start_map_setting(joy_bcount ? joy_bcount + 4 : 8);
+			menustate = MENU_JOYDIGMAP;
+			menusub = 0;
+			joymap_first = 1;
+			break;
+		case 3:
+			fe_match_leave();
+			break;
+		}
+		break;
+
 		/******************************************************************/
 		/* no menu selected                                               */
 		/******************************************************************/
@@ -5064,7 +5131,8 @@ void HandleUI(void)
 				}
 			}
 
-			const int existing = pause_map_for_existing_map();
+			// FRONTEND HOOK: in the box of a match the buttons are asked straight on
+			const int existing = match >= MATCH_READY ? 0 : pause_map_for_existing_map();
 			if (existing)
 			{
 				joymap_saved_map = existing == 2;
@@ -9753,6 +9821,7 @@ int menu_present()
 
 void Info(const char *message, int timeout, int width, int height, int frame)
 {
+	if (fe_match_info(message, timeout)) return; // FRONTEND HOOK: after the notice of the match
 	if (menustate <= MENU_INFO)
 	{
 		OSD_PrintInfo(message, &width, &height, frame);

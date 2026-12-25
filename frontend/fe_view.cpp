@@ -583,7 +583,7 @@ void FeView::note(const FeState &s, const FeEntry *e, int x, int y, int w, int h
 // size, whatever the length of the name
 void FeView::game_box(const FeState &s, int x, int y, int w, int h, const FeSide &side, const FeEntry *card)
 {
-	split = x;
+	split = std::min(split, x);
 	const int k = s.selected - s.first;
 	if (!card && (k < 0 || k >= s.count)) { note(s, nullptr, x, y, w, h); return; }
 	const FeEntry &e = card ? *card : s.entry[k];
@@ -1995,6 +1995,7 @@ void FeView::main_menu(const FeState &s, const FeSide &side, const FeOsdText *os
 	// Folders on the left, contents on the right
 	const int lx = x + 5, lw = 190 - 10 * s.narrow, rx = lx + lw + 6, rw = x + w - rx - 4;
 	fill(x, by, lx + lw + 3 - x, bh, SIDE); // a colour of its own tells it from the contents
+	if (root && slide.now == slide.to) split = lx + lw + 3; // the cursor is seen at once, the contents follow
 	struct Item { std::string name; int extra, sign, count; std::vector<std::string> lines; };
 	std::vector<Item> items;
 	const auto entry = [&](int i) { items.push_back({ tr(extras[i]), i, signs[i], s.extra_num[i], {} }); };
@@ -2206,6 +2207,8 @@ void FeView::forget()
 	std::vector<uint8_t>().swap(now);
 	std::vector<uint8_t>().swap(last);
 	std::vector<Ink>().swap(inks);
+	for (auto &l : lay) { std::vector<uint16_t>().swap(l.px); l.have.clear(); }
+	quick = false;
 	bg_key.clear(); art_key.clear(); drop_key.clear();
 }
 
@@ -2216,6 +2219,34 @@ void FeView::changed(FeRect r)
 	if (last.size() != (size_t)cols * rows || !img_w) return;
 	const int x0 = std::max(0, r.x * cols / img_w), x1 = std::min(cols, (r.x + r.w) * cols / img_w + 1);
 	for (int y = std::max(0, r.y * rows / img_h); y < std::min(rows, (r.y + r.h) * rows / img_h + 1); y++) if (x0 < x1) memset(&last[(size_t)y * cols + x0], 255, x1 - x0);
+}
+
+const uint16_t *FeView::lay_line(const FeImage &bg, int i, int j)
+{
+	auto &l = lay[i];
+	const int W = bg.w;
+	uint16_t *to = &l.px[(size_t)j * W];
+	if (!l.have[j])
+	{
+		static std::vector<uint32_t> mixed_line; // not mix[]: paint() may be using it
+		mixed_line.resize(W);
+		fe_behind(&bg.px[(size_t)j * W], mixed_line.data(), W, l.k, l.add);
+		fe_to_565(mixed_line.data(), to, W, j, 0);
+		l.have[j] = 1;
+	}
+	return to;
+}
+
+bool FeView::get_ready(const FeImage &bg)
+{
+	if (!quick || bg.w != img_w || bg.h != img_h) return false;
+	for (auto &l : lay) if (l.px.size() != (size_t)bg.w * bg.h) { l.px.resize((size_t)bg.w * bg.h); return true; }
+	for (int n = 0; n < 8; ready_at++)
+	{
+		if (ready_at >= 4 * bg.h) return false;
+		if (!lay[ready_at / bg.h].have[ready_at % bg.h]) { lay_line(bg, ready_at / bg.h, ready_at % bg.h); n++; }
+	}
+	return true;
 }
 
 bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, unsigned bg_id, int ow, int oh, const FeSide &side)
@@ -2368,6 +2399,21 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 	}
 	const uint32_t side_tint = theme.home ? theme.home * 3 : 0x282828; // no colour of the themes goes over the byte
 	const auto behind = [&](uint32_t f, uint32_t t) { return ((((f & 0xFF00FF) * show >> 8) & 0xFF00FF) | (((f & 0xFF00) * show >> 8) & 0xFF00)) + t; };
+	quick = line_565 && line_out && s.menu_core && !s.lens;
+	if (quick)
+	{
+		const uint32_t k[4] = { show, show, 32, show }, add[4] = { 0xFF000000 | dim_tint, 0xFF000000 | shade_tint, ink_tint, 0xFF000000 | side_tint };
+		for (int i = 0; i < 4; i++)
+		{
+			auto &l = lay[i];
+			if (!all && l.k == k[i] && l.add == add[i] && l.px.size() == (size_t)W * H) continue;
+			l.k = k[i]; l.add = add[i];
+			if (l.px.size() != (size_t)W * H) std::vector<uint16_t>().swap(l.px); // get_ready() asks for the memory: that takes a while, and the first picture is not to wait
+			l.have.assign(H, 0);
+			ready_at = 0;
+		}
+		out.resize(W);
+	}
 	std::string art_now = art.c ? (art.c == side.data ? side.key + (side.data->front ? "2" : side.data->img.ok() ? "1" : "0") : std::to_string((size_t)art.c)) + "," + std::to_string(art.r.x) + "," + std::to_string(art.r.y) + "," + std::to_string(art.r.w) + "," + std::to_string(art.r.h) + "," + std::to_string(art.show) + (art.dark ? "d" : "") : "";
 	for (size_t i = 0; i < signs.size(); i++) // the same value may stand for another part of the drawing
 	{
@@ -2514,6 +2560,92 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 		for (int x = from; x < to; x++) if (p[x] & RAISED) for (int i = xs[x], e = end_of(p, x); i < e; i++) shadow[i] = 0;
 		for (int i = xs[from], e = std::min(W, xs[to] + 2 * pen_w); i < e; i++) if (shadow[i]) { d[i] = 0xFF000000; shadow[i] = 0; }
 	};
+	// The cells a to b of the row y, where they changed. The background is copied, a colour is a pattern of four pixels
+	uint16_t pattern[SIGNS][4][4];
+	bool made[SIGNS] = {};
+	struct Run { int a, b, x0, x1, v; };
+	std::vector<Run> runs;
+	const auto lay_of = [](int v) { return v == PANEL || v == HOLE ? 0 : v == SHADE ? 1 : v == INK ? 2 : v == SIDE ? 3 : -1; };
+	std::vector<int> edges; // the last cell of what belongs to a letter: as in sharp()
+	const auto cut = [&](const uint8_t *n, const uint8_t *p, int a, int b)
+	{
+		runs.clear(); edges.clear();
+		for (int x = a, t; x < b; x = t)
+		{
+			const int v = n[x];
+			const bool plain = lay_of(v) >= 0 || v == BLACK || v == TINT || (v >= NUMBER && v < SIGNS);
+			for (t = x + 1; t < b && n[t] == v; t++) {}
+			if (plain && lay_of(v) < 0 && !made[v])
+			{
+				const uint32_t c = v == BLACK ? 0xFF000000 : v == TINT ? tint : v == NUMBER || v == NUMBER_INK ? 0xFF000000 | numbers[v - NUMBER] : v == COLOURS + DIM ? soft : colours[v - COLOURS];
+				const uint32_t four[4] = { c, c, c, c };
+				for (int j = 0; j < 4; j++) fe_to_565(four, pattern[v][j], 4, j, 0);
+				made[v] = true;
+			}
+			runs.push_back({ x, t, X(x), X(t), plain ? v : -1 });
+		}
+		if (mixed) for (int x = a; x + 1 < b; x++) if ((p[x] & THIN) && !(p[x + 1] & THIN) && xs[x + 1] - xs[x] != pen_w) edges.push_back(x);
+	};
+	// The dot at i as that of the cell x at from, rounded for its own place
+	const auto beside_it = [&](uint16_t *d, int j, int i, int x, int from)
+	{
+		for (auto &r : runs) if (x >= r.a && x < r.b)
+		{
+			const int l = r.v < 0 ? -1 : lay_of(r.v);
+			if (r.v >= 0 && l < 0) { d[i] = pattern[r.v][j & 3][i & 3]; return; }
+			uint32_t c = row[from];
+			if (l >= 0) fe_behind(&bg.px[(size_t)j * W + from], &c, 1, lay[l].k, lay[l].add);
+			fe_to_565(&c, d + i, 1, j, i);
+			return;
+		}
+	};
+	bool there = quick && !all && s.extra != FE_GUEST;
+	for (auto &l : lay) there = there && l.px.size() == (size_t)W * H;
+	const auto copy_row = [&](int y, int a, int b)
+	{
+		const uint8_t *n = &now[(size_t)y * cols], *o = &last[(size_t)y * cols];
+		const uint8_t *np = mixed ? &pen[(size_t)y * cols] : n, *op = mixed ? &last_pen[(size_t)y * cols] : o;
+		const int y0 = mixed && y && Y(y) - Y(y - 1) > pen_h ? Y(y) - 1 : Y(y), y1 = mixed && Y(y + 1) - Y(y) < pen_h ? std::min(H, Y(y + 1) + 1) : Y(y + 1);
+		while (a < b)
+		{
+			while (a < b && n[a] == o[a] && np[a] == op[a]) a++;
+			if (a >= b) break;
+			int e = a + 1; // many short copies take longer than a long one
+			for (int x = e; x < b && x - e < 12; x++) if (n[x] != o[x] || np[x] != op[x]) e = x + 1;
+			const int a2 = mixed ? std::max(0, a - 2) : a, e2 = mixed ? std::min(cols, e + 1) : e; // the dots beside it reach into it
+			const int x0 = mixed ? std::max(0, X(a) - 1) : X(a), x1 = mixed ? std::min(W, X(e) + 1) : X(e);
+			int had = -1, had_y = -1;
+			for (int j = y0; j < y1; j++)
+			{
+				const int at = mixed ? row_of[j] : y, off = j - ys[at], kind = !mixed || (off && off < pen_h) ? 0 : off ? 1 : 2; // lines of one kind show the same cells
+				if (kind != had || at != had_y)
+				{
+					const uint8_t *ln = n, *lp = np;
+					if (mixed) on_line(j, a2, e2, ln, lp, cells, pens);
+					cut(ln, lp, a2, e2);
+					had = kind; had_y = at;
+				}
+				uint16_t *d = out.data();
+				for (auto &r : runs)
+				{
+					const int l = r.v < 0 ? -1 : lay_of(r.v);
+					if (r.v < 0)
+					{
+						const uint8_t *ln = n, *lp = np;
+						if (mixed) on_line(j, a2, e2, ln, lp, cells, pens);
+						paint(at, ln, j, r.a, r.b, row.data());
+						fe_to_565(&row[r.x0], d + r.x0, r.x1 - r.x0, j, r.x0);
+					}
+					else if (l >= 0) memcpy(d + r.x0, lay_line(bg, l, j) + r.x0, (r.x1 - r.x0) * 2);
+					else { const uint16_t *p = pattern[r.v][j & 3]; for (int i = r.x0; i < r.x1; i++) d[i] = p[i & 3]; }
+				}
+				for (int x : edges) if (xs[x + 1] - xs[x] < pen_w) beside_it(d, j, xs[x + 1], x, xs[x]); else beside_it(d, j, xs[x] + pen_w, x + 1, xs[x + 1]);
+				line_565(j, x0, x1 - x0, d + x0);
+			}
+			dirty.push_back({ x0, y0, x1 - x0, y1 - y0 });
+			a = e;
+		}
+	};
 	int seen_a = 0, seen_b = 0, seen_j = 0; // drawn with the row before
 	bool whole = true, more_to_come = false;
 	for (int part = 0; part < 2 && whole; part++) // the list first: it answers to the cursor
@@ -2530,7 +2662,7 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 			// While the light piece slides, a bit in each step: it is not to stand still until all is there
 			if (sliding && y > slide.row && clock() - at_ms >= 12) { again_in = 1; more_to_come = true; break; }
 			if (sliding && y > slide.row) tab_held = true;
-			if (hold) hold((!sliding && !tab_held) || y > slide.row); // the light piece never waits
+			if (hold) hold(there && !part && !sliding && !tab_held ? false : (!sliding && !tab_held) || y > slide.row); // the light piece never waits, and a list is there as fast as it could be copied
 			int a = c0, b = c1;
 			while (n[a] == o[a] && np[a] == op[a]) a++;
 			while (n[b - 1] == o[b - 1] && np[b - 1] == op[b - 1]) b--;
@@ -2539,6 +2671,13 @@ bool FeView::render(const FeState &s, const FeOsdText &osd, const FeImage &bg, u
 			// Letters reach into the pixels around: into the line above or below only where a dot has another height, or a shadow
 			bool near = false;
 			for (int x = a; mixed && x < b && !near; x++) near = (np[x] | op[x]) & SHADOW; // now or on the screen
+			if (there && !near && !(mixed && (shaded[y] || (y && shaded[y - 1]) || (y + 1 < rows && shaded[y + 1]))))
+			{
+				copy_row(y, a, b);
+				memcpy(o + a, n + a, b - a);
+				if (mixed) memcpy(op + a, np + a, b - a);
+				continue;
+			}
 			const int y0 = mixed && y && (near || Y(y) - Y(y - 1) > pen_h) ? Y(y) - 1 : Y(y), xa = mixed ? std::max(0, X(a) - 1) : X(a);
 			const int j1 = mixed && (near || Y(y + 1) - Y(y) < pen_h) ? std::min(H, Y(y + 1) + (near ? std::max(1, pen_h) : 1)) : Y(y + 1), p1 = mixed ? std::min(W, X(b) + (near ? 1 + pen_w : 1)) : X(b);
 			const bool seen = mixed && seen_a <= xa && seen_b >= p1;

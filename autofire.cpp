@@ -7,6 +7,7 @@
 #include "input.h"
 #include "autofire.h"
 #include "cfg.h"
+#include "frontend/fe_match.h" // FRONTEND HOOK
 
 /*
     New autofire system.
@@ -150,6 +151,7 @@ const char *get_autofire_rate_hz_button(int player, uint32_t code) {
 }
 
 bool is_autofire_enabled(int player, uint32_t code) {
+	if (fe_match() == MATCH_LIVE) return false; // FRONTEND HOOK: the same for everybody
 	return get_autofire_code_idx(player, code) > 0;
 }
 

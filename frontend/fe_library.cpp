@@ -412,6 +412,16 @@ bool fe_game_from(const std::string &root, const std::string &path, FeGame &g)
 	return true;
 }
 
+// Three lines: the name without what stands in brackets, the console, and where a picture of it may be: folder/file/title
+std::string fe_playing_text(const std::string &root, const FeGame &g)
+{
+	std::string name = g.name;
+	for (const char *b : { " (", " [" }) { const size_t p = name.find(b); if (p && p != std::string::npos) name.resize(p); }
+	const std::string set = g.sys < 0 ? fe_mra_setname(g.path[0] == '/' ? g.path : root + "/" + g.path) : "";
+	std::string r = name + "\n" + (g.sys < 0 ? "Arcade" : fe_sys_title(g.sys)) + "\n" + (g.sys < 0 ? "Mame" : fe_sys_folder(g.sys)) + "/" + (set.empty() ? g.base : set) + "/" + (g.sys < 0 ? g.base : g.name) + "\n";
+	return r.size() > 1000 ? std::string() : r;
+}
+
 std::string fe_game_key(const std::string &path)
 {
 	if (ends(path, ".mra")) return "arcade/" + lower(file_of(path));

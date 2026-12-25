@@ -194,7 +194,7 @@ uint32_t user_io_status_mask(const char *opt);
 uint32_t user_io_hd_mask(const char *opt);
 uint32_t user_io_status_get(const char *opt, int ex = 0);
 void user_io_status_set(const char *opt, uint32_t value, int ex = 0);
-void user_io_status_force(const char *opt, uint32_t value = 0, int ex = 0); // FRONTEND HOOK
+void user_io_status_force(const char *opt, uint32_t value = 0, int ex = 0, int more = 0); // FRONTEND HOOK. more: with the ones before
 int user_io_status_save(const char *filename);
 void user_io_status_reset();
 
@@ -213,6 +213,7 @@ const char *get_image_name(int i);
 fileTYPE *get_image(int i);
 
 int user_io_get_kbdemu();
+void user_io_kbd_plays(); // FRONTEND HOOK: a defined keyboard is the first controller, as after Num Lock
 uint32_t user_io_get_uart_mode();
 
 uint32_t user_io_get_activity_seq();

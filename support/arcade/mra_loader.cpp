@@ -12,6 +12,7 @@
 #include "../../menu.h"
 #include "../../fpga_io.h"
 #include "../../lib/md5/md5.h"
+#include "../../frontend/fe_match.h" // FRONTEND HOOK
 #include "../../shmem.h"
 #include "../../str_util.h"
 #include "../../cheats.h"
@@ -63,8 +64,23 @@ static int  nvram_idx  = 0;
 static int  nvram_size = 0;
 static char nvram_name[200] = {};
 
+// FRONTEND HOOK
+static char rom_sum[40] = {};
+const char *arcade_rom_sum() { return rom_sum; }
+int arcade_nvm_size() { return nvram_idx ? nvram_size : 0; }
+bool arcade_nvm_get(uint8_t *to, int size)
+{
+	if (!nvram_idx || size != nvram_size) return false;
+	user_io_set_index(nvram_idx);
+	user_io_set_upload(1);
+	user_io_file_rx_data(to, size);
+	user_io_set_upload(0);
+	return true;
+}
+
 void arcade_nvm_save()
 {
+	if (fe_match() != MATCH_NO) return; // FRONTEND HOOK: this table is not the one of the person
 	if(nvram_idx && nvram_size)
 	{
 		char path[256] = CONFIG_DIR"/nvram/";
@@ -98,7 +114,7 @@ static void arcade_nvm_load()
 			memset(buf, 0, nvram_size);
 
 			strcat(path, nvram_name);
-			if (FileLoadConfig(path, buf, nvram_size))
+			if (fe_match_table(buf, nvram_size) || FileLoadConfig(path, buf, nvram_size)) // FRONTEND HOOK: fe_match_table()
 			{
 				printf("Sending nvram (idx=%d, size=%d) to core\n", nvram_idx, nvram_size);
 				user_io_set_index(nvram_idx);
@@ -132,6 +148,7 @@ void arcade_sw_send()
 void arcade_sw_save()
 {
 	sw_struct *sw = arcade_sw();
+	if (fe_match() != MATCH_NO) return; // FRONTEND HOOK
 	if (sw->dip_num && sw->dip_saved != sw->dip_cur)
 	{
 		static char path[1024];
@@ -813,6 +830,7 @@ static int xml_send_rom(XMLEvent evt, const XMLNode* node, SXML_CHAR* text, cons
 					sprintf(p, "%02x", (unsigned int)checksum[i]);
 					p += 2;
 				}
+				if (!arc_info->romindex) strcpy(rom_sum, hex); // FRONTEND HOOK
 
 				int checksumsame = !strlen(arc_info->zipname) || !strcasecmp(arc_info->md5, hex);
 				int no_checksum = !strcasecmp(arc_info->md5, "none") || !strlen(arc_info->md5);
@@ -1132,6 +1150,7 @@ static int xml_read_pre_parse(XMLEvent evt, const XMLNode* node, SXML_CHAR* text
 
 int arcade_send_rom(const char *xml)
 {
+	fe_match_open(xml); // FRONTEND HOOK
 	const char *p = strrchr(xml, '/');
 	p = p ? p + 1 : xml;
 	snprintf(switches.name, sizeof(switches.name), "%s", p);
@@ -1176,7 +1195,8 @@ int arcade_send_rom(const char *xml)
 	}
 
 	switches.dip_cur = switches.dip_def;
-	arcade_sw_load();
+	if (arc_info.error_msg[0]) rom_sum[0] = 0; // FRONTEND HOOK
+	if (fe_match() == MATCH_NO) arcade_sw_load(); // FRONTEND HOOK: fe_match()
 	switches.dip_saved = switches.dip_cur;
 	arcade_sw_send();
 	ProgressMessage(0, 0, 0, 0);

@@ -40,6 +40,7 @@
 #include "wiimote_input.h"
 #include "wiimote_gyro.h"
 #include "frontend/frontend.h" // FRONTEND HOOK
+#include "frontend/fe_match.h" // FRONTEND HOOK
 
 #define UINPUT_NAME "MiSTer virtual input"
 
@@ -1888,7 +1889,7 @@ static bool handle_autofire_toggle(int num, uint32_t mask, uint32_t code, char p
 	// we can only get here if the OSD or BTN_TGL keys were pressed
 	// in that event we see if lastmask/lastcode tells us we're holding a button
 	// and if we are, we toggle autofire for that button
-	if (!user_io_osd_is_visible() && press && !cfg.disable_autofire)
+	if (!user_io_osd_is_visible() && press && !cfg.disable_autofire && fe_match() != MATCH_LIVE) // FRONTEND HOOK: fe_match()
 	{
 		if (lastcode[num] && lastmask[num] && (cfg.autofire_on_directions || (lastmask[num] & 0xF) == 0))
 		{

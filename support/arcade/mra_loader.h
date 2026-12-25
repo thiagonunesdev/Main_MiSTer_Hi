@@ -82,6 +82,10 @@ bool arcade_is_vertical();
 int arcade_get_direction();
 
 void arcade_nvm_save();
+// FRONTEND HOOK: the table of the game, to and from memory. See frontend/fe_match.h
+int  arcade_nvm_size();
+bool arcade_nvm_get(uint8_t *to, int size);
+const char *arcade_rom_sum(); // MD5 of what the game is made of, without the patches; empty when something was missing
 
 mgl_struct* mgl_parse(const char *xml);
 mgl_struct* mgl_get();

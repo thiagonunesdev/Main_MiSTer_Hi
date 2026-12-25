@@ -1,9 +1,7 @@
-1.0-beta8.3
-en Fixed: the Community tab disappeared after changing the resolution. It now stays in every situation
-pt Corrigido: a aba Comunidade sumia depois de trocar a resolução. Agora ela fica em qualquer situação
-en When the Community server is offline the tab says so, and comes back by itself
-pt Com o servidor da Comunidade fora do ar, a aba avisa e volta sozinha
-en The on-screen keyboard of the Community answers faster
-pt O teclado na tela da Comunidade responde mais rápido
-en Community: avatar and icons aligned and in the right size in every resolution
-pt Comunidade: avatar e ícones alinhados e no tamanho certo em toda resolução
+1.0-beta8.4
+en Community: weekly game with a ranking. This week it is DoDonPachi, and the champion wins its frame
+pt Comunidade: jogo da semana com ranking. Nesta semana é DoDonPachi, e o campeão ganha a moldura do jogo
+en Community: friends, chat and what each friend is playing now. You can appear offline
+pt Comunidade: amigos, chat e o que cada amigo está jogando agora. Dá para aparecer offline
+en The menus and the Community tab answer faster
+pt Os menus e a aba Comunidade respondem mais rápido
