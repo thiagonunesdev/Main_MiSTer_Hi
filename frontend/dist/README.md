@@ -35,7 +35,7 @@ To give up during the download, press **Ctrl+C** on a keyboard: nothing changes 
 
 ### Update
 
-Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. The installer restarts the MiSTer at the end; after the Downloader or update_all, turn it off and on. **Settings** shows your version, such as **MiSTer Hi 1.0-beta8.5**.
+Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. The installer restarts the MiSTer at the end; after the Downloader or update_all, turn it off and on. **Settings** shows your version, such as **MiSTer Hi 1.0-beta8.5.1**.
 
 ### Performance
 
@@ -175,7 +175,7 @@ Para desistir durante o download, aperte **Ctrl+C** no teclado: nada muda no seu
 
 ### Atualizar
 
-As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. O instalador reinicia o MiSTer no fim; depois do Downloader ou do update_all, desligue e ligue. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta8.5**.
+As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. O instalador reinicia o MiSTer no fim; depois do Downloader ou do update_all, desligue e ligue. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta8.5.1**.
 
 ### Desempenho
 

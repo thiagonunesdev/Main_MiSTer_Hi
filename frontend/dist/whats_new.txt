@@ -1,9 +1,7 @@
-1.0-beta8.5
-en Community is now The Arcade: a new neon look, with the weekly game on a machine
-pt A Comunidade agora é o Fliperama: visual novo em neon, com o jogo da semana na máquina
-en My records: the games you have played, your place, and past ones to play again
-pt Meus recordes: os jogos que você já jogou, a sua posição, e os antigos para jogar de novo
-en Friends: names appear while you type
-pt Amigos: os nomes aparecem enquanto você digita
-en A new keyboard on the screen, and the selected option has an outline
-pt Teclado novo na tela, e a opção escolhida ganhou um contorno
+1.0-beta8.5.1
+en The Arcade: a new machine for the weekly game
+pt Fliperama: máquina nova no jogo da semana
+en My records: one large machine at a time, left and right go to the next
+pt Meus recordes: uma máquina grande por vez, esquerda e direita trocam
+en Fixed: updating right after turning the MiSTer on failed while the Wi-Fi was not ready
+pt Corrigido: atualizar logo depois de ligar o MiSTer falhava enquanto o Wi-Fi não estava pronto
