@@ -10,6 +10,11 @@ INI=$FAT/MiSTer.ini
 
 # Not at the very edge: many TVs cut it off
 say() { printf '   %s\n' "$@"; }
+# One line for each update, in case something goes wrong with one of them. Stays on the card, the last 40 lines
+note() {
+	{ tail -n 39 "$FAT/frontend/updates.txt" 2>/dev/null; echo "restart $(date +%Y-%m-%d_%H:%M:%S) $*"; } > /tmp/mister_hi_updates && cat /tmp/mister_hi_updates > "$FAT/frontend/updates.txt"
+}
+version_of() { grep -ao "MiSTer Hi 1\.0-[a-z0-9.]*" "$1" 2>/dev/null | head -n 1 | cut -c11-; }
 # In 10 seconds, or at once with any key. Stays here until the MiSTer goes down: a script that ends
 # gives the screen back to the menu
 restart() {
@@ -21,9 +26,20 @@ restart() {
 		[ $KEY -gt 128 ] || sleep 1 # no keyboard to read from
 	done
 	printf '\r   %-60s\n' "Restarting..."
+	# As the MiSTer itself does it: the core stops first. It draws the screen from the memory all the
+	# time, and a restart in the middle of that can leave the picture broken until the next one
+	PIDS=$(pidof MiSTer MiSTer_Frontend); GPO=$(devmem 0xFF706010 32 2>/dev/null)
+	note "from ${WAS:-none} to $(version_of "$FAT/frontend/MiSTer_Frontend") by $([ $KEY = 0 ] && echo key || echo time) at $LEFT up $(cut -d. -f1 /proc/uptime) gpo ${GPO:-none}"
 	sync
+	case $GPO in 0x*)
+		kill -STOP $PIDS 2>/dev/null
+		devmem 0xFF706010 32 $((GPO & 0x3FFFFFFF | 0x40000000)) 2>/dev/null
+		sleep 0.5
+	esac
 	reboot
 	sleep 60
+	# Still here: everything goes on as before
+	case $GPO in 0x*) devmem 0xFF706010 32 $((GPO)) 2>/dev/null; kill -CONT $PIDS 2>/dev/null; esac
 }
 
 # What was downloaded goes away, and the folder too when it was not there before
@@ -107,6 +123,7 @@ if [ -e "$INI" ] && [ ! -e "$FAT/MiSTer.ini.before_mister_hi" ] && ! cmp -s "$NE
 fi
 sync
 
+WAS=$(version_of "$FAT/frontend/MiSTer_Frontend")
 trap '' INT TERM HUP # from here on it takes a few seconds, and is not left half done
 for FILE in ${TODO[@]+"${TODO[@]}"}; do
 	mkdir -p "$FAT/$(dirname "$FILE")"

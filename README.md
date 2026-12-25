@@ -35,7 +35,7 @@ To give up during the download, press **Ctrl+C** on a keyboard: nothing changes 
 
 ### Update
 
-Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. The installer restarts the MiSTer at the end; after the Downloader or update_all, turn it off and on. **Settings** shows your version, such as **MiSTer Hi 1.0-beta8**.
+Later versions arrive with the Downloader and update_all. To update only MiSTer Hi, open **Scripts** and choose **mister_hi_install_update** again: it downloads only what has changed. The installer restarts the MiSTer at the end; after the Downloader or update_all, turn it off and on. **Settings** shows your version, such as **MiSTer Hi 1.0-beta8.1**.
 
 ### Performance
 
@@ -93,6 +93,10 @@ They work as in the official menu: USB disks (`games/<console>` on the disk), th
 
 In **Settings**, in the main menu: global and core volume, language, start in the main menu or in the last list, download pictures, show the IP address and the free space, style and icons of the top, show icons, striped lists, colour, opacity, size and width of the menu, use on a CRT, buttons of the controllers, keyboard and mouse, space on the card, `MiSTer.ini` file, games on the card or USB, information, and restart. Left and right change the value.
 
+**Picture**, the first section, and part of **Controllers** change options of `MiSTer.ini` without a computer: resolution, sync, fit of the picture, colours, HDR, vibration, turning off idle controllers, names of the buttons and autofire. A new resolution is tried for 15 seconds and the old one comes back by itself if you do not confirm. Only the value you change is written: your comments and the other lines stay as they are, and the file as it was before the first change is kept beside it, as `MiSTer.ini.before_settings`. 1920x1080 is the recommended resolution: above it the menu is drawn with half the lines and columns, and looks less sharp.
+
+Each update writes two lines about the restart in `frontend/updates.txt`, on your card only, to help find the cause if something goes wrong. Nothing is sent.
+
 **Restart**, right below, starts only the menu or the whole system again: left and right choose, A twice confirms.
 
 **Manuals and PDF** opens the PDF, TXT and MD files of the `docs` folder of the card. In a PDF, L and R turn the page, Start zooms in and Select zooms out.
@@ -103,7 +107,7 @@ Collections are text files in `frontend/collections`, one game per line. Play ti
 
 ### Uninstall
 
-In **Scripts**, choose **mister_hi_uninstall**. It asks whether to delete the downloaded pictures too, and then your collections and play times. Favorites, screenshots, saves and artwork of your own are never deleted. The official menu comes back. If the menu does not open, delete the line `main=frontend/MiSTer_Frontend` from `MiSTer.ini` on a computer.
+In **Scripts**, choose **mister_hi_uninstall**. It asks whether to delete the downloaded pictures too, and then your collections and play times. Favorites, screenshots, saves and artwork of your own are never deleted. The official menu comes back. If the menu does not open, delete the line `main=frontend/MiSTer_Frontend` from `MiSTer.ini` on a computer. The options of `MiSTer.ini` that you changed in **Settings** stay as you left them.
 
 ### Limits of this version
 
@@ -147,7 +151,7 @@ Para desistir durante o download, aperte **Ctrl+C** no teclado: nada muda no seu
 
 ### Atualizar
 
-As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. O instalador reinicia o MiSTer no fim; depois do Downloader ou do update_all, desligue e ligue. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta8**.
+As próximas versões chegam pelo Downloader e pelo update_all, junto com o resto. Para atualizar só o MiSTer Hi, abra **Scripts** e escolha **mister_hi_install_update** de novo: ele baixa apenas o que mudou. O instalador reinicia o MiSTer no fim; depois do Downloader ou do update_all, desligue e ligue. A sua versão aparece em **Configurações**, por exemplo **MiSTer Hi 1.0-beta8.1**.
 
 ### Desempenho
 
@@ -205,6 +209,10 @@ Funcionam como no menu oficial: discos USB (`games/<console>` no disco), rede em
 
 Em **Configurações**, no menu principal: volume geral e do core, idioma, começar no menu ou na última lista, baixar imagens, mostrar o endereço IP e o espaço livre, estilo e ícones do topo, mostrar ícones, listas zebradas, cor, opacidade, tamanho e largura do menu, usar na TV de tubo, botões dos controles, teclado e mouse, espaço do cartão, arquivo `MiSTer.ini`, jogos no cartão ou USB, informações, e reiniciar. Esquerda e direita mudam o valor.
 
+**Imagem**, a primeira seção, e parte de **Controles** mudam opções do `MiSTer.ini` sem precisar do computador: resolução, sincronia, ajuste da imagem, cores, HDR, vibração, desligar controles parados, nomes dos botões e autofire. Uma resolução nova é testada por 15 segundos, e a antiga volta sozinha se você não confirmar. Só o valor que você muda é gravado: os seus comentários e as outras linhas ficam como estão, e o arquivo de antes da primeira mudança fica guardado ao lado, como `MiSTer.ini.before_settings`. 1920x1080 é a resolução recomendada: acima dela o menu é desenhado com metade das linhas e colunas e fica menos nítido.
+
+Cada atualização grava duas linhas sobre o reinício em `frontend/updates.txt`, só no seu cartão, para ajudar a achar a causa se algo der errado. Nada é enviado.
+
 **Reiniciar**, logo abaixo, reinicia só o menu ou o sistema todo: esquerda e direita escolhem, A duas vezes confirma.
 
 **Manuais e PDF** abre os arquivos PDF, TXT e MD da pasta `docs` do cartão. No PDF, L e R trocam de página, Start aproxima e Select afasta.
@@ -215,7 +223,7 @@ As coleções são arquivos de texto em `frontend/collections`, com um jogo por 
 
 ### Desinstalar
 
-Em **Scripts**, escolha **mister_hi_uninstall**. Ele pergunta se você quer apagar também as imagens baixadas, e depois as coleções e os tempos de jogo. Favoritos, screenshots, saves e as capas que você colocou nunca são apagados. O menu oficial volta. Se o menu não abrir, apague no computador a linha `main=frontend/MiSTer_Frontend` do arquivo `MiSTer.ini`.
+Em **Scripts**, escolha **mister_hi_uninstall**. Ele pergunta se você quer apagar também as imagens baixadas, e depois as coleções e os tempos de jogo. Favoritos, screenshots, saves e as capas que você colocou nunca são apagados. O menu oficial volta. Se o menu não abrir, apague no computador a linha `main=frontend/MiSTer_Frontend` do arquivo `MiSTer.ini`. As opções do `MiSTer.ini` que você mudou em **Configurações** ficam como você deixou.
 
 ### Limites desta versão
 

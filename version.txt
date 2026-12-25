@@ -1,13 +1,11 @@
-1.0-beta8
-en Three sizes of the main menu, in Settings, Appearance. It starts in the medium one
-pt Três tamanhos do menu principal, em Configurações, Aparência. Começa no médio
-en Random game shows the screen, the cover and the details, like Continue
-pt Jogo aleatório mostra a tela, a capa e as informações, como em Continuar
-en Another tab appears at once, and the tabs slide faster
-pt Outra aba aparece de uma vez, e as abas deslizam mais rápido
-en Favorites follow Continue and show the console of each game. Recent has left the menu
-pt Favoritos ficam logo depois de Continuar e mostram o console de cada jogo. Recentes saiu do menu
-en Round buttons at the foot of the screen
-pt Botões redondos no rodapé
-en Right proportions at 1440p
-pt Proporções certas em 1440p
+1.0-beta8.1
+en Settings has a new Picture section: resolution, sync, colours and HDR, without editing MiSTer.ini
+pt Configurações tem a seção Imagem: resolução, sincronia, cores e HDR, sem editar o MiSTer.ini
+en Filled icons. Letters, icons and logo in proportion in 1440p and 720p. 1920x1080 is recommended
+pt Ícones preenchidos. Letras, ícones e logo na proporção certa em 1440p e 720p. A recomendada é 1920x1080
+en Four new controller options in Settings, vibration among them
+pt Quatro opções novas de controle em Configurações, entre elas a vibração
+en Updates now restart the MiSTer in a safer way
+pt As atualizações agora reiniciam o MiSTer de um jeito mais seguro
+en If the picture looks stretched after this update, turn the MiSTer off and on
+pt Se a imagem ficar esticada depois desta atualização, desligue e ligue o MiSTer
