@@ -1,7 +1,5 @@
-1.0-beta8.5.1
-en The Arcade: a new machine for the weekly game
-pt Fliperama: máquina nova no jogo da semana
-en My records: one large machine at a time, left and right go to the next
-pt Meus recordes: uma máquina grande por vez, esquerda e direita trocam
-en Fixed: updating right after turning the MiSTer on failed while the Wi-Fi was not ready
-pt Corrigido: atualizar logo depois de ligar o MiSTer falhava enquanto o Wi-Fi não estava pronto
+1.0-beta8.5.2
+en The installer has a new screen: the steps, a progress bar and large letters
+pt O instalador tem uma tela nova: as etapas, uma barra de progresso e letras grandes
+en It speaks the language you have chosen in the settings
+pt Ele fala a língua que você escolheu nas configurações
